@@ -28,25 +28,9 @@ using MUnique.OpenMU.Pathfinding;
 /// </summary>
 public sealed partial class MobaBotPlayer : OfflinePlayer
 {
-    // The bot "brain" re-evaluates this often. It must be clearly SHORTER than ActionCooldown
-    // so the bot actually observes the window between a skill and its next action and can
-    // weave a basic / reposition / react instead of standing frozen for a whole beat.
+    /// <summary>How often the brain of the bot thinks. The blows do not wait for it: they follow <see cref="MobaAttackRhythm"/>.</summary>
     private static readonly TimeSpan TickInterval = TimeSpan.FromMilliseconds(280);
-    private static readonly TimeSpan ActionCooldown = TimeSpan.FromMilliseconds(650);
 
-    /// <summary>
-    /// Basic-attack cadence - faster than the skill cadence so bots weave autos between
-    /// abilities. Kept UNDER <see cref="TickInterval"/>: at 400ms (above the 280ms tick) the
-    /// brain's own decision tick landed in the dead zone between "basic ready" and "action
-    /// ready" roughly one tick in three, standing there doing nothing ("brief hold") instead
-    /// of throwing a weave - measured at 23-37% of ticks wasted idle in 1v1 bot testing.
-    /// </summary>
-    /// <remarks>
-    /// 2026-10-02: 260 ms gave ~3.8 basics/s on top of the skills (4-5 hits/s per bot, far above a
-    /// human's animation-bound cadence) and fed the burst. 540 ms = exactly 2 brain ticks (280 ms),
-    /// so the dead-zone problem above doesn't come back, and the cadence drops to ~1.8 basics/s.
-    /// </remarks>
-    private static readonly TimeSpan BasicCooldown = TimeSpan.FromMilliseconds(540);
     private const int AcquireRangeTiles = 25;
     private const int PreferredRangeTiles = 2;
 
@@ -167,8 +151,6 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     }
     private int _skillCursor;
     private readonly Dictionary<short, DateTime> _lastSkillUseUtc = new();
-    private DateTime _nextActionUtc;
-    private DateTime _nextBasicUtc;
     private DateTime _nextKiteUtc;
     private DateTime _nextBlinkUtc;
     private DateTime _manaConserveUntilUtc;
@@ -287,7 +269,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             this.Died += this.OnBotChampionDied;
 
             ActiveBots.TryAdd(this, 0);
-            this._brain = new Timer(_ => this.SafeTickAsync(), null, TickInterval, TickInterval);
+            this._brain = new Timer(_ => this.SafeTickAsync(), null, TickInterval, PulseInterval);
             this.Logger.LogInformation("[MOBA-BOT] '{Name}' ({Team}) spawned at {Pos}.", clone.Name, this._team, spawn);
             return true;
         }
@@ -382,10 +364,36 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     {
         if (Interlocked.Exchange(ref this._ticking, 1) == 1)
         {
-            Interlocked.Increment(ref _tickSkipped);
+            if (DateTime.UtcNow >= this._nextThinkUtc)
+            {
+                Interlocked.Increment(ref _tickSkipped);
+            }
+
             return;
         }
 
+        var now = DateTime.UtcNow;
+        if (now < this._nextThinkUtc)
+        {
+            try
+            {
+                await this.PulseAttackAsync(now).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                this.Logger.LogWarning(ex, "[MOBA-BOT] attack pulse error.");
+            }
+            finally
+            {
+                Interlocked.Exchange(ref this._ticking, 0);
+            }
+
+            return;
+        }
+
+        // Like the attack clock, the thoughts are scheduled from the scheduled time of the last one: every 280 ms on average, whatever the timer does.
+        this._nextThinkUtc = (now - this._nextThinkUtc > MobaAttackRhythm.MaxCarry ? now : this._nextThinkUtc) + TickInterval;
+        this._engagedTarget = null;
         var nowMs = Environment.TickCount64;
         if (this._lastTickStartMs != 0)
         {
@@ -1440,16 +1448,18 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             // Opportunistic last-hit: while closing on the real target, if an enemy creep
             // is already in our face, hit it instead of eating free creep damage. This is
             // what stops the "creeps beat on the bot and it never hits back" behaviour.
-            if (DateTime.UtcNow >= this._nextActionUtc
+            if (this._rhythm.IsDue(DateTime.UtcNow)
                 && this.CurrentMap is { } m
                 && m.GetAttackablesInRange(pos, range)
                     .OfType<NPC.Monster>()
                     .FirstOrDefault(x => x.IsAlive && !MobaStructures.IsStructure(x) && MobaTeams.AreEnemies(this, x)) is { } creep)
             {
-                this._nextActionUtc = DateTime.UtcNow + ActionCooldown;
-                this.EngageNote("last-hit creep while closing", creep);
-                await this.CastNextOrAttackAsync(creep).ConfigureAwait(false);
-                return;
+                if (this._rhythm.TryTakeAction(DateTime.UtcNow, this.AttackSpeedFactor()) is { } lastHit)
+                {
+                    this.EngageNote("last-hit creep while closing", creep);
+                    await this.CastOnClockAsync(creep, lastHit).ConfigureAwait(false);
+                    return;
+                }
             }
 
             this.EngageNote($"walking in (dist {dist:F0} > range {range})", target);
@@ -1461,13 +1471,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         }
 
         var nowT = DateTime.UtcNow;
-        var agi = this.Attributes is { } a2 ? Math.Max(0, a2[Stats.TotalAgility] - MobaCloneFactory.BaselineStatValue) : 0f;
-        var speedFactor = Math.Clamp(1.0 - (agi / 60000.0), 0.45, 1.0);
-        if (MobaF10.Enabled && MobaF10Ledger.Enabled)
-        {
-            // F10 ledger: the attack speed of pieces, pets and masteries is a live channel (the client of a player follows the stat); a bot hits on a timer.
-            speedFactor /= MobaF10Ledger.HitRateRatio(this);
-        }
+        var speedFactor = this.AttackSpeedFactor();
 
         var targetHpPct = target is Player tp && tp.Attributes is { } ta
             ? Math.Clamp(ta[Stats.CurrentHealth] / Math.Max(1f, ta[Stats.MaximumHealth]), 0f, 1f)
@@ -1477,12 +1481,6 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         {
             this.DuelCadence[0] += speedFactor;
             this.DuelCadence[1]++;
-            if (++this._duelTicksSinceAction == 1 && this._duelActionUtc != default)
-            {
-                this.DuelCadence[2]++;
-                this.DuelCadence[3] += (nowT - this._duelActionUtc).TotalMilliseconds;
-                this.DuelCadence[4] += nowT >= this._nextBasicUtc && nowT < this._nextActionUtc ? 1 : 0;
-            }
         }
 
         // Proactive kite: a ranged carry that just landed (or is benefiting from) a slow/stun
@@ -1515,29 +1513,18 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             if ((this.Attributes?[Stats.CurrentAbility] ?? 0f) < gaugeBefore)
             {
                 this.DuelCasts.AddOrUpdate(MobaBlink.SkillNumber, 1, (_, n) => n + 1);
-                this._nextActionUtc = nowT + TimeSpan.FromMilliseconds(500);
+                this._rhythm.Delay(nowT, TimeSpan.FromMilliseconds(500));
                 return;
             }
         }
 
-        // Skill action ready -> use the full skill/combo pick (falls back to a basic itself).
-        if (nowT >= this._nextActionUtc)
-        {
-            this._nextActionUtc = nowT + (ActionCooldown * speedFactor);
-            this._nextBasicUtc = nowT + (BasicCooldown * speedFactor);
-            (this._duelActionUtc, this._duelTicksSinceAction) = (nowT, 0);
-            this.EngageNote($"attacking (dist {dist:F0}, range {range})", target);
-            await this.CastNextOrAttackAsync(target).ConfigureAwait(false);
-            return;
-        }
+        // From here on the pulses between two thoughts may also land the blows on this target.
+        this._engagedTarget = target;
+        this._engagedRange = this.DuelStatic ? range + 2 : range;
 
-        // Skills on cooldown but the auto-attack is ready: throw a basic. Real players
-        // weave autos between abilities - they don't stand frozen for a second.
-        if (nowT >= this._nextBasicUtc)
+        // A due blow of the attack clock: the skill/combo pick (falls back to a basic itself) or the basic woven between two of them.
+        if (await this.TryBeatAsync(target, nowT, speedFactor).ConfigureAwait(false))
         {
-            this._nextBasicUtc = nowT + (BasicCooldown * speedFactor);
-            this.EngageNote("weaving basic between skills", target);
-            await target.AttackByAsync(this, null, false).ConfigureAwait(false);
             return;
         }
 
@@ -1549,9 +1536,10 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         // ~20s fight against a kiting Summoner. At 1 tile the melee side nets ground over
         // repeated cycles instead of orbiting at a permanent stalemate distance. Skipped
         // while the bot itself is slowed/CC'd - it can't actually create distance then.
-        if (ranged && target is Player && targetHpPct > 0.35 && dist <= range - 1
+        if (this._kiteReady && ranged && target is Player && targetHpPct > 0.35 && dist <= range - 1
             && !IsHardControlled(this) && !IsSlowed(this))
         {
+            this._kiteReady = false;
             var away = StepAway(pos, target.Position, 1);
             this.EngageNote("kiting back between attacks", target);
             await this.WalkTowardAsync(away).ConfigureAwait(false);
@@ -2143,7 +2131,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
 
     private async ValueTask CastNextOrAttackAsync(IAttackable target)
     {
-        var now = DateTime.UtcNow;
+        var now = this.MobaClockUtc;
         var a = this.Attributes;
         var manaPct = a is null ? 1f : Math.Clamp(a[Stats.CurrentMana] / Math.Max(1f, a[Stats.MaximumMana]), 0f, 1f);
 

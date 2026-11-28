@@ -28,6 +28,7 @@ public class RavenCommandManager : Disposable, IPetCommandManager
     private readonly AsyncLock _rangeAttackLock = new();
 
     private DateTime _lastLogUtc;
+    private DateTime _nextAttackUtc;
     private CancellationTokenSource? _attackCts;
     private PetBehaviour _currentBehaviour;
 
@@ -180,6 +181,27 @@ public class RavenCommandManager : Disposable, IPetCommandManager
         }
     }
 
+    /// <summary>
+    /// Waits for the next attack. In a MOBA the wait is measured from the scheduled time of the last attack (see <see cref="PlugIns.Moba.MobaAttackRhythm"/>),
+    /// so the attacks per second of the Raven do not depend on how long each attack and the timer take.
+    /// </summary>
+    private async Task WaitForNextAttackAsync(CancellationToken cancellationToken)
+    {
+        if (!this._owner.IsMobaClone)
+        {
+            await Task.Delay(this.AttackDelay, cancellationToken).ConfigureAwait(false);
+            return;
+        }
+
+        var now = DateTime.UtcNow;
+        var from = now - this._nextAttackUtc > PlugIns.Moba.MobaAttackRhythm.MaxCarry ? now : this._nextAttackUtc;
+        this._nextAttackUtc = from + this.AttackDelay;
+        if (this._nextAttackUtc - now is var wait && wait > TimeSpan.Zero)
+        {
+            await Task.Delay(wait, cancellationToken).ConfigureAwait(false);
+        }
+    }
+
     private async Task AttackTargetUntilDeathAsync(IAttackable target, CancellationToken cancellationToken)
     {
         this._owner.Logger.LogDebug($"Starting to attack {target} with the pet, until it's dead.");
@@ -199,7 +221,7 @@ public class RavenCommandManager : Disposable, IPetCommandManager
                     await this.AttackAsync(target, cancellationToken).ConfigureAwait(false);
                 }
 
-                await Task.Delay(this.AttackDelay, cancellationToken).ConfigureAwait(false);
+                await this.WaitForNextAttackAsync(cancellationToken).ConfigureAwait(false);
             }
 
             this._currentBehaviour = PetBehaviour.Idle;
@@ -248,7 +270,7 @@ public class RavenCommandManager : Disposable, IPetCommandManager
                     }
                 }
 
-                await Task.Delay(this.AttackDelay, cancellationToken).ConfigureAwait(false);
+                await this.WaitForNextAttackAsync(cancellationToken).ConfigureAwait(false);
             }
         }
         catch (OperationCanceledException)
@@ -288,7 +310,7 @@ public class RavenCommandManager : Disposable, IPetCommandManager
                     await this.AttackAsync(currentTarget, cancellationToken).ConfigureAwait(false);
                 }
 
-                await Task.Delay(this.AttackDelay, cancellationToken).ConfigureAwait(false);
+                await this.WaitForNextAttackAsync(cancellationToken).ConfigureAwait(false);
             }
         }
         catch (OperationCanceledException)

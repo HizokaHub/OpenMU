@@ -266,6 +266,9 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// </summary>
     public Dictionary<short, DateTime> MobaSkillCooldowns => this.MobaState.SkillCooldowns;
 
+    /// <summary>Gets the time the cooldowns of the champion run on: the real time for a player; a bot runs them on its attack clock.</summary>
+    public virtual DateTime MobaClockUtc => DateTime.UtcNow;
+
     /// <summary>Gets or sets this MOBA champion's kills this match (runtime only).</summary>
     public int MobaKills
     {
@@ -1227,7 +1230,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         // MOBA mode: S6 skills have no innate cooldown, so the match tracks its own.
         if (this.IsMobaClone
-            && PlugIns.Moba.MobaCooldowns.IsOnCooldown(this, skill.Number, DateTime.UtcNow))
+            && PlugIns.Moba.MobaCooldowns.IsOnCooldown(this, skill.Number, this.MobaClockUtc))
         {
             if (this is not PlugIns.Moba.MobaBotPlayer)
             {
@@ -1278,7 +1281,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         {
             // Gloves and boots: cooldown reduction (the Earthshake ignores it).
             var cooldown = TimeSpan.FromTicks((long)(baseCooldown.Ticks * (1 - PlugIns.Moba.MobaCooldowns.ReductionOf(this, skill.Number))));
-            var now = DateTime.UtcNow;
+            var now = this.MobaClockUtc;
 
             // Only the first cast of a fresh cycle arms the cooldown; recasts during the
             // grace window ride the same timers so the champion can keep firing.
