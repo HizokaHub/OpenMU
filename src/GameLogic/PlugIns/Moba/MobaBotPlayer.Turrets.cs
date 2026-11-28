@@ -20,7 +20,12 @@ public sealed partial class MobaBotPlayer
     /// <summary>How near an allied minion must be to a structure that does not shoot (inhibitor, nexus) to count as support.</summary>
     private const int StructureWaveTiles = TurretDangerTiles + 3;
 
+    /// <summary>How near an enemy minion must be to a bot waiting under a turret to be hit meanwhile.</summary>
+    private const int TurretWaitMinionTiles = 12;
+
     private bool _leavingTurret;
+
+    private bool _hittingMinionsWhileWaiting;
 
     /// <summary>Whether the structure shoots: only the turrets do (the inhibitors and the nexus never attack).</summary>
     private static bool IsShootingTurret(Monster structure)
@@ -84,18 +89,75 @@ public sealed partial class MobaBotPlayer
         return true;
     }
 
-    /// <summary>Keeps the bot just outside an enemy turret's reach while no allied minion is inside it.</summary>
+    /// <summary>
+    /// Whether a bot that waits under a turret may hit an enemy minion meanwhile without stepping into the turret's reach: the bot stands outside
+    /// it, the minion is near, and either it is already in the bot's range or it is far enough from the turret (and short of the lane limit) to walk to.
+    /// </summary>
+    internal static bool MayHitWhileWaiting(double botToTurret, double botToMinion, double minionToTurret, bool minionShortOfLaneLimit, int botRange, int turretRange)
+        => botToTurret > turretRange
+           && botToMinion <= TurretWaitMinionTiles
+           && (botToMinion <= botRange || (minionToTurret >= turretRange + TurretWaitMargin && minionShortOfLaneLimit));
+
+    /// <summary>
+    /// Keeps the bot just outside an enemy turret's reach while no allied minion is inside it; meanwhile it hits the nearest enemy minion
+    /// it can reach from outside.
+    /// </summary>
     /// <returns><see langword="true"/> when the bot is waiting and must not attack the turret.</returns>
     private async ValueTask<bool> TryWaitForMinionsAsync(BotContext c, Monster structure)
     {
         if (!IsShootingTurret(structure) || this.IsCoveredByWave(c.Map, structure))
         {
+            this._hittingMinionsWhileWaiting = false;
             return false;
         }
 
+        if (this.MinionToHitWhileWaiting(c, structure) is { } minion)
+        {
+            if (!this._hittingMinionsWhileWaiting)
+            {
+                this._hittingMinionsWhileWaiting = true;
+
+                // Written once per wait: the engage notes of the minion fight would otherwise alternate with this one on every tick.
+                this.Logger.LogInformation(
+                    "[MOBA-AI] {Name} hitting minions while waiting under the turret (turret @ {X},{Y}, minion @ {Mx},{My})",
+                    this.Name,
+                    structure.Position.X,
+                    structure.Position.Y,
+                    minion.Position.X,
+                    minion.Position.Y);
+            }
+
+            await this.EngageAsync(c, minion).ConfigureAwait(false);
+            return true;
+        }
+
+        this._hittingMinionsWhileWaiting = false;
         var spot = PointAtDistance(structure.Position, c.Pos, structure.Definition.AttackRange + TurretWaitMargin);
         await this.WalkTowardAsync(spot).ConfigureAwait(false);
         this.EngageNote("waiting for minions under the turret", structure);
         return true;
+    }
+
+    private Monster? MinionToHitWhileWaiting(BotContext c, Monster turret)
+    {
+        var range = Math.Max(2, this.GetMeleeAttackRange());
+        var turretRange = turret.Definition.AttackRange;
+        var botToTurret = turret.GetDistanceTo(c.Pos);
+
+        // Same limit ClampToLaneLimit applies without a wave: a walk past it would be cut short and leave the bot standing.
+        var laneLimit = this.Progress(turret.Position.X, turret.Position.Y) - LaneLimitMargin;
+
+        return c.Map.GetAttackablesInRange(c.Pos, TurretWaitMinionTiles)
+            .OfType<Monster>()
+            .Where(m => m.IsAlive && !MobaStructures.IsStructure(m) && MobaTeams.AreEnemies(this, m)
+                && MayHitWhileWaiting(
+                    botToTurret,
+                    m.GetDistanceTo(c.Pos),
+                    turret.GetDistanceTo(m.Position),
+                    this.Progress(m.Position.X, m.Position.Y) <= laneLimit,
+                    range,
+                    turretRange))
+            .OrderBy(m => m.GetDistanceTo(c.Pos))
+            .FirstOrDefault();
     }
 }
