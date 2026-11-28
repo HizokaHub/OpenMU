@@ -1473,6 +1473,18 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             ? Math.Clamp(ta[Stats.CurrentHealth] / Math.Max(1f, ta[Stats.MaximumHealth]), 0f, 1f)
             : 1f;
 
+        if (this.DuelMode)
+        {
+            this.DuelCadence[0] += speedFactor;
+            this.DuelCadence[1]++;
+            if (++this._duelTicksSinceAction == 1 && this._duelActionUtc != default)
+            {
+                this.DuelCadence[2]++;
+                this.DuelCadence[3] += (nowT - this._duelActionUtc).TotalMilliseconds;
+                this.DuelCadence[4] += nowT >= this._nextBasicUtc && nowT < this._nextActionUtc ? 1 : 0;
+            }
+        }
+
         // Proactive kite: a ranged carry that just landed (or is benefiting from) a slow/stun
         // on its target gets a free repositioning window - a good player cashes that in rather
         // than always trading blows on cooldown. Throttled so it's an occasional tactical step,
@@ -1513,6 +1525,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         {
             this._nextActionUtc = nowT + (ActionCooldown * speedFactor);
             this._nextBasicUtc = nowT + (BasicCooldown * speedFactor);
+            (this._duelActionUtc, this._duelTicksSinceAction) = (nowT, 0);
             this.EngageNote($"attacking (dist {dist:F0}, range {range})", target);
             await this.CastNextOrAttackAsync(target).ConfigureAwait(false);
             return;

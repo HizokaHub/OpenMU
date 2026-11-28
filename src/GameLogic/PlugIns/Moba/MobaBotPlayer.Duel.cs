@@ -58,6 +58,12 @@ public sealed partial class MobaBotPlayer
     /// <summary>Gets the casts of the duelist per skill number during the blows (measurement of the duels).</summary>
     public System.Collections.Concurrent.ConcurrentDictionary<int, int> DuelCasts { get; } = new();
 
+    /// <summary>Gets the cadence of the duelist during the blows: speed factor sum, ticks measured, and for the first tick after a skill: count, milliseconds, weaves.</summary>
+    public double[] DuelCadence { get; } = new double[5];
+
+    private DateTime _duelActionUtc;
+    private int _duelTicksSinceAction;
+
     /// <summary>Gets or sets a value indicating whether the duelist is in the preparation phase: it only raises its buffs (all of them, one per tick) and does not attack.</summary>
     public bool DuelBuffing { get; set; }
 
