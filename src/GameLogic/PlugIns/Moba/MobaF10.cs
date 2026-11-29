@@ -329,8 +329,8 @@ public static class MobaF10
                 MobaFamily.DarkLord => Stats.TotalLeadership,
                 _ => Stats.TotalEnergy,
             };
-            prim = Math.Clamp((a[primStat] - MobaCloneFactory.BaselineStatValue) / MobaStatEconomy.MaxPerStat, 0.0, 1.0);
-            vit = Math.Clamp((a[Stats.TotalVitality] - MobaCloneFactory.BaselineStatValue) / MobaStatEconomy.MaxPerStat, 0.0, 1.0);
+            prim = Math.Clamp((a[primStat] - MobaCloneFactory.BaselineStatValue) / MobaStatEconomy.MaxPerStat, 0.0, 1.0) * MobaF10Probe.Of(champion, "stat:principal");
+            vit = Math.Clamp((a[Stats.TotalVitality] - MobaCloneFactory.BaselineStatValue) / MobaStatEconomy.MaxPerStat, 0.0, 1.0) * MobaF10Probe.Of(champion, "stat:vitalidad");
         }
 
         // A class without a master tree gets the reference tree (the same decision as giving every class the four branches): no class starts
@@ -340,14 +340,15 @@ public static class MobaF10
         var treeDef = MobaMasterTree.Fraction(champion, MobaTreeKind.Defense) ?? refTree;
         var treeHealth = MobaMasterTree.Fraction(champion, MobaTreeKind.Health) ?? refTree;
         var treeDur = MobaMasterTree.Fraction(champion, MobaTreeKind.Durability) ?? refTree;
-        var itemOff = MobaItemPower.OffenseFractionOf(champion);
-        var itemDef = MobaItemPower.DefenseFractionOf(champion);
+        var itemOff = MobaItemPower.OffenseFractionOf(champion) * MobaF10Probe.Of(champion, "objetos:arma");
+        var itemDef = MobaItemPower.DefenseFractionOf(champion) * MobaF10Probe.Of(champion, "objetos:armadura");
         var spellPower = MobaArchetype.TotalOf(champion, MobaArchetypeTrait.SpellPower);
         var healthPool = MobaArchetype.TotalOf(champion, MobaArchetypeTrait.HealthPool);
         var durItems = MobaArchetype.TotalOf(champion, MobaArchetypeTrait.Durability);
 
         // buffs received (rank 0..5 of the caster's skill): all of them count at once, stacked with diminishing returns
-        double Buff(short skill) => MobaBuffPower.RankOn(champion, skill) / 5.0;
+        var buffProbe = MobaF10Probe.Of(champion, "buffs");
+        double Buff(short skill) => MobaBuffPower.RankOn(champion, skill) / 5.0 * buffProbe;
         // THE BUFF LEDGER (2026-11-20): every buff of the game counts in some % of the hit damage (offense), of the life, or against the hit (durability).
         // Buffs whose real effect stays alive under F10 are NOT here (they would count twice): Defense 18 and Second Wind (DamageReceiveDecrement),
         // Damage Reflection 217 (reflect, see MobaDefense.ReflectedDamage), Increase Block 268 (crowd-control resistance, see MobaCc.ShapeHardCc).
@@ -411,7 +412,7 @@ public static class MobaF10
         var family = MobaPassives.FamilyOf(champion);
         var pools = PoolsOf(champion);
         var reference = ReferencePools(champion.MobaLevel, family);
-        return DamageScaleAt(champion.MobaLevel) * Math.Exp((KO * (pools.Offense - reference.Offense)) + (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family))) * CritRatio(champion);
+        return MobaF10Probe.Of(champion, MobaF10Probe.ReferenceDamage) * DamageScaleAt(champion.MobaLevel) * Math.Exp((KO * (pools.Offense - reference.Offense)) + (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family))) * CritRatio(champion);
     }
 
     /// <summary>Expected damage of the champion's critical chance over the expected damage of the reference chance (the live roll uses the reference).</summary>
@@ -432,7 +433,7 @@ public static class MobaF10
         var pools = PoolsOf(champion);
         var reference = ReferencePools(champion.MobaLevel, family);
         var factor = HealthScaleAt(champion.MobaLevel) * Math.Exp((KD * (pools.Life - reference.Life)) - (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family)));
-        return (float)(MobaProgression.HealthAt(champion.MobaLevel) * factor);
+        return (float)(MobaProgression.HealthAt(champion.MobaLevel) * factor * MobaF10Probe.Of(champion, MobaF10Probe.ReferenceLife));
     }
 
     /// <summary>Gets the percent mitigation and the damage-taken factor of a champion from its durability pool.</summary>

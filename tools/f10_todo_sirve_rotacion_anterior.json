@@ -1,0 +1,3750 @@
+{
+ "modelo": {
+  "8": {
+   "GM": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     0.831,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     0.802
+    ],
+    "stat:agilidad": [
+     0.373,
+     0
+    ],
+    "objetos:arma": [
+     2,
+     0.5
+    ],
+    "objetos:armadura": [
+     0.917,
+     2.622
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.498,
+     0
+    ],
+    "buffs": [
+     0.09,
+     0.084
+    ],
+    "mascota:dano": [
+     0.456,
+     0.062
+    ],
+    "arma:anticura": [
+     0.091,
+     0
+    ],
+    "arma:perforaSD": [
+     0.103,
+     0
+    ],
+    "alas:saltaSD": [
+     0.069,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.097
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     1.069,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.167
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0.063,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.094,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.15,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.032,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.161
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "BK": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     0.831,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     0.802
+    ],
+    "stat:agilidad": [
+     0.462,
+     0
+    ],
+    "objetos:arma": [
+     1,
+     0.25
+    ],
+    "objetos:armadura": [
+     0.764,
+     2.185
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.573,
+     0
+    ],
+    "buffs": [
+     0,
+     0.09
+    ],
+    "mascota:dano": [
+     0.466,
+     0.059
+    ],
+    "arma:anticura": [
+     0.093,
+     0
+    ],
+    "arma:perforaSD": [
+     0.105,
+     0
+    ],
+    "alas:saltaSD": [
+     0,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.093
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.483
+    ],
+    "rasgo:Durability": [
+     0,
+     0.465
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.15,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.032,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.497
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "FE": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.128,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     0.802
+    ],
+    "stat:agilidad": [
+     0.397,
+     0
+    ],
+    "objetos:arma": [
+     2,
+     0.5
+    ],
+    "objetos:armadura": [
+     0.764,
+     2.185
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.684,
+     0
+    ],
+    "buffs": [
+     0.149,
+     0.052
+    ],
+    "mascota:dano": [
+     0.466,
+     0.063
+    ],
+    "arma:anticura": [
+     0.093,
+     0
+    ],
+    "arma:perforaSD": [
+     0.105,
+     0
+    ],
+    "alas:saltaSD": [
+     0,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.098
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     1.069,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.133
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.007,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.65,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.155,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "MG": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     0.831,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     0.802
+    ],
+    "stat:agilidad": [
+     0.46,
+     0
+    ],
+    "objetos:arma": [
+     2,
+     0.5
+    ],
+    "objetos:armadura": [
+     0.859,
+     2.458
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.599,
+     0
+    ],
+    "buffs": [
+     0,
+     0
+    ],
+    "mascota:dano": [
+     0.464,
+     0.061
+    ],
+    "arma:anticura": [
+     0.093,
+     0
+    ],
+    "arma:perforaSD": [
+     0.105,
+     0
+    ],
+    "alas:saltaSD": [
+     0,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.096
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0
+    ],
+    "rasgo:Durability": [
+     0,
+     0.279
+    ],
+    "rasgo:ManaPool": [
+     0.015,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.021,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.3,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.063,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.193
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "DL": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     0.963,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     0.929
+    ],
+    "stat:agilidad": [
+     0.479,
+     0
+    ],
+    "objetos:arma": [
+     1,
+     0.25
+    ],
+    "objetos:armadura": [
+     0.764,
+     2.185
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.78,
+     0
+    ],
+    "buffs": [
+     0.056,
+     0
+    ],
+    "mascota:dano": [
+     0.464,
+     0.063
+    ],
+    "arma:anticura": [
+     0.093,
+     0
+    ],
+    "arma:perforaSD": [
+     0.105,
+     0
+    ],
+    "alas:saltaSD": [
+     0,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.098
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.083
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.026,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.65,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.154,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "SUM": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     0.888,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     0.857
+    ],
+    "stat:agilidad": [
+     0.48,
+     0
+    ],
+    "objetos:arma": [
+     1,
+     0.25
+    ],
+    "objetos:armadura": [
+     0.764,
+     2.185
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.504,
+     0
+    ],
+    "buffs": [
+     0.047,
+     0.047
+    ],
+    "mascota:dano": [
+     0.458,
+     0.062
+    ],
+    "arma:anticura": [
+     0.092,
+     0
+    ],
+    "arma:perforaSD": [
+     0.103,
+     0
+    ],
+    "alas:saltaSD": [
+     0,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.097
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0.063,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.094,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.15,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.032,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.161
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "RF": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     0.888,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     0.857
+    ],
+    "stat:agilidad": [
+     0.48,
+     0
+    ],
+    "objetos:arma": [
+     2,
+     0.5
+    ],
+    "objetos:armadura": [
+     0.516,
+     1.475
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.504,
+     0
+    ],
+    "buffs": [
+     0.047,
+     0.09
+    ],
+    "mascota:dano": [
+     0.466,
+     0.06
+    ],
+    "arma:anticura": [
+     0.093,
+     0
+    ],
+    "arma:perforaSD": [
+     0.105,
+     0
+    ],
+    "alas:saltaSD": [
+     0,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.093
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.217
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.65,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.032,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.497
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   }
+  },
+  "18": {
+   "GM": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.227,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.184
+    ],
+    "stat:agilidad": [
+     0.383,
+     0
+    ],
+    "objetos:arma": [
+     4,
+     1
+    ],
+    "objetos:armadura": [
+     1.833,
+     5.243
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.887,
+     0
+    ],
+    "buffs": [
+     0.219,
+     0.204
+    ],
+    "mascota:dano": [
+     1.211,
+     0.03
+    ],
+    "arma:anticura": [
+     0.162,
+     0
+    ],
+    "arma:perforaSD": [
+     0.183,
+     0
+    ],
+    "alas:saltaSD": [
+     0.061,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.192
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     1.143,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     1.008
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.167
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0.112,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.167,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.7,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.142,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.16
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "BK": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.227,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.184
+    ],
+    "stat:agilidad": [
+     0.46,
+     0
+    ],
+    "objetos:arma": [
+     3,
+     0.75
+    ],
+    "objetos:armadura": [
+     1.585,
+     4.533
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.184,
+     0
+    ],
+    "buffs": [
+     0,
+     0.219
+    ],
+    "mascota:dano": [
+     1.241,
+     0.029
+    ],
+    "arma:anticura": [
+     0.166,
+     0
+    ],
+    "arma:perforaSD": [
+     0.187,
+     0
+    ],
+    "alas:saltaSD": [
+     0.062,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.138
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.692
+    ],
+    "rasgo:Durability": [
+     0,
+     0.872
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.011,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.45,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.087,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.619
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "FE": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.304,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.254
+    ],
+    "stat:agilidad": [
+     0.328,
+     0
+    ],
+    "objetos:arma": [
+     4,
+     1
+    ],
+    "objetos:armadura": [
+     1.528,
+     4.369
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     1.996,
+     0
+    ],
+    "buffs": [
+     0.284,
+     0.139
+    ],
+    "mascota:dano": [
+     1.243,
+     0.03
+    ],
+    "arma:anticura": [
+     0.167,
+     0
+    ],
+    "arma:perforaSD": [
+     0.187,
+     0
+    ],
+    "alas:saltaSD": [
+     0.062,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.147
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     1.143,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     1.008
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.333
+    ],
+    "rasgo:Durability": [
+     0,
+     0.279
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.013,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.55,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.179,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "MG": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.227,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.184
+    ],
+    "stat:agilidad": [
+     0.467,
+     0
+    ],
+    "objetos:arma": [
+     3,
+     0.75
+    ],
+    "objetos:armadura": [
+     1.547,
+     4.424
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.07,
+     0
+    ],
+    "buffs": [
+     0,
+     0
+    ],
+    "mascota:dano": [
+     1.252,
+     0.03
+    ],
+    "arma:anticura": [
+     0.084,
+     0
+    ],
+    "arma:perforaSD": [
+     0.094,
+     0
+    ],
+    "alas:saltaSD": [
+     0.126,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.097
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.183
+    ],
+    "rasgo:Durability": [
+     0,
+     0.418
+    ],
+    "rasgo:ManaPool": [
+     0.014,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.024,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.35,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.069,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.193
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "DL": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.29,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.244
+    ],
+    "stat:agilidad": [
+     0.424,
+     0
+    ],
+    "objetos:arma": [
+     3,
+     0.75
+    ],
+    "objetos:armadura": [
+     1.375,
+     3.933
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.399,
+     0
+    ],
+    "buffs": [
+     0.149,
+     0
+    ],
+    "mascota:dano": [
+     0.784,
+     0.031
+    ],
+    "arma:anticura": [
+     0.175,
+     0
+    ],
+    "arma:perforaSD": [
+     0.197,
+     0
+    ],
+    "alas:saltaSD": [
+     0.066,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.099
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.167
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.031,
+     0
+    ],
+    "rasgo:SpellPower": [
+     1.2,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.246,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "SUM": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.259,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.215
+    ],
+    "stat:agilidad": [
+     0.448,
+     0
+    ],
+    "objetos:arma": [
+     3,
+     0.75
+    ],
+    "objetos:armadura": [
+     1.528,
+     4.369
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.24,
+     0
+    ],
+    "buffs": [
+     0.128,
+     0.128
+    ],
+    "mascota:dano": [
+     1.226,
+     0.03
+    ],
+    "arma:anticura": [
+     0.164,
+     0
+    ],
+    "arma:perforaSD": [
+     0.185,
+     0
+    ],
+    "alas:saltaSD": [
+     0.062,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.145
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.367
+    ],
+    "rasgo:Durability": [
+     0,
+     0.279
+    ],
+    "rasgo:ManaPool": [
+     0.068,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.06,
+     0
+    ],
+    "rasgo:SpellPower": [
+     1.05,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.106,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.161
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "RF": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.259,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.215
+    ],
+    "stat:agilidad": [
+     0.45,
+     0
+    ],
+    "objetos:arma": [
+     4,
+     1
+    ],
+    "objetos:armadura": [
+     1.375,
+     3.933
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.21,
+     0
+    ],
+    "buffs": [
+     0.128,
+     0.219
+    ],
+    "mascota:dano": [
+     1.242,
+     0.029
+    ],
+    "arma:anticura": [
+     0.167,
+     0
+    ],
+    "arma:perforaSD": [
+     0.187,
+     0
+    ],
+    "alas:saltaSD": [
+     0.062,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.093
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.3
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0,
+     0
+    ],
+    "rasgo:SpellPower": [
+     1.2,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.194,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.558
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   }
+  },
+  "28": {
+   "GM": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.304,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.259
+    ],
+    "stat:agilidad": [
+     0.305,
+     0
+    ],
+    "objetos:arma": [
+     5,
+     1.25
+    ],
+    "objetos:armadura": [
+     2.75,
+     7.865
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.529,
+     0
+    ],
+    "buffs": [
+     0.296,
+     0.275
+    ],
+    "mascota:dano": [
+     1.914,
+     0.037
+    ],
+    "arma:anticura": [
+     0.214,
+     0
+    ],
+    "arma:perforaSD": [
+     0.241,
+     0
+    ],
+    "alas:saltaSD": [
+     0.107,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.276
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     1.143,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     1.063
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0.667,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.533
+    ],
+    "rasgo:Durability": [
+     0,
+     0.279
+    ],
+    "rasgo:ManaPool": [
+     0.108,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.273,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.45,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.084,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.489
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "BK": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.304,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.259
+    ],
+    "stat:agilidad": [
+     0.384,
+     0
+    ],
+    "objetos:arma": [
+     5,
+     1.25
+    ],
+    "objetos:armadura": [
+     2.75,
+     7.865
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.479,
+     0
+    ],
+    "buffs": [
+     0,
+     0.296
+    ],
+    "mascota:dano": [
+     1.977,
+     0.035
+    ],
+    "arma:anticura": [
+     0.222,
+     0
+    ],
+    "arma:perforaSD": [
+     0.249,
+     0
+    ],
+    "alas:saltaSD": [
+     0.111,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.173
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     1.05
+    ],
+    "rasgo:Durability": [
+     0,
+     0.93
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.027,
+     0
+    ],
+    "rasgo:SpellPower": [
+     1.25,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.234,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     1.145
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "FE": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.304,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.259
+    ],
+    "stat:agilidad": [
+     0.304,
+     0
+    ],
+    "objetos:arma": [
+     6,
+     1.5
+    ],
+    "objetos:armadura": [
+     2.75,
+     7.865
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.566,
+     0
+    ],
+    "buffs": [
+     0.338,
+     0.173
+    ],
+    "mascota:dano": [
+     1.969,
+     0.037
+    ],
+    "arma:anticura": [
+     0.221,
+     0
+    ],
+    "arma:perforaSD": [
+     0.248,
+     0
+    ],
+    "alas:saltaSD": [
+     0.11,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.185
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     1.143,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     1.063
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0.664,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.533
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.093,
+     0
+    ],
+    "rasgo:SpellPower": [
+     1.25,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.231,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.494
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "MG": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.304,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.259
+    ],
+    "stat:agilidad": [
+     0.377,
+     0
+    ],
+    "objetos:arma": [
+     5,
+     1.25
+    ],
+    "objetos:armadura": [
+     2.922,
+     8.357
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.612,
+     0
+    ],
+    "buffs": [
+     0,
+     0
+    ],
+    "mascota:dano": [
+     1.982,
+     0.039
+    ],
+    "arma:anticura": [
+     0.222,
+     0
+    ],
+    "arma:perforaSD": [
+     0.25,
+     0
+    ],
+    "alas:saltaSD": [
+     0.111,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.195
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0
+    ],
+    "rasgo:Durability": [
+     0,
+     0
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0,
+     0
+    ],
+    "rasgo:SpellPower": [
+     2.7,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.532,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "DL": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.304,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.259
+    ],
+    "stat:agilidad": [
+     0.386,
+     0
+    ],
+    "objetos:arma": [
+     5,
+     1.25
+    ],
+    "objetos:armadura": [
+     1.833,
+     5.243
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.451,
+     0
+    ],
+    "buffs": [
+     0.219,
+     0
+    ],
+    "mascota:dano": [
+     1.982,
+     0.039
+    ],
+    "arma:anticura": [
+     0.222,
+     0
+    ],
+    "arma:perforaSD": [
+     0.25,
+     0
+    ],
+    "alas:saltaSD": [
+     0.056,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.144
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.983
+    ],
+    "rasgo:Durability": [
+     0,
+     0.837
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.055,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.7,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.197,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.192
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "SUM": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.304,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.259
+    ],
+    "stat:agilidad": [
+     0.379,
+     0
+    ],
+    "objetos:arma": [
+     5,
+     1.25
+    ],
+    "objetos:armadura": [
+     2.597,
+     7.428
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.587,
+     0
+    ],
+    "buffs": [
+     0.192,
+     0.192
+    ],
+    "mascota:dano": [
+     1.929,
+     0.038
+    ],
+    "arma:anticura": [
+     0.216,
+     0
+    ],
+    "arma:perforaSD": [
+     0.243,
+     0
+    ],
+    "alas:saltaSD": [
+     0.108,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.191
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     0.1
+    ],
+    "rasgo:Durability": [
+     0,
+     0.14
+    ],
+    "rasgo:ManaPool": [
+     0.061,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.211,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.85,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.378,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.191
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   },
+   "RF": {
+    "ref:dano": [
+     9.531,
+     0
+    ],
+    "ref:vida": [
+     0,
+     9.531
+    ],
+    "stat:principal": [
+     1.304,
+     0
+    ],
+    "stat:vitalidad": [
+     0,
+     1.259
+    ],
+    "stat:agilidad": [
+     0.388,
+     0
+    ],
+    "objetos:arma": [
+     6,
+     1.5
+    ],
+    "objetos:armadura": [
+     2.062,
+     5.899
+    ],
+    "velocidad": [
+     0,
+     0
+    ],
+    "critico": [
+     2.41,
+     0
+    ],
+    "buffs": [
+     0.192,
+     0.296
+    ],
+    "mascota:dano": [
+     1.988,
+     0.035
+    ],
+    "arma:anticura": [
+     0.223,
+     0
+    ],
+    "arma:perforaSD": [
+     0.251,
+     0
+    ],
+    "alas:saltaSD": [
+     0.056,
+     0
+    ],
+    "pieza:guardaSD": [
+     0,
+     0.176
+    ],
+    "pieza:resisteCC": [
+     0,
+     0
+    ],
+    "arbol:Offense": [
+     0,
+     0
+    ],
+    "arbol:Health": [
+     0,
+     0
+    ],
+    "arbol:Defense": [
+     0,
+     0
+    ],
+    "arbol:Durability": [
+     0,
+     0
+    ],
+    "arbol:Mana": [
+     0,
+     0
+    ],
+    "arbol:Crit": [
+     0,
+     0
+    ],
+    "rasgo:HealthPool": [
+     0,
+     1.25
+    ],
+    "rasgo:Durability": [
+     0,
+     1.209
+    ],
+    "rasgo:ManaPool": [
+     0,
+     0
+    ],
+    "rasgo:ManaRegen": [
+     0.027,
+     0
+    ],
+    "rasgo:SpellPower": [
+     0.45,
+     0
+    ],
+    "rasgo:HealPower": [
+     0,
+     0
+    ],
+    "rasgo:CritChance": [
+     0.142,
+     0
+    ],
+    "rasgo:HealthRegen": [
+     0,
+     0.965
+    ],
+    "rasgo:Cooldown": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "sensibilidad": {
+  "8": {
+   "nada": {
+    "informe": "duelos_nivel8_20261129_133011.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.495,
+      "margen": 0.000850000000000001,
+      "error_margen": 0.014699916683609145,
+      "segundos": 12.741
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.475,
+      "margen": -0.003180000000000001,
+      "error_margen": 0.010828380033108098,
+      "segundos": 22.469
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.5,
+      "margen": -0.0027599999999999994,
+      "error_margen": 0.022430454225620948,
+      "segundos": 11.599
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.535,
+      "margen": 0.01582,
+      "error_margen": 0.008462888443556419,
+      "segundos": 13.808
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.545,
+      "margen": 0.01433,
+      "error_margen": 0.011775767405133222,
+      "segundos": 16.602
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.45,
+      "margen": -0.01265,
+      "error_margen": 0.014037427424099783,
+      "segundos": 5.999
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.47,
+      "margen": -0.01067,
+      "error_margen": 0.016756557920209428,
+      "segundos": 3.099
+     }
+    }
+   },
+   "dano": {
+    "informe": "duelos_nivel8_20261129_133317.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.61,
+      "margen": 0.02763,
+      "error_margen": 0.016736234536616844,
+      "segundos": 12.201
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.645,
+      "margen": 0.03321,
+      "error_margen": 0.009459016274903479,
+      "segundos": 22.066
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.54,
+      "margen": 0.02556,
+      "error_margen": 0.021214561989445845,
+      "segundos": 11.522
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.615,
+      "margen": 0.02607,
+      "error_margen": 0.00946865381405958,
+      "segundos": 13.576
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.675,
+      "margen": 0.05311,
+      "error_margen": 0.012276115390908848,
+      "segundos": 15.947000000000001
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.51,
+      "margen": 0.020659999999999998,
+      "error_margen": 0.014882687522043452,
+      "segundos": 5.896
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.565,
+      "margen": 0.028720000000000002,
+      "error_margen": 0.01742257376990199,
+      "segundos": 3.08
+     }
+    }
+   },
+   "vida": {
+    "informe": "duelos_nivel8_20261129_133625.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.56,
+      "margen": 0.02728,
+      "error_margen": 0.016872936192541467,
+      "segundos": 12.198
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.62,
+      "margen": 0.03569,
+      "error_margen": 0.010493698878928067,
+      "segundos": 22.86
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.535,
+      "margen": 0.0149,
+      "error_margen": 0.02169398976489092,
+      "segundos": 11.717
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.645,
+      "margen": 0.03115,
+      "error_margen": 0.009284900036449972,
+      "segundos": 13.809
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.6,
+      "margen": 0.02548,
+      "error_margen": 0.01159427305512371,
+      "segundos": 16.849
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.63,
+      "margen": 0.03248,
+      "error_margen": 0.012503029774232866,
+      "segundos": 6.165
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.55,
+      "margen": 0.005140000000000001,
+      "error_margen": 0.018446373380941062,
+      "segundos": 3.142
+     }
+    }
+   }
+  },
+  "18": {
+   "nada": {
+    "informe": "duelos_nivel18_20261129_133842.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.46,
+      "margen": -0.03246,
+      "error_margen": 0.018028604768505797,
+      "segundos": 6.715
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.425,
+      "margen": -0.01201,
+      "error_margen": 0.009826068143032347,
+      "segundos": 15.304
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.46,
+      "margen": -0.021439999999999997,
+      "error_margen": 0.02698154745433077,
+      "segundos": 7.12
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.455,
+      "margen": -0.01699,
+      "error_margen": 0.01186456820907861,
+      "segundos": 13.882
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.48,
+      "margen": 0.00334,
+      "error_margen": 0.011197223862289359,
+      "segundos": 9.21
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.485,
+      "margen": 0.00678,
+      "error_margen": 0.015579004130462568,
+      "segundos": 5.206
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.51,
+      "margen": 0.00239,
+      "error_margen": 0.008914633243077692,
+      "segundos": 1.923
+     }
+    }
+   },
+   "dano": {
+    "informe": "duelos_nivel18_20261129_134056.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.575,
+      "margen": 0.03845,
+      "error_margen": 0.021362992521998164,
+      "segundos": 6.556
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.64,
+      "margen": 0.02527,
+      "error_margen": 0.009287330949288722,
+      "segundos": 14.59
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.555,
+      "margen": 0.025089999999999998,
+      "error_margen": 0.028221605359917235,
+      "segundos": 6.96
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.675,
+      "margen": 0.05294,
+      "error_margen": 0.011222288608664527,
+      "segundos": 13.683
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.66,
+      "margen": 0.04604,
+      "error_margen": 0.013096548392533805,
+      "segundos": 8.86
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.625,
+      "margen": 0.07815,
+      "error_margen": 0.01630929817836154,
+      "segundos": 5.131
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.67,
+      "margen": 0.04105,
+      "error_margen": 0.010101428791827603,
+      "segundos": 1.907
+     }
+    }
+   },
+   "vida": {
+    "informe": "duelos_nivel18_20261129_134313.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.57,
+      "margen": 0.02853,
+      "error_margen": 0.019762388800727282,
+      "segundos": 6.83
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.685,
+      "margen": 0.03806,
+      "error_margen": 0.009164025184151207,
+      "segundos": 15.362
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.615,
+      "margen": 0.08077,
+      "error_margen": 0.030828990210088576,
+      "segundos": 7.079
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.72,
+      "margen": 0.07578,
+      "error_margen": 0.011218478443436907,
+      "segundos": 14.192
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.63,
+      "margen": 0.03557,
+      "error_margen": 0.011916691078593347,
+      "segundos": 9.247
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.56,
+      "margen": 0.03592,
+      "error_margen": 0.015706523639828288,
+      "segundos": 5.383
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.61,
+      "margen": 0.03737,
+      "error_margen": 0.009995540975552018,
+      "segundos": 1.971
+     }
+    }
+   }
+  },
+  "28": {
+   "nada": {
+    "informe": "duelos_nivel28_20261129_134519.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.495,
+      "margen": -0.00494,
+      "error_margen": 0.017343539070061434,
+      "segundos": 7.951
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.38,
+      "margen": -0.02103,
+      "error_margen": 0.008849156268631867,
+      "segundos": 9.607
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.49,
+      "margen": -0.012360000000000001,
+      "error_margen": 0.02363935051834743,
+      "segundos": 7.613
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.47,
+      "margen": -0.0014999999999999998,
+      "error_margen": 0.011727413279245437,
+      "segundos": 7.739
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.57,
+      "margen": 0.01404,
+      "error_margen": 0.009925234852067071,
+      "segundos": 10.162
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.53,
+      "margen": 0.01117,
+      "error_margen": 0.019625272590270543,
+      "segundos": 6.362
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.38,
+      "margen": -0.02609,
+      "error_margen": 0.013776411511762201,
+      "segundos": 1.792
+     }
+    }
+   },
+   "dano": {
+    "informe": "duelos_nivel28_20261129_134723.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.535,
+      "margen": 0.03475,
+      "error_margen": 0.019744450057694898,
+      "segundos": 7.799
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.615,
+      "margen": 0.03063,
+      "error_margen": 0.008426121661988169,
+      "segundos": 9.485
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.625,
+      "margen": 0.07317,
+      "error_margen": 0.02364077993124541,
+      "segundos": 7.546
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.6,
+      "margen": 0.04372,
+      "error_margen": 0.010576208100154695,
+      "segundos": 7.688
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.64,
+      "margen": 0.04262,
+      "error_margen": 0.009689156492458646,
+      "segundos": 10.102
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.56,
+      "margen": 0.02813,
+      "error_margen": 0.02170608840250527,
+      "segundos": 6.318
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.65,
+      "margen": 0.04718,
+      "error_margen": 0.01668763759448438,
+      "segundos": 1.808
+     }
+    }
+   },
+   "vida": {
+    "informe": "duelos_nivel28_20261129_134929.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.54,
+      "margen": 0.03208,
+      "error_margen": 0.016186174921390743,
+      "segundos": 7.941
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.605,
+      "margen": 0.02241,
+      "error_margen": 0.008046042944870917,
+      "segundos": 9.744
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.505,
+      "margen": 0.01298,
+      "error_margen": 0.02655957275730363,
+      "segundos": 7.526
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.655,
+      "margen": 0.03764,
+      "error_margen": 0.010812726508399931,
+      "segundos": 7.98
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.565,
+      "margen": 0.03285,
+      "error_margen": 0.011071880617313411,
+      "segundos": 10.213
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.56,
+      "margen": 0.04845,
+      "error_margen": 0.019826751518026743,
+      "segundos": 6.459
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.635,
+      "margen": 0.05052,
+      "error_margen": 0.015474635355766524,
+      "segundos": 1.87
+     }
+    }
+   }
+  }
+ },
+ "vivos": {
+  "8": {
+   "velocidad": {
+    "informe": "duelos_nivel8_20261129_135334.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.47,
+      "margen": -0.0145,
+      "error_margen": 0.016610143548051255,
+      "segundos": 12.158
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.64,
+      "margen": 0.0365,
+      "error_margen": 0.011018638937745625,
+      "segundos": 22.369
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.88,
+      "margen": 0.25405,
+      "error_margen": 0.01772130701224439,
+      "segundos": 10.607
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.925,
+      "margen": 0.15039,
+      "error_margen": 0.009443301243942099,
+      "segundos": 12.365
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.67,
+      "margen": 0.04009,
+      "error_margen": 0.011765718864737523,
+      "segundos": 16.091
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.8,
+      "margen": 0.14748,
+      "error_margen": 0.018621029059435013,
+      "segundos": 5.575
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.93,
+      "margen": 0.23191,
+      "error_margen": 0.009035687885023229,
+      "segundos": 2.805
+     }
+    }
+   },
+   "stat:agilidad": {
+    "informe": "duelos_nivel8_20261129_135609.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.805,
+      "margen": 0.12836,
+      "error_margen": 0.01659152467102077,
+      "segundos": 11.027000000000001
+     },
+     "BK": {
+      "n": 100,
+      "gana": 1.0,
+      "margen": 0.33901,
+      "error_margen": 0.005887608885094048,
+      "segundos": 16.067
+     },
+     "FE": {
+      "n": 100,
+      "gana": 1.0,
+      "margen": 0.53831,
+      "error_margen": 0.011600084421497053,
+      "segundos": 7.415
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.97,
+      "margen": 0.18772,
+      "error_margen": 0.008896805464589382,
+      "segundos": 12.106
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.975,
+      "margen": 0.21577,
+      "error_margen": 0.011405251802869968,
+      "segundos": 13.407
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.945,
+      "margen": 0.26677,
+      "error_margen": 0.01562258695710551,
+      "segundos": 5.382
+     },
+     "RF": {
+      "n": 100,
+      "gana": 1.0,
+      "margen": 0.25063,
+      "error_margen": 0.004909661779377352,
+      "segundos": 2.792
+     }
+    }
+   },
+   "rasgo:Cooldown": {
+    "informe": "duelos_nivel8_20261129_135914.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.52,
+      "margen": 0.0029100000000000003,
+      "error_margen": 0.014952795049688194,
+      "segundos": 12.613
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.48,
+      "margen": 0.0011299999999999997,
+      "error_margen": 0.010993668104133323,
+      "segundos": 21.982
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.56,
+      "margen": 0.02735,
+      "error_margen": 0.023277167791723296,
+      "segundos": 11.469
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.455,
+      "margen": -0.00498,
+      "error_margen": 0.00957756195121143,
+      "segundos": 13.692
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.46,
+      "margen": -0.0066,
+      "error_margen": 0.012456039872003031,
+      "segundos": 16.54
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.61,
+      "margen": 0.024990000000000002,
+      "error_margen": 0.015312136171723858,
+      "segundos": 5.967
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.485,
+      "margen": -0.0037299999999999985,
+      "error_margen": 0.01772314502837941,
+      "segundos": 3.105
+     }
+    }
+   },
+   "rasgo:HealthRegen": {
+    "informe": "duelos_nivel8_20261129_140223.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.605,
+      "margen": 0.0333,
+      "error_margen": 0.013740241716368836,
+      "segundos": 12.72
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.915,
+      "margen": 0.1268,
+      "error_margen": 0.009123938986329457,
+      "segundos": 23.59
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.545,
+      "margen": 0.00996,
+      "error_margen": 0.0221445294792774,
+      "segundos": 11.544
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.73,
+      "margen": 0.05201,
+      "error_margen": 0.008572972505249132,
+      "segundos": 14.017
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.55,
+      "margen": 0.01213,
+      "error_margen": 0.012654081906202791,
+      "segundos": 16.199
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.535,
+      "margen": 0.01095,
+      "error_margen": 0.014000045995595439,
+      "segundos": 6.146
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.62,
+      "margen": 0.03325,
+      "error_margen": 0.02007808682885575,
+      "segundos": 3.213
+     }
+    }
+   },
+   "rasgo:Durability": {
+    "informe": "duelos_nivel8_20261129_140532.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.365,
+      "margen": -0.0312,
+      "error_margen": 0.015302029970305286,
+      "segundos": 12.219
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.7,
+      "margen": 0.05005,
+      "error_margen": 0.012199762996538792,
+      "segundos": 22.943
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.44,
+      "margen": -0.01935,
+      "error_margen": 0.022188250485244653,
+      "segundos": 11.606
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.67,
+      "margen": 0.03394,
+      "error_margen": 0.00921829340677185,
+      "segundos": 13.914
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.47,
+      "margen": -0.008110000000000001,
+      "error_margen": 0.01315131744370314,
+      "segundos": 16.422
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.46,
+      "margen": -0.01693,
+      "error_margen": 0.0110912947482212,
+      "segundos": 6.023
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.6,
+      "margen": 0.03414,
+      "error_margen": 0.0181140774542951,
+      "segundos": 3.123
+     }
+    }
+   },
+   "arma:perforaSD": {
+    "informe": "duelos_nivel8_20261129_140841.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.52,
+      "margen": -0.007049999999999999,
+      "error_margen": 0.013334896688650035,
+      "segundos": 12.77
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.47,
+      "margen": 0.00521,
+      "error_margen": 0.00954506901097328,
+      "segundos": 22.237
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.455,
+      "margen": -0.013770000000000001,
+      "error_margen": 0.023317574137040147,
+      "segundos": 11.415
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.5,
+      "margen": -0.0047,
+      "error_margen": 0.009077906357656696,
+      "segundos": 13.759
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.5,
+      "margen": -0.00598,
+      "error_margen": 0.01171407665670632,
+      "segundos": 16.409
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.53,
+      "margen": -0.001900000000000001,
+      "error_margen": 0.015697934625776462,
+      "segundos": 5.931
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.51,
+      "margen": 0.009789999999999998,
+      "error_margen": 0.020731975474389965,
+      "segundos": 3.117
+     }
+    }
+   },
+   "alas:saltaSD": {
+    "informe": "duelos_nivel8_20261129_141145.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.505,
+      "margen": -0.01654,
+      "error_margen": 0.015775536745098708,
+      "segundos": 12.144
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.525,
+      "margen": 0.00765,
+      "error_margen": 0.010175285715592432,
+      "segundos": 22.324
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.56,
+      "margen": 0.02028,
+      "error_margen": 0.02407808878619646,
+      "segundos": 11.55
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.46,
+      "margen": 0.00012999999999999958,
+      "error_margen": 0.009901674738460289,
+      "segundos": 13.676
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.57,
+      "margen": 0.01102,
+      "error_margen": 0.012766195734648341,
+      "segundos": 16.549
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.485,
+      "margen": -0.006719999999999999,
+      "error_margen": 0.014060203024526676,
+      "segundos": 6.056
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.485,
+      "margen": -0.02075,
+      "error_margen": 0.019208932975587324,
+      "segundos": 3.1
+     }
+    }
+   },
+   "pieza:guardaSD": {
+    "informe": "duelos_nivel8_20261129_141455.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.475,
+      "margen": 0.0172,
+      "error_margen": 0.015810410839351738,
+      "segundos": 12.221
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.52,
+      "margen": 0.0032,
+      "error_margen": 0.010846299932337397,
+      "segundos": 22.37
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.56,
+      "margen": 0.008209999999999999,
+      "error_margen": 0.022181411341276484,
+      "segundos": 11.704
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.52,
+      "margen": -0.00289,
+      "error_margen": 0.009940986425456535,
+      "segundos": 13.697
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.625,
+      "margen": 0.02124,
+      "error_margen": 0.011096801978111267,
+      "segundos": 16.769000000000002
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.54,
+      "margen": -0.005799999999999999,
+      "error_margen": 0.013101908257959982,
+      "segundos": 6.237
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.46,
+      "margen": -0.017079999999999998,
+      "error_margen": 0.020414634679339943,
+      "segundos": 3.087
+     }
+    }
+   },
+   "arma:anticura": {
+    "informe": "duelos_nivel8_20261129_141759.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.575,
+      "margen": 0.00932,
+      "error_margen": 0.015398871006759823,
+      "segundos": 12.29
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.735,
+      "margen": 0.05694,
+      "error_margen": 0.01025006351298381,
+      "segundos": 21.483
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.54,
+      "margen": 0.03193,
+      "error_margen": 0.022498881027169938,
+      "segundos": 11.203
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.615,
+      "margen": 0.02008,
+      "error_margen": 0.007756036163511422,
+      "segundos": 13.597
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.605,
+      "margen": 0.04167,
+      "error_margen": 0.013343299722135733,
+      "segundos": 15.987
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.55,
+      "margen": 0.02311,
+      "error_margen": 0.01567523875738453,
+      "segundos": 5.907
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.555,
+      "margen": 0.022140000000000003,
+      "error_margen": 0.019591809358489427,
+      "segundos": 3.128
+     }
+    }
+   }
+  },
+  "18": {
+   "velocidad": {
+    "informe": "duelos_nivel18_20261129_142004.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.76,
+      "margen": 0.13849,
+      "error_margen": 0.01858768189371171,
+      "segundos": 6.199
+     },
+     "BK": {
+      "n": 100,
+      "gana": 0.83,
+      "margen": 0.09662,
+      "error_margen": 0.009667061433945518,
+      "segundos": 13.225
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.78,
+      "margen": 0.25056,
+      "error_margen": 0.03130618849978129,
+      "segundos": 5.849
+     },
+     "MG": {
+      "n": 100,
+      "gana": 0.885,
+      "margen": 0.124,
+      "error_margen": 0.011656012451204154,
+      "segundos": 12.882
+     },
+     "DL": {
+      "n": 100,
+      "gana": 0.94,
+      "margen": 0.17903,
+      "error_margen": 0.011871589504937297,
+      "segundos": 8.096
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 0.565,
+      "margen": 0.05748,
+      "error_margen": 0.020794125433046047,
+      "segundos": 4.487
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.725,
+      "margen": 0.12408,
+      "error_margen": 0.026357440748833765,
+      "segundos": 1.865
+     }
+    }
+   },
+   "stat:agilidad": {
+    "informe": "duelos_nivel18_20261129_142146.json",
+    "clases": {
+     "GM": {
+      "n": 100,
+      "gana": 0.98,
+      "margen": 0.3535,
+      "error_margen": 0.014832795359668999,
+      "segundos": 4.253
+     },
+     "BK": {
+      "n": 100,
+      "gana": 1.0,
+      "margen": 0.48899,
+      "error_margen": 0.0068402181871987724,
+      "segundos": 8.813
+     },
+     "FE": {
+      "n": 100,
+      "gana": 0.68,
+      "margen": 0.1122,
+      "error_margen": 0.030163219290715602,
+      "segundos": 6.352
+     },
+     "MG": {
+      "n": 100,
+      "gana": 1.0,
+      "margen": 0.46836,
+      "error_margen": 0.006517102907199664,
+      "segundos": 8.721
+     },
+     "DL": {
+      "n": 100,
+      "gana": 1.0,
+      "margen": 0.3229,
+      "error_margen": 0.008777525248892738,
+      "segundos": 6.713
+     },
+     "SUM": {
+      "n": 100,
+      "gana": 1.0,
+      "margen": 0.44525,
+      "error_margen": 0.014579398603384286,
+      "segundos": 3.615
+     },
+     "RF": {
+      "n": 100,
+      "gana": 0.805,
+      "margen": 0.22894,
+      "error_margen": 0.03512371733162535,
+      "segundos": 1.605
+     }
+    }
+   }
+  }
+ }
+}

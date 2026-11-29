@@ -79,7 +79,7 @@ public static class MobaItemTraits
     /// <param name="champion">The attacking champion.</param>
     /// <returns>0..0.30.</returns>
     public static double AntiHealOf(Player champion)
-        => AntiHealByTier[Math.Max(
+        => MobaF10Probe.Of(champion, "arma:anticura") * AntiHealByTier[Math.Max(
             MobaItemPower.TierIn(champion, InventoryConstants.RightHandSlot, MobaShopCategory.Weapons),
             MobaItemPower.TierIn(champion, InventoryConstants.LeftHandSlot, MobaShopCategory.Weapons))];
 
@@ -89,7 +89,7 @@ public static class MobaItemTraits
     /// <param name="champion">The attacking champion.</param>
     /// <returns>0..0.15.</returns>
     public static double SdPierceOf(Player champion)
-        => SdPierceByTier[Math.Max(
+        => MobaF10Probe.Of(champion, "arma:perforaSD") * SdPierceByTier[Math.Max(
             MobaItemPower.TierIn(champion, InventoryConstants.RightHandSlot, MobaShopCategory.Weapons),
             MobaItemPower.TierIn(champion, InventoryConstants.LeftHandSlot, MobaShopCategory.Weapons))];
 
@@ -97,20 +97,21 @@ public static class MobaItemTraits
     /// <param name="champion">The attacking champion.</param>
     /// <returns>0..0.10.</returns>
     public static double SdBypassOf(Player champion)
-        => SdBypassByTier[MobaItemPower.TierIn(champion, InventoryConstants.WingsSlot, MobaShopCategory.Wings)];
+        => MobaF10Probe.Of(champion, "alas:saltaSD") * SdBypassByTier[MobaItemPower.TierIn(champion, InventoryConstants.WingsSlot, MobaShopCategory.Wings)];
 
     /// <summary>How much more of a hit the shield of the champion takes (armor and pants), up to 12 %.</summary>
     /// <param name="champion">The defending champion.</param>
     /// <returns>0..0.12.</returns>
     public static double SdGuardOf(Player champion)
-        => SdGuardByTier[MobaItemPower.TierIn(champion, InventoryConstants.ArmorSlot, MobaShopCategory.Sets)]
-           + SdGuardByTier[MobaItemPower.TierIn(champion, InventoryConstants.PantsSlot, MobaShopCategory.Sets)];
+        => MobaF10Probe.Of(champion, "pieza:guardaSD")
+           * (SdGuardByTier[MobaItemPower.TierIn(champion, InventoryConstants.ArmorSlot, MobaShopCategory.Sets)]
+              + SdGuardByTier[MobaItemPower.TierIn(champion, InventoryConstants.PantsSlot, MobaShopCategory.Sets)]);
 
     /// <summary>The crowd-control duration reduction of the armor and pants.</summary>
     /// <param name="champion">The champion.</param>
     /// <returns>0..0.30.</returns>
     public static double CcResistOf(Player champion)
-        => Math.Min(
+        => MobaF10Probe.Of(champion, "pieza:resisteCC") * Math.Min(
             MaxCcResist,
             CcResistByTier[MobaItemPower.TierIn(champion, InventoryConstants.ArmorSlot, MobaShopCategory.Sets)]
             + CcResistByTier[MobaItemPower.TierIn(champion, InventoryConstants.PantsSlot, MobaShopCategory.Sets)]

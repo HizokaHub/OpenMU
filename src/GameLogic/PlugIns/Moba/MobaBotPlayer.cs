@@ -2143,6 +2143,12 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     /// <summary>How long a bot only auto-attacks after running dry, before it will spend mana on skills again.</summary>
     private static readonly TimeSpan ManaConserve = TimeSpan.FromSeconds(4);
 
+    private DateTime LastUseOf(short skillNumber) => this._lastSkillUseUtc.TryGetValue(skillNumber, out var lastUse) ? lastUse : DateTime.MinValue;
+
+    /// <summary>Whether the bot has used a skill and its window to keep firing it is still open.</summary>
+    private bool HoldsSkill(short skillNumber, DateTime now)
+        => this._lastSkillUseUtc.ContainsKey(skillNumber) && this.MobaSkillGraceEnds.TryGetValue(skillNumber, out var graceEnd) && graceEnd > now;
+
     private async ValueTask CastNextOrAttackAsync(IAttackable target)
     {
         var now = this.MobaClockUtc;
@@ -2220,10 +2226,14 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         if (skills.Count > 0 && manaPct > 0.10f)
         {
             var core = CorePriority.TryGetValue(MobaPassives.FamilyOf(this), out var pri) ? pri : Array.Empty<short>();
-            // Duels (2026-11-25): the skill used LEAST recently goes first, so the duelist rotates through ALL its skills. With the fixed priority and the recast grace window
-            // the first two skills were always ready and the other two were never cast (the Rage Fighter fought with 2 of its 4 attacks, the Grand Master with 2 of 4).
+            // Duels: like a player, the duelist keeps throwing the SAME skill while its window is open (MobaCooldowns.GraceWindow, 3 s: "so a champion can keep firing it",
+            // 2026-11-29) and then takes the one used LEAST recently, so it rotates through ALL its skills (2026-11-25: with the fixed priority two of the four were never
+            // cast). Between 2026-11-25 and 11-29 it changed skill on every blow, so four skills were over in 2 to 4 seconds. Combos (above) still change on every step.
             var ordered = (this.DuelMode
-                    ? skills.OrderBy(s => this._lastSkillUseUtc.TryGetValue((short)s.Skill!.Number, out var lastUse) ? lastUse : DateTime.MinValue)
+                    ? skills
+                        .OrderByDescending(s => this.HoldsSkill((short)s.Skill!.Number, now))
+                        .ThenBy(s => this.HoldsSkill((short)s.Skill!.Number, now) ? DateTime.MaxValue - this.LastUseOf((short)s.Skill!.Number) : TimeSpan.Zero)
+                        .ThenBy(s => this.LastUseOf((short)s.Skill!.Number))
                     : skills.OrderBy(s =>
                     {
                         var idx = Array.IndexOf(core, (short)s.Skill!.Number);

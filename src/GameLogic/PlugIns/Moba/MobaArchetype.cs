@@ -243,7 +243,7 @@ public static class MobaArchetype
             Refresh(champion, snapshot, now);
         }
 
-        return snapshot.Totals[(int)trait];
+        return snapshot.Totals[(int)trait] * MobaF10Probe.Of(champion, MobaF10Probe.Trait(trait));
     }
 
     /// <summary>Extra damage reduction of the pieces (0 to about 0.10).</summary>

@@ -51,7 +51,7 @@ public static class MobaAttackSpeed
     public static double FactorOf(Player champion)
     {
         var agility = champion.Attributes is { } a ? a[Stats.TotalAgility] - MobaCloneFactory.BaselineStatValue : 0f;
-        var factor = AgilityFactor(agility);
+        var factor = AgilityFactor(agility * MobaF10Probe.Of(champion, "stat:agilidad"));
         return MobaF10Ledger.Enabled ? factor / MobaF10Ledger.HitRateRatio(champion) : factor;
     }
 

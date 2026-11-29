@@ -127,7 +127,7 @@ public static class MobaF10Ledger
         // (4) SUSTAIN over the horizon: regeneration (fraction of the life per second) and the heal power over the life buffs the champion carries.
         var regen = MobaArchetype.TotalOf(champion, MobaArchetypeTrait.HealthRegen) * horizon;
         var healPower = MobaArchetype.TotalOf(champion, MobaArchetypeTrait.HealPower);
-        var healBuffs = 0.1 * ((MobaBuffPower.RankOn(champion, 26) / 5.0) + (MobaBuffPower.RankOn(champion, 234) / 5.0));
+        var healBuffs = 0.1 * ((MobaBuffPower.RankOn(champion, 26) / 5.0) + (MobaBuffPower.RankOn(champion, 234) / 5.0)) * MobaF10Probe.Of(champion, "buffs");
         var sustain = regen + (healPower * healBuffs);
 
         // (5) ANTI-HEAL of the weapon: cuts the sustain the rival would have (the reference sustain of a rival is ~10 % of its life).
@@ -181,6 +181,10 @@ public static class MobaF10Ledger
         // The AG of the accessories (more Teleports) and the movement speed (mounts, wings) have no term (user decision, 2026-11-28): both act for real in the
         // match, so adding life for them counted them twice. In duels without movement only that extra life acted.
 
+        var petProbe = MobaF10Probe.Of(champion, "mascota:dano");
+        petDamage *= petProbe;
+        petLife *= petProbe;
+
         var offense = GainOffense(sdOffense + manaGain + antiHeal + petDamage);
         var life = GainLife(sdLife + sustain + petLife);
         return new Extra(offense, life, 0.0);
@@ -201,7 +205,7 @@ public static class MobaF10Ledger
         }
 
         var extra = Math.Clamp(a[Stats.AttackSpeedAny] - a[Stats.AttackSpeedByWeapon], 0f, MobaItemCaps.MaxAttackSpeedBonus);
-        return 1.0 + (extra / 100.0);
+        return 1.0 + (extra * MobaF10Probe.Of(champion, "velocidad") / 100.0);
     }
 
     /// <summary>

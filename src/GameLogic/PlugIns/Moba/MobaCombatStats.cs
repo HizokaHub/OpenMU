@@ -40,7 +40,7 @@ public static class MobaCombatStats
             return 0;
         }
 
-        var investedAgi = Math.Max(0, a[Stats.TotalAgility] - MobaCloneFactory.BaselineStatValue);
+        var investedAgi = Math.Max(0, a[Stats.TotalAgility] - MobaCloneFactory.BaselineStatValue) * MobaF10Probe.Of(champion, "stat:agilidad");
         return CritChanceAtMaxAgi * (investedAgi / (investedAgi + CritAgiHalfPoint));
     }
 
@@ -57,7 +57,7 @@ public static class MobaCombatStats
         var fromStats = CritChanceOf(champion);
         var fromItems = champion.Attributes?[Stats.CriticalDamageChance] ?? 0;
         var fromTree = MobaMasterTree.Fraction(champion, MobaTreeKind.Crit) * MaxCritChance;
-        return Math.Clamp(MobaMasterTree.Blend(fromTree, fromStats, fromItems) + MobaArchetype.CritChanceOf(champion), 0.0, MaxCritChance);
+        return Math.Clamp((MobaMasterTree.Blend(fromTree, fromStats, fromItems) + MobaArchetype.CritChanceOf(champion)) * MobaF10Probe.Of(champion, "critico"), 0.0, MaxCritChance);
     }
 
     // --- Life steal / spell vamp ---

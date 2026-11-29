@@ -24,7 +24,9 @@ public class MobaMatchTickPlugIn : IPeriodicTaskPlugIn
     /// <summary>Seconds between the [MOBA-SCORE] match-state log lines (for offline balance analysis).</summary>
     private const double ScoreLogSeconds = 20;
 
-    private DateTime _lastDripUtc = DateTime.MinValue;
+    // Per game server (2026-11-29): this plug-in is one instance for all of them. With one shared time, the drip went to whichever server asked first, and the
+    // arena got only the periods its server won: about a third of the passive experience and gold (a payment every 12 to 17 s instead of every 5).
+    private readonly MobaTickClock _drip = new();
 
     // Static: the plug-in instance is not guaranteed to persist across periodic ticks
     // (see the static _arenaSafezoneCleared above). The match timeline itself lives in MobaArena.
@@ -33,7 +35,7 @@ public class MobaMatchTickPlugIn : IPeriodicTaskPlugIn
     private static readonly TimeSpan AbandonedInstanceAfter = TimeSpan.FromMinutes(5);
 
     /// <inheritdoc />
-    public void ForceStart() => this._lastDripUtc = DateTime.MinValue;
+    public void ForceStart() => this._drip.Reset();
 
     /// <inheritdoc />
     public async ValueTask ExecuteTaskAsync(GameContext gameContext)
@@ -111,12 +113,10 @@ public class MobaMatchTickPlugIn : IPeriodicTaskPlugIn
         }
 
         var now = DateTime.UtcNow;
-        if ((now - this._lastDripUtc).TotalSeconds < MobaLevels.PassiveTickSeconds)
+        if (!this._drip.TryTakePeriod(gameContext, now, TimeSpan.FromSeconds(MobaLevels.PassiveTickSeconds)))
         {
             return;
         }
-
-        this._lastDripUtc = now;
 
         var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
         foreach (var arenaMap in arenaMaps)

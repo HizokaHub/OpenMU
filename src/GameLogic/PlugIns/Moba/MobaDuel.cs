@@ -123,6 +123,15 @@ public static class MobaDuel
     /// </summary>
     public static MobaDuelHands Hands { get; set; } = MobaDuelHands.Shield;
 
+    /// <summary>
+    /// Gets or sets the element of the "everything matters" test which the first class of each cross has bigger, and by how much (<c>/mobaf10 sonda element step</c>,
+    /// <c>/mobaf10 sonda no</c>). With mirror crosses a fair duel is 50 %, so what moves away from it is what the element is worth.
+    /// </summary>
+    public static (string Element, double Step)? Probe { get; set; }
+
+    /// <summary>Gets or sets a value indicating whether the report says what 10 % of every element is worth to each duelist in the model (<c>/mobaf10 analisis on|off</c>).</summary>
+    public static bool AnalyzeElements { get; set; }
+
     /// <summary>Gets or sets the pets of the inventory the first class of each cross buys (<c>/mobaf10 mascotas first second</c>; only the Dark Lord has them).</summary>
     public static MobaDuelPets FirstPets { get; set; } = MobaDuelPets.Both;
 
@@ -419,6 +428,9 @@ public static class MobaDuel
         public double TakenStart = 1;
 
         public string[] TakenSources = Array.Empty<string>();
+
+        /// <summary>What 10 % of every element is worth to the duelist, if asked for (see <see cref="AnalyzeElements"/>).</summary>
+        public Dictionary<string, double[]>? Elements;
     }
 
     /// <summary>The worn pieces whose native data cut the damage taken (the wings are left out: under F10 their absorption does not count between champions).</summary>
@@ -525,6 +537,7 @@ public static class MobaDuel
             ["taken"] = MobaF10.DamageTakenFromChampions(bot),
             ["takenStart"] = s.TakenStart,   // the same at the start of the fight, without what only comes up during it (Second Wind)
             ["takenSources"] = s.TakenSources,
+            ["elements"] = s.Elements,
             ["f10"] = MobaF10.Enabled ? new[] { MobaF10.DamageFactor(bot), bot.Attributes?[Stats.MaximumHealth] ?? 0, bot.Attributes?[Stats.MaximumShield] ?? 0, MobaF10.DefenseOf(bot).Mitigation, MobaF10.DefenseOf(bot).DamageTaken } : null,
         };
     }
@@ -656,6 +669,7 @@ public static class MobaDuel
             ["duelsPerPair"] = request.Duels,
             ["hands"] = Hands.ToString(),
             ["pets"] = $"{FirstPets}/{SecondPets}",
+            ["probe"] = Probe is { } set ? FormattableString.Invariant($"{set.Element} {set.Step}") : null,
             ["timeoutSeconds"] = TimeoutSeconds,
             ["cancelled"] = Volatile.Read(ref _cancel) == 1,
             ["pairs"] = pairs,
@@ -679,7 +693,7 @@ public static class MobaDuel
         var secondDrinks = Drinking == MobaDuelDrinking.Both;
         var firstDual = Hands != MobaDuelHands.Shield;
         var secondDual = Hands == MobaDuelHands.TwoWeapons;
-        var row = await DuelAsync(gm, swap ? classB : classA, swap ? classA : classB, slot, t3, level, swap ? secondDrinks : firstDrinks, swap ? firstDrinks : secondDrinks, swap ? secondDual : firstDual, swap ? firstDual : secondDual, swap ? SecondPets : FirstPets, swap ? FirstPets : SecondPets).ConfigureAwait(false);
+        var row = await DuelAsync(gm, swap ? classB : classA, swap ? classA : classB, slot, t3, level, swap ? secondDrinks : firstDrinks, swap ? firstDrinks : secondDrinks, swap ? secondDual : firstDual, swap ? firstDual : secondDual, swap ? SecondPets : FirstPets, swap ? FirstPets : SecondPets, swap).ConfigureAwait(false);
         if (swap)
         {
             row = row with
@@ -727,7 +741,7 @@ public static class MobaDuel
         }
     }
 
-    private static async ValueTask<DuelRow> DuelAsync(Player gm, byte classA, byte classB, Point slot, int t3, int level, bool drinksA, bool drinksB, bool dualA, bool dualB, MobaDuelPets petsA, MobaDuelPets petsB)
+    private static async ValueTask<DuelRow> DuelAsync(Player gm, byte classA, byte classB, Point slot, int t3, int level, bool drinksA, bool drinksB, bool dualA, bool dualB, MobaDuelPets petsA, MobaDuelPets petsB, bool firstIsB)
     {
         var carrier = CarrierFor(gm, slot);
         var id = Interlocked.Increment(ref _nameCounter) % 100000;
@@ -766,6 +780,13 @@ public static class MobaDuel
                 piecesB = await b.BuyTypicalBuildAsync(level).ConfigureAwait(false);
             }
 
+            if (Probe is { } probe)
+            {
+                var probed = firstIsB ? b : a;
+                MobaF10Probe.Set(probed, probe.Element, probe.Step);
+                MobaItemCaps.Apply(probed);   // the life F10 pins may come from the probed element
+            }
+
             Refill(a);
             Refill(b);
             Damage[a] = new ConcurrentDictionary<int, long>();
@@ -798,6 +819,12 @@ public static class MobaDuel
             Foreign.TryRemove(b, out _);
             Measures[a] = new DuelStats { TakenStart = MobaF10.DamageTakenFromChampions(a), TakenSources = TakenSourcesOf(a) };
             Measures[b] = new DuelStats { TakenStart = MobaF10.DamageTakenFromChampions(b), TakenSources = TakenSourcesOf(b) };
+            if (AnalyzeElements)
+            {
+                Measures[a].Elements = MobaF10Probe.Analyze(a);
+                Measures[b].Elements = MobaF10Probe.Analyze(b);
+            }
+
             a.DuelCasts.Clear();
             b.DuelCasts.Clear();
             Array.Clear(a.DuelCadence);

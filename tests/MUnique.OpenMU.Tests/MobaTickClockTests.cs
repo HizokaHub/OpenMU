@@ -32,6 +32,28 @@ public class MobaTickClockTests
         Assert.That(paid, Is.All.EqualTo(10.0).Within(0.001));
     }
 
+    /// <summary>A payment every five seconds with three game servers on one second timers, some ticks a little early: every server gets all of its own.</summary>
+    [Test]
+    public void EveryServerGetsAllItsPeriods()
+    {
+        var clock = new MobaTickClock();
+        var servers = new[] { new object(), new object(), new object() };
+        var paid = new int[3];
+        for (var second = 0; second < 60; second++)
+        {
+            for (var i = 0; i < servers.Length; i++)
+            {
+                var early = second % 2 == 0 ? 0 : -8;
+                if (clock.TryTakePeriod(servers[i], Start.AddSeconds(second).AddMilliseconds((100 * i) + early), TimeSpan.FromSeconds(5)))
+                {
+                    paid[i]++;
+                }
+            }
+        }
+
+        Assert.That(paid, Is.All.EqualTo(12));
+    }
+
     /// <summary>A long pause is not paid all at once.</summary>
     [Test]
     public void ALongPauseIsCapped()

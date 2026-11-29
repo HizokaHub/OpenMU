@@ -121,6 +121,19 @@ public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommand
                 MobaDuel.SecondPets = secondPets;
                 message = $"mascotas del DL en los duelos: primero {firstPets}, segundo {secondPets}";
                 break;
+            case "sonda" when string.Equals(arguments.Key, "no", StringComparison.OrdinalIgnoreCase):
+                MobaDuel.Probe = null;
+                message = "duelos: SIN sonda";
+                break;
+            case "sonda" when MobaF10Probe.Elements.FirstOrDefault(e => string.Equals(e, arguments.Key, StringComparison.OrdinalIgnoreCase)) is { } element
+                && double.TryParse(arguments.Value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var probeStep):
+                MobaDuel.Probe = (element, probeStep);
+                message = FormattableString.Invariant($"duelos: SONDA {element} {probeStep:+0.###;-0.###} en el primero de cada cruce");
+                break;
+            case "analisis" when arguments.Key is "on" or "off":
+                MobaDuel.AnalyzeElements = arguments.Key == "on";
+                message = $"duelos: analisis de elementos {arguments.Key}";
+                break;
             case "manos" when arguments.Key is "escudo" or "doble" or "uno":
                 MobaDuel.Hands = arguments.Key switch { "doble" => MobaDuelHands.TwoWeapons, "uno" => MobaDuelHands.OnlyFirst, _ => MobaDuelHands.Shield };
                 message = arguments.Key switch { "doble" => "duelos: BK y MG con DOS ARMAS", "uno" => "duelos: solo el primero de cada cruce lleva dos armas (BK y MG)", _ => "duelos: BK y MG con arma y ESCUDO" };

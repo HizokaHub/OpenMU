@@ -433,7 +433,7 @@ public static class MobaMasterTree
     public static double? Fraction(Player champion, MobaTreeKind kind)
     {
         var cap = CapOf(champion, kind);
-        return cap <= 0 ? null : Math.Clamp(PointsIn(champion, kind) / cap, 0.0, 1.0);
+        return cap <= 0 ? null : Math.Clamp(PointsIn(champion, kind) / cap, 0.0, 1.0) * MobaF10Probe.Of(champion, MobaF10Probe.Tree(kind));
     }
 
     /// <summary>The tree term of the damage blend.</summary>
