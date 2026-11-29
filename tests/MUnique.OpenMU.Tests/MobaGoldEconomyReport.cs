@@ -222,8 +222,10 @@ public class MobaGoldEconomyReport
             var prox = present - lastHits;
             var kills = p.KillsPerMin * 5 / 60;
             var assists = p.AssistsPerMin * 5 / 60;
-            var g = (phaseMult * ((lastHits * MobaGold.CreepLastHitGold) + (prox * MobaGold.CreepProximityGold) + (assists * MobaGold.AssistGold) + (passive * MobaGold.PassiveGoldPerTick)))
-                    + (kills * (MobaGold.ChampionKillGoldBase + (lvl * MobaGold.ChampionKillGoldPerVictimLevel)));
+            // everything here is earned by playing, so it is stretched; the gold per level (added apart) is not
+            var g = MobaGold.ClockStretchGold
+                    * ((phaseMult * ((lastHits * MobaGold.CreepLastHitGold) + (prox * MobaGold.CreepProximityGold) + (assists * MobaGold.AssistGold) + (passive * MobaGold.PassiveGoldPerTick)))
+                       + (kills * (MobaGold.ChampionKillGoldBase + (lvl * MobaGold.ChampionKillGoldPerVictimLevel))));
             var e = (lastHits * MobaLevels.CreepLastHitExp) + (prox * MobaLevels.CreepProximityExp) + (assists * MobaLevels.AssistExp)
                     + (kills * (MobaLevels.ChampionKillExp + (lvl * MobaLevels.ChampionKillPerVictimLevel))) + (passive * MobaLevels.PassiveExpPerTick);
             return (g, e);

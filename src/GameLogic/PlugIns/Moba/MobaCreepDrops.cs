@@ -156,7 +156,7 @@ public sealed class MobaCreepDropGenerator : IDropGenerator
 
         if (roll < MobaCreepDrops.NothingChance + MobaCreepDrops.ZenChance)
         {
-            var zen = (uint)Math.Max(1, gainedExperience + BaseMoneyDrop);
+            var zen = (uint)Math.Max(1, Math.Round((gainedExperience + BaseMoneyDrop) * MobaGold.ClockStretchGold));   // gold earned by playing: stretched like the rest
             MobaDropReport.NoteRoll(player, monster.Designation, "zen", zen);
             return (Enumerable.Empty<Item>(), zen);
         }

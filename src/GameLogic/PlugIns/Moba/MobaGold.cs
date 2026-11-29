@@ -17,7 +17,7 @@ using MUnique.OpenMU.GameLogic.Attributes;
 /// tune with <c>/mobabotfight</c>. The base values are the original ones times the global
 /// scale K = 2.7, found with the income simulator (<c>MobaGoldEconomyReport</c>) so that an
 /// average player with perfect purchases (reselling the previous tier at 70 %) completes T1
-/// by level 8 (~min 8.5), T2 by ~min 23 and T3 by ~min 40.
+/// by level 8 (~min 8.5), T2 by ~min 23 and T3 by ~min 40. Since 2026-11-29 those times are stretched with the levels (see <see cref="ClockStretchGold"/>).
 /// </summary>
 public static class MobaGold
 {
@@ -64,7 +64,19 @@ public static class MobaGold
     /// <summary>Gold multiplier during the T3 phase.</summary>
     public const double PhaseMultiplierT3 = 2.6;
 
+    /// <summary>
+    /// "Stretching the clock" (decided 2026-11-29): level 30 moves from about minute 35 to about minute 40 (<see cref="MobaLevels.ExpToNext"/> asks 14.8 % more),
+    /// and the gold earned by playing is multiplied by this, so a champion holds about the same gold at each level as before and finishes its build later (about
+    /// minute 56 for the average player, inside the wanted matches of 45 to 70 minutes). Gold paid per level or per one-off event is not stretched.
+    /// </summary>
+    public const double ClockStretchGold = 0.871;
+
     private static readonly ConditionalWeakTable<Player, Streak> Streaks = new();
+
+    /// <summary>Gets the clock-stretch factor of a gold source: 1 for the gold paid per level, per inhibitor or by a command, <see cref="ClockStretchGold"/> for the rest.</summary>
+    /// <param name="reason">The reason tag of the grant.</param>
+    /// <returns>The factor.</returns>
+    public static double ClockStretchOf(string reason) => reason is "levelup" or "inhibitor" or "dev" ? 1.0 : ClockStretchGold;
 
     /// <summary>
     /// Gets the gold multiplier of a match phase. Tier prices grow with the phase, so income
@@ -101,7 +113,7 @@ public static class MobaGold
         amount = (int)Math.Round(amount * traitBonus);
         var itemBonus = champion.Attributes?[Stats.MoneyAmountRate] ?? 1f;
         var phase = scaleByPhase ? PhaseMultiplierOf(MobaArena.Of(champion).Phase) : 1.0;
-        var final = (int)Math.Round(amount * phase * Math.Max(1f, itemBonus));
+        var final = (int)Math.Round(amount * phase * Math.Max(1f, itemBonus) * ClockStretchOf(reason));
         champion.Money += final;
         MobaIncome.Add(champion, gold: true, reason, final);
         champion.MobaState.GoldEarned += final;

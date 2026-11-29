@@ -1,0 +1,200 @@
+{
+ "8": {
+  "vida": 0.9295,
+  "ritmo": {
+   "3": -0.1012,
+   "6": -0.3441,
+   "11": -0.0046,
+   "12": -0.1217,
+   "16": -0.2052,
+   "20": 0.2365,
+   "24": 0.5403
+  },
+  "pasada": 6,
+  "medido": {
+   "GM": {
+    "segundos": 14.675,
+    "mediana": 14.7,
+    "usan4": 0.992,
+    "repiten": 0.992,
+    "sin_ganador": 1
+   },
+   "BK": {
+    "segundos": 14.143,
+    "mediana": 13.55,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 3
+   },
+   "FE": {
+    "segundos": 15.127,
+    "mediana": 15.1,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 3
+   },
+   "MG": {
+    "segundos": 14.993,
+    "mediana": 15.1,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 2
+   },
+   "DL": {
+    "segundos": 14.762,
+    "mediana": 14.6,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 0
+   },
+   "SUM": {
+    "segundos": 15.273,
+    "mediana": 15.35,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 2
+   },
+   "RF": {
+    "segundos": 16.72,
+    "mediana": 16.7,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 6
+   }
+  },
+  "retraso_ms": 281,
+  "informe": "duelos_nivel8_20261129_155800.json"
+ },
+ "18": {
+  "vida": 1.1964,
+  "ritmo": {
+   "3": -0.015,
+   "6": -0.348,
+   "11": 0.0029,
+   "12": -0.3058,
+   "16": -0.1127,
+   "20": 0.0954,
+   "24": 0.6834
+  },
+  "pasada": 4,
+  "medido": {
+   "GM": {
+    "segundos": 14.842,
+    "mediana": 14.75,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 2
+   },
+   "BK": {
+    "segundos": 14.438,
+    "mediana": 14.45,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 2
+   },
+   "FE": {
+    "segundos": 15.432,
+    "mediana": 15.4,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 2
+   },
+   "MG": {
+    "segundos": 14.812,
+    "mediana": 14.9,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 1
+   },
+   "DL": {
+    "segundos": 15.048,
+    "mediana": 14.95,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 5
+   },
+   "SUM": {
+    "segundos": 14.607,
+    "mediana": 14.7,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 0
+   },
+   "RF": {
+    "segundos": 14.447,
+    "mediana": 14.4,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 4
+   }
+  },
+  "retraso_ms": 280,
+  "informe": "duelos_nivel18_20261129_155039.json"
+ },
+ "28": {
+  "vida": 1.2581,
+  "ritmo": {
+   "3": -0.0813,
+   "6": -0.1956,
+   "11": -0.0635,
+   "12": -0.0641,
+   "16": -0.1934,
+   "20": -0.0427,
+   "24": 0.6406
+  },
+  "pasada": 4,
+  "medido": {
+   "GM": {
+    "segundos": 14.938,
+    "mediana": 14.95,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 0
+   },
+   "BK": {
+    "segundos": 14.855,
+    "mediana": 15.0,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 5
+   },
+   "FE": {
+    "segundos": 15.497,
+    "mediana": 14.7,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 3
+   },
+   "MG": {
+    "segundos": 15.013,
+    "mediana": 15.05,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 2
+   },
+   "DL": {
+    "segundos": 14.955,
+    "mediana": 14.9,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 1
+   },
+   "SUM": {
+    "segundos": 14.453,
+    "mediana": 13.4,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 1
+   },
+   "RF": {
+    "segundos": 16.075,
+    "mediana": 16.5,
+    "usan4": 1.0,
+    "repiten": 1.0,
+    "sin_ganador": 5
+   }
+  },
+  "retraso_ms": 281,
+  "informe": "duelos_nivel28_20261129_155307.json"
+ }
+}
