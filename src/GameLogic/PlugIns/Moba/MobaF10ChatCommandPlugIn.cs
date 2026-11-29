@@ -79,6 +79,14 @@ public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommand
                 MobaF10.HitCapAndBrake = arguments.Key == "on";
                 message = $"tope por golpe y freno de ráfaga: {(MobaF10.HitCapAndBrake ? "ACTIVOS" : "APAGADOS")} bajo F10";
                 break;
+            case "freno" when arguments.Key is "grupo" or "siempre":
+                MobaF10.BrakeOnlyAgainstGroups = arguments.Key == "grupo";
+                message = $"freno de ráfaga bajo F10: {(MobaF10.BrakeOnlyAgainstGroups ? "SOLO contra ataque en grupo" : "SIEMPRE")}";
+                break;
+            case "exceso" when double.TryParse(arguments.Key, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var overflow):
+                MobaF10.HitCapOverflowShare = Math.Clamp(overflow, 0, 1);
+                message = FormattableString.Invariant($"tope por golpe bajo F10: lo que lo pasa cuenta {MobaF10.HitCapOverflowShare:P0}");
+                break;
             case "canales" when arguments.Key is "on" or "off":
                 MobaF10Ledger.Enabled = arguments.Key == "on";
                 message = $"libro de canales (maná, sostén, SD, anticura): {(MobaF10Ledger.Enabled ? "ACTIVO" : "apagado")}";
@@ -160,7 +168,7 @@ public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommand
                 break;
             default:
                 var psis = string.Join(' ', Enum.GetValues<MobaFamily>().Select(f => FormattableString.Invariant($"{f}={MobaF10.Psi(f):F2}")));
-                message = FormattableString.Invariant($"F10 {(MobaF10.Enabled ? "ACTIVO" : "apagado")} | dmg x{MobaF10.DamageScale} hp x{MobaF10.HealthScale} | tope+freno {(MobaF10.HitCapAndBrake ? "on" : "off")} | psi {psis} | tú: {MobaF10.Describe(player)}");
+                message = FormattableString.Invariant($"F10 {(MobaF10.Enabled ? "ACTIVO" : "apagado")} | dmg x{MobaF10.DamageScale} hp x{MobaF10.HealthScale} | tope+freno {(MobaF10.HitCapAndBrake ? "on" : "off")} (freno {(MobaF10.BrakeOnlyAgainstGroups ? "de grupo" : "siempre")}, exceso del tope {MobaF10.HitCapOverflowShare:0.##}) | psi {psis} | tú: {MobaF10.Describe(player)}");
                 break;
         }
 

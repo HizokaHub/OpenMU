@@ -54,6 +54,11 @@ public sealed partial class MobaBotPlayer
 
         if (this.DuelMode)
         {
+            if (this.DuelCadence[2] == 0)
+            {
+                this.DuelCadence[5] = (now - this.DuelFightStartUtc).TotalMilliseconds;
+            }
+
             this.DuelCadence[2]++;
             this.DuelCadence[3] += beat.Late.TotalMilliseconds;
             this.DuelCadence[4] += beat.Late > MobaAttackRhythm.MaxCarry ? 1 : 0;

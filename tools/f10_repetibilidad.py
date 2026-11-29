@@ -57,14 +57,20 @@ def centrar(cruce, nivel):
     """Mueve el ajuste del cruce hasta que el primero gane entre 35 y 65 % (o se acaben los intentos). Devuelve los comandos /mobaf10 que dejan ese valor."""
     a, b = (NUMEROS[x] for x in cruce.split("-"))
     tabla = base.Nivel(nivel, argparse.Namespace(manos="escudo"))
-    for intento in range(1, 13):
+    bajo = alto = None   # ajustes que dejaron al primero bajo 35 % y sobre 65 %: sus victorias suben con el ajuste
+    for intento in range(1, 15):
         comandos = tabla.comandos([(a, b)])
         informe, _ = servidor.duelos(cruce, 40, nivel, antes=comandos)
         gana = medir(informe, cruce)["gana"]
-        servidor.avisar(f"centrando {cruce}@{nivel}: intento {intento}, ajuste {tabla.x[(a, b)]:+.3f}, gana el 1o {gana:.0%}")
+        x = tabla.x[(a, b)]
+        servidor.avisar(f"centrando {cruce}@{nivel}: intento {intento}, ajuste {x:+.4f}, gana el 1o {gana:.0%}")
         if 0.35 <= gana <= 0.65:
             break
-        tabla.x[(a, b)] -= max(-0.15, min(0.15, (gana - 0.5) / 3.0))
+        if gana > 0.65:
+            alto = x
+        else:
+            bajo = x
+        tabla.x[(a, b)] = (bajo + alto) / 2 if bajo is not None and alto is not None else x - (0.08 if gana > 0.5 else -0.08)
     return tabla.comandos([(a, b)])
 
 

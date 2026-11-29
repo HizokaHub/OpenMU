@@ -42,6 +42,9 @@ public static class MobaDefense
 
     private const double BurstTailShare = 0.20;
 
+    /// <summary>The share of the damage in the window which the champions other than the biggest attacker must deal for the group brake to act in full.</summary>
+    private const double FullGroupShare = 0.25;
+
     private static readonly ConditionalWeakTable<Player, BurstState> Bursts = new();
 
     /// <summary>Last mitigation applied per defender (for the [MOBA-DMG] trace): raw pre-mitigation, final, and the effective mitigation fraction.</summary>
@@ -52,7 +55,7 @@ public static class MobaDefense
 
     private sealed class BurstState
     {
-        public Queue<(long At, int Amount)> Hits { get; } = new();
+        public Queue<(long At, int Amount, Player? Attacker)> Hits { get; } = new();
 
         public double Sum { get; set; }
     }
@@ -134,12 +137,30 @@ public static class MobaDefense
         return FormattableString.Invariant($"stats={MitigationOf(defender):P0} tree={(tree is { } t ? (t * MaxMitigation).ToString("P0", System.Globalization.CultureInfo.InvariantCulture) : "n/a")} items={MobaItemPower.DefenseFractionOf(defender) * MaxMitigation:P0} final={FinalMitigationOf(defender):P0}");
     }
 
+    /// <summary>The damage of a hit after the per-hit cap: what passes the cap counts only <paramref name="overflowShare"/> (0 = a hard cap).</summary>
+    /// <param name="damage">The damage.</param>
+    /// <param name="cap">The cap.</param>
+    /// <param name="overflowShare">The share (0..1) of the damage above the cap which still counts.</param>
+    /// <returns>The damage which counts.</returns>
+    public static int CapHit(int damage, int cap, double overflowShare)
+        => cap <= 0 || damage <= cap ? damage : cap + (int)((damage - cap) * overflowShare);
+
+    /// <summary>
+    /// How much of the burst brake acts against a group, from 0 (one champion alone) to 1 (the others deal at least <see cref="FullGroupShare"/> of the damage of
+    /// the window). It grows with their share, so a light touch of a second champion does not switch the brake on for the first one.
+    /// </summary>
+    /// <param name="biggest">The damage of the biggest attacker in the window.</param>
+    /// <param name="total">The damage of all the attackers in the window.</param>
+    /// <returns>The weight of the brake.</returns>
+    public static double GroupBrakeWeight(double biggest, double total)
+        => total <= 0 ? 0 : Math.Clamp((total - biggest) / total / FullGroupShare, 0, 1);
+
     /// <summary>
     /// The burst brake (2026-10-02, tightened 2026-10-04): the damage a champion takes inside a 2 s window counts in full up to
     /// 30 % of its HP + SD pool, at 50 % up to 50 % of the pool and at 20 % beyond, so a focus-fire combo can no longer delete
     /// a champion from ~85 % in two seconds while sustained damage over longer windows is untouched.
     /// </summary>
-    private static int ApplyBurstBrake(Player defender, int damage, float maxHp)
+    private static int ApplyBurstBrake(Player defender, Player? attacker, int damage, float maxHp)
     {
         if (maxHp <= 0 || damage <= 0)
         {
@@ -165,8 +186,14 @@ public static class MobaDefense
                     : free + ((mid - free) * BurstMidShare) + ((x - mid) * BurstTailShare);
 
             var braked = Math.Max(1, (int)(Counted(state.Sum + damage) - Counted(state.Sum)));
-            state.Hits.Enqueue((now, damage));
+            state.Hits.Enqueue((now, damage, attacker));
             state.Sum += damage;
+            if (MobaF10.Enabled && MobaF10.BrakeOnlyAgainstGroups)
+            {
+                var biggest = state.Hits.GroupBy(h => h.Attacker).Max(g => g.Sum(h => (double)h.Amount));
+                braked = Math.Max(1, damage - (int)Math.Round((damage - braked) * GroupBrakeWeight(biggest, state.Sum)));
+            }
+
             return braked;
         }
     }
@@ -236,16 +263,13 @@ public static class MobaDefense
         if (capsOn && defender.Attributes is { } da)
         {
             var hitCap = (int)((MobaF10.Enabled ? ReferenceMaxHealth(defender) : da[Stats.MaximumHealth]) * MaxHitFractionOfMaxHp);
-            if (hitCap > 0 && capped > hitCap)
-            {
-                capped = hitCap;
-            }
+            capped = CapHit(capped, hitCap, MobaF10.Enabled ? MobaF10.HitCapOverflowShare : 0);
         }
 
         var afterCap = capped;
         if (capsOn && defender.Attributes is { } ba)
         {
-            capped = ApplyBurstBrake(defender, capped, MobaF10.Enabled ? ReferenceMaxHealth(defender) * (1f + MobaProgression.ShieldPerHealth) : ba[Stats.MaximumHealth] + ba[Stats.MaximumShield]);
+            capped = ApplyBurstBrake(defender, attacker, capped, MobaF10.Enabled ? ReferenceMaxHealth(defender) * (1f + MobaProgression.ShieldPerHealth) : ba[Stats.MaximumHealth] + ba[Stats.MaximumShield]);
         }
 
         StageObserver?.Invoke(defender, skillNumber, rawDamage, final, afterCap, capped);

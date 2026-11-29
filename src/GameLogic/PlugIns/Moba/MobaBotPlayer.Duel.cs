@@ -60,9 +60,12 @@ public sealed partial class MobaBotPlayer
 
     /// <summary>
     /// Gets the cadence of the duelist during the blows: speed factor sum and thoughts measured; blows of the attack clock, milliseconds they came late (sum) and
-    /// blows later than the clock carries over (<see cref="MobaAttackRhythm.MaxCarry"/>: walking, crowd control or a server which does not keep up).
+    /// blows later than the clock carries over (<see cref="MobaAttackRhythm.MaxCarry"/>: walking, crowd control or a server which does not keep up); first blow.
     /// </summary>
-    public double[] DuelCadence { get; } = new double[5];
+    public double[] DuelCadence { get; } = new double[6];
+
+    /// <summary>Gets or sets when the blows of the duel began (after the preparation): <see cref="DuelCadence"/> [5] is the first blow of the duelist, in milliseconds after it.</summary>
+    public DateTime DuelFightStartUtc { get; set; }
 
     /// <summary>Gets or sets a value indicating whether the duelist is in the preparation phase: it only raises its buffs (all of them, one per tick) and does not attack.</summary>
     public bool DuelBuffing { get; set; }

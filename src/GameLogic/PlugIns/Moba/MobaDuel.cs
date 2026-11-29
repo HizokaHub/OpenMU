@@ -763,6 +763,7 @@ public static class MobaDuel
                 await Task.Delay(100).ConfigureAwait(false);
             }
 
+            a.DuelFightStartUtc = b.DuelFightStartUtc = DateTime.UtcNow;
             a.DuelBuffing = false;
             b.DuelBuffing = false;
             var prepSeconds = prep.Elapsed.TotalSeconds;

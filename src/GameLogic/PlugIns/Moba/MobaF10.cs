@@ -137,6 +137,18 @@ public static class MobaF10
     /// </summary>
     public static bool HitCapAndBrake { get; set; } = true;
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the burst brake only acts when more than one champion is attacking (2026-11-28). In a duel it cut 30 % of all the
+    /// damage, from 8 % for the Blade Knight to 57 % for the Rage Fighter, so much of the offense of some classes counted for nothing.
+    /// </summary>
+    public static bool BrakeOnlyAgainstGroups { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets how much of the damage above the per-hit cap still counts (2026-11-28; 0 = the old hard cap). The cap stays as the safety net against a one-shot,
+    /// but what a champion invests beyond it is not thrown away.
+    /// </summary>
+    public static double HitCapOverflowShare { get; set; } = 0.35;
+
     /// <summary>The most of the damage received a reflection can send back under F10 (the Reflection buff of the game gives 30-60 %).</summary>
     public const float MaxReflect = 0.25f;
 
