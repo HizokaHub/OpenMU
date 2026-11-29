@@ -3,7 +3,11 @@ NO ajusta nada. Los niveles que fallen se calibran despues con tools/calibrar_ni
 
 Hace todo solo: reinicia el servidor en modo de pedidos, mide, resume y al terminar (o al cortarse) lo apaga. Los duelos corren SIN CLIENTE:
 no usa el mouse ni el teclado. Para detenerlo al terminar el nivel en curso: crear tools/f10_parar.flag.
-Es reanudable: los niveles ya medidos con la misma cantidad de duelos se saltan (--rehacer los repite).
+Es reanudable: las tandas ya medidas con la misma cantidad de duelos se saltan (--rehacer repite los niveles pedidos).
+
+Los duelos de cada cruce se reparten en --tandas tandas (4 por defecto, decision del usuario del 2026-11-29): se recorre la lista de niveles una vez por tanda y
+el servidor se reinicia antes de cada pasada, porque el resultado de un cruce se mueve de un arranque a otro mas que el azar. El resultado es el promedio de las
+tandas; se informa ademas cuanto difieren entre si. Las VICTORIAS REALES se informan siempre aparte del criterio que perdona los cruces parejos por vida.
 
 Meta por nivel: duelo medio de 10 a 17 s; cruces ideales en 45-55 %, minimo 30-70 %, ninguno sobre 80 %.
   FALLA   = algun cruce sobre 80 % (o bajo 20 %) o duracion fuera de 10-17 s
@@ -14,7 +18,7 @@ la vida + SD que le queda al ganador, con signo segun quien gana y promediada en
 
 --manos elige que llevan BK y MG: escudo (por defecto), doble (dos armas) o uno (solo el primero de cada cruce lleva dos armas).
 
-Uso: python -I -X utf8 tools/medir_30_niveles_f10.py [--duelos 40] [--niveles "1 2 3"] [--manos escudo|doble|uno] [--rehacer] [--resumen]"""
+Uso: python -I -X utf8 tools/medir_30_niveles_f10.py [--duelos 40] [--tandas 4] [--niveles "1 2 3"] [--manos escudo|doble|uno] [--rehacer] [--resumen]"""
 import argparse, ctypes, json, os, subprocess, sys, time
 from pathlib import Path
 
@@ -35,6 +39,7 @@ SOLO_CRUCES = ",".join(f"{x}-{y}" for i, x in enumerate(_ALIAS) for y in _ALIAS[
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--duelos", type=int, default=40)
+ap.add_argument("--tandas", type=int, default=4, help="en cuantas tandas, con reinicio entre pasadas, se reparten los duelos de cada cruce")
 ap.add_argument("--niveles", default=" ".join(str(n) for n in range(1, 31)))
 ap.add_argument("--manos", choices=("escudo", "doble", "uno"), default="escudo")
 ap.add_argument("--rehacer", action="store_true")
@@ -44,7 +49,9 @@ ap.add_argument("--reinicio", type=int, default=NIVELES_POR_REINICIO, help="nive
 args = ap.parse_args()
 NIVELES_POR_REINICIO = max(1, args.reinicio)
 niveles = [int(x) for x in args.niveles.split()]
-SALIDA = RAIZ / f"tools/f10_medicion_{args.duelos}{'' if args.manos == 'escudo' else '_' + args.manos}.json"
+if args.tandas < 1 or args.duelos % args.tandas:
+    sys.exit(f"--duelos ({args.duelos}) debe ser multiplo de --tandas ({args.tandas})")
+SALIDA = RAIZ / f"tools/f10_medicion_{args.duelos}{'' if args.manos == 'escudo' else '_' + args.manos}{'' if args.tandas == 1 else f'_{args.tandas}t'}.json"
 medidos = json.load(open(SALIDA, encoding="utf-8")) if SALIDA.exists() else {}
 
 
@@ -82,6 +89,26 @@ def analizar(arch):
             "total_duelos": n, "sin_ganador": sin_ganador, "informe": Path(arch).name}
 
 
+def juntar(tandas):
+    """El resultado de un nivel a partir de sus tandas (todas con la misma cantidad de duelos): promedios, sumas y la mayor diferencia de un cruce entre tandas."""
+    def media(valores):
+        return sum(valores) / len(valores)
+    cruces = {k: round(media([x["cruces"][k] for x in tandas]), 4) for k in tandas[0]["cruces"]}
+    retrasos = [x.get("retraso_ms") for x in tandas]
+    return {"razas": {k: round(media([x["razas"][k] for x in tandas]), 3) for k in tandas[0]["razas"]}, "cruces": cruces,
+            "margenes": {k: round(media([x["margenes"][k] for x in tandas]), 4) for k in tandas[0]["margenes"]},
+            "duracion": round(media([x["duracion"] for x in tandas]), 1), "total_duelos": sum(x["total_duelos"] for x in tandas),
+            "sin_ganador": sum(x["sin_ganador"] for x in tandas), "informe": [x["informe"] for x in tandas],
+            "retraso_ms": None if None in retrasos else max(retrasos),
+            "dif_tandas": {k: round(max(x["cruces"][k] for x in tandas) - min(x["cruces"][k] for x in tandas), 3) for k in cruces},
+            "tandas": tandas}
+
+
+def reales(r, banda):
+    """Cruces cuyas victorias reales estan a `banda` o menos del 50 % (sin perdonar a los parejos por vida)."""
+    return sum(1 for v in r["cruces"].values() if abs(v - 0.5) <= banda + 1e-9)
+
+
 def parejo(r, cruce):
     """Si en el cruce se gana por muy poco (las mediciones antiguas no guardaban el margen)."""
     return args.margen > 0 and abs(r.get("margenes", {}).get(cruce, 1.0)) <= args.margen + 1e-9
@@ -108,10 +135,15 @@ def fila(nivel, r):
     total = len(r["cruces"])
     razas = r["razas"]
     mejor_raza, peor_raza = max(razas, key=razas.get), min(razas, key=razas.get)
-    return (f"nivel {nivel:>2} | {r['duracion']:5.1f} s | en 45-55: {total - fuera(r, 0.05):>2}/{total} | parejos por vida: {sum(parejo(r, k) for k in r['cruces']):>2} | fuera 30-70: {fuera(r, 0.20):>2} | sobre 80: {fuera(r, 0.30):>2} | "
+    hechas = len(r.get("tandas", [])) or 1
+    dif = r.get("dif_tandas")
+    return (f"nivel {nivel:>2} | {r['duracion']:5.1f} s | VICTORIAS REALES en 45-55: {reales(r, 0.05):>2}/{total}, en 30-70: {reales(r, 0.20):>2}/{total}, sobre 80: {total - reales(r, 0.30):>2} | "
+            f"parejos por vida: {sum(parejo(r, k) for k in r['cruces']):>2} | perdonando parejos: fuera de 30-70 {fuera(r, 0.20):>2}, sobre 80 {fuera(r, 0.30):>2} | "
             f"peor {peor(r):<12} | razas {peor_raza} {razas[peor_raza]:.0%} a {mejor_raza} {razas[mejor_raza]:.0%} | {veredicto(r)}"
             + (f" | empates: {r['sin_ganador']}" if r.get("sin_ganador") else "")
-            + (f" | retraso {r['retraso_ms']} ms" if r.get("retraso_ms") else ""))
+            + (f" | retraso {r['retraso_ms']} ms" if r.get("retraso_ms") else "")
+            + (f" | tandas {hechas}/{args.tandas}" if args.tandas > 1 else "")
+            + (f", mayor diferencia entre tandas {max(dif.values()):.0%}" if dif and hechas > 1 else ""))
 
 
 def resumen():
@@ -175,7 +207,7 @@ def poner_ip(vieja, nueva):
 
 def correr(nivel):
     try:
-        return servidor.duelos(SOLO_CRUCES, args.duelos, nivel, limite_s=ESPERA_TANDA_S)
+        return servidor.duelos(SOLO_CRUCES, args.duelos // args.tandas, nivel, limite_s=ESPERA_TANDA_S)
     except servidor.Detenida as error:
         raise Detenida(str(error))
 
@@ -184,18 +216,29 @@ def main():
     if args.resumen:
         print(resumen())
         return 0
-    pendientes = [n for n in niveles if args.rehacer or str(n) not in medidos]
+    if args.rehacer:
+        for n in niveles:
+            medidos.pop(str(n), None)
+
+    def hechas(nivel):
+        r = medidos.get(str(nivel))
+        return 0 if r is None else len(r.get("tandas", [r]))
+
+    pendientes = [(t, n) for t in range(args.tandas) for n in niveles if hechas(n) <= t]
     if not pendientes:
         print(resumen())
         return 0
-    avisar(f"INICIO: {len(pendientes)} niveles, {args.duelos} duelos por cruce")
+    avisar(f"INICIO: {len(pendientes)} mediciones de nivel, {args.duelos} duelos por cruce en {args.tandas} tandas de {args.duelos // args.tandas}")
     PARAR.unlink(missing_ok=True)
     codigo, en_sesion, inicio = 0, NIVELES_POR_REINICIO, time.time()
     if os.name == "nt":
         # mientras mide, ni el PC ni la pantalla se suspenden (no cambia ningun ajuste: se anula solo al terminar el proceso)
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001 | 0x00000002)
     try:
-        for i, nivel in enumerate(pendientes):
+        pasada = None
+        for i, (tanda, nivel) in enumerate(pendientes):
+            if tanda != pasada:
+                pasada, en_sesion = tanda, NIVELES_POR_REINICIO   # cada tanda empieza con el servidor recien arrancado
             if PARAR.exists():
                 PARAR.unlink()
                 avisar("parada pedida: no se mide el siguiente nivel")
@@ -213,8 +256,10 @@ def main():
                     avisar(f"AVISO nivel {nivel}: {error}; reinicio y reintento")
                     en_sesion = NIVELES_POR_REINICIO
             en_sesion += 1
-            medidos[str(nivel)] = analizar(arch)
-            medidos[str(nivel)]["retraso_ms"] = retraso
+            nueva = analizar(arch)
+            nueva["retraso_ms"] = retraso
+            previas = medidos[str(nivel)].get("tandas", [medidos[str(nivel)]]) if str(nivel) in medidos else []
+            medidos[str(nivel)] = juntar(previas + [nueva])
             if retraso is None or retraso > RETRASO_MAX_MS:
                 # con el servidor atrasado los bots lanzan menos skills y el duelo no es el mismo (2026-11-26: 731 ms con las mascotas dibujadas en el cliente)
                 avisar(f"AVISO nivel {nivel}: servidor atrasado o sin dato ({retraso} ms por accion de bot; lo normal es 280): esa medicion no es fiable")

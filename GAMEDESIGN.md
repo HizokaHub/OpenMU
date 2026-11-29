@@ -3887,3 +3887,21 @@ Compilación `cc3e3096d` (reglas 1-4, sin vida extra, curva única), 5 tandas de
 **Cuánto ensucia la medida (estimación gruesa, solo 5 cruces x 5 tandas):** además del azar, cada tanda se mueve ~5 puntos (0 a 9 según el cruce). Un cruce justo (50 %) saldría en 45-55 con esta probabilidad: 100 duelos en 1 tanda 52 %; 400 en 1 tanda 63 %; 400 en 4 tandas con reinicio 84 %; 800 en 8 tandas 95 %. En 30-70 saldría casi siempre. **Pendiente: decide el usuario** cómo seguir (medir en varias tandas con reinicio, o investigar más el ruido antes de calibrar).
 
 La prueba muestra 5,5 s en BK-RF 23 y 20,5 s en BK-DL 8: fuera de 10-17 s (se corrige con la vida al recalibrar).
+
+## ESTADO Y PENDIENTES F10 (2026-11-29, ~01:15): LEER ESTO PARA CONTINUAR EL BALANCE
+
+**Decisión del usuario:** «Medir en 4 tandas» (elegida con una estimación que resultó optimista, ver abajo).
+
+**Hecho.** `tools/medir_30_niveles_f10.py` reparte los duelos en `--tandas` (4 por defecto): una pasada por tanda con reinicio, promedia, informa las VICTORIAS REALES aparte de los parejos por vida y la mayor diferencia entre tandas; la salida lleva el sufijo `_4t`. Probado con 2 niveles y 4 duelos en 2 tandas (sin errores; esas cifras de balance no valen). Confirmar: `python -I -X utf8 -u tools/medir_30_niveles_f10.py --duelos 400`.
+
+**Comprobación de la versión unida con las reglas de torreta (`784dca8d6`).** Ritmo y duración de BK-DL 8 y MG-DL 11 iguales que antes; MG-DL 11 ganó 46 % (antes 37-47). **BK-DL 8, mismo ajuste (+0,1138) y 100 duelos con reinicio: 59,5 / 49,5 / 20,5 / 60 %** (las 5 tandas de antes de la unión: 44 / 47,5 / 47 / 47 / 39). No se puede separar si influye la unión o es la misma variación (antes de hoy este cruce ya había fallado).
+
+**La estimación dada al usuario era optimista.** Con las 9 tandas de BK-DL 8 la desviación es ~12 puntos (no ~5). Para un cruce así: 400 duelos en 4 tandas tendrían un error de ~6 puntos y un cruce justo saldría en 45-55 solo ~60 % de las veces (800 en 8 tandas, ~77 %). Es el peor caso visto; otros cruces varían como el azar.
+
+**Pista para investigar (reproductor barato, ~1,7 min por tanda).** En la tanda de 20,5 % el ritmo de BK bajó 1,3 % (1,813 golpes/s contra 1,832-1,837) y el de DL subió 1,2 % (1,888 contra 1,863-1,866); BK lanzó ~0,3 veces menos por duelo las habilidades 42, 43 y la marca 10000 de golpes (aprox. 3,5/4,0/4,0 contra 3,8/4,3/4,3) y la pelea duró 19,8 s contra 20,5. Aturdimiento y distancia iguales. Parece una pelea al límite (decide quién alcanza a dar el último golpe). SIN SABER qué cambia el ritmo entre arranques (hipótesis sin probar: resolución del temporizador de Windows, fase entre los pensamientos de los dos bots, efectos temporales que usan reloj real). Informes: `src/Startup/bin/Debug/duelos_nivel8_20261129_{005923,010207,010348,010530}.json`. El ajuste se aplica con `calibrar_rapido_f10.Nivel(8, manos="escudo")`, `tabla.x[(6,16)] = 0.1138`, `tabla.comandos([(6,16)])`.
+
+**Aviso anterior que sigue vigente:** si las peleas son así de decisivas, se prometió mostrar opciones y que decida el usuario (por ejemplo, un poco de azar en el daño, o juzgar además por la vida que queda).
+
+**Pendientes en orden.** (1) PREGUNTAR: investigar la variación con BK-DL 8 (propuesta: máximo 1 hora) o seguir sin investigar. (2) Prueba «todo sirve» y sensibilidad: **no existe herramienta**; hay que definir qué significa +10 % de cada elemento (canales de `MobaF10Ledger`), dar una forma de aplicarlo a un solo duelista y medir por margen de vida además de victorias. (3) Recalibrar por capas (tablas compiladas obsoletas) y confirmar con 400 duelos en 4 tandas. (4) Probar varias formas de jugar. Revisar también: forma de la curva de velocidad (rinde más al final), velocidad sin probar con piezas, otras armas, razas y hechizos; la velocidad de movimiento solo se toca avisando antes. La etapa A de repeticiones espera a la recalibración.
+
+**Reglas de trabajo.** No compilar nada mientras se mide (contamina). La conversación «MOBA: cámaras, sonido, torretas y repeticiones» comparte carpeta, rama, servidor y equipo: avisarle antes de medir o reiniciar y al terminar. Avisar la duración antes de usar mouse o teclado. Los scripts de medición apagan el servidor: al terminar, volver a encender servidor normal y portal con `.\tools\iniciar-todo.ps1` (sin `MOBA_F10`).
