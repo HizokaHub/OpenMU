@@ -278,7 +278,7 @@ public static class MobaF10Ledger
         new("tree:Crit", LedgerChannel.Offense, "MobaF10.CritRatio (FinalCritChanceOf includes the tree)"),
         new("tree:Recovery", LedgerChannel.OutsideCombat, "native values are out of combat"),
         new("tree:Utility", LedgerChannel.Gate, "mana usage reduction in the mana gate (ManaUsageReduction); attack speed of the masteries in the live hit rate"),
-        new("tree:Strengthener", LedgerChannel.Offense, "MobaMasterTree.StrengthenerBonusOf (damage of the skill)"),
+        new("tree:Strengthener", LedgerChannel.Offense, "MobaSkillDamage.GetSkillBaseDamage x MobaMasterTree.StrengthenerBonusOf (damage of the skill)"),
         new("tree:Useless", LedgerChannel.OutsideCombat, "meaningless in the MOBA"),
         new("tree:Shield", LedgerChannel.Life, "Aegis barrier (MobaCastEffects), not the pool"),
         new("tree:Durability", LedgerChannel.Durability, "MobaF10.PoolsOf"),

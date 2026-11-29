@@ -166,7 +166,8 @@ public static class MobaSkillDamage
         if (MobaF10.Enabled)
         {
             // F10: the damage of the build (stats, tree, pieces, buffs, class lean) is ONE factor, not the 45/20/35 blend on top of the strengthener, buff and trait multipliers.
-            Spread2((baseDamage + (perRank * (r - 1))) * FlatMultiplier * MobaProgression.DamageScale(champion.MobaLevel) * MobaF10.DamageFactor(champion), out min, out max);
+            // The strengthener nodes of the master tree are not in any pool (their points only count here), so they stay as a factor of their own skill.
+            Spread2((baseDamage + (perRank * (r - 1))) * FlatMultiplier * (1.0 + MobaMasterTree.StrengthenerBonusOf(champion, skillNumber)) * MobaProgression.DamageScale(champion.MobaLevel) * MobaF10.DamageFactor(champion), out min, out max);
             return;
         }
 

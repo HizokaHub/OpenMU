@@ -3987,6 +3987,23 @@ En GM-BK 1 y BK-RF 23 no hay DL: que mejoraran por la quemadura o la regeneraci�
 
 **Agentes (ultracode, 8 en total, ~2,6 millones de tokens):** hallaron la distorsión de la tabla y los fallos; los investigadores se equivocaron en varias conclusiones que los dos revisores corrigieron. Costo aproximado de la tarde: ~10 puntos de cuota semanal y gran parte de la ventana de 5 h. Ultracode quedó desactivado.
 
+## ESTADO Y PENDIENTES F10 (2026-11-29, ~20:45): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~20:00)
+
+**El usuario pidió aplicar todas las correcciones. Hecho, compilado y subido (456/456 pruebas del MOBA):**
+1. **Capas de DL y RF:** T1 y T2 eran el mismo objeto. Ahora la T1 se vende en **+7** (`MobaShopCatalog.FirstCapeLevel`) y la T2 al máximo (+15); el catálogo las distingue por nivel (`EntryOf`). La T1 cuesta lo de antes (1.460 en los duelos) y la T2 2,5 veces (3.660), como las alas de las demás razas: **DL y RF ahora pagan una pieza más** (cambia el oro para tenerlo todo). Ningún otro precio se movió por construcción.
+2. **Cuervo e invocaciones:** el factor de los golpes sin skill vuelve a aplicarse (Cuervo 0,37; invocaciones sus factores de diseño; no probadas en juego).
+3. **Dinorant:** sin el x1,3 a los básicos de los campeones.
+4. **Excellent igualado como el crítico:** todos tiran 20 % (`ExcellentReference`), x1,32 sobre el golpe medio; la probabilidad propia entra en `DamageFactor` (`ExcellentRatio`). Sin los planos de excellent, de daño crítico ni de Berserker (tampoco en la tirada normal) bajo F10.
+5. **Nodos Strengthener** (comprobado: no daban daño con F10): vuelven como factor de su skill. Sus puntos no están en ningún pool.
+6. **Cruces ocultos viejos vaciados** (`pares` vacío en `f10_calibracion.json` y `f10_recuperado.json`, tablas regeneradas: 0 `SetPairPsi`). Las fuerzas `psi` viejas siguen y son obsoletas.
+- `f10_todo_sirve.py` ahora guarda el retraso (`retraso_ms`).
+
+**Comprobado en duelos** (20 por raza, espejo, niveles 18 y 28, retraso 281 ms, 0 excepciones; no es medida de balance): golpe básico / golpe de skill del DL en nv 28 bajó de 0,80 a 0,67 (Cuervo) y GM/BK/FE no cambiaron; en nv 18, GM 0,97→0,73, BK 0,52→0,40 y FE 1,00→0,79 (sin Dinorant x1,3) y el DL no cambió. Capas: +7 por 1.460 en nv 18 y +15 por 3.660 en nv 28. Sin probar: invocaciones, Strengthener y tienda de capas en el cliente.
+
+**De dónde sale el daño** (nv 28, esos duelos, % del total: básicos / skills / aparte (% de vida, pasivas, quemadura) / reflejo): GM 44,9/41,1/5,0/9,0; BK 27,4/50,0/15,1/7,6; FE 39,2/48,3/2,8/9,7; MG 38,1/50,8/5,7/5,4; DL 42,9/49,0 (con Terremoto)/0/8,1; SUM 39,1/48,0/1,9/11,0; RF 12,8/50,0/34,5/2,7. En DL los básicos incluyen el Cuervo. Es espejo: el reflejo depende del rival.
+
+**Pendientes en orden:** 1) medir mejor (margen contra 0, conversión propia, corrección por suerte de dados); 2) decidir criterio (45-55 en cada cruce, o 45-55 en el promedio de cada raza y 30-70 en cada cruce: **sin respuesta**); 3) vida y reparto en las 7 anclas (el reparto de 8/18/28 se midió antes de estas correcciones: repetirlo), comprobando cruces; 4) repetibilidad (`f10_repetibilidad.py` no aplica aún vida ni reparto; `calibrar_*` aún con límites de duración viejos); 5) balanza en % de fuerza (herramienta por crear); 6) mostrar counters; 7) tratar cruces fuera; 8) confirmar con 400 duelos (preguntar 30 niveles ~24 h o 7 anclas + 100 en el resto ~10 h). «Todo sirve» es anterior a las correcciones. Después: formas de jugar, grupos, duelos con movimiento. Aparte: usos del oro, MG paga más (recalcular con las capas nuevas), duración de partidas 45-70 min. Reglas de trabajo: las de ~16:30 y ~15:00. Servidor normal y portal encendidos al cerrar.
+
 ## ESTADO Y PENDIENTES F10 (2026-11-29, ~20:00): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~16:30)
 
 **Metas y reglas de trabajo:** las de ~16:30 y ~15:00. Servidor normal y portal encendidos desde las 19:16; cámaras avisada. Nada compilado.

@@ -97,9 +97,14 @@ public static class AttackableExtensions
         bool isCriticalHit = !isMobaChampionAttacker && Rand.NextRandomBool(attacker.Attributes[Stats.CriticalDamageChance]);
 
         // MOBA: hard cap on the "excellent hit" (x1.2) roll so items can't stack it uncapped.
-        var excellentChance = isMobaChampionAttacker
-            ? Math.Min(attacker.Attributes[Stats.ExcellentDamageChance], PlugIns.Moba.MobaCombatStats.MaxExcellentHitChance)
-            : attacker.Attributes[Stats.ExcellentDamageChance];
+        // F10 (2026-11-29): like the critical hit, every champion rolls the SAME chance and its own chance is an expected value inside the damage factor
+        // (MobaF10.ExcellentRatio); the flat bonuses of the excellent hit are off, because the factor can't see them.
+        var f10Champion = isMobaChampionAttacker && PlugIns.Moba.MobaF10.Enabled;
+        var excellentChance = f10Champion
+            ? PlugIns.Moba.MobaF10.ExcellentReference
+            : isMobaChampionAttacker
+                ? Math.Min(attacker.Attributes[Stats.ExcellentDamageChance], PlugIns.Moba.MobaCombatStats.MaxExcellentHitChance)
+                : attacker.Attributes[Stats.ExcellentDamageChance];
         bool isExcellentHit = Rand.NextRandomBool(excellentChance);
         // F10: the Ignore Defense buff and the ignore-defense chance of the pieces live in the offense pool (the flat defense of a champion is a % there).
         bool isIgnoringDefense = !(isMobaChampionAttacker && PlugIns.Moba.MobaF10.Enabled) && Rand.NextRandomBool(attacker.Attributes[Stats.DefenseIgnoreChance]);
@@ -152,8 +157,8 @@ public static class AttackableExtensions
         {
             if (isExcellentHit)
             {
-                dmg = (int)((baseMaxDamage * 1.2) + attacker.Attributes[Stats.ExcellentDamageBonus]);
-                dmg += (int)(attacker.Attributes[Stats.CriticalDamageBonus] + attacker.Attributes[Stats.BerserkerMaxPhysDmgBonus]);
+                dmg = (int)((baseMaxDamage * 1.2) + (f10Champion ? 0 : attacker.Attributes[Stats.ExcellentDamageBonus]));
+                dmg += f10Champion ? 0 : (int)(attacker.Attributes[Stats.CriticalDamageBonus] + attacker.Attributes[Stats.BerserkerMaxPhysDmgBonus]);
                 attributes |= DamageAttributes.Excellent;
             }
             else if (isCriticalHit)
@@ -163,8 +168,8 @@ public static class AttackableExtensions
             }
             else
             {
-                baseMinDamage += (int)attacker.Attributes[Stats.BerserkerMinPhysDmgBonus];
-                baseMaxDamage += (int)attacker.Attributes[Stats.BerserkerMaxPhysDmgBonus];
+                baseMinDamage += f10Champion ? 0 : (int)attacker.Attributes[Stats.BerserkerMinPhysDmgBonus];
+                baseMaxDamage += f10Champion ? 0 : (int)attacker.Attributes[Stats.BerserkerMaxPhysDmgBonus];
 
                 if (baseMaxDamage <= baseMinDamage)
                 {
@@ -207,7 +212,7 @@ public static class AttackableExtensions
             if (isExcellentHit)
             {
                 dmg = (int)((baseMaxDamage * duelDmgDec) - defense);
-                dmg = (int)((dmg * 1.2) + attacker.Attributes[Stats.ExcellentDamageBonus]);
+                dmg = (int)((dmg * 1.2) + (f10Champion ? 0 : attacker.Attributes[Stats.ExcellentDamageBonus]));
                 attributes |= DamageAttributes.Excellent;
             }
             else if (isCriticalHit)
@@ -304,13 +309,16 @@ public static class AttackableExtensions
             // MOBA: the table value is the final base - skip the S6 per-skill multiplier.
             dmg = isMobaChampionAttacker ? (int)(dmg * damageFactor) : (int)(dmg * multiplier * damageFactor);
         }
-        else if (attacker.Attributes[Stats.IsDinorantEquipped] > 0)
-        {
-            dmg = (int)(dmg * 1.3);
-        }
         else
         {
-            // Nothing to do
+            // MOBA: the Dinorant of a champion gives only its 6 % (MobaPets), not the x1,3 of MU on basic attacks.
+            if (!isMobaChampionAttacker && attacker.Attributes[Stats.IsDinorantEquipped] > 0)
+            {
+                dmg = (int)(dmg * 1.3);
+            }
+
+            // Hits without a skill carry a factor too: the Dark Raven (MobaPets.RavenDamageFactor) and the summoned creatures. 1,0 for everyone else.
+            dmg = (int)(dmg * damageFactor);
         }
 
         float manaToll = 0;

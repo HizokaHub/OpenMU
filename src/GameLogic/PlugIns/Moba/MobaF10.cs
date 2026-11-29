@@ -164,6 +164,15 @@ public static class MobaF10
     /// </summary>
     public const double CritReference = 0.20;
 
+    /// <summary>
+    /// The chance of the "excellent hit" every champion rolls under F10 (2026-11-29). Its own chance (pieces and tree, capped) enters the damage factor as the
+    /// ratio of expected damage (<see cref="ExcellentRatio"/>), like the critical hit: the roll no longer favours a class.
+    /// </summary>
+    public const double ExcellentReference = 0.20;
+
+    /// <summary>How much an excellent hit deals over an average hit: x1,2 over the top of the damage roll (+10 %).</summary>
+    public const double ExcellentMultiplier = 1.2 * 1.1;
+
     /// <summary>Gets or sets the global life scale of the model (1.35 since 2026-11-25: it makes the duels last 10-15 s so a team fight does not end in one second).</summary>
     public static double HealthScale { get; set; } = 1.35;
 
@@ -445,7 +454,7 @@ public static class MobaF10
         var family = MobaPassives.FamilyOf(champion);
         var pools = PoolsOf(champion);
         var reference = ReferencePools(champion.MobaLevel, family);
-        return MobaF10Probe.Of(champion, MobaF10Probe.ReferenceDamage) * DamageScaleAt(champion.MobaLevel) * PaceFactors(family, champion.MobaLevel).Damage * Math.Exp((KO * (pools.Offense - reference.Offense)) + (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family))) * CritRatio(champion);
+        return MobaF10Probe.Of(champion, MobaF10Probe.ReferenceDamage) * DamageScaleAt(champion.MobaLevel) * PaceFactors(family, champion.MobaLevel).Damage * Math.Exp((KO * (pools.Offense - reference.Offense)) + (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family))) * CritRatio(champion) * ExcellentRatio(champion);
     }
 
     /// <summary>Expected damage of the champion's critical chance over the expected damage of the reference chance (the live roll uses the reference).</summary>
@@ -455,6 +464,21 @@ public static class MobaF10
     {
         var m = MobaCombatStats.CritMultiplier - 1.0;
         return (1.0 + (MobaCombatStats.FinalCritChanceOf(champion) * m)) / (1.0 + (CritReference * m));
+    }
+
+    /// <summary>Expected damage of the champion's excellent chance over the expected damage of the reference chance (the live roll uses the reference).</summary>
+    /// <param name="champion">The champion.</param>
+    /// <returns>The ratio (1 = the reference).</returns>
+    public static double ExcellentRatio(Player champion)
+        => ExcellentRatioOf(champion.Attributes is { } a ? a[Stats.ExcellentDamageChance] : ExcellentReference);
+
+    /// <summary>The ratio of <see cref="ExcellentRatio"/> for a chance.</summary>
+    /// <param name="chance">The chance of the champion, before the cap.</param>
+    /// <returns>The ratio (1 = the reference).</returns>
+    public static double ExcellentRatioOf(double chance)
+    {
+        var m = ExcellentMultiplier - 1.0;
+        return (1.0 + (Math.Clamp(chance, 0.0, MobaCombatStats.MaxExcellentHitChance) * m)) / (1.0 + (ExcellentReference * m));
     }
 
     /// <summary>Gets the maximum life the model gives a champion.</summary>

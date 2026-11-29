@@ -82,7 +82,7 @@ def fase_sensibilidad(datos, niveles, cantidad):
         for nombre, sonda in (("nada", None), ("dano", ("ref:dano", REF_PASO)), ("vida", ("ref:vida", REF_PASO))):
             informe, retraso = tanda(nivel, cantidad, sonda)
             r = resumen_espejo(informe)
-            datos["sensibilidad"].setdefault(str(nivel), {})[nombre] = {"informe": Path(informe).name, "clases": r}
+            datos["sensibilidad"].setdefault(str(nivel), {})[nombre] = {"informe": Path(informe).name, "retraso_ms": retraso, "clases": r}
             guardar(datos)
             servidor.avisar(f"sensibilidad nivel {nivel} [{nombre}]: " + "  ".join(f"{c} {v['gana']:.0%} ({v['margen']:+.3f})" for c, v in r.items()))
 
@@ -94,9 +94,9 @@ def fase_vivos(datos, niveles, cantidad, elementos):
         for elemento in elementos:
             if elemento in datos["vivos"].get(str(nivel), {}):
                 continue
-            informe, _ = tanda(nivel, cantidad, (elemento, VIVOS_PASO))
+            informe, retraso = tanda(nivel, cantidad, (elemento, VIVOS_PASO))
             r = resumen_espejo(informe)
-            datos["vivos"].setdefault(str(nivel), {})[elemento] = {"informe": Path(informe).name, "clases": r}
+            datos["vivos"].setdefault(str(nivel), {})[elemento] = {"informe": Path(informe).name, "retraso_ms": retraso, "clases": r}
             guardar(datos)
             servidor.avisar(f"vivos nivel {nivel} [{elemento} +{VIVOS_PASO:.0%}]: " + "  ".join(f"{c} {v['gana']:.0%} ({v['margen']:+.3f})" for c, v in r.items()))
 

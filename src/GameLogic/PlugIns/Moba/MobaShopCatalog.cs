@@ -19,6 +19,27 @@ public static class MobaShopCatalog
         MobaShopVariant.Standard, MobaShopVariant.Bulwark, MobaShopVariant.Aggressive, MobaShopVariant.Utility, MobaShopVariant.Sustain,
     };
 
+    /// <summary>
+    /// The item level of the first cape of the Dark Lord and of the Rage Fighter. MU has one cape for both of their first two tiers, so the level is what tells
+    /// them apart: tier 1 is sold at this level and tier 2 at the maximum (2026-11-29; until then both were the very same item and counted as tier 1).
+    /// </summary>
+    public const byte FirstCapeLevel = 7;
+
+    /// <summary>
+    /// The catalog entry of an item. Entries which share group and number and differ in tier are told apart by the item level: the entry of that level, or else
+    /// the one without a level of its own.
+    /// </summary>
+    /// <param name="group">The item group.</param>
+    /// <param name="number">The item number.</param>
+    /// <param name="level">The item level.</param>
+    /// <param name="filter">An optional filter of the entries.</param>
+    /// <returns>The entry, or <see langword="null"/>.</returns>
+    public static MobaShopEntry? EntryOf(int group, int number, int level, Func<MobaShopEntry, bool>? filter = null)
+    {
+        var matches = Entries.Where(e => e.Group == group && e.Number == number && (filter is null || filter(e))).ToList();
+        return matches.FirstOrDefault(e => e.Level == level) ?? matches.FirstOrDefault(e => e.Level is null) ?? matches.FirstOrDefault();
+    }
+
     /// <summary>Units of a recovery potion sold per pack.</summary>
     public const byte PotionPackSize = 100;
 
@@ -82,8 +103,8 @@ public static class MobaShopCatalog
 
         // Wings are sold "full option" (max level, luck, +4 option and their one wing option),
         // one entry per wing and tier - no variants.
-        void Wing(MobaFamily family, byte group, short number, MobaShopTier tier)
-            => entries.Add(new MobaShopEntry(MobaShopCategory.Wings, new[] { family }, group, number, tier));
+        void Wing(MobaFamily family, byte group, short number, MobaShopTier tier, byte? level = null)
+            => entries.Add(new MobaShopEntry(MobaShopCategory.Wings, new[] { family }, group, number, tier, level));
 
         // Off-hand (2026-11-12, approved by the user): two shields per tier, one of "resistance" (Bulwark: crowd-control resistance) and one of "cooldown"
         // (Utility: cooldown reduction); the Summoner has three books: T1 offensive (Aggressive), T2 defensive (Bulwark), T3 offensive + defensive + cooldown
@@ -247,14 +268,14 @@ public static class MobaShopCatalog
         Wing(MobaFamily.MagicGladiator, 12, 2, MobaShopTier.T1);   // Wings of Satan
         Wing(MobaFamily.MagicGladiator, 12, 6, MobaShopTier.T2);   // Wings of Darkness
         Wing(MobaFamily.MagicGladiator, 12, 39, MobaShopTier.T3);  // Wing of Ruin
-        Wing(MobaFamily.DarkLord, 13, 30, MobaShopTier.T1);        // Cape of Lord
-        Wing(MobaFamily.DarkLord, 13, 30, MobaShopTier.T2);        // Cape of Lord (+7, options)
+        Wing(MobaFamily.DarkLord, 13, 30, MobaShopTier.T1, FirstCapeLevel); // Cape of Lord +7
+        Wing(MobaFamily.DarkLord, 13, 30, MobaShopTier.T2);                 // Cape of Lord (maximum level)
         Wing(MobaFamily.DarkLord, 12, 40, MobaShopTier.T3);        // Cape of Emperor
         Wing(MobaFamily.Summoner, 12, 41, MobaShopTier.T1);        // Wings of Curse
         Wing(MobaFamily.Summoner, 12, 42, MobaShopTier.T2);        // Wings of Despair
         Wing(MobaFamily.Summoner, 12, 43, MobaShopTier.T3);        // Wing of Dimension
-        Wing(MobaFamily.RageFighter, 12, 49, MobaShopTier.T1);     // Cape of Fighter
-        Wing(MobaFamily.RageFighter, 12, 49, MobaShopTier.T2);     // Cape of Fighter (+7, options)
+        Wing(MobaFamily.RageFighter, 12, 49, MobaShopTier.T1, FirstCapeLevel); // Cape of Fighter +7
+        Wing(MobaFamily.RageFighter, 12, 49, MobaShopTier.T2);                 // Cape of Fighter (maximum level)
         Wing(MobaFamily.RageFighter, 12, 50, MobaShopTier.T3);     // Cape of Overrule
 
         // --- Accessories (every class). 2026-11-12, approved by the user: two rings and two pendants per tier, the same four roles in every tier (the

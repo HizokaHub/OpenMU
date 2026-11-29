@@ -361,25 +361,50 @@ public class MobaShopTests
         }
     }
 
-    /// <summary>Wings are sold full option and without variants: one entry per wing and tier.</summary>
+    /// <summary>
+    /// Wings are sold full option and without variants: one entry per wing and tier. The exception to the level is the first cape of the Dark Lord and of the
+    /// Rage Fighter, which MU gives as the same item as their second one.
+    /// </summary>
     /// <param name="classNumber">The class number.</param>
     [TestCaseSource(nameof(FamilyClassNumbers))]
     public void WingsAreFullOptionWithoutVariants(byte classNumber)
     {
         var characterClass = this._gameConfiguration.CharacterClasses.First(c => c.Number == classNumber);
         var wings = MobaShop.BuildCategoryItems(this._gameConfiguration, characterClass, MobaShopCategory.Wings, out _);
-        Assert.That(wings.GroupBy(w => (w.Definition!.Group, w.Definition.Number)).All(g => g.Count() == 1), Is.True, $"{characterClass.Name}: repeated wing");
+        Assert.That(wings.GroupBy(w => (w.Definition!.Group, w.Definition.Number, w.Level)).All(g => g.Count() == 1), Is.True, $"{characterClass.Name}: repeated wing");
         foreach (var wing in wings)
         {
             var name = $"{characterClass.Name} {wing.Definition!.Name}";
             Assert.Multiple(() =>
             {
-                Assert.That(wing.Level, Is.EqualTo(wing.Definition.MaximumItemLevel), name + " level");
+                var listed = MobaShopCatalog.EntryOf(wing.Definition.Group, wing.Definition.Number, wing.Level)!;
+                Assert.That(wing.Level, Is.EqualTo(listed.Level ?? wing.Definition.MaximumItemLevel), name + " level");
                 Assert.That(wing.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Luck), Is.True, name + " luck");
                 Assert.That(wing.ItemOptions.First(o => o.ItemOption?.OptionType == ItemOptionTypes.Option).Level, Is.EqualTo(4), name + " option");
                 Assert.That(wing.ItemOptions.Count(o => o.ItemOption?.OptionType == ItemOptionTypes.Wing), Is.LessThanOrEqualTo(1), name + " wing option");
             });
         }
+    }
+
+    /// <summary>The two capes which are one item in MU count as two tiers, each with the price of its tier.</summary>
+    /// <param name="group">The item group of the cape.</param>
+    /// <param name="number">The item number of the cape.</param>
+    [TestCase(13, 30)]
+    [TestCase(12, 49)]
+    public void SecondCapeCountsAndCostsAsTierTwo(int group, int number)
+    {
+        var capes = MobaShopCatalog.Entries.Where(e => e.Group == group && e.Number == number).OrderBy(e => e.Tier).ToList();
+        var maximum = this._gameConfiguration.Items.First(d => d.Group == group && d.Number == number).MaximumItemLevel;
+        var first = MobaShop.PriceOfEntry(this._gameConfiguration, capes[0]);
+        var second = MobaShop.PriceOfEntry(this._gameConfiguration, capes[1]);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(capes.Select(e => e.Tier), Is.EqualTo(new[] { MobaShopTier.T1, MobaShopTier.T2 }));
+            Assert.That(MobaShopCatalog.EntryOf(group, number, MobaShopCatalog.FirstCapeLevel)!.Tier, Is.EqualTo(MobaShopTier.T1));
+            Assert.That(MobaShopCatalog.EntryOf(group, number, maximum)!.Tier, Is.EqualTo(MobaShopTier.T2));
+            Assert.That(second, Is.EqualTo(first * MobaShop.TierPriceRatio).Within(10));
+        });
     }
 
     /// <summary>Dumps how many of the 120 grid cells each category page uses, per class family.</summary>

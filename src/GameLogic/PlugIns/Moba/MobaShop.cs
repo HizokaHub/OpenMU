@@ -79,7 +79,7 @@ public static class MobaShop
     private static readonly ConcurrentDictionary<GameMap, List<NonPlayerCharacter>> VendorsByMap = new();
     private static readonly ConditionalWeakTable<Player, ShopView> Views = new();
     private static readonly object TierPriceLock = new();
-    private static Dictionary<(byte, short), long>? _tierPrices;
+    private static Dictionary<(byte, short, byte?), long>? _tierPrices;
     private static double _formulaScale = 1.0;
 
     /// <summary>
@@ -429,7 +429,7 @@ public static class MobaShop
         // Equipment: the price comes from the tier ladder (see BuildTierPrices), not from the item's own stats.
         if (item.Definition is { } definition && _tierPrices is { } prices)
         {
-            return prices.TryGetValue((definition.Group, (short)definition.Number), out var tierPrice)
+            return MobaShopCatalog.EntryOf(definition.Group, definition.Number, item.Level) is { } listed && prices.TryGetValue((definition.Group, (short)definition.Number, listed.Level), out var tierPrice)
                 ? tierPrice
                 : RoundPrice(UnitPriceOf(item) * _formulaScale);
         }
@@ -514,8 +514,7 @@ public static class MobaShop
                 startRow = packTogether ? 0 : lastRow + 1;
             }
 
-            // Entries that resolve to the very same item (e.g. the T1 and T2 capes, which are
-            // the same item) are offered once.
+            // Entries that resolve to the very same item are offered once.
             var item = CreateItem(definition!, entry);
             if (!seen.Add(SignatureOf(item)))
             {
@@ -576,7 +575,7 @@ public static class MobaShop
     /// average full T1 loadout costs <see cref="T1LoadoutPrice"/>; T2 and T3 items of the same slot
     /// (and family) are that price times 2.5 and 6.25. All variants of a tier cost the same.
     /// </summary>
-    private static (Dictionary<(byte, short), long> Prices, double Scale) BuildTierPrices(GameConfiguration configuration)
+    private static (Dictionary<(byte, short, byte?), long> Prices, double Scale) BuildTierPrices(GameConfiguration configuration)
     {
         var entries = MobaShopCatalog.Entries
             .Where(e => e.Category != MobaShopCategory.Consumables && e.Quantity == 1)
@@ -588,7 +587,9 @@ public static class MobaShop
         var t1Formula = new Dictionary<string, long>();
         foreach (var (entry, definition) in entries.Where(c => c.Entry.Tier == MobaShopTier.T1))
         {
-            t1Formula.TryAdd(SlotKeyOf(entry), UnitPriceOf(CreateItem(definition!, entry)));
+            // The first capes are sold at a lower level than the maximum, but their rung is priced like before, so no other price of the ladder moves.
+            var priced = entry.Category == MobaShopCategory.Wings ? entry with { Level = null } : entry;
+            t1Formula.TryAdd(SlotKeyOf(entry), UnitPriceOf(CreateItem(definition!, priced)));
         }
 
         // Scale so the average full T1 loadout (per family: weapon + set pieces + wings, plus the
@@ -598,12 +599,12 @@ public static class MobaShop
         var loadoutTotal = families.Sum(f => t1Formula.Where(kv => kv.Key.StartsWith(f + ":", StringComparison.Ordinal)).Sum(kv => kv.Value) + accessories);
         var scale = T1LoadoutPrice / ((double)loadoutTotal / families.Length);
 
-        var prices = new Dictionary<(byte, short), long>();
+        var prices = new Dictionary<(byte, short, byte?), long>();
         foreach (var (entry, definition) in entries.OrderBy(c => c.Entry.Tier))
         {
             if (t1Formula.TryGetValue(SlotKeyOf(entry), out var basePrice))
             {
-                prices.TryAdd((definition!.Group, (short)definition.Number), RoundPrice(basePrice * scale * Math.Pow(TierPriceRatio, (int)entry.Tier - 1)));
+                prices.TryAdd((definition!.Group, (short)definition.Number, entry.Level), RoundPrice(basePrice * scale * Math.Pow(TierPriceRatio, (int)entry.Tier - 1)));
             }
         }
 

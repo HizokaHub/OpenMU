@@ -128,7 +128,7 @@ public static class MobaItemPower
             return 0;
         }
 
-        var entry = MobaShopCatalog.Entries.FirstOrDefault(e => (e.Category == category || (category == MobaShopCategory.Sets && e.Category == MobaShopCategory.SetsSustain)) && e.Group == definition.Group && e.Number == definition.Number);
+        var entry = MobaShopCatalog.EntryOf(definition.Group, definition.Number, item.Level, e => e.Category == category || (category == MobaShopCategory.Sets && e.Category == MobaShopCategory.SetsSustain));
         return entry is null ? 0 : (int)entry.Tier;
     }
 
@@ -156,9 +156,7 @@ public static class MobaItemPower
             return 0;
         }
 
-        var tier = MobaShopCatalog.Entries
-            .FirstOrDefault(e => e.Group == definition.Group && e.Number == definition.Number)
-            ?.Tier;
+        var tier = MobaShopCatalog.EntryOf(definition.Group, definition.Number, item.Level)?.Tier;
 
         return tier switch
         {
