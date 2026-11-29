@@ -125,7 +125,7 @@ public sealed partial class MobaBotPlayer
                 dealt.Where(h => ReferenceEquals(h.Victim, rival)).Select(h => (h.At, h.Amount)),
                 dealt.Where(h => !ReferenceEquals(h.Victim, rival)).Select(h => (h.At, h.Amount)),
                 now),
-            BlowSeconds: MobaAttackRhythm.Cycle.TotalSeconds * this.AttackSpeedFactor() / 2,
+            BlowSeconds: 1.0 / MobaAttackSpeed.BlowsPerSecond(this.AttackSpeedFactor()),
             CloseSeconds: closeTiles * this.StepDelay.TotalSeconds,
             ExitSeconds: MobaDiveAnalysis.EscapeTiles(spot, turret.Position, this._homeSpawn, reach) * this.StepDelay.TotalSeconds,
             TurretCanShoot: inReach && (aiming || !covered || rivalUnder),
