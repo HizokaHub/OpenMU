@@ -105,7 +105,13 @@ public sealed partial class MobaBotPlayer
     /// <returns><see langword="true"/> when the bot is waiting and must not attack the turret.</returns>
     private async ValueTask<bool> TryWaitForMinionsAsync(BotContext c, Monster structure)
     {
-        if (!IsShootingTurret(structure) || this.IsCoveredByWave(c.Map, structure))
+        if (!IsShootingTurret(structure))
+        {
+            // EngageAsync also asks about the minion hit below: that call must not end the wait, or its log line repeats on every tick.
+            return false;
+        }
+
+        if (this.IsCoveredByWave(c.Map, structure))
         {
             this._hittingMinionsWhileWaiting = false;
             return false;
