@@ -8,6 +8,7 @@ using System.Collections.Frozen;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
 using MUnique.OpenMU.Network.PlugIns;
@@ -34,6 +35,10 @@ public class UpdateStatsExtendedPlugIn : UpdateStatsBasePlugIn
         { Stats.CurrentAbility, OnCurrentStatsChangedAsync },
         { Stats.AttackSpeed, OnCurrentStatsChangedAsync },
         { Stats.MagicSpeed, OnCurrentStatsChangedAsync },
+
+        // The speed of a MOBA champion comes from these two (see MobaAttackSpeed); the native speeds above stop changing at their maximum of 200.
+        { Stats.AttackSpeedAny, OnCurrentStatsChangedAsync },
+        { Stats.TotalAgility, OnCurrentStatsChangedAsync },
     }.ToFrozenDictionary();
 
     /// <summary>
@@ -56,12 +61,13 @@ public class UpdateStatsExtendedPlugIn : UpdateStatsBasePlugIn
 
     private static async ValueTask OnCurrentStatsChangedAsync(RemotePlayer player)
     {
+        var (attackSpeed, magicSpeed) = MobaAttackSpeed.SentFor(player);
         await player.Connection.SendCurrentStatsExtendedAsync(
             (uint)player.Attributes![Stats.CurrentHealth],
             (uint)player.Attributes[Stats.CurrentShield],
             (uint)player.Attributes[Stats.CurrentMana],
             (uint)player.Attributes[Stats.CurrentAbility],
-            (ushort)player.Attributes[Stats.AttackSpeed],
-            (ushort)player.Attributes[Stats.MagicSpeed]).ConfigureAwait(false);
+            attackSpeed,
+            magicSpeed).ConfigureAwait(false);
     }
 }

@@ -71,7 +71,7 @@ public static class MobaShopPreview
             foreach (var stat in Enum.GetValues<Stat>())
             {
                 var change = added.GetValueOrDefault(stat) - removed.GetValueOrDefault(stat);
-                var before = LiveValue(live, stat);
+                var before = stat == Stat.AttackSpeed ? MobaAttackSpeed.SentFor(player).Attack : LiveValue(live, stat);
                 if (Math.Abs(change) >= 1 && before >= 0)
                 {
                     lines.Add(new MobaShopPreviewLine((byte)stat, (uint)Math.Round(before), (uint)Math.Round(Math.Max(0, before + change))));

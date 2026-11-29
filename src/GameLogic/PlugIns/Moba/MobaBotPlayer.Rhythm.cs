@@ -32,18 +32,7 @@ public sealed partial class MobaBotPlayer
     /// <summary>Gets the time the cooldowns and the rotation run on: the scheduled time of the blow being landed, or the real time.</summary>
     public override DateTime MobaClockUtc => this._beatClockUtc ?? DateTime.UtcNow;
 
-    private double AttackSpeedFactor()
-    {
-        var agility = this.Attributes is { } a ? Math.Max(0, a[Stats.TotalAgility] - MobaCloneFactory.BaselineStatValue) : 0f;
-        var factor = Math.Clamp(1.0 - (agility / 60000.0), 0.45, 1.0);
-        if (MobaF10.Enabled && MobaF10Ledger.Enabled)
-        {
-            // F10 ledger: the attack speed of pieces, pets and masteries is a live channel (the client of a player follows the stat); a bot hits on a timer.
-            factor /= MobaF10Ledger.HitRateRatio(this);
-        }
-
-        return factor;
-    }
+    private double AttackSpeedFactor() => MobaAttackSpeed.FactorOf(this);
 
     private async ValueTask<bool> TryBeatAsync(IAttackable target, DateTime now, double speedFactor)
     {

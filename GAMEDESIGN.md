@@ -3848,3 +3848,22 @@ La velocidad de la 2a columna es la calculada con el código y ajusta los tiempo
 **Consecuencias.** Hoy un jugador con mucha agilidad pega a 3,7 golpes/s (el doble de lo que pretendía el tope y 22 % más que el bot con 30.000); con unos 3.000 pega más lento que sin agilidad. Los bots no usan ese número: su ritmo sale de la agilidad invertida. La calibración con bots no representa a un jugador.
 
 **Pendiente: decide el usuario** cómo debe ser la velocidad (nada cambiado en el código). (A, recomendada) una sola fuente para bot y jugador: curva gradual desde la base hasta 200 con 30.000 de agilidad, y el bot calcula su ritmo con ese mismo número y la fórmula del cliente. (B) tope 70 real para ambos (la agilidad dejaría de dar velocidad con pocos cientos de puntos). (C) quitar el tope del MOBA (máximo 200 del juego) y que el bot lo copie (se llena con ~2.300 a 15.000 según la raza).
+
+## Sesión 2026-11-28/29 (noche, 7): CURVA ÚNICA de velocidad (elegida por el usuario), programada
+
+**Decisión:** «Curva única»: una sola fuente de velocidad para bot y jugador, sin el tope roto. Pedido adicional: «si necesitas hacer esto mismo con otro atributo avísame» (avisar ANTES de cambiar).
+
+**Regla (`MobaAttackSpeed`).** Factor del campeón = `clamp(1 - agilidad invertida / 60.000; 0,45; 1) / (1 + bono)`; bono = velocidad extra de piezas, mascotas, auras, buffs y maestrías (1 % por punto, hasta 70 puntos; `HitRateRatio`), ahora siempre, también con F10 apagado. El bot usa el factor en su reloj (igual que antes: **bajo F10 los bots no cambian**). Al cliente se le manda `velocidad = (golpes_s x 0,2825 - 0,25) / 0,004`, con `golpes_s = 2 / (1,33 x factor)`, para la velocidad de ataque y la mágica (al entrar, en cada actualización y a quienes lo ven). Se quitó el tope de 70 sobre `Stats.AttackSpeed`. Se ignoran la velocidad nativa por raza y la del arma (como ya hacían los bots).
+
+| Agilidad invertida (sin bono) | Velocidad enviada | Golpes/s | Antes, jugador BK medido |
+|---|---|---|---|
+| 0 | 44 | 1,50 | 1,63 |
+| 3.000 | 49 | 1,58 | 1,33 |
+| 15.000 | 79 | 2,01 | 3,67 |
+| 30.000 | 150 | 3,01 | 3,66 |
+| 30.000 y bono 25 % (típico nv 30) | ~203 | 3,76 | |
+
+**Diferencia con lo ofrecido al elegir** («hasta 200 con 30.000»): la agilidad sola llega a 150 y se llega a ~200 con las piezas típicas, para que su velocidad extra siga sirviendo con la agilidad al máximo (los bots de calibración llevan 30.000). RF con Frenesí puede pasar de 200 (~280; el cliente usa la misma fórmula hasta 508; sin probar sobre 200).
+**Forma de la curva (la que ya usaban los bots):** cada punto rinde MÁS cuanto más agilidad hay (de 0 a 3.000 sube 0,08 golpes/s; de 15.000 a 30.000 sube 1,0). Revisarlo con la prueba «todo sirve». Con poca agilidad el jugador pega más lento que antes.
+**Sin verificar:** nada probado aún en el juego. La animación se midió solo con espada de una mano del Dark Knight (282,5 ms por golpe a velocidad de animación 1); otras armas, razas y hechizos pueden pegar a otro ritmo con el mismo número. 427/427 pruebas del MOBA (7 nuevas, `MobaAttackSpeedTests`).
+**Revisión de otros atributos:** el error del tope solo podía darse en la velocidad de ataque (los demás topes del MOBA: vida, SD, maná y ahorro de maná no tienen máximo propio). Candidato SIN revisar donde el bot y el jugador pueden diferir: velocidad de movimiento.
