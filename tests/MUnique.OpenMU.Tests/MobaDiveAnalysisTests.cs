@@ -27,8 +27,9 @@ public class MobaDiveAnalysisTests
         int taken = 0,
         double championDps = 0,
         double shield = 0,
-        int idle = 0)
-        => new(rivalPool, perBlow, 0.665, 0, exit, canShoot, false, 1.25, 0, taken, hp, MaxHp, shield, championDps, idle);
+        int idle = 0,
+        double weaponHit = 60)
+        => new(rivalPool, perBlow, 0.665, 0, exit, canShoot, false, 1.25, 0, taken, hp, MaxHp, shield, championDps, idle, weaponHit);
 
     /// <summary>With full health the bot accepts three turret shots to get the kill.</summary>
     [Test]
@@ -52,9 +53,22 @@ public class MobaDiveAnalysisTests
         {
             Assert.That(MobaDiveAnalysis.Evaluate(Situation(hp: 6000)).Go, Is.False);
             Assert.That(MobaDiveAnalysis.Evaluate(Situation(hp: 6000, rivalPool: 800, exit: 0.8)).Go, Is.True);
-            // One shot takes 1336: the bot goes in only if 400 (5 %) are left after it.
+            // One shot takes 1340: the bot goes in only if 400 (5 %) are left after it.
             Assert.That(MobaDiveAnalysis.Evaluate(Situation(hp: 1900, rivalPool: 800, exit: 0.1)).Go, Is.True);
             Assert.That(MobaDiveAnalysis.Evaluate(Situation(hp: 1500, rivalPool: 800, exit: 0.1)).Go, Is.False);
+        });
+    }
+
+    /// <summary>The small hit of each shot counts: where it is large, three shots are too many even with full health.</summary>
+    [Test]
+    public void TheSmallHitOfEachShotCounts()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(MobaDiveAnalysis.Evaluate(Situation(weaponHit: 170)).Go, Is.False);
+            Assert.That(MobaDiveAnalysis.WeaponHit(150, 5000), Is.EqualTo(165).Within(0.01));
+            Assert.That(MobaDiveAnalysis.WeaponHit(0, 2470), Is.EqualTo(200).Within(0.01));
+            Assert.That(MobaDiveAnalysis.WeaponHit(0, 8000), Is.EqualTo(240).Within(0.01));
         });
     }
 

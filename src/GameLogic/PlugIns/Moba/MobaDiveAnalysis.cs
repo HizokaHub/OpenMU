@@ -22,6 +22,7 @@ using MUnique.OpenMU.Pathfinding;
 /// <param name="MyShield">The bot's current shield (it absorbs most champion damage, none of the turret's).</param>
 /// <param name="ChampionDamagePerSecond">What enemy champions have been taking from the bot lately.</param>
 /// <param name="IdleEnemiesNear">Other enemy champions near the rival that have not hit the bot yet but can.</param>
+/// <param name="WeaponHit">What the small hit of each turret shot takes from the bot (see <see cref="MobaDiveAnalysis.WeaponHit"/>).</param>
 internal readonly record struct MobaDiveSituation(
     double RivalPool,
     double DamagePerBlow,
@@ -37,7 +38,8 @@ internal readonly record struct MobaDiveSituation(
     double MyMaxHp,
     double MyShield,
     double ChampionDamagePerSecond,
-    int IdleEnemiesNear);
+    int IdleEnemiesNear,
+    double WeaponHit);
 
 /// <summary>The answer to a <see cref="MobaDiveSituation"/>, with the numbers behind it (they go to the log).</summary>
 internal readonly record struct MobaDiveVerdict(
@@ -108,12 +110,23 @@ internal static class MobaDiveAnalysis
         return others.Count > 1 ? others.Average() * 0.75 : 0;
     }
 
+    /// <summary>
+    /// What the small hit of a turret shot is expected to take: what it really took the last time, with a margin; before the first shot, a
+    /// careful guess (measured in two bot fights on 2026-11-29: 37 to 194 points, up to 10 % of the health of a low level champion).
+    /// </summary>
+    /// <param name="lastMeasured">What it took the last time, 0 when never hit.</param>
+    /// <param name="maxHp">The champion's maximum health.</param>
+    /// <returns>The damage.</returns>
+    public static double WeaponHit(double lastMeasured, double maxHp)
+        => lastMeasured > 0 ? lastMeasured * 1.1 : Math.Max(200, maxHp * 0.03);
+
     /// <summary>Damage of the n-th consecutive turret shot on a champion with that maximum health (the small weapon hit plus the true damage).</summary>
     /// <param name="maxHp">The champion's maximum health.</param>
     /// <param name="shotNumber">The shot, counting from 1.</param>
+    /// <param name="weaponHit">What the small hit takes.</param>
     /// <returns>The damage.</returns>
-    public static double ShotDamage(double maxHp, int shotNumber)
-        => Math.Max(55, maxHp * 0.007)
+    public static double ShotDamage(double maxHp, int shotNumber, double weaponHit)
+        => weaponHit
            + (maxHp * MobaStructureIntelligence.TurretChampionMaxHealthFraction
               * Math.Pow(MobaStructureIntelligence.TurretRampBase, Math.Min(shotNumber, 12) - 1));
 
@@ -180,8 +193,8 @@ internal static class MobaDiveAnalysis
             shots = exposed < 0 ? 0 : 1 + (int)(exposed / Math.Max(0.25, s.ShotSeconds));
         }
 
-        var maxHp = s.MyMaxHp;
-        var turretDamage = Enumerable.Range(s.ShotsAlreadyTaken + 1, shots).Sum(n => ShotDamage(maxHp, n));
+        var (maxHp, weaponHit) = (s.MyMaxHp, s.WeaponHit);
+        var turretDamage = Enumerable.Range(s.ShotsAlreadyTaken + 1, shots).Sum(n => ShotDamage(maxHp, n, weaponHit));
         var championDamage = (s.ChampionDamagePerSecond * seconds) + (s.IdleEnemiesNear * IdleEnemyShare * s.MyMaxHp);
         var championLoss = Math.Max(championDamage * LeakThroughShield, championDamage - s.MyShield);
         var left = s.MyHp - turretDamage - championLoss;

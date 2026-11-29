@@ -186,7 +186,9 @@ public sealed class MobaStructureIntelligence : BasicMonsterIntelligence
         {
             var delay = monster.Definition.AttackDelay;
             this._nextAttackUtc = DateTime.UtcNow + (delay > TimeSpan.Zero ? delay : TimeSpan.FromSeconds(1));
+            var poolBefore = PoolOf(target);
             await monster.AttackAsync(target).ConfigureAwait(false);
+            var weaponHit = poolBefore - PoolOf(target);
 
             // Against a champion, a turret hits for a big fraction of the target's MAX HP
             // (LoL-style escalating tower damage), and each CONSECUTIVE shot on the same
@@ -201,6 +203,12 @@ public sealed class MobaStructureIntelligence : BasicMonsterIntelligence
                 if (now - ramp.LastShotUtc > RampReset)
                 {
                     ramp.Shots = 0;
+                }
+
+                if (weaponHit > 0)
+                {
+                    // What the small hit really takes from this champion (it depends on its defense): the bots count it before going under a turret.
+                    ramp.WeaponHit = weaponHit;
                 }
 
                 ramp.Shots++;
@@ -244,9 +252,18 @@ public sealed class MobaStructureIntelligence : BasicMonsterIntelligence
         return (0, double.MaxValue);
     }
 
+    /// <summary>What the small weapon hit of the last turret shot took from a champion; 0 when no turret has hit it yet.</summary>
+    internal static double LastWeaponHitOn(Player champion)
+        => RampByChampion.TryGetValue(champion, out var ramp) ? ramp.WeaponHit : 0;
+
+    private static float PoolOf(IAttackable target)
+        => target is Player { Attributes: { } a } ? a[Stats.CurrentHealth] + a[Stats.CurrentShield] : 0;
+
     private sealed class TurretRamp
     {
         public int Shots;
+
+        public double WeaponHit;
 
         public DateTime LastShotUtc;
     }

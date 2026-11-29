@@ -137,7 +137,8 @@ public sealed partial class MobaBotPlayer
             MyMaxHp: mine[Stats.MaximumHealth],
             MyShield: mine[Stats.CurrentShield],
             ChampionDamagePerSecond: recentTaken.Sum(h => h.Amount) / IncomingWindow.TotalSeconds,
-            IdleEnemiesNear: idleEnemies);
+            IdleEnemiesNear: idleEnemies,
+            WeaponHit: MobaDiveAnalysis.WeaponHit(MobaStructureIntelligence.LastWeaponHitOn(this), mine[Stats.MaximumHealth]));
 
         return MobaDiveAnalysis.Evaluate(situation, reserve);
     }
