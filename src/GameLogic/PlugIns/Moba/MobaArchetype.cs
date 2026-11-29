@@ -136,7 +136,7 @@ public static class MobaArchetype
 
     private static readonly Lazy<Catalog> CatalogInfo = new(() => new Catalog());
 
-    private static DateTime _lastTickUtc = DateTime.MinValue;
+    private static readonly MobaTickClock Clock = new();
 
     /// <summary>
     /// The bonuses a piece gives to a family.
@@ -279,8 +279,7 @@ public static class MobaArchetype
     public static async ValueTask TickAsync(IGameContext gameContext)
     {
         var now = DateTime.UtcNow;
-        var seconds = _lastTickUtc == DateTime.MinValue ? 1.0 : Math.Clamp((now - _lastTickUtc).TotalSeconds, 0.05, 2.5);
-        _lastTickUtc = now;
+        var seconds = Clock.Advance(gameContext, now);
 
         var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
         foreach (var champion in players.Where(p => p.IsMobaClone && p.Attributes is not null))

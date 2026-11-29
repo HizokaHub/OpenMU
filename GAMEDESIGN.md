@@ -3905,3 +3905,24 @@ La prueba muestra 5,5 s en BK-RF 23 y 20,5 s en BK-DL 8: fuera de 10-17 s (se co
 **Pendientes en orden.** (1) PREGUNTAR: investigar la variación con BK-DL 8 (propuesta: máximo 1 hora) o seguir sin investigar. (2) Prueba «todo sirve» y sensibilidad: **no existe herramienta**; hay que definir qué significa +10 % de cada elemento (canales de `MobaF10Ledger`), dar una forma de aplicarlo a un solo duelista y medir por margen de vida además de victorias. (3) Recalibrar por capas (tablas compiladas obsoletas) y confirmar con 400 duelos en 4 tandas. (4) Probar varias formas de jugar. Revisar también: forma de la curva de velocidad (rinde más al final), velocidad sin probar con piezas, otras armas, razas y hechizos; la velocidad de movimiento solo se toca avisando antes. La etapa A de repeticiones espera a la recalibración.
 
 **Reglas de trabajo.** No compilar nada mientras se mide (contamina). La conversación «MOBA: cámaras, sonido, torretas y repeticiones» comparte carpeta, rama, servidor y equipo: avisarle antes de medir o reiniciar y al terminar. Avisar la duración antes de usar mouse o teclado. Los scripts de medición apagan el servidor: al terminar, volver a encender servidor normal y portal con `.\tools\iniciar-todo.ps1` (sin `MOBA_F10`).
+
+## Sesión 2026-11-29 (12:44-13:19): causa de la variación entre reinicios HALLADA Y CORREGIDA
+
+**Causa.** El servidor tiene 3 game servers y cada uno ejecuta el tic del MOBA con su propio reloj de 1 s; varios módulos guardaban su lista o su reloj en variables compartidas. El desfase entre los relojes se fija al arrancar, y por eso cada arranque daba otro resultado.
+- **Estandarte de mando (DL):** el tic de los servidores 1 y 2 (sin Dark Lords) borraba el aura. Medido con el registro nuevo de velocidad por decisión (`speed` en el informe de duelos): el DL la tenía en el 10 % de las decisiones en 4 arranques y, calculado por su factor medio, en ~33 % en la tanda de BK-DL 8 que dio BK 20,5 % (010348). Debía ser permanente. Afectaba también a partidas reales y a súbditos.
+- **Regeneración de vida de piezas, AG del Soul Master y aura de la base:** pagaban el tiempo desde el tic de OTRO servidor (menos de lo debido). Por lectura del código; no medido.
+- **Quemadura del GM:** la revisaban los 3 relojes. Por lectura del código.
+
+**Corrección (sin cambiar ningún número de balance).** Listas y relojes por game server (`MobaTickClock`, estandarte, `MobaPassives`); cada servidor revisa solo las quemaduras de sus magos, y la quemadura se agenda desde la hora programada (tolerancia 100 ms). Compilado, 437/437 pruebas del MOBA (2 nuevas).
+
+**Repetibilidad después** (4 tandas de 100 con reinicio, la 4a con 30 a la vez; `repetibilidad_20261129_130112.json`, `logs/repetibilidad_aura.log`): **3 de 3 aprueban**. DL con aura el 100 % en las 4.
+
+| Cruce | Antes (victorias del 1o) | Después | chi2 victorias / margen (tope 11,3) |
+|---|---|---|---|
+| BK-DL 8 | 59,5 49,5 20,5 60 | 48 42 44 56 | 4,6 / 2,2 |
+| GM-BK 1 | 57 52 72 45,5 49,5 (no aprobaba) | 57,5 58 56,5 59,5 | 0,2 / 2,9 |
+| BK-RF 23 | 49 66 65,5 51 57 (no aprobaba) | 63 61 57 54,5 | 1,8 / 1,4 |
+
+En GM-BK 1 y BK-RF 23 no hay DL: que mejoraran por la quemadura o la regeneración es lo probable, sin prueba causal separada. Son 4 tandas por cruce: no descarta ruido menor en otros cruces. El «ruido extra ~5 puntos» y la estimación de 60 %/77 % de la entrada anterior quedan superados. Duraciones fuera de meta como antes (BK-RF 23 5,6 s, BK-DL 8 20,3 s; se corrige con la vida al recalibrar). Las calibraciones anteriores a hoy se midieron con este error (las tablas ya eran obsoletas).
+
+**Pendiente de decisión del usuario (mismo error, NO corregido): oro y experiencia pasivos.** `MobaMatchTickPlugIn._lastDripUtc` es un solo reloj para los 3 servidores (el plugin es una única instancia); si lo toma un servidor sin arena, la arena pierde ese pago. En registros de partidas (`log20261129_055.txt`) el pago llegó cada ~12 a 17 s en vez de cada 5 s. Corregirlo acelera niveles y oro de las partidas reales, y la build típica de F10 (`MobaTypicalBuild`) sale de la economía: decidir ANTES de recalibrar.

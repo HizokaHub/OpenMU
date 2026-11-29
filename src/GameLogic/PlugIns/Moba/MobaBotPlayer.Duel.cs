@@ -64,6 +64,12 @@ public sealed partial class MobaBotPlayer
     /// </summary>
     public double[] DuelCadence { get; } = new double[6];
 
+    /// <summary>
+    /// Gets how many thoughts of the fight saw each combination of what the speed factor is made of ("agility|attack speed any|by weapon|factor"): it shows
+    /// whether something speeds a duelist up or slows it down in the middle of a fight.
+    /// </summary>
+    public System.Collections.Concurrent.ConcurrentDictionary<string, int> DuelSpeedStates { get; } = new();
+
     /// <summary>Gets or sets when the blows of the duel began (after the preparation): <see cref="DuelCadence"/> [5] is the first blow of the duelist, in milliseconds after it.</summary>
     public DateTime DuelFightStartUtc { get; set; }
 

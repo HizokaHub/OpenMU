@@ -27,6 +27,8 @@ public static class MobaCombustionPassive
 
     private static readonly TimeSpan TickInterval = TimeSpan.FromSeconds(1);
 
+    private static readonly TimeSpan TickTolerance = TimeSpan.FromMilliseconds(100);
+
     private static readonly ConditionalWeakTable<IAttackable, Burn> Burns = new();
 
     /// <summary>Applies / refreshes a burn stack from a Wizard champion's spell hit.</summary>
@@ -56,8 +58,12 @@ public static class MobaCombustionPassive
         }
     }
 
-    /// <summary>Ticks / expires every active burn. Called once a second.</summary>
-    public static async ValueTask TickAsync()
+    /// <summary>
+    /// Ticks / expires the active burns of the wizards of one game server. Called once a second by every server for its own burns: until 2026-11-29 every
+    /// server looked at all of them, so how often a burn hit depended on how the timers happened to line up.
+    /// </summary>
+    /// <param name="gameContext">The game server of the tick.</param>
+    public static async ValueTask TickAsync(IGameContext gameContext)
     {
         var now = DateTime.UtcNow;
         foreach (var pair in Burns)
@@ -65,7 +71,7 @@ public static class MobaCombustionPassive
             var victim = pair.Key;
             var burn = pair.Value;
 
-            if (burn.Stacks <= 0)
+            if (burn.Stacks <= 0 || burn.Source is { } owner && !ReferenceEquals(owner.GameContext, gameContext))
             {
                 continue;
             }
@@ -76,12 +82,13 @@ public static class MobaCombustionPassive
                 continue;
             }
 
-            if (now < burn.NextTickUtc)
+            if (now < burn.NextTickUtc - TickTolerance)
             {
                 continue;
             }
 
-            burn.NextTickUtc = now + TickInterval;
+            // The next hit is scheduled from the scheduled time, not from now: a tick of the timer a few milliseconds early must not delay it a whole second.
+            burn.NextTickUtc = burn.NextTickUtc + TickInterval < now ? now + TickInterval : burn.NextTickUtc + TickInterval;
             try
             {
                 await victim.ApplyPoisonDamageAsync(source, DamagePerStackPerTick * (uint)burn.Stacks).ConfigureAwait(false);

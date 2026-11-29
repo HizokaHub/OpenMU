@@ -20,7 +20,7 @@ public static class MobaBaseAura
     /// <summary>The fraction of the maximum life, mana and shield recovered per second.</summary>
     public const double Fraction = 0.20;
 
-    private static DateTime _lastTickUtc = DateTime.MinValue;
+    private static readonly MobaTickClock Clock = new();
 
     /// <summary>
     /// Gets whether a position is inside the aura of a team.
@@ -50,8 +50,7 @@ public static class MobaBaseAura
     public static async ValueTask TickAsync(IGameContext gameContext)
     {
         var now = DateTime.UtcNow;
-        var seconds = _lastTickUtc == DateTime.MinValue ? 1.0 : Math.Clamp((now - _lastTickUtc).TotalSeconds, 0.05, 2.5);
-        _lastTickUtc = now;
+        var seconds = Clock.Advance(gameContext, now);
 
         var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
         foreach (var champion in players)

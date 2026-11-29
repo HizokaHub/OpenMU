@@ -1490,6 +1490,11 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         {
             this.DuelCadence[0] += speedFactor;
             this.DuelCadence[1]++;
+            if (this.Attributes is { } speed)
+            {
+                var parts = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{speed[Stats.TotalAgility]:F1}|{speed[Stats.AttackSpeedAny]:F3}|{speed[Stats.AttackSpeedByWeapon]:F3}|{speedFactor:F5}");
+                this.DuelSpeedStates.AddOrUpdate(parts, 1, (_, count) => count + 1);
+            }
         }
 
         // Proactive kite: a ranged carry that just landed (or is benefiting from) a slow/stun

@@ -519,6 +519,7 @@ public static class MobaDuel
             ["slowed"] = s.Slowed,
             ["lowMana"] = s.LowMana,
             ["cadence"] = bot.DuelCadence.Select(v => Math.Round(v, 3)).ToArray(),
+            ["speed"] = bot.DuelSpeedStates.ToDictionary(kv => kv.Key, kv => kv.Value),
             // the live damage reduction of the equipment and the pets (Angel...; not the wings under F10) against the rival at the END of the duel: the [MOBA-BUILD]
             // line reads it too early
             ["taken"] = MobaF10.DamageTakenFromChampions(bot),
@@ -801,6 +802,8 @@ public static class MobaDuel
             b.DuelCasts.Clear();
             Array.Clear(a.DuelCadence);
             Array.Clear(b.DuelCadence);
+            a.DuelSpeedStates.Clear();
+            b.DuelSpeedStates.Clear();
             (a.DuelHealthPotions, a.DuelManaPotions, b.DuelHealthPotions, b.DuelManaPotions) = (0, 0, 0, 0);
             var clock = Stopwatch.StartNew();
             while (a.IsAlive && b.IsAlive && clock.Elapsed.TotalSeconds < TimeoutSeconds && Volatile.Read(ref _cancel) == 0)

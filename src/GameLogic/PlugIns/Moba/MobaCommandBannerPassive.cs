@@ -27,15 +27,16 @@ public static class MobaCommandBannerPassive
     /// <summary>Attack-speed multiplier (Multiplicate) granted to allied champions in range.</summary>
     private const float ChampionAttackSpeedMultiplier = 1.05f;
 
-    private static readonly ConditionalWeakTable<IAttackable, AuraBuff> Buffs = new();
-
-    private static long _tick;
+    // Per game server (2026-11-29): every server runs this tick with its own timer. With one shared list, the tick of a server without Dark Lords swept away
+    // the aura of the others, so the "permanent" aura was up only between two timers (10 % to 33 % of the time, fixed at each start of the server).
+    private static readonly ConditionalWeakTable<IGameContext, Banners> BannersByServer = new();
 
     /// <summary>Refreshes the aura: applies the buff to allies who entered range, drops it from those who left.</summary>
     /// <param name="gameContext">The game context.</param>
     public static async ValueTask TickAsync(IGameContext gameContext)
     {
-        _tick++;
+        var banners = BannersByServer.GetValue(gameContext, _ => new Banners());
+        banners.Tick++;
 
         var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
         var darkLords = players
@@ -56,11 +57,11 @@ public static class MobaCommandBannerPassive
 
                 if (ally is Monster monster && !MobaStructures.IsStructure(monster))
                 {
-                    EnsureBuffed(ally, creep: true);
+                    EnsureBuffed(banners, ally, creep: true);
                 }
                 else if (ally is Player { IsMobaClone: true })
                 {
-                    EnsureBuffed(ally, creep: false);
+                    EnsureBuffed(banners, ally, creep: false);
                 }
             }
         }
@@ -68,9 +69,9 @@ public static class MobaCommandBannerPassive
         // Drop the buff from anyone not in range of a Dark Lord this tick. Collect first -
         // Remove() mutates the ConditionalWeakTable, which must not happen mid-enumeration.
         List<IAttackable>? stale = null;
-        foreach (var pair in Buffs)
+        foreach (var pair in banners.Buffs)
         {
-            if (pair.Value.Tick != _tick)
+            if (pair.Value.Tick != banners.Tick)
             {
                 (stale ??= new List<IAttackable>()).Add(pair.Key);
             }
@@ -80,23 +81,23 @@ public static class MobaCommandBannerPassive
         {
             foreach (var target in stale)
             {
-                if (Buffs.TryGetValue(target, out var buff))
+                if (banners.Buffs.TryGetValue(target, out var buff))
                 {
-                    Remove(target, buff);
+                    Remove(banners, target, buff);
                 }
             }
         }
     }
 
-    private static void EnsureBuffed(IAttackable target, bool creep)
+    private static void EnsureBuffed(Banners banners, IAttackable target, bool creep)
     {
-        var buff = Buffs.GetOrCreateValue(target);
-        if (buff.Tick == _tick)
+        var buff = banners.Buffs.GetOrCreateValue(target);
+        if (buff.Tick == banners.Tick)
         {
             return; // already handled this tick (e.g. near two Dark Lords)
         }
 
-        buff.Tick = _tick;
+        buff.Tick = banners.Tick;
         if (buff.Applied.Count > 0)
         {
             return; // already buffed on a previous tick - keep it, the refreshed Tick spares it from the sweep
@@ -120,7 +121,7 @@ public static class MobaCommandBannerPassive
         buff.Applied.Add((element, attribute));
     }
 
-    private static void Remove(IAttackable target, AuraBuff buff)
+    private static void Remove(Banners banners, IAttackable target, AuraBuff buff)
     {
         foreach (var (element, attribute) in buff.Applied)
         {
@@ -128,7 +129,14 @@ public static class MobaCommandBannerPassive
         }
 
         buff.Applied.Clear();
-        Buffs.Remove(target);
+        banners.Buffs.Remove(target);
+    }
+
+    private sealed class Banners
+    {
+        public long Tick;
+
+        public ConditionalWeakTable<IAttackable, AuraBuff> Buffs { get; } = new();
     }
 
     private sealed class AuraBuff

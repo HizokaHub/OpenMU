@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlugIns.Moba;
 
+using System.Runtime.CompilerServices;
 using System.Threading;
 using MUnique.OpenMU.DataModel.Configuration;
 
@@ -139,7 +140,9 @@ public static class MobaPassives
     {
         // Periodic ticks can overlap on the thread pool if one runs long; the passive
         // stores (ConditionalWeakTables, buff lists) are not built for concurrent use.
-        if (Interlocked.Exchange(ref _tickRunning, 1) == 1)
+        // Per game server: the tick of one server must not make another skip its own.
+        var running = TickRunning.GetValue(gameContext, _ => new StrongBox<int>());
+        if (Interlocked.Exchange(ref running.Value, 1) == 1)
         {
             return;
         }
@@ -148,7 +151,7 @@ public static class MobaPassives
         {
             MobaFrenzyPassive.SweepExpired();
             MobaSecondWindPassive.SweepExpired();
-            await MobaCombustionPassive.TickAsync().ConfigureAwait(false);
+            await MobaCombustionPassive.TickAsync(gameContext).ConfigureAwait(false);
             await MobaCommandBannerPassive.TickAsync(gameContext).ConfigureAwait(false);
 
             var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
@@ -159,9 +162,9 @@ public static class MobaPassives
         }
         finally
         {
-            Interlocked.Exchange(ref _tickRunning, 0);
+            Interlocked.Exchange(ref running.Value, 0);
         }
     }
 
-    private static int _tickRunning;
+    private static readonly ConditionalWeakTable<IGameContext, StrongBox<int>> TickRunning = new();
 }

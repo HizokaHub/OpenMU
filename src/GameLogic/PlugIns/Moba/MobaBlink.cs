@@ -47,7 +47,7 @@ public static class MobaBlink
 
     private static readonly ConditionalWeakTable<Player, Carry> Carries = new();
 
-    private static DateTime _lastTickUtc = DateTime.MinValue;
+    private static readonly MobaTickClock Clock = new();
 
     /// <summary>The AG one jump costs.</summary>
     public static float JumpCost => GaugePool / ChargesPerFullGauge;
@@ -199,8 +199,7 @@ public static class MobaBlink
     public static async ValueTask TickAsync(IGameContext gameContext)
     {
         var now = DateTime.UtcNow;
-        var seconds = _lastTickUtc == DateTime.MinValue ? 1.0 : Math.Clamp((now - _lastTickUtc).TotalSeconds, 0.05, 2.5);
-        _lastTickUtc = now;
+        var seconds = Clock.Advance(gameContext, now);
 
         var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
         foreach (var champion in players.Where(p => UsesGauge(p) && p.IsAlive && p.Attributes is not null))
