@@ -10,10 +10,11 @@ using MUnique.OpenMU.GameLogic.Attributes;
 
 /// <summary>
 /// Hard caps on the item-boostable attributes that don't already have a knob of their own
-/// (attack speed, max HP/mana%) so stacking gear can't run away with them - crit and
+/// (max HP/mana%) so stacking gear can't run away with them - crit and
 /// "excellent hit" chance are capped inline in <see cref="MobaCombatStats"/> /
 /// <see cref="AttackableExtensions"/> instead, since those already roll through a single
-/// read point. These two don't (attack speed and max HP/mana are aggregated live by the
+/// read point. Attack speed is not capped here: it comes from <see cref="MobaAttackSpeed"/> (the cap of 70 on the native stat did not work, because the
+/// stat has a maximum of 200 of its own and the compensation was computed on the already limited value). These don't (max HP/mana are aggregated live by the
 /// attribute system from every equipped piece + buff), so the cap is re-applied every MOBA
 /// tick (see <see cref="MobaPassives.TickAsync"/>): read the champion's current aggregated
 /// value and, if over the cap, top up a single compensating AddRaw element (replaced every
@@ -22,8 +23,8 @@ using MUnique.OpenMU.GameLogic.Attributes;
 /// </summary>
 public static class MobaItemCaps
 {
-    /// <summary>Hard cap on the final <see cref="Stats.AttackSpeed"/> for a MOBA champion.</summary>
-    public const float MaxAttackSpeed = 70f;
+    /// <summary>Hard cap on the attack speed BONUS (pieces, pets, auras, masteries) counted by <see cref="MobaF10Ledger.HitRateRatio"/>.</summary>
+    public const float MaxAttackSpeedBonus = 70f;
 
     /// <summary>
     /// Hard cap on how far items may push max HP / mana above the champion-level curve
@@ -46,8 +47,6 @@ public static class MobaItemCaps
         }
 
         var state = States.GetOrCreateValue(champion);
-        CapAttribute(attributes, Stats.AttackSpeed, MaxAttackSpeed, ref state.AttackSpeedElement);
-
         CapAttribute(attributes, Stats.ManaUsageReduction, MaxManaUsageReduction, ref state.ManaUsageElement);
 
         if (MobaF10.Enabled)
@@ -161,8 +160,6 @@ public static class MobaItemCaps
 
     private sealed class State
     {
-        public IElement? AttackSpeedElement;
-
         public IElement? HealthElement;
 
         public IElement? ManaElement;

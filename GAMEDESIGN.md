@@ -3827,3 +3827,63 @@ Lectura: como el tope no actúa en 1v1, las dos configuraciones nuevas son la mi
 ## Sesión 2026-11-28 (noche, 5): dos decisiones del usuario
 
 **Decidido:** (1) SÍ medir en el juego cuánto acelera de verdad la agilidad (usa mouse y teclado, avisar duración antes). (2) QUITAR la vida extra de F10 por movimiento (peso 0,30: montura, alas) y por AG de los accesorios de Soul Master (0,15): ya actúan en la partida. Su valor real se mide después en duelos con movimiento (mejora 10). **Hecho (2):** `MobaF10Ledger.ExtraOf` sin esos dos términos; `item:GaugeRegen` y `stat:moveSpeed` quedan declarados como efectos reales (`Live`). Compilado sin errores, 420/420 pruebas del MOBA. Sin probar en duelos ni en el juego.
+
+## Sesión 2026-11-28 (noche, 6): velocidad por agilidad MEDIDA en el juego; el tope de 70 está roto
+
+**Cómo se midió (~6 min de mouse).** `testgmDk` (Blade Master, Short Sword, sin piezas compradas) en la arena, nivel 30, sin torretas ni oleadas, clic mantenido 15 s sobre un muñeco (`/mobadummy bk 1`); golpes BÁSICOS contados en el registro (`[MOBA-DMG]`). No se midieron habilidades, magia ni otras razas.
+
+| Agilidad invertida | Velocidad que recibe el cliente | Golpes/s del jugador (MEDIDO) | Pausa mediana | Golpes/s del bot (fórmula del código, sin piezas) |
+|---|---|---|---|---|
+| 0 | 53 | 1,63 | 617 ms | 1,50 |
+| 300 | 70 | 1,88 | 533 ms | 1,51 |
+| 550 | 70 | 1,88 | 533 ms | 1,52 |
+| 3.000 | ~33 (deducida) | **1,33** | 750 ms | 1,58 |
+| 15.000 | 200 | **3,67** | 267 ms | 2,01 |
+| 30.000 | 200 (la ventana del personaje dice 200) | **3,66** | 271 ms | 3,01 |
+
+La velocidad de la 2a columna es la calculada con el código y ajusta los tiempos con `pausa = 282,5 ms / (0,25 + 0,004 x velocidad)` (animación del cliente, `SetAttackSpeed` de `mu-main`). El bot cuenta todos sus golpes (habilidades y básicos) y aquí el jugador solo básicos.
+
+**El cliente usa la velocidad que le manda el servidor** (no la calcula desde la agilidad). **Causa del error:** `Stats.AttackSpeed` tiene máximo propio de 200 y `MobaItemCaps` baja a 70 restando un bono compensatorio calculado sobre el valor YA recortado a 200. Con velocidad bruta B (BK: agilidad total / 15 + arma): B de 70 a 200, queda en 70 (bien); B de 200 a 330, el reajuste resta de más y queda MENOS de 70 (por cálculo llega a 0 o menos desde B ≈ 267, agilidad invertida ≈ 3.200 a 4.150; ese tramo extremo NO se midió); B de 330 o más, el tope no actúa y queda en 200. En agilidad invertida, con un arma de velocidad ~20, el tope deja de actuar desde ~2.300 (RF), ~2.600 (DL), ~4.150 (BK y MG), ~5.700 (GM y SUM) y ~15.000 (Elfa) (calculado). La velocidad mágica (`MagicSpeed`, hechizos de GM y SUM) no tiene tope del MOBA, solo el máximo 200 (leído del código, sin medir).
+
+**Consecuencias.** Hoy un jugador con mucha agilidad pega a 3,7 golpes/s (el doble de lo que pretendía el tope y 22 % más que el bot con 30.000); con unos 3.000 pega más lento que sin agilidad. Los bots no usan ese número: su ritmo sale de la agilidad invertida. La calibración con bots no representa a un jugador.
+
+**Pendiente: decide el usuario** cómo debe ser la velocidad (nada cambiado en el código). (A, recomendada) una sola fuente para bot y jugador: curva gradual desde la base hasta 200 con 30.000 de agilidad, y el bot calcula su ritmo con ese mismo número y la fórmula del cliente. (B) tope 70 real para ambos (la agilidad dejaría de dar velocidad con pocos cientos de puntos). (C) quitar el tope del MOBA (máximo 200 del juego) y que el bot lo copie (se llena con ~2.300 a 15.000 según la raza).
+
+## Sesión 2026-11-28/29 (noche, 7): CURVA ÚNICA de velocidad (elegida por el usuario), programada
+
+**Decisión:** «Curva única»: una sola fuente de velocidad para bot y jugador, sin el tope roto. Pedido adicional: «si necesitas hacer esto mismo con otro atributo avísame» (avisar ANTES de cambiar).
+
+**Regla (`MobaAttackSpeed`).** Factor del campeón = `clamp(1 - agilidad invertida / 60.000; 0,45; 1) / (1 + bono)`; bono = velocidad extra de piezas, mascotas, auras, buffs y maestrías (1 % por punto, hasta 70 puntos; `HitRateRatio`), ahora siempre, también con F10 apagado. El bot usa el factor en su reloj (igual que antes: **bajo F10 los bots no cambian**). Al cliente se le manda `velocidad = (golpes_s x 0,2825 - 0,25) / 0,004`, con `golpes_s = 2 / (1,33 x factor)`, para la velocidad de ataque y la mágica (al entrar, en cada actualización y a quienes lo ven). Se quitó el tope de 70 sobre `Stats.AttackSpeed`. Se ignoran la velocidad nativa por raza y la del arma (como ya hacían los bots).
+
+| Agilidad invertida (sin bono) | Velocidad enviada | Golpes/s | Antes, jugador BK medido |
+|---|---|---|---|
+| 0 | 44 | 1,50 | 1,63 |
+| 3.000 | 49 | 1,58 | 1,33 |
+| 15.000 | 79 | 2,01 | 3,67 |
+| 30.000 | 150 | 3,01 | 3,66 |
+| 30.000 y bono 25 % (típico nv 30) | ~203 | 3,76 | |
+
+**Diferencia con lo ofrecido al elegir** («hasta 200 con 30.000»): la agilidad sola llega a 150 y se llega a ~200 con las piezas típicas, para que su velocidad extra siga sirviendo con la agilidad al máximo (los bots de calibración llevan 30.000). RF con Frenesí puede pasar de 200 (~280; el cliente usa la misma fórmula hasta 508; sin probar sobre 200).
+**Forma de la curva (la que ya usaban los bots):** cada punto rinde MÁS cuanto más agilidad hay (de 0 a 3.000 sube 0,08 golpes/s; de 15.000 a 30.000 sube 1,0). Revisarlo con la prueba «todo sirve». Con poca agilidad el jugador pega más lento que antes.
+**Sin verificar:** nada probado aún en el juego. La animación se midió solo con espada de una mano del Dark Knight (282,5 ms por golpe a velocidad de animación 1); otras armas, razas y hechizos pueden pegar a otro ritmo con el mismo número. 427/427 pruebas del MOBA (7 nuevas, `MobaAttackSpeedTests`).
+**Revisión de otros atributos:** el error del tope solo podía darse en la velocidad de ataque (los demás topes del MOBA: vida, SD, maná y ahorro de maná no tienen máximo propio). Candidato SIN revisar donde el bot y el jugador pueden diferir: velocidad de movimiento.
+
+**VERIFICADO EN EL JUEGO (2026-11-29, 00:00).** Mismo método de la medición anterior (`testgmDk`, Short Sword, sin piezas, muñeco, 15 s de clic): con 0 / 3.000 / 15.000 / 30.000 de agilidad el jugador pegó **1,50 / 1,58 / 2,00 / 3,00** golpes/s (pausas de 667 / 633 / 500 / 333 ms) contra 1,50 / 1,58 / 2,01 / 3,01 del bot; la ventana del personaje mostró velocidad 150 al final. Sin probar: con piezas que den velocidad (bono), sobre 200, otras armas y razas, habilidades y hechizos. Nota: una primera tanda de repetibilidad lanzada a las 23:40 quedó contaminada porque se compiló a la vez (en BK-DL nivel 18, 17 % y 20 % de golpes atrasados por lado, contra 0,2 % y 5,5 % en una corrida limpia); se detuvo y se relanzó a las 00:01 con la compilación nueva y sin nada más corriendo. **No compilar mientras se mide.**
+
+## Sesión 2026-11-29 (00:01-00:34): repetibilidad con las reglas finales — 3 de 5 aprueban
+
+Compilación `cc3e3096d` (reglas 1-4, sin vida extra, curva única), 5 tandas de 100 duelos con reinicio (la 5a con 30 a la vez), sin compilar nada mientras tanto. Datos: `src/Startup/bin/Debug/repetibilidad_20261129_000106.json`, registro `logs/repetibilidad_final.log`.
+
+| Cruce | Victorias del 1o por tanda | chi2 victorias / margen (tope 13,3) | Ritmo | Veredicto |
+|---|---|---|---|---|
+| BK-DL 18 | 69,5 55 61 64 58 | 5,3 / 6,2 | 0,4 / 0,4 % | aprueba |
+| GM-BK 1 | 57 52 72 45,5 49,5 | 17,1 / 19,9 | 0,6 / 1,9 % | NO |
+| BK-DL 8 | 44 47,5 47 47 39 | 2,1 / 2,8 | 0,3 / 0,3 % | aprueba |
+| MG-DL 11 | 47 43,5 47 42 37 | 2,8 / 5,6 | 0,3 / 0,2 % | aprueba |
+| BK-RF 23 | 49 66 65,5 51 57 | 10,3 / 17,6 | 0,3 / 0,7 % | NO (por el margen) |
+
+**La causa original está corregida:** el ritmo de golpes varía como máximo 1,9 % (antes ~25 % en los básicos del DL). **Queda ruido extra sin causa demostrada** en 2 cruces. Pistas, no pruebas: GM-BK 1 tuvo su tanda rara (GM 72 %) cuando hubo más golpes atrasados (BK 7,7 % contra 3,4-4,6 %; su ritmo bajó 2 %), pero duelo a duelo el atraso casi no se relaciona con ganar (r = 0,05); no se identificó qué cargó el PC. En BK-RF 23 el ritmo casi no cambió. Builds, piezas y pociones son iguales entre tandas.
+
+**Cuánto ensucia la medida (estimación gruesa, solo 5 cruces x 5 tandas):** además del azar, cada tanda se mueve ~5 puntos (0 a 9 según el cruce). Un cruce justo (50 %) saldría en 45-55 con esta probabilidad: 100 duelos en 1 tanda 52 %; 400 en 1 tanda 63 %; 400 en 4 tandas con reinicio 84 %; 800 en 8 tandas 95 %. En 30-70 saldría casi siempre. **Pendiente: decide el usuario** cómo seguir (medir en varias tandas con reinicio, o investigar más el ruido antes de calibrar).
+
+La prueba muestra 5,5 s en BK-RF 23 y 20,5 s en BK-DL 8: fuera de 10-17 s (se corrige con la vida al recalibrar).

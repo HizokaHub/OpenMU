@@ -188,8 +188,8 @@ public static class MobaF10Ledger
 
     /// <summary>
     /// The hit-rate ratio of a champion over the one of its weapon (1 = none): the attack speed above the speed of the weapon, from pieces, pets, auras and the
-    /// masteries (1 % more hits per point). It is a LIVE channel: it multiplies every hit by the same rule for everyone, so it needs no pool term; the bots (which hit
-    /// on a timer) use it to shorten their interval so that they hit like a player whose client follows the stat.
+    /// masteries (1 % more hits per point). It is a LIVE channel: it multiplies every hit by the same rule for everyone, so it needs no pool term; it enters the one
+    /// speed of <see cref="MobaAttackSpeed"/>, which the attack clock of the bots and the client of a player follow.
     /// </summary>
     /// <param name="champion">The champion.</param>
     /// <returns>The ratio, 1..1.7.</returns>
@@ -200,7 +200,7 @@ public static class MobaF10Ledger
             return 1.0;
         }
 
-        var extra = Math.Clamp(a[Stats.AttackSpeedAny] - a[Stats.AttackSpeedByWeapon], 0f, MobaItemCaps.MaxAttackSpeed);
+        var extra = Math.Clamp(a[Stats.AttackSpeedAny] - a[Stats.AttackSpeedByWeapon], 0f, MobaItemCaps.MaxAttackSpeedBonus);
         return 1.0 + (extra / 100.0);
     }
 
@@ -281,7 +281,7 @@ public static class MobaF10Ledger
         new("tree:KillRecovery", LedgerChannel.OutsideCombat, "off until MOBA values"),
         new("tree:Unlock", LedgerChannel.Offense, "gives an active skill (Rush): counted by the kit"),
         new("tree:Other", LedgerChannel.OutsideCombat, "not available"),
-        new("stat:attackSpeed", LedgerChannel.Live, "HitRateRatio: pieces, pets, aura and masteries shorten the hit interval (bots: MobaBotPlayer speedFactor; players: the client follows the stat)"),
+        new("stat:attackSpeed", LedgerChannel.Live, "HitRateRatio inside MobaAttackSpeed: pieces, pets, aura and masteries shorten the hit interval (bots: attack clock; players: the speed sent to the client)"),
         new("item:WingAbsorb", LedgerChannel.Durability, "the wings are a piece of the defense pools; their native absorption is taken out between champions (MobaF10.DamageTakenFromChampions)"),
         new("stat:moveSpeed", LedgerChannel.Live, "the movement speed of mounts and wings is applied in the match (position, kiting)"),
         new("rule:flatDefense400", LedgerChannel.Durability, "AttackableExtensions: under F10 the flat defense of the level is 0 (it only erased small hits); the mitigation is the percent of the pools"),

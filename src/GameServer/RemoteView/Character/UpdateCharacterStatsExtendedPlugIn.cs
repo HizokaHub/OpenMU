@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameServer.RemoteView.Character;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
 using MUnique.OpenMU.Network.PlugIns;
@@ -39,6 +40,7 @@ public class UpdateCharacterStatsExtendedPlugIn : IUpdateCharacterStatsPlugIn
         }
 
         var maxAttackSpeed = this._player.GameContext.Configuration.Attributes.FirstOrDefault(a => a == Stats.AttackSpeed)?.MaximumValue ?? 200;
+        var (attackSpeed, magicSpeed) = MobaAttackSpeed.SentFor(this._player);
         await connection.SendCharacterInformationExtendedAsync(
                 this._player.Position.X,
                 this._player.Position.Y,
@@ -66,8 +68,8 @@ public class UpdateCharacterStatsExtendedPlugIn : IUpdateCharacterStatsPlugIn
                 this._player.SelectedCharacter.GetMaximumFruitPoints(),
                 (ushort)this._player.SelectedCharacter.UsedNegFruitPoints,
                 this._player.SelectedCharacter.GetMaximumFruitPoints(),
-                (ushort)this._player.Attributes[Stats.AttackSpeed],
-                (ushort)this._player.Attributes[Stats.MagicSpeed],
+                attackSpeed,
+                magicSpeed,
                 (ushort)maxAttackSpeed,
                 (byte)this._player.SelectedCharacter.InventoryExtensions,
                 (ushort)this._player.Attributes[Stats.Resets])

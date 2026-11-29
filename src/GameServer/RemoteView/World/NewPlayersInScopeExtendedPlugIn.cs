@@ -85,8 +85,9 @@ public class NewPlayersInScopeExtendedPlugIn : NewPlayersInScopePlugIn, INewPlay
 
             packet.Rotation = newPlayer.Rotation.ToPacketByte();
             packet.HeroState = selectedCharacter.State.Convert();
-            packet.AttackSpeed = (ushort)(newPlayer.Attributes?[Stats.AttackSpeed] ?? 0);
-            packet.MagicSpeed = (ushort)(newPlayer.Attributes?[Stats.MagicSpeed] ?? 0);
+            var (attackSpeed, magicSpeed) = GameLogic.PlugIns.Moba.MobaAttackSpeed.SentFor(newPlayer);
+            packet.AttackSpeed = attackSpeed;
+            packet.MagicSpeed = magicSpeed;
 
             appearanceSerializer.WriteAppearanceData(packet.AppearanceAndEffects, newPlayer.AppearanceData, true);
 
