@@ -3868,4 +3868,22 @@ La velocidad de la 2a columna es la calculada con el código y ajusta los tiempo
 **Sin verificar:** nada probado aún en el juego. La animación se midió solo con espada de una mano del Dark Knight (282,5 ms por golpe a velocidad de animación 1); otras armas, razas y hechizos pueden pegar a otro ritmo con el mismo número. 427/427 pruebas del MOBA (7 nuevas, `MobaAttackSpeedTests`).
 **Revisión de otros atributos:** el error del tope solo podía darse en la velocidad de ataque (los demás topes del MOBA: vida, SD, maná y ahorro de maná no tienen máximo propio). Candidato SIN revisar donde el bot y el jugador pueden diferir: velocidad de movimiento.
 
-**VERIFICADO EN EL JUEGO (2026-11-29, 00:00).** Mismo método de la medición anterior (`testgmDk`, Short Sword, sin piezas, muñeco, 15 s de clic): con 0 / 3.000 / 15.000 / 30.000 de agilidad el jugador pegó **1,50 / 1,58 / 2,00 / 3,00** golpes/s (pausas de 667 / 633 / 500 / 333 ms) contra 1,50 / 1,58 / 2,01 / 3,01 del bot; la ventana del personaje mostró velocidad 150 al final. Sin probar: con piezas que den velocidad (bono), sobre 200, otras armas y razas, habilidades y hechizos. Nota: una primera tanda de repetibilidad lanzada a las 23:40 quedó contaminada porque se compiló a la vez (17-20 % de golpes atrasados contra menos de 2 % normal); se detuvo y se relanzó a las 00:01 con la compilación nueva y sin nada más corriendo. **No compilar mientras se mide.**
+**VERIFICADO EN EL JUEGO (2026-11-29, 00:00).** Mismo método de la medición anterior (`testgmDk`, Short Sword, sin piezas, muñeco, 15 s de clic): con 0 / 3.000 / 15.000 / 30.000 de agilidad el jugador pegó **1,50 / 1,58 / 2,00 / 3,00** golpes/s (pausas de 667 / 633 / 500 / 333 ms) contra 1,50 / 1,58 / 2,01 / 3,01 del bot; la ventana del personaje mostró velocidad 150 al final. Sin probar: con piezas que den velocidad (bono), sobre 200, otras armas y razas, habilidades y hechizos. Nota: una primera tanda de repetibilidad lanzada a las 23:40 quedó contaminada porque se compiló a la vez (en BK-DL nivel 18, 17 % y 20 % de golpes atrasados por lado, contra 0,2 % y 5,5 % en una corrida limpia); se detuvo y se relanzó a las 00:01 con la compilación nueva y sin nada más corriendo. **No compilar mientras se mide.**
+
+## Sesión 2026-11-29 (00:01-00:34): repetibilidad con las reglas finales — 3 de 5 aprueban
+
+Compilación `cc3e3096d` (reglas 1-4, sin vida extra, curva única), 5 tandas de 100 duelos con reinicio (la 5a con 30 a la vez), sin compilar nada mientras tanto. Datos: `src/Startup/bin/Debug/repetibilidad_20261129_000106.json`, registro `logs/repetibilidad_final.log`.
+
+| Cruce | Victorias del 1o por tanda | chi2 victorias / margen (tope 13,3) | Ritmo | Veredicto |
+|---|---|---|---|---|
+| BK-DL 18 | 69,5 55 61 64 58 | 5,3 / 6,2 | 0,4 / 0,4 % | aprueba |
+| GM-BK 1 | 57 52 72 45,5 49,5 | 17,1 / 19,9 | 0,6 / 1,9 % | NO |
+| BK-DL 8 | 44 47,5 47 47 39 | 2,1 / 2,8 | 0,3 / 0,3 % | aprueba |
+| MG-DL 11 | 47 43,5 47 42 37 | 2,8 / 5,6 | 0,3 / 0,2 % | aprueba |
+| BK-RF 23 | 49 66 65,5 51 57 | 10,3 / 17,6 | 0,3 / 0,7 % | NO (por el margen) |
+
+**La causa original está corregida:** el ritmo de golpes varía como máximo 1,9 % (antes ~25 % en los básicos del DL). **Queda ruido extra sin causa demostrada** en 2 cruces. Pistas, no pruebas: GM-BK 1 tuvo su tanda rara (GM 72 %) cuando hubo más golpes atrasados (BK 7,7 % contra 3,4-4,6 %; su ritmo bajó 2 %), pero duelo a duelo el atraso casi no se relaciona con ganar (r = 0,05); no se identificó qué cargó el PC. En BK-RF 23 el ritmo casi no cambió. Builds, piezas y pociones son iguales entre tandas.
+
+**Cuánto ensucia la medida (estimación gruesa, solo 5 cruces x 5 tandas):** además del azar, cada tanda se mueve ~5 puntos (0 a 9 según el cruce). Un cruce justo (50 %) saldría en 45-55 con esta probabilidad: 100 duelos en 1 tanda 52 %; 400 en 1 tanda 63 %; 400 en 4 tandas con reinicio 84 %; 800 en 8 tandas 95 %. En 30-70 saldría casi siempre. **Pendiente: decide el usuario** cómo seguir (medir en varias tandas con reinicio, o investigar más el ruido antes de calibrar).
+
+La prueba muestra 5,5 s en BK-RF 23 y 20,5 s en BK-DL 8: fuera de 10-17 s (se corrige con la vida al recalibrar).
