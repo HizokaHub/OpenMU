@@ -3948,3 +3948,22 @@ En GM-BK 1 y BK-RF 23 no hay DL: que mejoraran por la quemadura o la regeneraci�
 **META DE DURACIÓN NUEVA (usuario, 2026-11-29; reemplaza la de 10 a 17 s en todo lo anterior): peleas 1 contra 1 de 13 a 17 s; se aceptan hasta ~20 s si un duelo se alarga.** Motivos: alcanzar a usar las 4 skills y repetir alguna, y que en las peleas grupales no se muera tan rápido y la pelea dure. La meta de victorias no cambia (cada cruce 45-55 %, mínimo 30-70 %). La duración en peleas grupales no se ha medido: medirla aparte (ahí suma el daño de varios y actúa el freno de ráfaga contra grupo). Al recalibrar, actualizar los límites de las herramientas de medición.
 
 **Pociones (usuario, 2026-11-29):** en los duelos está bien beber la poción de vida apenas baja del 95 %. Se mantiene para recalibrar.
+
+## ESTADO Y PENDIENTES F10 (2026-11-29, ~15:00): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~01:15)
+
+**Aprobado por el usuario:** «me parece todo bien»: se dan por buenas las fichas de juego (`FICHAS_JUEGO_F10.md`, lo que hace hoy el bot, poción bajo 95 % en duelos incluida) y se puede empezar a recalibrar con el plan de abajo.
+
+**Metas vigentes:** cada cruce 45-55 % (mínimo 30-70 %); duelos de 13 a 17 s, se aceptan hasta ~20 s; en cada pelea usar las 4 skills y repetir alguna (campo `casts`). Informar las victorias reales aparte de los parejos por vida.
+
+**Hecho hoy (todo subido a `moba/f10-balance`):** causa de la variación entre reinicios corregida (estado por game server; repetibilidad 3/3, medida ANTES de cambiar la rotación de skills); bots de duelo sostienen la skill 3 s; oro y experiencia pasivos corregidos; sonda «todo sirve»; fichas. 438/438 pruebas del MOBA. Sin probar en una partida real: aura del DL permanente y oro pasivo. (Aclaración: la build típica NO necesita revisión por el oro pasivo: `MobaGoldEconomyReport` ya calculaba el pago completo cada 5 s.)
+
+**Pendientes en orden.**
+1. **Programar el reparto daño/vida por raza** (aprobado). Idea: un valor `s` por raza y nivel ancla que multiplique el daño F10 por `exp(-s)` y la vida por `exp(+s)` (mismo producto), con comando `/mobaf10 ritmo` y salida en `tools/generar_tablas_f10.py`. Cuidado: robo de vida, daños planos y curas no escalan igual; medir. Comprobar con espejos que RF y Summoner pueden llegar a 13 s.
+2. **«Todo sirve» con la rotación nueva** (empezar de cero; `tools/f10_todo_sirve.json` no existe todavía): `python -I -X utf8 -u tools/f10_todo_sirve.py modelo`, luego `sensibilidad` (~23 min), `vivos` (27 tandas, ~1 h a 1 h 15) e `informe`. Si algún elemento casi no sirve, mostrar la tabla y PREGUNTAR antes de cambiar cuánto vale.
+3. **Recalibrar por capas** (especificación en «Sesión 2026-11-28 (noche, 3)»): vida por nivel (duración), reparto por raza (duración pareja entre razas), una fuerza psi por raza en los niveles 1, 5, 10, 15, 20, 25 y 30, y ajuste por cruce limitado (|x| <= 0,048). No existe todavía la herramienta que resuelve por capas. Actualizar los límites de duración de las herramientas (`tools/medir_30_niveles_f10.py`: `DUR_MIN, DUR_MAX = 10, 17` y su texto) a la meta nueva. Las tablas compiladas actuales son obsoletas. Medir la repetibilidad otra vez (`tools/f10_repetibilidad.py`) con la rotación nueva antes de calibrar.
+4. **Confirmar** con 400 duelos en 4 tandas: `python -I -X utf8 -u tools/medir_30_niveles_f10.py --duelos 400`.
+5. Probar varias formas de jugar; medir la duración de peleas grupales; después especificar los **duelos con movimiento** (ver arriba y el final de `FICHAS_JUEGO_F10.md`).
+
+**Tiempos:** no recalculados para la recalibración completa (el plan viejo estimaba ~21 h de PC con la confirmación de 400). Referencia de hoy: 1.400 duelos espejo con 60 a la vez ≈ 2 a 2,5 min.
+
+**Reglas de trabajo.** Dar avances sin que los pidan y avisar si algo se detiene. **Preguntar o confirmar que el usuario no esté jugando antes de compilar o medir** (usa el PC; los duelos dependen de los tiempos). No compilar mientras se mide. La conversación «MOBA: cámaras, sonido, torretas y repeticiones» comparte carpeta, rama, servidor y equipo: revisar si usa el servidor y avisarle antes de medir, compilar o reiniciar, y al terminar. Antes de usar mouse o teclado, decir cuánto dura. Si otro atributo necesita lo mismo que la velocidad de ataque, avisar antes. No tocar cambios sin commit ajenos. Los scripts de medición apagan el servidor: al terminar, `.\tools\iniciar-todo.ps1` (sin `MOBA_F10`).
