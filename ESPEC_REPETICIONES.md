@@ -1,6 +1,6 @@
 # Especificación: repeticiones y cámara de grabación
 
-**Estado: BORRADOR para tu aprobación (2026-11-28). No hay nada programado.** No tiene costo en dinero: todo es código propio y local.
+**Estado: APROBADA el 2026-11-28, con las 8 decisiones tal como se propusieron. Todavía no hay nada programado: la etapa A empieza cuando termine la recalibración del balance (sección 10).** No tiene costo en dinero: todo es código propio y local.
 
 ## 1. Qué vas a poder hacer
 
@@ -110,11 +110,11 @@ Pantalla en el juego con fecha, tipo, campeones, duración y ganador, con opcion
 
 No doy plazos: los de B y E dependen de las pruebas. B empieza con una **prueba de viabilidad** (grabar 1 minuto, entrar sin servidor y pausar). Si alguna de las tres falla, te traigo las alternativas antes de seguir.
 
-**Efecto en el balance:** A, B y E cambian el servidor. No deben cambiar el resultado de los duelos, pero hay que comprobarlo antes de reanudar una medición a medias: **conviene terminar la confirmación de 100 duelos antes de empezar a programar A.**
+**Efecto en el balance:** A, B y E cambian el servidor. No deben cambiar el resultado de los duelos, pero hay que comprobarlo antes de reanudar una medición a medias. La confirmación de 100 duelos ya terminó, pero después se aprobó el ritmo continuo de los bots, que obliga a recalibrar los 30 niveles: **la etapa A empieza cuando termine esa recalibración**, para no cortar mediciones ni mezclar versiones. Antes de compilar, comprobar que no haya mediciones y que la conversación del balance no esté usando el servidor.
 
-## 11. Decisiones que necesito de ti
+## 11. Decisiones (aprobadas el 2026-11-28)
 
-| N.º | Pregunta | Mi propuesta |
+| N.º | Pregunta | Decidido |
 |---|---|---|
 | 1 | ¿Qué se ve en una repetición? | Todo, sin niebla. Ver «como el equipo azul o rojo» queda para después |
 | 2 | ¿Qué partidas se graban? | Automáticas si hay al menos un jugador humano; las de bots, con un comando |
@@ -122,5 +122,5 @@ No doy plazos: los de B y E dependen de las pruebas. B empieza con una **prueba 
 | 4 | ¿Dónde se ven al principio? | Solo en tu PC |
 | 5 | ¿Quién tiene la cámara libre? | Cualquiera dentro de una repetición; en vivo, solo el administrador como espectador |
 | 6 | ¿Daño en repeticiones? | Encendido solo para golpes entre campeones, con un botón para ver todo o nada |
-| 7 | ¿Se aprueba el orden A → F? | Sí. Con A ya puedes filmar peleas de bots |
+| 7 | ¿En qué orden se hace? | Sí. Con A ya puedes filmar peleas de bots |
 | 8 | Jugando, ¿quieres ver el daño de las peleas de tus aliados? | No cambiarlo: hoy solo ves tu propio daño, estés cerca o lejos, igual que en el MU normal |
