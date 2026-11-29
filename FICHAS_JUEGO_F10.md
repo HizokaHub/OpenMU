@@ -10,7 +10,7 @@
 | Puntos de skills | Sube las 4 por turnos, parejo | |
 | Buffs | Todos los de su raza antes de empezar a pegar | |
 | Uso de skills | Sostiene una skill mientras dura su ventana de 3 s y pasa a la que lleva más tiempo sin usar (BK y MG hacen combos y cambian en cada paso) | |
-| Poción de vida | En duelos: apenas baja del **95 %** de vida. En partidas: bajo el 40 % | |
+| Poción de vida | En duelos: apenas baja del **95 %** de vida. En partidas: bajo el 40 % | **En duelos está bien así: apenas baja del 95 % (confirmado 2026-11-29)** |
 | Poción de maná | Bajo el 30 % | |
 | Compras | Sube pieza por pieza, un nivel de calidad (tier) a la vez en todos los lugares; mascotas a medida que le alcanza (también las de experiencia y oro: Panda, Unicornio) | |
 | Movimiento | En duelos de balance: **quietos** a 2 casillas | |
