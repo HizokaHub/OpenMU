@@ -3940,3 +3940,7 @@ En GM-BK 1 y BK-RF 23 no hay DL: que mejoraran por la quemadura o la regeneraci�
 **Oro y experiencia pasivos corregidos (aprobado por el usuario).** Un reloj de pago por game server (`MobaTickClock.TryTakePeriod`, cada 5 s). Antes la arena recibía ~un tercio. **Efecto:** las partidas reales suben de nivel y compran más rápido; revisar la economía y la build típica (`MobaTypicalBuild`) antes de recalibrar. 438/438 pruebas del MOBA.
 
 **Aprobado por el usuario, sin programar:** ajustar por raza el reparto daño/vida (mismo producto) para que las peleas duren 10 a 17 s en todas las razas.
+
+**Regla de las skills con la rotación nueva** (espejos, 100 duelos, `logs/espejos_rotacion_nueva.log`; meta: usar las 4 y repetir alguna). La cumplen: BK en los 3 niveles (peleas 9,7 a 21 s), MG en 8 y 18 (13 s), DL en 8 (15,9 s) y 80 % en 28 (10,3 s), GM en 8 (92 %, 12,8 s). **No la cumplen (0 %):** GM 18/28 (6,4 y 7,5 s), FE 18/28 (6 a 7 s; en 8, 27 %), MG 28 (7,3 s), DL 18 (8,9 s), Summoner y RF en los 3 niveles (RF 3,3 a 4,5 s). Con 3 s por skill, las 4 más una repetición piden al menos ~13 s: **las peleas de 10 a 12 s no alcanzan** (pendiente: preguntar al usuario si el mínimo sube a 13 s).
+
+**Fichas de juego por raza:** `FICHAS_JUEGO_F10.md` (lo que hace hoy el bot; el usuario corrige lo que juegue distinto). **Recalibrar recién después de aplicar las fichas.** Destacado: en duelos el bot bebe poción de vida bajo el 95 % de vida (en partidas, bajo el 40 %).
