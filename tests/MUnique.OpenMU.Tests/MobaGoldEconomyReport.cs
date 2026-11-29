@@ -63,6 +63,35 @@ public class MobaGoldEconomyReport
         TestContext.Out.WriteLine(sb.ToString());
     }
 
+    /// <summary>
+    /// What the fix of the passive pay changed (2026-11-29): until then the arena got about a third of the passive gold and EXP (one clock shared by the three game
+    /// servers). Writes the gold held at each level and at each minute, before and now, to <c>%TEMP%\moba-gold-drip.txt</c>.
+    /// </summary>
+    [Test]
+    public void PassiveFix()
+    {
+        var sb = new StringBuilder();
+        var costs = this.FullLoadoutCosts(sb);
+        var profiles = new[]
+        {
+            new Profile("Promedio", 0.60, 0.20, 0.25, 0.30),
+            new Profile("Bien farmeado", 0.90, 0.40, 0.50, 0.40),
+            new Profile("Muy bien", 1.00, 0.55, 0.80, 0.50),
+        };
+
+        foreach (var (name, passive) in new[] { ("ANTES (pasivo a 1/3)", 1.0 / 3), ("AHORA (pasivo completo)", 1.0) })
+        {
+            sb.AppendLine().AppendLine($"=== {name} ===");
+            foreach (var profile in profiles)
+            {
+                Simulate(sb, profile, profiles[0], MobaGold.PhaseMultiplierT2, MobaGold.PhaseMultiplierT3, costs, 1.0, passive);
+            }
+        }
+
+        System.IO.File.WriteAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "moba-gold-drip.txt"), sb.ToString());
+        TestContext.Out.WriteLine(sb.ToString());
+    }
+
     /// <summary>Grid search of a global gold scale + T2/T3 phase factors against the design targets.</summary>
     [Test]
     public void Search()
@@ -96,7 +125,7 @@ public class MobaGoldEconomyReport
         System.IO.File.WriteAllText(System.IO.Path.Combine(System.IO.Path.GetTempPath(), "moba-gold-search.txt"), sb.ToString());
     }
 
-    private static (double? T1, double? T2, double? T3) Simulate(StringBuilder? sb, Profile profile, Profile phaseProfile, double t2Mult, double t3Mult, (long T1, long T2, long T3) costs, double scale = 1.0)
+    private static (double? T1, double? T2, double? T3) Simulate(StringBuilder? sb, Profile profile, Profile phaseProfile, double t2Mult, double t3Mult, (long T1, long T2, long T3) costs, double scale = 1.0, double passive = 1.0)
     {
         // The match phase follows the average profile (2 of 5 champions per team must reach the
         // threshold); the profile's own EXP decides its level.
@@ -168,7 +197,7 @@ public class MobaGoldEconomyReport
 
             if (second % 300 == 0)
             {
-                line.Append($" m{second / 60}:L{level}/T{phase}");
+                line.Append($" m{second / 60}:L{level}/T{phase}/oro={totalGold:0}");
             }
         }
 
@@ -193,10 +222,10 @@ public class MobaGoldEconomyReport
             var prox = present - lastHits;
             var kills = p.KillsPerMin * 5 / 60;
             var assists = p.AssistsPerMin * 5 / 60;
-            var g = (phaseMult * ((lastHits * MobaGold.CreepLastHitGold) + (prox * MobaGold.CreepProximityGold) + (assists * MobaGold.AssistGold) + MobaGold.PassiveGoldPerTick))
+            var g = (phaseMult * ((lastHits * MobaGold.CreepLastHitGold) + (prox * MobaGold.CreepProximityGold) + (assists * MobaGold.AssistGold) + (passive * MobaGold.PassiveGoldPerTick)))
                     + (kills * (MobaGold.ChampionKillGoldBase + (lvl * MobaGold.ChampionKillGoldPerVictimLevel)));
             var e = (lastHits * MobaLevels.CreepLastHitExp) + (prox * MobaLevels.CreepProximityExp) + (assists * MobaLevels.AssistExp)
-                    + (kills * (MobaLevels.ChampionKillExp + (lvl * MobaLevels.ChampionKillPerVictimLevel))) + MobaLevels.PassiveExpPerTick;
+                    + (kills * (MobaLevels.ChampionKillExp + (lvl * MobaLevels.ChampionKillPerVictimLevel))) + (passive * MobaLevels.PassiveExpPerTick);
             return (g, e);
         }
     }

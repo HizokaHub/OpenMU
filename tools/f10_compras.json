@@ -1,0 +1,9535 @@
+{
+ "ahora:1": {
+  "Grand Master": {
+   "oro": 0,
+   "sobra": 0,
+   "piezas": {}
+  },
+  "Dark Lord": {
+   "oro": 0,
+   "sobra": 0,
+   "piezas": {}
+  },
+  "Rage Fighter": {
+   "oro": 0,
+   "sobra": 0,
+   "piezas": {}
+  },
+  "Blade Knight": {
+   "oro": 0,
+   "sobra": 0,
+   "piezas": {}
+  },
+  "Magic Gladiator": {
+   "oro": 0,
+   "sobra": 0,
+   "piezas": {}
+  },
+  "Summoner": {
+   "oro": 0,
+   "sobra": 0,
+   "piezas": {}
+  },
+  "High Elf": {
+   "oro": 0,
+   "sobra": 0,
+   "piezas": {}
+  }
+ },
+ "ahora:2": {
+  "Grand Master": {
+   "oro": 787,
+   "sobra": 77,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 787,
+   "sobra": 167,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 787,
+   "sobra": 167,
+   "piezas": {
+    "0": [
+     "Lighting Sword+13",
+     620
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 787,
+   "sobra": 87,
+   "piezas": {
+    "3": [
+     "Silk Armor+13",
+     700
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 787,
+   "sobra": 77,
+   "piezas": {
+    "3": [
+     "Scale Armor+13",
+     710
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 787,
+   "sobra": 27,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 787,
+   "sobra": 77,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ]
+   }
+  }
+ },
+ "ahora:3": {
+  "Grand Master": {
+   "oro": 1527,
+   "sobra": 77,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 1527,
+   "sobra": 167,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 1527,
+   "sobra": 167,
+   "piezas": {
+    "0": [
+     "Lighting Sword+13",
+     620
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 1527,
+   "sobra": 217,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 1527,
+   "sobra": 77,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 1527,
+   "sobra": 207,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 1527,
+   "sobra": 378,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ]
+   }
+  }
+ },
+ "todo:30": {
+  "Grand Master": {
+   "oro": 10000000,
+   "sobra": 9948694,
+   "piezas": {
+    "0": [
+     "Grand Viper Staff+15",
+     4430
+    ],
+    "1": [
+     "Grand Soul Shield+15",
+     2280
+    ],
+    "2": [
+     "Venom Mist Helm+15",
+     2840
+    ],
+    "3": [
+     "Venom Mist Armor+15",
+     3010
+    ],
+    "4": [
+     "Venom Mist Pants+15",
+     2930
+    ],
+    "5": [
+     "Venom Mist Gloves+15",
+     2690
+    ],
+    "6": [
+     "Venom Mist Boots+15",
+     2780
+    ],
+    "7": [
+     "Wing of Eternal+15",
+     5390
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "11": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 10000000,
+   "sobra": 9944704,
+   "piezas": {
+    "0": [
+     "Bone Blade+15",
+     3850
+    ],
+    "1": [
+     "Dragon Shield+15",
+     2510
+    ],
+    "2": [
+     "Great Dragon Helm+15",
+     4350
+    ],
+    "3": [
+     "Great Dragon Armor+15",
+     4430
+    ],
+    "4": [
+     "Great Dragon Pants+15",
+     4280
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Great Dragon Boots+15",
+     4230
+    ],
+    "7": [
+     "Wings of Dragon+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "11": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 10000000,
+   "sobra": 9942853,
+   "piezas": {
+    "1": [
+     "Air Lyn Bow+15",
+     5050
+    ],
+    "2": [
+     "Sylphid Ray Helm+15",
+     4200
+    ],
+    "3": [
+     "Sylphid Ray Armor+15",
+     4350
+    ],
+    "4": [
+     "Sylphid Ray Pants+15",
+     4230
+    ],
+    "5": [
+     "Sylphid Ray Gloves+15",
+     4080
+    ],
+    "6": [
+     "Sylphid Ray Boots+15",
+     4170
+    ],
+    "7": [
+     "Wing of Illusion+15",
+     5390
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "11": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 10000000,
+   "sobra": 9940685,
+   "piezas": {
+    "0": [
+     "Stryker Scepter+15",
+     5920
+    ],
+    "1": [
+     "Cross Shield+15",
+     2510
+    ],
+    "2": [
+     "Dark Master Mask+15",
+     3930
+    ],
+    "3": [
+     "Dark Master Armor+15",
+     4550
+    ],
+    "4": [
+     "Dark Master Pants+15",
+     4080
+    ],
+    "5": [
+     "Dark Master Gloves+15",
+     3780
+    ],
+    "6": [
+     "Dark Master Boots+15",
+     3900
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "11": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "20": [
+     "Dark Raven+50",
+     2380
+    ],
+    "21": [
+     "Demon+0",
+     2380
+    ],
+    "22": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 10000000,
+   "sobra": 9933227,
+   "piezas": {
+    "0": [
+     "Storm Blitz Stick+15",
+     4430
+    ],
+    "1": [
+     "Book of Lagle+15",
+     4170
+    ],
+    "2": [
+     "Aura Helm+15",
+     4770
+    ],
+    "3": [
+     "Aura Armor+15",
+     5050
+    ],
+    "4": [
+     "Aura Pants+15",
+     4940
+    ],
+    "5": [
+     "Aura Gloves+15",
+     4500
+    ],
+    "6": [
+     "Aura Boots+15",
+     4670
+    ],
+    "7": [
+     "Wings of Despair+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "11": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 10000000,
+   "sobra": 9934296,
+   "piezas": {
+    "0": [
+     "Phoenix Soul Star+15",
+     3610
+    ],
+    "1": [
+     "Phoenix Soul Star+15",
+     3610
+    ],
+    "2": [
+     "Phoenix Soul Helmet+15",
+     4850
+    ],
+    "3": [
+     "Phoenix Soul Armor+15",
+     5320
+    ],
+    "4": [
+     "Phoenix Soul Pants+15",
+     5150
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Phoenix Soul Boots+15",
+     4550
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "11": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 10000000,
+   "sobra": 9932881,
+   "piezas": {
+    "0": [
+     "Explosion Blade+15",
+     6010
+    ],
+    "1": [
+     "Salamander Shield+15",
+     3130
+    ],
+    "3": [
+     "Volcano Armor+15",
+     5240
+    ],
+    "4": [
+     "Volcano Pants+15",
+     5000
+    ],
+    "5": [
+     "Volcano Gloves+15",
+     4850
+    ],
+    "6": [
+     "Volcano Boots+15",
+     4940
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "11": [
+     "Ring of Wind+9",
+     2480
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  }
+ },
+ "ahora:5": {
+  "Grand Master": {
+   "oro": 3076,
+   "sobra": 296,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ],
+    "3": [
+     "Pad Armor+13",
+     480
+    ],
+    "4": [
+     "Pad Pants+13",
+     470
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 3076,
+   "sobra": 247,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 3076,
+   "sobra": 87,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 3076,
+   "sobra": 15,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "3": [
+     "Scale Armor+13",
+     710
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 3076,
+   "sobra": 247,
+   "piezas": {
+    "0": [
+     "Lighting Sword+13",
+     620
+    ],
+    "1": [
+     "Plate Shield+13",
+     400
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 3076,
+   "sobra": 56,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 3076,
+   "sobra": 286,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  }
+ },
+ "ahora:8": {
+  "Grand Master": {
+   "oro": 5525,
+   "sobra": 223,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ],
+    "1": [
+     "Small Shield+13",
+     360
+    ],
+    "2": [
+     "Pad Helm+13",
+     460
+    ],
+    "3": [
+     "Pad Armor+13",
+     480
+    ],
+    "4": [
+     "Pad Pants+13",
+     470
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 5525,
+   "sobra": 55,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 5525,
+   "sobra": 235,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "5": [
+     "Mistery Gloves+13",
+     720
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 5525,
+   "sobra": 276,
+   "piezas": {
+    "0": [
+     "Lighting Sword+13",
+     620
+    ],
+    "1": [
+     "Plate Shield+13",
+     400
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Brass Gloves+13",
+     670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 5525,
+   "sobra": 246,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 5525,
+   "sobra": 335,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 5525,
+   "sobra": 245,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "2": [
+     "Bronze Helm+13",
+     630
+    ],
+    "3": [
+     "Scale Armor+13",
+     710
+    ],
+    "4": [
+     "Bronze Pants+13",
+     650
+    ],
+    "5": [
+     "Bronze Gloves+13",
+     600
+    ],
+    "6": [
+     "Bronze Boots+13",
+     620
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  }
+ },
+ "ahora:10": {
+  "Grand Master": {
+   "oro": 7244,
+   "sobra": 46,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Pad Helm+13",
+     460
+    ],
+    "3": [
+     "Pad Armor+13",
+     480
+    ],
+    "4": [
+     "Pad Pants+13",
+     470
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 7244,
+   "sobra": 1,
+   "piezas": {
+    "0": [
+     "Lighting Sword+13",
+     620
+    ],
+    "1": [
+     "Plate Shield+13",
+     400
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Brass Gloves+13",
+     670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 7244,
+   "sobra": 303,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Bronze Helm+13",
+     630
+    ],
+    "3": [
+     "Scale Armor+13",
+     710
+    ],
+    "4": [
+     "Bronze Pants+13",
+     650
+    ],
+    "5": [
+     "Bronze Gloves+13",
+     600
+    ],
+    "6": [
+     "Bronze Boots+13",
+     620
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 7244,
+   "sobra": 322,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "1": [
+     "Book of Sahamutt+13",
+     670
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "5": [
+     "Mistery Gloves+13",
+     720
+    ],
+    "6": [
+     "Mistery Boots+13",
+     750
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 7244,
+   "sobra": 195,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 7244,
+   "sobra": 105,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 7244,
+   "sobra": 94,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  }
+ },
+ "ahora:12": {
+  "Grand Master": {
+   "oro": 8986,
+   "sobra": 22,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Pad Helm+13",
+     460
+    ],
+    "3": [
+     "Pad Armor+13",
+     480
+    ],
+    "4": [
+     "Pad Pants+13",
+     470
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 8986,
+   "sobra": 376,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 8986,
+   "sobra": 58,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Plate Shield+13",
+     400
+    ],
+    "3": [
+     "Storm Crow Armor+13",
+     840
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Brass Gloves+13",
+     670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 8986,
+   "sobra": 93,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 8986,
+   "sobra": 249,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 8986,
+   "sobra": 176,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "1": [
+     "Book of Sahamutt+13",
+     670
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "5": [
+     "Mistery Gloves+13",
+     720
+    ],
+    "6": [
+     "Mistery Boots+13",
+     750
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 8986,
+   "sobra": 117,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Bronze Helm+13",
+     630
+    ],
+    "3": [
+     "Bronze Armor+13",
+     730
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Bronze Gloves+13",
+     600
+    ],
+    "6": [
+     "Bronze Boots+13",
+     620
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  }
+ },
+ "ahora:15": {
+  "Grand Master": {
+   "oro": 11791,
+   "sobra": 36,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Small Shield+13",
+     360
+    ],
+    "2": [
+     "Pad Helm+13",
+     460
+    ],
+    "3": [
+     "Pad Armor+13",
+     480
+    ],
+    "4": [
+     "Pad Pants+13",
+     470
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 11791,
+   "sobra": 48,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 11791,
+   "sobra": 72,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Bronze Helm+13",
+     630
+    ],
+    "3": [
+     "Bronze Armor+13",
+     730
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Bronze Gloves+13",
+     600
+    ],
+    "6": [
+     "Bronze Boots+13",
+     620
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 11791,
+   "sobra": 13,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Plate Shield+13",
+     400
+    ],
+    "3": [
+     "Storm Crow Armor+13",
+     840
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Brass Gloves+13",
+     670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 11791,
+   "sobra": 204,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 11791,
+   "sobra": 77,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Sacred Armor+13",
+     850
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 11791,
+   "sobra": 131,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "1": [
+     "Book of Sahamutt+13",
+     670
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "5": [
+     "Mistery Gloves+13",
+     720
+    ],
+    "6": [
+     "Mistery Boots+13",
+     750
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ]
+   }
+  }
+ },
+ "ahora:18": {
+  "Grand Master": {
+   "oro": 14655,
+   "sobra": 129,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 14655,
+   "sobra": 399,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 14655,
+   "sobra": 139,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Sahamutt+13",
+     670
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "5": [
+     "Mistery Gloves+13",
+     720
+    ],
+    "6": [
+     "Mistery Boots+13",
+     750
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 14655,
+   "sobra": 365,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 14655,
+   "sobra": 22,
+   "piezas": {
+    "0": [
+     "Shining Scepter+14",
+     2370
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Bronze Armor+13",
+     730
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Bronze Gloves+13",
+     600
+    ],
+    "6": [
+     "Bronze Boots+13",
+     620
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 14655,
+   "sobra": 33,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Skull Shield+13",
+     500
+    ],
+    "3": [
+     "Storm Crow Armor+13",
+     840
+    ],
+    "4": [
+     "Storm Crow Pants+13",
+     800
+    ],
+    "5": [
+     "Storm Crow Gloves+13",
+     780
+    ],
+    "6": [
+     "Storm Crow Boots+13",
+     790
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 14655,
+   "sobra": 131,
+   "piezas": {
+    "0": [
+     "Crystal Morning Star+14",
+     1450
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Sacred Armor+13",
+     850
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  }
+ },
+ "ahora:20": {
+  "Grand Master": {
+   "oro": 16677,
+   "sobra": 302,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 16677,
+   "sobra": 78,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 16677,
+   "sobra": 10,
+   "piezas": {
+    "0": [
+     "Shining Scepter+14",
+     2370
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Bronze Armor+13",
+     730
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 16677,
+   "sobra": 297,
+   "piezas": {
+    "0": [
+     "Crystal Morning Star+14",
+     1450
+    ],
+    "1": [
+     "Storm Hard Glove+14",
+     1450
+    ],
+    "2": [
+     "Sacred Helm+13",
+     780
+    ],
+    "3": [
+     "Sacred Armor+13",
+     850
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Sacred Boots+13",
+     730
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 16677,
+   "sobra": 96,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Divine Pants+14",
+     1690
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 16677,
+   "sobra": 15,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Skull Shield+13",
+     500
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Storm Crow Gloves+13",
+     780
+    ],
+    "6": [
+     "Storm Crow Boots+13",
+     790
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 16677,
+   "sobra": 43,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Sahamutt+13",
+     670
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  }
+ },
+ "ahora:22": {
+  "Grand Master": {
+   "oro": 18787,
+   "sobra": 180,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Soul+15",
+     2150
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 18787,
+   "sobra": 34,
+   "piezas": {
+    "0": [
+     "Crystal Morning Star+14",
+     1450
+    ],
+    "2": [
+     "Sacred Helm+13",
+     780
+    ],
+    "3": [
+     "Sacred Armor+13",
+     850
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Sacred Boots+13",
+     730
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 18787,
+   "sobra": 133,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Dragon Slayer Shield+14",
+     1000
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 18787,
+   "sobra": 0,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Neil+14",
+     1670
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 18787,
+   "sobra": 7,
+   "piezas": {
+    "0": [
+     "Shining Scepter+14",
+     2370
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Adamantine Armor+14",
+     1820
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 18787,
+   "sobra": 410,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Skull Shield+13",
+     500
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Storm Crow Gloves+13",
+     780
+    ],
+    "6": [
+     "Storm Crow Boots+13",
+     790
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 18787,
+   "sobra": 213,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Divine Pants+14",
+     1690
+    ],
+    "5": [
+     "Divine Gloves+14",
+     1630
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  }
+ },
+ "ahora:25": {
+  "Grand Master": {
+   "oro": 25679,
+   "sobra": 37,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Legendary Shield+14",
+     910
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Soul+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 25679,
+   "sobra": 429,
+   "piezas": {
+    "0": [
+     "Shining Scepter+14",
+     2370
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Adamantine Armor+14",
+     1820
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "20": [
+     "Dark Raven+50",
+     2380
+    ],
+    "21": [
+     "Demon+0",
+     2380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 25679,
+   "sobra": 54,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Dragon Shield+15",
+     2510
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Black Dragon Boots+14",
+     1690
+    ],
+    "7": [
+     "Wings of Dragon+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 25679,
+   "sobra": 69,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Neil+14",
+     1670
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Black Rose Armor+14",
+     2020
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Despair+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 25679,
+   "sobra": 280,
+   "piezas": {
+    "0": [
+     "Sword Dancer+14",
+     2400
+    ],
+    "1": [
+     "Skull Shield+13",
+     500
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Storm Crow Boots+13",
+     790
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 25679,
+   "sobra": 261,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Divine Pants+14",
+     1690
+    ],
+    "5": [
+     "Divine Gloves+14",
+     1630
+    ],
+    "6": [
+     "Divine Boots+14",
+     1670
+    ],
+    "7": [
+     "Wings of Spirits+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 25679,
+   "sobra": 344,
+   "piezas": {
+    "0": [
+     "Crystal Morning Star+14",
+     1450
+    ],
+    "1": [
+     "Storm Hard Glove+14",
+     1450
+    ],
+    "2": [
+     "Sacred Helm+13",
+     780
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Sacred Boots+13",
+     730
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ]
+   }
+  }
+ },
+ "ahora:28": {
+  "Grand Master": {
+   "oro": 33032,
+   "sobra": 478,
+   "piezas": {
+    "0": [
+     "Grand Viper Staff+15",
+     4430
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Venom Mist Armor+15",
+     3010
+    ],
+    "4": [
+     "Venom Mist Pants+15",
+     2930
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Soul+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 33032,
+   "sobra": 345,
+   "piezas": {
+    "0": [
+     "Bone Blade+15",
+     3850
+    ],
+    "1": [
+     "Dragon Slayer Shield+14",
+     1000
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Black Dragon Boots+14",
+     1690
+    ],
+    "7": [
+     "Wings of Dragon+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Fire+9",
+     950
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 33032,
+   "sobra": 392,
+   "piezas": {
+    "0": [
+     "Phoenix Soul Star+15",
+     3610
+    ],
+    "1": [
+     "Storm Hard Glove+14",
+     1450
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Sacred Boots+13",
+     730
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 33032,
+   "sobra": 61,
+   "piezas": {
+    "0": [
+     "Stryker Scepter+15",
+     5920
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Adamantine Mask+14",
+     1570
+    ],
+    "3": [
+     "Adamantine Armor+14",
+     1820
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "20": [
+     "Dark Raven+50",
+     2380
+    ],
+    "21": [
+     "Demon+0",
+     2380
+    ],
+    "22": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 33032,
+   "sobra": 348,
+   "piezas": {
+    "0": [
+     "Chromatic Staff+15",
+     4430
+    ],
+    "1": [
+     "Serpent Shield+14",
+     1000
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Fire+9",
+     950
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 33032,
+   "sobra": 258,
+   "piezas": {
+    "1": [
+     "Air Lyn Bow+15",
+     5050
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Divine Pants+14",
+     1690
+    ],
+    "5": [
+     "Divine Gloves+14",
+     1630
+    ],
+    "6": [
+     "Divine Boots+14",
+     1670
+    ],
+    "7": [
+     "Wings of Spirits+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Fire+9",
+     950
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 33032,
+   "sobra": 30,
+   "piezas": {
+    "0": [
+     "Storm Blitz Stick+15",
+     4430
+    ],
+    "1": [
+     "Book of Neil+14",
+     1670
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Black Rose Armor+14",
+     2020
+    ],
+    "4": [
+     "Black Rose Pants+14",
+     1970
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Despair+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  }
+ },
+ "ahora:30": {
+  "Grand Master": {
+   "oro": 38016,
+   "sobra": 256,
+   "piezas": {
+    "0": [
+     "Grand Viper Staff+15",
+     4430
+    ],
+    "1": [
+     "Legendary Shield+14",
+     910
+    ],
+    "2": [
+     "Venom Mist Helm+15",
+     2840
+    ],
+    "3": [
+     "Venom Mist Armor+15",
+     3010
+    ],
+    "4": [
+     "Venom Mist Pants+15",
+     2930
+    ],
+    "5": [
+     "Venom Mist Gloves+15",
+     2690
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Soul+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 38016,
+   "sobra": 395,
+   "piezas": {
+    "0": [
+     "Bone Blade+15",
+     3850
+    ],
+    "1": [
+     "Dragon Slayer Shield+14",
+     1000
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Great Dragon Armor+15",
+     4430
+    ],
+    "4": [
+     "Great Dragon Pants+15",
+     4280
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Black Dragon Boots+14",
+     1690
+    ],
+    "7": [
+     "Wings of Dragon+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 38016,
+   "sobra": 58,
+   "piezas": {
+    "0": [
+     "Stryker Scepter+15",
+     5920
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Adamantine Mask+14",
+     1570
+    ],
+    "3": [
+     "Adamantine Armor+14",
+     1820
+    ],
+    "4": [
+     "Adamantine Pants+14",
+     1630
+    ],
+    "5": [
+     "Adamantine Gloves+14",
+     1510
+    ],
+    "6": [
+     "Adamantine Boots+14",
+     1560
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "20": [
+     "Dark Raven+50",
+     2380
+    ],
+    "21": [
+     "Demon+0",
+     2380
+    ],
+    "22": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 38016,
+   "sobra": 403,
+   "piezas": {
+    "1": [
+     "Air Lyn Bow+15",
+     5050
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Sylphid Ray Armor+15",
+     4350
+    ],
+    "4": [
+     "Sylphid Ray Pants+15",
+     4230
+    ],
+    "5": [
+     "Divine Gloves+14",
+     1630
+    ],
+    "6": [
+     "Divine Boots+14",
+     1670
+    ],
+    "7": [
+     "Wings of Spirits+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 38016,
+   "sobra": 1684,
+   "piezas": {
+    "0": [
+     "Chromatic Staff+15",
+     4430
+    ],
+    "1": [
+     "Serpent Shield+14",
+     1000
+    ],
+    "3": [
+     "Dark Phoenix Armor+14",
+     1770
+    ],
+    "4": [
+     "Dark Phoenix Pants+14",
+     1710
+    ],
+    "5": [
+     "Dark Phoenix Gloves+14",
+     1670
+    ],
+    "6": [
+     "Dark Phoenix Boots+14",
+     1690
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Fire+9",
+     950
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 38016,
+   "sobra": 262,
+   "piezas": {
+    "0": [
+     "Phoenix Soul Star+15",
+     3610
+    ],
+    "1": [
+     "Phoenix Soul Star+15",
+     3610
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Black Dragon Boots+14",
+     1690
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Fire+9",
+     950
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 38016,
+   "sobra": 50,
+   "piezas": {
+    "0": [
+     "Storm Blitz Stick+15",
+     4430
+    ],
+    "1": [
+     "Book of Neil+14",
+     1670
+    ],
+    "2": [
+     "Black Rose Helm+14",
+     1910
+    ],
+    "3": [
+     "Black Rose Armor+14",
+     2020
+    ],
+    "4": [
+     "Black Rose Pants+14",
+     1970
+    ],
+    "5": [
+     "Black Rose Gloves+14",
+     1800
+    ],
+    "6": [
+     "Black Rose Boots+14",
+     1870
+    ],
+    "7": [
+     "Wings of Despair+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  }
+ },
+ "antes:5": {
+  "Grand Master": {
+   "oro": 4643,
+   "sobra": 201,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ],
+    "1": [
+     "Small Shield+13",
+     360
+    ],
+    "2": [
+     "Pad Helm+13",
+     460
+    ],
+    "3": [
+     "Pad Armor+13",
+     480
+    ],
+    "4": [
+     "Pad Pants+13",
+     470
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 4643,
+   "sobra": 133,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 4643,
+   "sobra": 153,
+   "piezas": {
+    "0": [
+     "Lighting Sword+13",
+     620
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Brass Gloves+13",
+     670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 4643,
+   "sobra": 302,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Bronze Helm+13",
+     630
+    ],
+    "3": [
+     "Scale Armor+13",
+     710
+    ],
+    "4": [
+     "Bronze Pants+13",
+     650
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 4643,
+   "sobra": 34,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 4643,
+   "sobra": 163,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 4643,
+   "sobra": 73,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  }
+ },
+ "antes:8": {
+  "Grand Master": {
+   "oro": 8353,
+   "sobra": 11,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ],
+    "1": [
+     "Small Shield+13",
+     360
+    ],
+    "2": [
+     "Pad Helm+13",
+     460
+    ],
+    "3": [
+     "Pad Armor+13",
+     480
+    ],
+    "4": [
+     "Pad Pants+13",
+     470
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 8353,
+   "sobra": 363,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 8353,
+   "sobra": 58,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Bronze Helm+13",
+     630
+    ],
+    "3": [
+     "Scale Armor+13",
+     710
+    ],
+    "4": [
+     "Bronze Pants+13",
+     650
+    ],
+    "5": [
+     "Bronze Gloves+13",
+     600
+    ],
+    "6": [
+     "Bronze Boots+13",
+     620
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 8353,
+   "sobra": 64,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "1": [
+     "Dragon Slayer Shield+14",
+     1000
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 8353,
+   "sobra": 8,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Plate Shield+13",
+     400
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Brass Gloves+13",
+     670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 8353,
+   "sobra": 124,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 8353,
+   "sobra": 51,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "1": [
+     "Book of Sahamutt+13",
+     670
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "5": [
+     "Mistery Gloves+13",
+     720
+    ],
+    "6": [
+     "Mistery Boots+13",
+     750
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ]
+   }
+  }
+ },
+ "antes:10": {
+  "Grand Master": {
+   "oro": 10972,
+   "sobra": 108,
+   "piezas": {
+    "0": [
+     "Legendary Staff+13",
+     710
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Pad Helm+13",
+     460
+    ],
+    "3": [
+     "Pad Armor+13",
+     480
+    ],
+    "4": [
+     "Pad Pants+13",
+     470
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 10972,
+   "sobra": 63,
+   "piezas": {
+    "0": [
+     "Lighting Sword+13",
+     620
+    ],
+    "1": [
+     "Plate Shield+13",
+     400
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Brass Gloves+13",
+     670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 10972,
+   "sobra": 82,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Brass Armor+13",
+     710
+    ],
+    "4": [
+     "Brass Pants+13",
+     690
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 10972,
+   "sobra": 69,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Bronze Helm+13",
+     630
+    ],
+    "3": [
+     "Bronze Armor+13",
+     730
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Bronze Gloves+13",
+     600
+    ],
+    "6": [
+     "Bronze Boots+13",
+     620
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 10972,
+   "sobra": 45,
+   "piezas": {
+    "0": [
+     "Legendary Sword+13",
+     620
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 10972,
+   "sobra": 335,
+   "piezas": {
+    "1": [
+     "Chaos Nature Bow+13",
+     810
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 10972,
+   "sobra": 24,
+   "piezas": {
+    "0": [
+     "Red Wing Stick+13",
+     710
+    ],
+    "1": [
+     "Book of Sahamutt+13",
+     670
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Mistery Boots+13",
+     750
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ]
+   }
+  }
+ },
+ "antes:12": {
+  "Grand Master": {
+   "oro": 13688,
+   "sobra": 94,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Small Shield+13",
+     360
+    ],
+    "2": [
+     "Pad Helm+13",
+     460
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Pad Gloves+13",
+     430
+    ],
+    "6": [
+     "Pad Boots+13",
+     440
+    ],
+    "7": [
+     "Wings of Heaven+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 13688,
+   "sobra": 73,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Sahamutt+13",
+     670
+    ],
+    "2": [
+     "Mistery Helm+13",
+     760
+    ],
+    "3": [
+     "Mistery Armor+13",
+     810
+    ],
+    "4": [
+     "Mistery Pants+13",
+     790
+    ],
+    "5": [
+     "Mistery Gloves+13",
+     720
+    ],
+    "6": [
+     "Mistery Boots+13",
+     750
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 13688,
+   "sobra": 119,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Dragon Slayer Shield+14",
+     1000
+    ],
+    "2": [
+     "Dragon Helm+13",
+     700
+    ],
+    "3": [
+     "Dragon Armor+13",
+     710
+    ],
+    "4": [
+     "Dragon Pants+13",
+     690
+    ],
+    "5": [
+     "Dragon Gloves+13",
+     670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 13688,
+   "sobra": 98,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Silk Helm+13",
+     670
+    ],
+    "3": [
+     "Silk Armor+13",
+     700
+    ],
+    "4": [
+     "Silk Pants+13",
+     680
+    ],
+    "5": [
+     "Silk Gloves+13",
+     650
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 13688,
+   "sobra": 64,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Skull Shield+13",
+     500
+    ],
+    "3": [
+     "Storm Crow Armor+13",
+     840
+    ],
+    "4": [
+     "Storm Crow Pants+13",
+     800
+    ],
+    "5": [
+     "Storm Crow Gloves+13",
+     780
+    ],
+    "6": [
+     "Storm Crow Boots+13",
+     790
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Poison+9",
+     380
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 13688,
+   "sobra": 74,
+   "piezas": {
+    "0": [
+     "Great Hammer+13",
+     580
+    ],
+    "2": [
+     "Brass Helm+13",
+     700
+    ],
+    "3": [
+     "Sacred Armor+13",
+     850
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 13688,
+   "sobra": 130,
+   "piezas": {
+    "0": [
+     "Lord Scepter+13",
+     950
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Bronze Armor+13",
+     730
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  }
+ },
+ "antes:15": {
+  "Grand Master": {
+   "oro": 17973,
+   "sobra": 50,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Soul+15",
+     2150
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 17973,
+   "sobra": 4,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Neil+14",
+     1670
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Curse+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 17973,
+   "sobra": 39,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Horn Shield+13",
+     400
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Dragon Boots+13",
+     680
+    ],
+    "7": [
+     "Wings of Satan+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 17973,
+   "sobra": 83,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Divine Pants+14",
+     1690
+    ],
+    "5": [
+     "Divine Gloves+14",
+     1630
+    ],
+    "6": [
+     "Silk Boots+13",
+     670
+    ],
+    "7": [
+     "Wings of Elf+15",
+     860
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 17973,
+   "sobra": 206,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Skull Shield+13",
+     500
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Storm Crow Pants+13",
+     800
+    ],
+    "5": [
+     "Storm Crow Gloves+13",
+     780
+    ],
+    "6": [
+     "Storm Crow Boots+13",
+     790
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 17973,
+   "sobra": 24,
+   "piezas": {
+    "0": [
+     "Crystal Morning Star+14",
+     1450
+    ],
+    "2": [
+     "Sacred Helm+13",
+     780
+    ],
+    "3": [
+     "Sacred Armor+13",
+     850
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Brass Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Lighting+9",
+     380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Poison+9",
+     380
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 17973,
+   "sobra": 25,
+   "piezas": {
+    "0": [
+     "Shining Scepter+14",
+     2370
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Bronze Armor+13",
+     730
+    ],
+    "4": [
+     "Adamantine Pants+14",
+     1630
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  }
+ },
+ "antes:18": {
+  "Grand Master": {
+   "oro": 22478,
+   "sobra": 45,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Skull Shield+14",
+     500
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Venom Mist Pants+15",
+     2930
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Soul+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 22478,
+   "sobra": 29,
+   "piezas": {
+    "0": [
+     "Rune Blade+13",
+     960
+    ],
+    "1": [
+     "Skull Shield+13",
+     500
+    ],
+    "3": [
+     "Storm Crow Armor+13",
+     840
+    ],
+    "4": [
+     "Storm Crow Pants+13",
+     800
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Storm Crow Boots+13",
+     790
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 22478,
+   "sobra": 378,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Dragon Slayer Shield+14",
+     1000
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Black Dragon Boots+14",
+     1690
+    ],
+    "7": [
+     "Wings of Dragon+15",
+     2150
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 22478,
+   "sobra": 247,
+   "piezas": {
+    "0": [
+     "Shining Scepter+14",
+     2370
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Bronze Armor+13",
+     730
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "20": [
+     "Dark Raven+50",
+     2380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 22478,
+   "sobra": 28,
+   "piezas": {
+    "0": [
+     "Crystal Morning Star+14",
+     1450
+    ],
+    "1": [
+     "Storm Hard Glove+14",
+     1450
+    ],
+    "2": [
+     "Sacred Helm+13",
+     780
+    ],
+    "3": [
+     "Sacred Armor+13",
+     850
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Sacred Boots+13",
+     730
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 22478,
+   "sobra": 485,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Divine Pants+14",
+     1690
+    ],
+    "5": [
+     "Divine Gloves+14",
+     1630
+    ],
+    "6": [
+     "Divine Boots+14",
+     1670
+    ],
+    "7": [
+     "Wings of Spirits+15",
+     2150
+    ],
+    "8": [
+     "Horn of Dinorant+0",
+     950
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 22478,
+   "sobra": 428,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Neil+14",
+     1670
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Despair+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  }
+ },
+ "antes:20": {
+  "Grand Master": {
+   "oro": 25643,
+   "sobra": 1,
+   "piezas": {
+    "0": [
+     "Dragon Soul Staff+14",
+     1770
+    ],
+    "1": [
+     "Legendary Shield+14",
+     910
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Soul+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 25643,
+   "sobra": 18,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Dragon Shield+15",
+     2510
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Black Dragon Boots+14",
+     1690
+    ],
+    "7": [
+     "Wings of Dragon+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 25643,
+   "sobra": 244,
+   "piezas": {
+    "0": [
+     "Sword Dancer+14",
+     2400
+    ],
+    "1": [
+     "Skull Shield+13",
+     500
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Storm Crow Boots+13",
+     790
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 25643,
+   "sobra": 33,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Neil+14",
+     1670
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Black Rose Armor+14",
+     2020
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Despair+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 25643,
+   "sobra": 225,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Divine Pants+14",
+     1690
+    ],
+    "5": [
+     "Divine Gloves+14",
+     1630
+    ],
+    "6": [
+     "Divine Boots+14",
+     1670
+    ],
+    "7": [
+     "Wings of Spirits+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 25643,
+   "sobra": 393,
+   "piezas": {
+    "0": [
+     "Shining Scepter+14",
+     2370
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Adamantine Armor+14",
+     1820
+    ],
+    "4": [
+     "Scale Pants+13",
+     690
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "20": [
+     "Dark Raven+50",
+     2380
+    ],
+    "21": [
+     "Demon+0",
+     2380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 25643,
+   "sobra": 308,
+   "piezas": {
+    "0": [
+     "Crystal Morning Star+14",
+     1450
+    ],
+    "1": [
+     "Storm Hard Glove+14",
+     1450
+    ],
+    "2": [
+     "Sacred Helm+13",
+     780
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Sacred Pants+13",
+     820
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Sacred Boots+13",
+     730
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ]
+   }
+  }
+ },
+ "antes:22": {
+  "Grand Master": {
+   "oro": 28872,
+   "sobra": 39,
+   "piezas": {
+    "0": [
+     "Grand Viper Staff+15",
+     4430
+    ],
+    "1": [
+     "Legendary Shield+14",
+     910
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Soul+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Blade Knight": {
+   "oro": 28872,
+   "sobra": 297,
+   "piezas": {
+    "0": [
+     "Sword of Destruction+14",
+     1540
+    ],
+    "1": [
+     "Dragon Slayer Shield+14",
+     1000
+    ],
+    "2": [
+     "Black Dragon Helm+14",
+     1740
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Black Dragon Gloves+14",
+     1670
+    ],
+    "6": [
+     "Black Dragon Boots+14",
+     1690
+    ],
+    "7": [
+     "Wings of Dragon+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Dark Lord": {
+   "oro": 28872,
+   "sobra": 95,
+   "piezas": {
+    "0": [
+     "Shining Scepter+14",
+     2370
+    ],
+    "1": [
+     "Spiked Shield+14",
+     1000
+    ],
+    "2": [
+     "Scale Helm+13",
+     700
+    ],
+    "3": [
+     "Adamantine Armor+14",
+     1820
+    ],
+    "4": [
+     "Adamantine Pants+14",
+     1630
+    ],
+    "5": [
+     "Scale Gloves+13",
+     670
+    ],
+    "6": [
+     "Scale Boots+13",
+     680
+    ],
+    "7": [
+     "Cape of Lord+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Dark Horse+50",
+     950
+    ],
+    "17": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "18": [
+     "Pet Panda+0",
+     950
+    ],
+    "19": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "20": [
+     "Dark Raven+50",
+     2380
+    ],
+    "21": [
+     "Demon+0",
+     2380
+    ],
+    "22": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Magic Gladiator": {
+   "oro": 28872,
+   "sobra": 641,
+   "piezas": {
+    "0": [
+     "Sword Dancer+14",
+     2400
+    ],
+    "1": [
+     "Legendary Shield+14",
+     910
+    ],
+    "3": [
+     "Legendary Armor+14",
+     1200
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Darkness+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Water+9",
+     2380
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "High Elf": {
+   "oro": 28872,
+   "sobra": 404,
+   "piezas": {
+    "1": [
+     "Celestial Bow+14",
+     2020
+    ],
+    "2": [
+     "Divine Helm+14",
+     1680
+    ],
+    "3": [
+     "Divine Armor+14",
+     1740
+    ],
+    "4": [
+     "Divine Pants+14",
+     1690
+    ],
+    "5": [
+     "Divine Gloves+14",
+     1630
+    ],
+    "6": [
+     "Divine Boots+14",
+     1670
+    ],
+    "7": [
+     "Wings of Spirits+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Summoner": {
+   "oro": 28872,
+   "sobra": 212,
+   "piezas": {
+    "0": [
+     "Demonic Stick+14",
+     1770
+    ],
+    "1": [
+     "Book of Neil+14",
+     1670
+    ],
+    "2": [
+     "Legendary Helm+14",
+     1140
+    ],
+    "3": [
+     "Black Rose Armor+14",
+     2020
+    ],
+    "4": [
+     "Legendary Pants+14",
+     1170
+    ],
+    "5": [
+     "Legendary Gloves+14",
+     1080
+    ],
+    "6": [
+     "Legendary Boots+14",
+     1110
+    ],
+    "7": [
+     "Wings of Despair+15",
+     2150
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Fire+9",
+     950
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  },
+  "Rage Fighter": {
+   "oro": 28872,
+   "sobra": 21,
+   "piezas": {
+    "0": [
+     "Crystal Morning Star+14",
+     1450
+    ],
+    "1": [
+     "Storm Hard Glove+14",
+     1450
+    ],
+    "2": [
+     "Sacred Helm+13",
+     780
+    ],
+    "3": [
+     "Black Dragon Armor+14",
+     1770
+    ],
+    "4": [
+     "Black Dragon Pants+14",
+     1710
+    ],
+    "5": [
+     "Great Dragon Gloves+15",
+     4170
+    ],
+    "6": [
+     "Sacred Boots+13",
+     730
+    ],
+    "7": [
+     "Cape of Fighter+15",
+     1460
+    ],
+    "8": [
+     "Horn of Fenrir+0",
+     2380
+    ],
+    "9": [
+     "Pendant of Ice+9",
+     950
+    ],
+    "10": [
+     "Ring of Ice+9",
+     400
+    ],
+    "11": [
+     "Ring of Ice+9",
+     400
+    ],
+    "14": [
+     "Imp+0",
+     380
+    ],
+    "15": [
+     "Guardian Angel+0",
+     380
+    ],
+    "16": [
+     "Pet Skeleton+0",
+     950
+    ],
+    "17": [
+     "Pet Panda+0",
+     950
+    ],
+    "18": [
+     "Pet Unicorn+0",
+     950
+    ],
+    "19": [
+     "Demon+0",
+     2380
+    ],
+    "20": [
+     "Spirit of Guardian+0",
+     2380
+    ]
+   }
+  }
+ }
+}

@@ -3949,6 +3949,16 @@ En GM-BK 1 y BK-RF 23 no hay DL: que mejoraran por la quemadura o la regeneraci�
 
 **Pociones (usuario, 2026-11-29):** en los duelos está bien beber la poción de vida apenas baja del 95 %. Se mantiene para recalibrar.
 
+## Sesión 2026-11-29 (15:00 en adelante): reparto daño/vida programado y el oro tras la corrección del pago pasivo
+
+**Reparto daño/vida por raza (`MobaF10.PaceAt`, `/mobaf10 ritmo raza v [nivel]`).** Daño x e^-s y vida x e^+s (mismo producto), interpolado por nivel; lo escribe `tools/generar_tablas_f10.py` desde la clave `ritmo`. De paso: el daño por % de vida usaba la escala global de vida y ahora usa la del nivel (antes, subir `hpk` no lo subía). No se tocó: quemadura del GM (daño plano). Compilado, 442/442 pruebas del MOBA. Ajuste con duelos espejo: `tools/f10_ritmo.py`.
+
+**Pedido del usuario (oro):** averiguar si el pago pasivo corregido cambia el equipo por nivel (p. ej. alcanza para otra mascota), ajustar el oro para que en el nivel 30 no sobre tanto, y dar usos al oro sobrante. **Nada del oro se cambió: decide el usuario, ANTES de recalibrar.**
+
+**Resultado.** Duelos de balance: el equipo no cambia (`MobaTypicalBuild` ya contaba el pago completo). Partidas reales (modelo del jugador promedio de `MobaGoldEconomyReport.PassiveFix`, no medido en partidas): hay más oro por minuto (min 20: 9.322 -> 15.313) pero menos AL LLEGAR a cada nivel porque la experiencia pasiva también se corrigió (nivel 15: 17.973 -> 11.791); antes no se llegaba al 30 en 60 min (nivel 22), ahora en el min 34,8. Compras del bot (`tools/f10_compras.py`, tabla en `tools/f10_compras.txt`): mascotas ahora 2 en los niveles 5-10, 2-4 en el 12, 4-6 en el 15, 6 del 18 al 22, ~7,4 en el 25 y ~8,3 del 28 al 30; antes había 4-6 ya en el 10 y 7-10 del 18 al 22.
+
+**Al nivel 30 NO sobra oro** (sin gastar, 444 de media). Tenerlo todo (equipo, 2 anillos y todas las mascotas, subiendo tier por tier con reventa al 70 %): GM 51.306, BK 55.296, FE 57.147, DL 59.315, RF 65.704, SUM 66.773, MG 67.119; al nivel 30 faltan de 13.500 a 30.800. En el modelo se junta lo que cuesta todo (~60.000) hacia el min 49 (promedio), 39 (bien farmeado) y 33 (muy bien); al min 60 sobrarían ~18.000, ~46.000 y ~72.000. No cuenta pociones ni oro de jungla, dorados y suelo.
+
 ## ESTADO Y PENDIENTES F10 (2026-11-29, ~15:00): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~01:15)
 
 **Aprobado por el usuario:** «me parece todo bien»: se dan por buenas las fichas de juego (`FICHAS_JUEGO_F10.md`, lo que hace hoy el bot, poción bajo 95 % en duelos incluida) y se puede empezar a recalibrar con el plan de abajo.

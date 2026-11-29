@@ -121,6 +121,14 @@ public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommand
                 MobaDuel.SecondPets = secondPets;
                 message = $"mascotas del DL en los duelos: primero {firstPets}, segundo {secondPets}";
                 break;
+            case "oro" when string.Equals(arguments.Key, "no", StringComparison.OrdinalIgnoreCase):
+                MobaDuel.GoldOverride = null;
+                message = "duelos: oro tipico del nivel";
+                break;
+            case "oro" when int.TryParse(arguments.Key, out var duelGold):
+                MobaDuel.GoldOverride = Math.Clamp(duelGold, 0, 10_000_000);
+                message = FormattableString.Invariant($"duelos: oro fijo {MobaDuel.GoldOverride}");
+                break;
             case "sonda" when string.Equals(arguments.Key, "no", StringComparison.OrdinalIgnoreCase):
                 MobaDuel.Probe = null;
                 message = "duelos: SIN sonda";
@@ -175,7 +183,11 @@ public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommand
                 MobaF10.SetPairPsi(pairAttacker, pairDefender, Math.Clamp(pairValue, -2, 2), knotLevel);
                 message = FormattableString.Invariant($"cruce {pairAttacker}>{pairDefender} (nivel {knotLevel}) = {MobaF10.PairPsiAt(pairAttacker, pairDefender, knotLevel <= 0 ? 30 : knotLevel)}");
                 break;
-            case "psi" when ResolveFamily(arguments.Key) is { } family && double.TryParse(arguments.Value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v):
+            case "ritmo" when ResolveFamily(arguments.Key) is { } paceFamily && double.TryParse(arguments.Value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var pace):
+                MobaF10.SetPace(paceFamily, Math.Clamp(pace, -2, 2), knotLevel);
+                message = FormattableString.Invariant($"ritmo {paceFamily} (nivel {knotLevel}) = {MobaF10.PaceAt(paceFamily, knotLevel <= 0 ? 30 : knotLevel)}");
+                break;
+            case "psi" when ResolveFamily(arguments.Key) is { } family&& double.TryParse(arguments.Value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v):
                 MobaF10.SetPsi(family, Math.Clamp(v, -3, 3), knotLevel);
                 message = FormattableString.Invariant($"psi {family} (nivel {knotLevel}) = {MobaF10.PsiAt(family, knotLevel <= 0 ? 30 : knotLevel)}");
                 break;

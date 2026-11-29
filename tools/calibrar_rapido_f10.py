@@ -62,6 +62,7 @@ class Nivel:
         self.psi = {int(k): v for k, v in base["psi"].items()}
         self.pares = {tuple(int(x) for x in k.split("-")): v for k, v in base["pares"].items()}
         self.dano, self.vida = base["dano"], base.get("vida", 1.0)
+        self.ritmo = {c: base.get("ritmo", {}).get(str(c), 0.0) for c in CLASES}   # reparto dano/vida por raza (no cambia quien gana, solo cuanto dura)
         # la parte antisimetrica de cada cruce es lo que se ajusta; la simetrica (cambia cuanto dura, no quien gana) se conserva
         self.x = {k: (self.pares.get(k, 0.0) - self.pares.get(k[::-1], 0.0)) / 2 for k in CRUCES}
         self.simetrica = {k: (self.pares.get(k, 0.0) + self.pares.get(k[::-1], 0.0)) / 2 for k in CRUCES}
@@ -81,6 +82,7 @@ class Nivel:
     def comandos(self, cruces):
         n = self.nivel
         lista = [f"/mobaf10 psi {FAM[c]} {self.psi[c]:.4f} {n}" for c in CLASES]
+        lista += [f"/mobaf10 ritmo {FAM[c]} {self.ritmo[c]:.4f} {n}" for c in CLASES]
         lista.append(f"/mobaf10 pair clear x {n}")
         lista += [f"/mobaf10 pair {FAM[a]}-{FAM[b]} {v:.4f} {n}" for (a, b), v in self.valores_pares().items() if abs(v) > 1e-6]
         lista += [f"/mobaf10 dmgk {n} {self.dano:.4f}", f"/mobaf10 hpk {n} {self.vida:.4f}", f"/mobaf10 manos {self.args.manos}"]
@@ -128,7 +130,7 @@ class Nivel:
     def guardar(self, resultado=None):
         estado = json.load(open(ESTADO)) if ESTADO.exists() else {}
         entrada = {"psi": {str(c): v for c, v in self.psi.items()}, "pares": {f"{a}-{b}": round(v, 4) for (a, b), v in self.valores_pares().items()},
-                   "dano": self.dano, "vida": round(self.vida, 4), "registro": self.registro, "metodo": 2}
+                   "dano": self.dano, "vida": round(self.vida, 4), "ritmo": {str(c): round(v, 4) for c, v in self.ritmo.items()}, "registro": self.registro, "metodo": 2}
         if resultado:
             entrada["mejor"] = resultado
         else:

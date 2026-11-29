@@ -17,7 +17,7 @@ using MUnique.OpenMU.GameLogic.PlayerActions.Skills;
 /// </summary>
 public sealed partial class MobaBotPlayer
 {
-    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(byte, int, bool), bool> LoggedBuilds = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<(byte, int, bool, int), bool> LoggedBuilds = new();
 
     /// <summary>
     /// Gets or sets a value indicating whether a Blade Knight or Magic Gladiator bot buys a second weapon instead of a shield
@@ -137,7 +137,7 @@ public sealed partial class MobaBotPlayer
     /// <returns>The number of pieces (gear and pets) bought and worn.</returns>
     public async ValueTask<int> BuyTypicalBuildAsync(int level)
     {
-        var gold = MobaTypicalBuild.GoldAt(level);
+        var gold = MobaDuel.GoldOverride ?? MobaTypicalBuild.GoldAt(level);
         var (worn, left) = await MobaBotEconomy.BuyWithBudgetAsync(this, gold, MobaTypicalBuild.PhaseAt(level), this.DuelDrinks).ConfigureAwait(false);
         MobaItemCaps.Apply(this); // sets the life the champion really fights with (F10 pins it), so that the log below tells the truth
         if (this.Attributes is { } a)
@@ -148,7 +148,7 @@ public sealed partial class MobaBotPlayer
         }
 
         // a pet measurement logs nothing: both sides are Dark Lords with different plans
-        if (this.InventoryPets == MobaDuelPets.Both && this.SelectedCharacter?.CharacterClass is { } characterClass && LoggedBuilds.TryAdd((characterClass.Number, level, MobaBotEconomy.DualWields(this)), true))
+        if (this.InventoryPets == MobaDuelPets.Both && this.SelectedCharacter?.CharacterClass is { } characterClass && LoggedBuilds.TryAdd((characterClass.Number, level, MobaBotEconomy.DualWields(this), gold), true))
         {
             this.Logger.LogInformation(
                 "[MOBA-BUILD] level {Level} class {Class}: gold {Gold}, unspent {Left}, maxHP {Health:0}, two weapons {Dual}, {Count} pieces: {Pieces}",

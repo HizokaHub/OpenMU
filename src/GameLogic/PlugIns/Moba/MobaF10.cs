@@ -63,6 +63,11 @@ public static class MobaF10
     /// </summary>
     private static readonly double[][] PsiTierKnots = BuildKnots(new double[Enum.GetValues<MobaFamily>().Length]);
 
+    // The PACE of a family (2026-11-29, approved by the user): a log factor that takes from its damage what it gives to its life. In a duel of A against B both times
+    // to kill are multiplied by exp(sA + sB), so it changes how long the fights of a family last and, in principle, not who wins them (heals per second, potions,
+    // mana and flat damage do not follow the rule exactly: measure). 0 = no change.
+    private static readonly double[][] PaceKnots = BuildKnots(new double[Enum.GetValues<MobaFamily>().Length]);
+
     // Multipliers of the global damage / life scales at each knot (1 = the global scale): they bring the duels of every level to the designed length.
     private static readonly double[] DamageKnots = Enumerable.Repeat(1.0, LevelKnots.Length).ToArray();
     private static readonly double[] HealthKnots = Enumerable.Repeat(1.0, LevelKnots.Length).ToArray();
@@ -299,6 +304,34 @@ public static class MobaF10
         }
     }
 
+    /// <summary>Gets the pace of a family at a level (interpolated between the knots): positive = less damage and more life, so longer fights.</summary>
+    /// <param name="family">The champion family.</param>
+    /// <param name="level">The champion level.</param>
+    /// <returns>The pace (0 = neutral).</returns>
+    public static double PaceAt(MobaFamily family, int level) => Interp(i => PaceKnots[i][(int)family], level);
+
+    /// <summary>Sets the pace of a family.</summary>
+    /// <param name="family">The champion family.</param>
+    /// <param name="value">The pace.</param>
+    /// <param name="level">The knot level (0 = every knot).</param>
+    public static void SetPace(MobaFamily family, double value, int level = 0)
+    {
+        foreach (var k in KnotsFor(level))
+        {
+            PaceKnots[k][(int)family] = value;
+        }
+    }
+
+    /// <summary>The factors the pace of a family puts on its damage and on its life. Their product is always 1: the duel power does not change.</summary>
+    /// <param name="family">The champion family.</param>
+    /// <param name="level">The champion level.</param>
+    /// <returns>The factor on the damage and the factor on the life.</returns>
+    public static (double Damage, double Life) PaceFactors(MobaFamily family, int level)
+    {
+        var pace = PaceAt(family, level);
+        return (Math.Exp(-pace), Math.Exp(pace));
+    }
+
     /// <summary>The pools of a champion.</summary>
     /// <param name="Offense">The offensive pool <c>O</c>.</param>
     /// <param name="Life">The life part of the defensive pool.</param>
@@ -412,7 +445,7 @@ public static class MobaF10
         var family = MobaPassives.FamilyOf(champion);
         var pools = PoolsOf(champion);
         var reference = ReferencePools(champion.MobaLevel, family);
-        return MobaF10Probe.Of(champion, MobaF10Probe.ReferenceDamage) * DamageScaleAt(champion.MobaLevel) * Math.Exp((KO * (pools.Offense - reference.Offense)) + (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family))) * CritRatio(champion);
+        return MobaF10Probe.Of(champion, MobaF10Probe.ReferenceDamage) * DamageScaleAt(champion.MobaLevel) * PaceFactors(family, champion.MobaLevel).Damage * Math.Exp((KO * (pools.Offense - reference.Offense)) + (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family))) * CritRatio(champion);
     }
 
     /// <summary>Expected damage of the champion's critical chance over the expected damage of the reference chance (the live roll uses the reference).</summary>
@@ -432,7 +465,7 @@ public static class MobaF10
         var family = MobaPassives.FamilyOf(champion);
         var pools = PoolsOf(champion);
         var reference = ReferencePools(champion.MobaLevel, family);
-        var factor = HealthScaleAt(champion.MobaLevel) * Math.Exp((KD * (pools.Life - reference.Life)) - (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family)));
+        var factor = HealthScaleAt(champion.MobaLevel) * PaceFactors(family, champion.MobaLevel).Life * Math.Exp((KD * (pools.Life - reference.Life)) - (0.5 * Lean(family)) + (0.5 * PsiOf(champion, family)));
         return (float)(MobaProgression.HealthAt(champion.MobaLevel) * factor * MobaF10Probe.Of(champion, MobaF10Probe.ReferenceLife));
     }
 

@@ -132,6 +132,12 @@ public static class MobaDuel
     /// <summary>Gets or sets a value indicating whether the report says what 10 % of every element is worth to each duelist in the model (<c>/mobaf10 analisis on|off</c>).</summary>
     public static bool AnalyzeElements { get; set; }
 
+    /// <summary>
+    /// Gets or sets the gold the duelists of the real build spend instead of the gold of <see cref="MobaTypicalBuild"/> (<c>/mobaf10 oro v|no</c>), to see what each
+    /// class buys with another income.
+    /// </summary>
+    public static int? GoldOverride { get; set; }
+
     /// <summary>Gets or sets the pets of the inventory the first class of each cross buys (<c>/mobaf10 mascotas first second</c>; only the Dark Lord has them).</summary>
     public static MobaDuelPets FirstPets { get; set; } = MobaDuelPets.Both;
 

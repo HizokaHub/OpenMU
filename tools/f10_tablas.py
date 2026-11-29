@@ -34,4 +34,5 @@ def interpolar(estado, nivel):
         "pares": {k: mezcla(x["pares"].get(k, 0.0), y["pares"].get(k, 0.0)) for k in {*x["pares"], *y["pares"]}},
         "dano": mezcla(x["dano"], y["dano"]),
         "vida": mezcla(x.get("vida", 1.0), y.get("vida", 1.0)),
+        "ritmo": {c: mezcla(x.get("ritmo", {}).get(c, 0.0), y.get("ritmo", {}).get(c, 0.0)) for c in x["psi"]},
     }

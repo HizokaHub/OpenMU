@@ -19,6 +19,9 @@ for nivel in NIVELES:
         a, b = (int(x) for x in k.split("-"))
         if abs(v) > 1e-9:
             filas.append(f"        MobaF10.SetPairPsi(MobaFamily.{FAM[a]}, MobaFamily.{FAM[b]}, {v:.4f}, {nivel});")
+    for c, v in sorted(e.get("ritmo", {}).items(), key=lambda kv: int(kv[0])):
+        if abs(v) > 1e-9:
+            filas.append(f"        MobaF10.SetPace(MobaFamily.{FAM[int(c)]}, {v:.4f}, {nivel});")
     filas.append(f"        MobaF10.SetDamageKnot({nivel}, {e['dano']:.4f});")
     filas.append(f"        MobaF10.SetHealthKnot({nivel}, {e.get('vida', 1.0):.4f});")
 print("niveles calibrados:", " ".join(sorted(estado, key=int)))
