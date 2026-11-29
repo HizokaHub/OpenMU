@@ -414,7 +414,25 @@ public static class MobaDuel
         public int Slowed;
 
         public int LowMana;
+
+        /// <summary>The live damage-taken factor against champions when the fight began, and the worn pieces which put one on it.</summary>
+        public double TakenStart = 1;
+
+        public string[] TakenSources = Array.Empty<string>();
     }
+
+    /// <summary>The worn pieces whose native data cut the damage taken (the wings are left out: under F10 their absorption does not count between champions).</summary>
+    private static string[] TakenSourcesOf(MobaBotPlayer bot)
+        => (bot.Inventory?.EquippedItems ?? Enumerable.Empty<MUnique.OpenMU.DataModel.Entities.Item>())
+            .Where(item => item.Definition is not null && item.ItemSlot != InventoryConstants.WingsSlot)
+            .SelectMany(item => item.Definition!.BasePowerUpAttributes
+                .Where(p => p.TargetAttribute == Stats.DamageReceiveDecrement)
+                .Select(_ => $"{item.Definition!.Name} (base)")
+                .Concat(item.ItemOptions
+                    .Where(o => o.ItemOption?.PowerUpDefinition?.TargetAttribute == Stats.DamageReceiveDecrement)
+                    .Select(_ => $"{item.Definition!.Name} (opcion)")))
+            .OrderBy(text => text, StringComparer.Ordinal)
+            .ToArray();
 
     private static DuelStats StatsOf(MobaBotPlayer bot) => Measures.GetOrAdd(bot, _ => new DuelStats());
 
@@ -504,6 +522,8 @@ public static class MobaDuel
             // the live damage reduction of the equipment and the pets (Angel...; not the wings under F10) against the rival at the END of the duel: the [MOBA-BUILD]
             // line reads it too early
             ["taken"] = MobaF10.DamageTakenFromChampions(bot),
+            ["takenStart"] = s.TakenStart,   // the same at the start of the fight, without what only comes up during it (Second Wind)
+            ["takenSources"] = s.TakenSources,
             ["f10"] = MobaF10.Enabled ? new[] { MobaF10.DamageFactor(bot), bot.Attributes?[Stats.MaximumHealth] ?? 0, bot.Attributes?[Stats.MaximumShield] ?? 0, MobaF10.DefenseOf(bot).Mitigation, MobaF10.DefenseOf(bot).DamageTaken } : null,
         };
     }
@@ -775,8 +795,8 @@ public static class MobaDuel
             Damage[b] = new ConcurrentDictionary<int, long>();
             Foreign.TryRemove(a, out _);
             Foreign.TryRemove(b, out _);
-            Measures[a] = new DuelStats();
-            Measures[b] = new DuelStats();
+            Measures[a] = new DuelStats { TakenStart = MobaF10.DamageTakenFromChampions(a), TakenSources = TakenSourcesOf(a) };
+            Measures[b] = new DuelStats { TakenStart = MobaF10.DamageTakenFromChampions(b), TakenSources = TakenSourcesOf(b) };
             a.DuelCasts.Clear();
             b.DuelCasts.Clear();
             Array.Clear(a.DuelCadence);
