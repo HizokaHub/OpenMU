@@ -3827,3 +3827,24 @@ Lectura: como el tope no actúa en 1v1, las dos configuraciones nuevas son la mi
 ## Sesión 2026-11-28 (noche, 5): dos decisiones del usuario
 
 **Decidido:** (1) SÍ medir en el juego cuánto acelera de verdad la agilidad (usa mouse y teclado, avisar duración antes). (2) QUITAR la vida extra de F10 por movimiento (peso 0,30: montura, alas) y por AG de los accesorios de Soul Master (0,15): ya actúan en la partida. Su valor real se mide después en duelos con movimiento (mejora 10). **Hecho (2):** `MobaF10Ledger.ExtraOf` sin esos dos términos; `item:GaugeRegen` y `stat:moveSpeed` quedan declarados como efectos reales (`Live`). Compilado sin errores, 420/420 pruebas del MOBA. Sin probar en duelos ni en el juego.
+
+## Sesión 2026-11-28 (noche, 6): velocidad por agilidad MEDIDA en el juego; el tope de 70 está roto
+
+**Cómo se midió (~6 min de mouse).** `testgmDk` (Blade Master, Short Sword, sin piezas compradas) en la arena, nivel 30, sin torretas ni oleadas, clic mantenido 15 s sobre un muñeco (`/mobadummy bk 1`); golpes BÁSICOS contados en el registro (`[MOBA-DMG]`). No se midieron habilidades, magia ni otras razas.
+
+| Agilidad invertida | Velocidad que recibe el cliente | Golpes/s del jugador (MEDIDO) | Pausa mediana | Golpes/s del bot (fórmula del código, sin piezas) |
+|---|---|---|---|---|
+| 0 | 53 | 1,63 | 617 ms | 1,50 |
+| 300 | 70 | 1,88 | 533 ms | 1,51 |
+| 550 | 70 | 1,88 | 533 ms | 1,52 |
+| 3.000 | ~33 (deducida) | **1,33** | 750 ms | 1,58 |
+| 15.000 | 200 | **3,67** | 267 ms | 2,01 |
+| 30.000 | 200 (la ventana del personaje dice 200) | **3,66** | 271 ms | 3,01 |
+
+La velocidad de la 2a columna es la calculada con el código y ajusta los tiempos con `pausa = 282,5 ms / (0,25 + 0,004 x velocidad)` (animación del cliente, `SetAttackSpeed` de `mu-main`). El bot cuenta todos sus golpes (habilidades y básicos) y aquí el jugador solo básicos.
+
+**El cliente usa la velocidad que le manda el servidor** (no la calcula desde la agilidad). **Causa del error:** `Stats.AttackSpeed` tiene máximo propio de 200 y `MobaItemCaps` baja a 70 restando un bono compensatorio calculado sobre el valor YA recortado a 200. Con velocidad bruta B (BK: agilidad total / 15 + arma): B de 70 a 200, queda en 70 (bien); B de 200 a 330, el reajuste resta de más y queda MENOS de 70 (por cálculo llega a 0 o menos desde B ≈ 267, agilidad invertida ≈ 3.200 a 4.150; ese tramo extremo NO se midió); B de 330 o más, el tope no actúa y queda en 200. En agilidad invertida, con un arma de velocidad ~20, el tope deja de actuar desde ~2.300 (RF), ~2.600 (DL), ~4.150 (BK y MG), ~5.700 (GM y SUM) y ~15.000 (Elfa) (calculado). La velocidad mágica (`MagicSpeed`, hechizos de GM y SUM) no tiene tope del MOBA, solo el máximo 200 (leído del código, sin medir).
+
+**Consecuencias.** Hoy un jugador con mucha agilidad pega a 3,7 golpes/s (el doble de lo que pretendía el tope y 22 % más que el bot con 30.000); con unos 3.000 pega más lento que sin agilidad. Los bots no usan ese número: su ritmo sale de la agilidad invertida. La calibración con bots no representa a un jugador.
+
+**Pendiente: decide el usuario** cómo debe ser la velocidad (nada cambiado en el código). (A, recomendada) una sola fuente para bot y jugador: curva gradual desde la base hasta 200 con 30.000 de agilidad, y el bot calcula su ritmo con ese mismo número y la fórmula del cliente. (B) tope 70 real para ambos (la agilidad dejaría de dar velocidad con pocos cientos de puntos). (C) quitar el tope del MOBA (máximo 200 del juego) y que el bot lo copie (se llena con ~2.300 a 15.000 según la raza).
