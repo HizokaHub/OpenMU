@@ -11,6 +11,7 @@ import argparse, json, math, statistics as st, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import f10_ritmo as ritmo
 import f10_servidor as servidor
 
 AQUI = Path(__file__).resolve().parent
@@ -48,8 +49,15 @@ def resumen_espejo(informe):
     return salida
 
 
+def duracion_ajustada(nivel):
+    """Los comandos que dejan el nivel con la vida y el reparto por raza de f10_ritmo.json (las tablas compiladas todavia no los traen): sin ellos las peleas
+    duran 3 a 8 s y no se prueban los elementos en la pelea que se quiere. Si el nivel no se ajusto, no manda nada."""
+    ajustes = ritmo.cargar().get(str(nivel))
+    return ritmo.tabla_de(nivel, ajustes).comandos([]) if ajustes else []
+
+
 def tanda(nivel, cantidad, sonda=None, analisis=False):
-    antes = ["/mobaf10 sonda " + (f"{sonda[0]} {sonda[1]}" if sonda else "no"), f"/mobaf10 analisis {'on' if analisis else 'off'}"]
+    antes = [*duracion_ajustada(nivel), "/mobaf10 sonda " + (f"{sonda[0]} {sonda[1]}" if sonda else "no"), f"/mobaf10 analisis {'on' if analisis else 'off'}"]
     informe, retraso = servidor.duelos("espejo", cantidad, nivel, antes=antes, paralelo=60)
     return informe, retraso
 
