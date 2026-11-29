@@ -223,15 +223,26 @@ public sealed class MobaStructureIntelligence : BasicMonsterIntelligence
     }
 
     /// <summary>Each consecutive turret shot on the same champion multiplies the damage by this (exponential: 1, 1.7, 2.9, 4.9, 8.4 ...).</summary>
-    private const double TurretRampBase = 1.7;
+    internal const double TurretRampBase = 1.7;
 
     /// <summary>Fraction of a champion's MAX HP a single (first) turret shot deals (on top of the flat weapon hit).</summary>
-    private const float TurretChampionMaxHealthFraction = 0.16f;
+    internal const float TurretChampionMaxHealthFraction = 0.16f;
 
     /// <summary>Consecutive turret shots on the same champion ramp; the count resets after this gap out of range.</summary>
     private static readonly TimeSpan RampReset = TimeSpan.FromSeconds(4);
 
     private static readonly ConditionalWeakTable<Player, TurretRamp> RampByChampion = new();
+
+    /// <summary>The consecutive turret shots a champion has taken (the next one hits harder) and the seconds since the last of them.</summary>
+    internal static (int Shots, double SecondsSinceLast) RecentShotsOn(Player champion)
+    {
+        if (RampByChampion.TryGetValue(champion, out var ramp) && DateTime.UtcNow - ramp.LastShotUtc <= RampReset)
+        {
+            return (ramp.Shots, (DateTime.UtcNow - ramp.LastShotUtc).TotalSeconds);
+        }
+
+        return (0, double.MaxValue);
+    }
 
     private sealed class TurretRamp
     {

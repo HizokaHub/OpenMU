@@ -484,8 +484,9 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
 
         MobaBotObjectives.Tick(map);
 
-        // Getting out of a turret's fire comes before anything else the bot could do.
-        if (await this.TryLeaveTurretFireAsync(map).ConfigureAwait(false))
+        // A finish under a turret goes on while it pays off; otherwise getting out of a turret comes before anything else the bot could do.
+        if (await this.TryContinueDiveAsync(map, now).ConfigureAwait(false)
+            || await this.TryGetOutOfTurretAsync(map, now).ConfigureAwait(false))
         {
             return;
         }
@@ -1404,10 +1405,16 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         var range = Math.Max(2, this.GetMeleeAttackRange());
         var ranged = range >= 5;
 
+        // A champion under a shooting turret is only chased when finishing it pays off (see MobaBotPlayer.Dive).
+        if (target is Player champion && await this.TryHoldBackFromTurretAsync(c, champion).ConfigureAwait(false))
+        {
+            return;
+        }
+
         // Don't tower-dive: if we're chasing a CHAMPION that is next to a live enemy
-        // turret, and we don't have a wave + level lead to make it safe, hold at the
-        // turret's edge (or step out if we're already in its shadow) instead of walking in.
-        if (target is Player && c.FrontEnemyStructure is { IsAlive: true } turret)
+        // structure that does not shoot, and we don't have a wave + level lead to make it safe, hold at its
+        // edge (or step out if we're already in its shadow) instead of walking in.
+        if (target is Player && c.FrontEnemyStructure is { IsAlive: true } turret && !IsShootingTurret(turret))
         {
             var toTurret = turret.GetDistanceTo(pos);
             var targetUnderTurret = turret.GetDistanceTo(target.Position) <= TurretDangerTiles;
@@ -1448,7 +1455,9 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             // Opportunistic last-hit: while closing on the real target, if an enemy creep
             // is already in our face, hit it instead of eating free creep damage. This is
             // what stops the "creeps beat on the bot and it never hits back" behaviour.
-            if (this._rhythm.IsDue(DateTime.UtcNow)
+            // Not during a finish under a turret: every blow and every step there is counted.
+            if (this._diveTarget is null
+                && this._rhythm.IsDue(DateTime.UtcNow)
                 && this.CurrentMap is { } m
                 && m.GetAttackablesInRange(pos, range)
                     .OfType<NPC.Monster>()
@@ -1849,7 +1858,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             // Turret alive: the wave only decides whether we stop SHORT of it or may body it -
             // never a pass to run past.
             // A dominant bot may still press on a structure that does not shoot, never under a turret without cover.
-            var mayClose = this.IsCoveredByWave(map, turret) || (this._isDominant && !IsShootingTurret(turret));
+            var mayClose = this.IsCoveredByWave(map, turret) || this._diveTarget is not null || (this._isDominant && !IsShootingTurret(turret));
             var margin = mayClose ? TurretBodyMargin : -LaneLimitMargin;
             limit = this.Progress(turret.Position.X, turret.Position.Y) + margin;
         }

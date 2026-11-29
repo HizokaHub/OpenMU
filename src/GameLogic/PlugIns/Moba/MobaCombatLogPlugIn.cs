@@ -32,5 +32,12 @@ public class MobaCombatLogPlugIn : IAttackableGotHitPlugIn
         }
 
         MobaCombatLog.Record(attacker, attackable);
+
+        if (attacker is Player striker && attackable is Player struck)
+        {
+            var amount = (double)hitInfo.HealthDamage + hitInfo.ShieldDamage;
+            (striker as MobaBotPlayer)?.NoteBlowDealt(struck, amount);
+            (struck as MobaBotPlayer)?.NoteChampionDamageTaken(striker, amount);
+        }
     }
 }

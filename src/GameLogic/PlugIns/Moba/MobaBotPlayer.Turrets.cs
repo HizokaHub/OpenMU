@@ -10,7 +10,8 @@ using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
 /// How the bots treat enemy turrets (2026-11-28). A turret takes minions before champions and kills a champion in about three shots, so a bot
-/// only hits one while an allied minion stands inside its reach, and walks away as soon as it is aimed at.
+/// only hits one while an allied minion stands inside its reach, walks out at once when there is none or when it is aimed at, and only stays
+/// to finish a champion when that pays off (see MobaBotPlayer.Dive).
 /// </summary>
 public sealed partial class MobaBotPlayer
 {
@@ -24,6 +25,9 @@ public sealed partial class MobaBotPlayer
     private const int TurretWaitMinionTiles = 12;
 
     private bool _leavingTurret;
+
+    /// <summary>The turret the bot went under to finish a champion and still has to walk out of.</summary>
+    private Monster? _escapeFrom;
 
     private bool _hittingMinionsWhileWaiting;
 
@@ -58,17 +62,48 @@ public sealed partial class MobaBotPlayer
             .Any(m => m.IsAlive && !MobaStructures.IsStructure(m) && MobaTeams.AreAllies(this, m));
     }
 
-    /// <summary>Walks home while an enemy turret aims at the bot.</summary>
-    /// <returns><see langword="true"/> when the bot is leaving and must do nothing else this tick.</returns>
-    private async ValueTask<bool> TryLeaveTurretFireAsync(GameMap map)
+    /// <summary>Where the bot strikes a target from: where it stands when the target is in range, otherwise one tile inside its range.</summary>
+    private static Point FiringSpot(Point from, Point target, int range)
+        => from.EuclideanDistanceTo(target) <= range ? from : StepShortOf(from, target, Math.Max(1, range - 1));
+
+    /// <summary>An enemy turret that reaches the point and has no allied minion to shoot at.</summary>
+    private Monster? OpenTurretOver(GameMap map, Point point)
+        => this.EnemyTurretNear(map, point, TurretDangerTiles) is { } turret
+           && turret.GetDistanceTo(point) <= turret.Definition.AttackRange
+           && !this.IsCoveredByWave(map, turret)
+            ? turret
+            : null;
+
+    /// <summary>
+    /// Walks home out of an enemy turret: at once when the bot stands in its reach with no allied minion in it, whatever it was doing; also
+    /// when the turret aims at it; and after a finish under it. A finish that pays off comes first.
+    /// </summary>
+    /// <returns><see langword="true"/> when the bot spent this thought on it.</returns>
+    private async ValueTask<bool> TryGetOutOfTurretAsync(GameMap map, DateTime now)
     {
         var turret = map.GetAttackablesInRange(this.Position, TurretDangerTiles)
             .OfType<Monster>()
-            .FirstOrDefault(m => m.IsAlive && IsShootingTurret(m) && MobaTeams.AreEnemies(this, m) && m.IsTargetingPlayer(this));
+            .Where(m => m.IsAlive && IsShootingTurret(m) && MobaTeams.AreEnemies(this, m))
+            .FirstOrDefault(m => m.IsTargetingPlayer(this)
+                                 || (m.GetDistanceTo(this.Position) <= m.Definition.AttackRange && !this.IsCoveredByWave(map, m)));
         if (turret is null)
         {
+            if (this._escapeFrom is { IsAlive: true } dived && dived.GetDistanceTo(this.Position) <= dived.Definition.AttackRange)
+            {
+                turret = dived;
+            }
+            else
+            {
+                this._escapeFrom = null;
+                this._leavingTurret = false;
+                return false;
+            }
+        }
+
+        if (await this.TryFinishInsteadOfLeavingAsync(map, turret, now).ConfigureAwait(false))
+        {
             this._leavingTurret = false;
-            return false;
+            return true;
         }
 
         if (!this._leavingTurret)
@@ -78,13 +113,15 @@ public sealed partial class MobaBotPlayer
             // A walk already under way may lead further in: it is replaced by the way home.
             await this.StopWalkingAsync().ConfigureAwait(false);
             this.Logger.LogInformation(
-                "[MOBA-AI] {Name} leaving turret fire (turret @ {X},{Y}, covered by wave: {Covered})",
+                "[MOBA-AI] {Name} {What} (turret @ {X},{Y}, covered by wave: {Covered})",
                 this.Name,
+                turret.IsTargetingPlayer(this) ? "leaving turret fire" : "leaving turret reach",
                 turret.Position.X,
                 turret.Position.Y,
                 this.IsCoveredByWave(map, turret));
         }
 
+        await MobaBotEconomy.DrinkPotionsAsync(this, true).ConfigureAwait(false);
         await this.WalkTowardAsync(this._homeSpawn).ConfigureAwait(false);
         return true;
     }
@@ -107,7 +144,14 @@ public sealed partial class MobaBotPlayer
     {
         if (!IsShootingTurret(structure))
         {
-            // EngageAsync also asks about the minion hit below: that call must not end the wait, or its log line repeats on every tick.
+            // A creep that can only be hit from inside an enemy turret with no wave: the bot waits for that turret instead.
+            // EngageAsync also asks here about the creep hit below: that call must not end the wait, or its log line repeats on every tick.
+            if (!MobaStructures.IsStructure(structure)
+                && this.OpenTurretOver(c.Map, FiringSpot(c.Pos, structure.Position, Math.Max(2, this.GetMeleeAttackRange()))) is { } open)
+            {
+                return await this.TryWaitForMinionsAsync(c, open).ConfigureAwait(false);
+            }
+
             return false;
         }
 
@@ -162,7 +206,8 @@ public sealed partial class MobaBotPlayer
                     turret.GetDistanceTo(m.Position),
                     this.Progress(m.Position.X, m.Position.Y) <= laneLimit,
                     range,
-                    turretRange))
+                    turretRange)
+                && this.OpenTurretOver(c.Map, FiringSpot(c.Pos, m.Position, range)) is null)
             .OrderBy(m => m.GetDistanceTo(c.Pos))
             .FirstOrDefault();
     }
