@@ -3947,5 +3947,4 @@ En GM-BK 1 y BK-RF 23 no hay DL: que mejoraran por la quemadura o la regeneraci�
 
 **META DE DURACIÓN NUEVA (usuario, 2026-11-29; reemplaza la de 10 a 17 s en todo lo anterior): peleas 1 contra 1 de 13 a 17 s; se aceptan hasta ~20 s si un duelo se alarga.** Motivos: alcanzar a usar las 4 skills y repetir alguna, y que en las peleas grupales no se muera tan rápido y la pelea dure. La meta de victorias no cambia (cada cruce 45-55 %, mínimo 30-70 %). La duración en peleas grupales no se ha medido: medirla aparte (ahí suma el daño de varios y actúa el freno de ráfaga contra grupo). Al recalibrar, actualizar los límites de las herramientas de medición.
 
-**Pociones (usuario, 2026-11-29):** en los duelos está bien beber la poción de vida apenas baja del 95 
 **Pociones (usuario, 2026-11-29):** en los duelos está bien beber la poción de vida apenas baja del 95 %. Se mantiene para recalibrar.
