@@ -9,8 +9,8 @@ Los duelos de cada cruce se reparten en --tandas tandas (4 por defecto, decision
 el servidor se reinicia antes de cada pasada, porque el resultado de un cruce se mueve de un arranque a otro mas que el azar. El resultado es el promedio de las
 tandas; se informa ademas cuanto difieren entre si. Las VICTORIAS REALES se informan siempre aparte del criterio que perdona los cruces parejos por vida.
 
-Meta por nivel: duelo medio de 10 a 17 s; cruces ideales en 45-55 %, minimo 30-70 %, ninguno sobre 80 %.
-  FALLA   = algun cruce sobre 80 % (o bajo 20 %) o duracion fuera de 10-17 s
+Meta por nivel: duelo medio de 13 a 17 s (valido hasta 20); cruces ideales en 45-55 %, minimo 30-70 %, ninguno sobre 80 %.
+  FALLA   = algun cruce sobre 80 % (o bajo 20 %) o duracion fuera de 13-20 s
   REVISAR = algun cruce fuera de 30-70 %
   OK      = todos los cruces en 30-70 % y duracion en rango
 Un cruce PAREJO POR VIDA no cuenta como fuera de rango aunque las victorias lo esten (criterio del usuario, 2026-11-26: gana uno, pero por muy poco):
@@ -29,7 +29,7 @@ DEBUG = RAIZ / "src/Startup/bin/Debug"
 LOG = RAIZ / "logs/servidor.log"
 PARAR = RAIZ / "tools/f10_parar.flag"
 NOM = {3: "GM", 6: "BK", 11: "FE", 12: "MG", 16: "DL", 20: "SUM", 24: "RF"}
-DUR_MIN, DUR_MAX = 10.0, 17.0   # hasta 17 s el duelo es valido (usuario, 2026-11-27)
+DUR_MIN, DUR_MAX = 13.0, 20.0   # meta 13 a 17 s; hasta unos 20 s es valido (usuario, 2026-11-29)
 NIVELES_POR_REINICIO = 4    # el servidor se atrasa con las pasadas (2026-11-27, con las mascotas de mochila: 316-486 ms desde la 5a pasada de un nivel alto) y pierde ids de objeto tras ~35
 ESPERA_TANDA_S = 1800
 RETRASO_MAX_MS = 320        # separacion media entre acciones de los bots (ideal 280)
@@ -153,7 +153,7 @@ def resumen():
     for v in ("OK", "REVISAR", "FALLA"):
         grupo = [n for n in hechos if veredicto(medidos[str(n)]) == v]
         lineas.append(f"{v}: {len(grupo)} -> {' '.join(map(str, grupo)) or '-'}")
-    lineas.append("duracion fuera de 10-17 s: " + (" ".join(str(n) for n in hechos if not DUR_MIN <= medidos[str(n)]["duracion"] <= DUR_MAX) or "-"))
+    lineas.append(f"duracion fuera de {DUR_MIN:.0f}-{DUR_MAX:.0f} s: "+ (" ".join(str(n) for n in hechos if not DUR_MIN <= medidos[str(n)]["duracion"] <= DUR_MAX) or "-"))
     texto = "\n".join(lineas)
     SALIDA.with_suffix(".txt").write_text(texto + "\n", encoding="utf-8")
     return texto

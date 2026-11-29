@@ -7,7 +7,7 @@ import argparse, json, statistics as st, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import calibrar_rapido_f10 as base
+import f10_ritmo as ritmo
 import f10_servidor as servidor
 
 CASOS = ["bk-dl@18", "gm-bk@1", "bk-dl@8", "mg-dl@11", "bk-rf@23"]   # los que cambiaban de una tanda a otra el 2026-11-28
@@ -53,10 +53,28 @@ def chi_margen(tandas):
     return sum(w * (t["margen"] - media) ** 2 for w, t in zip(pesos, tandas))
 
 
+def ritmo_en(nivel, datos):
+    """Vida del nivel y reparto por raza de f10_ritmo.json; entre dos niveles ajustados se interpola y fuera de ellos vale el mas cercano."""
+    anclas = sorted(int(n) for n in datos)
+    if not anclas:
+        raise servidor.Detenida("tools/f10_ritmo.json no tiene niveles ajustados (correr f10_ritmo.py ajustar)")
+    abajo = max((n for n in anclas if n <= nivel), default=anclas[0])
+    arriba = min((n for n in anclas if n >= nivel), default=anclas[-1])
+    t = 0.0 if arriba == abajo else (nivel - abajo) / (arriba - abajo)
+    x, y = datos[str(abajo)], datos[str(arriba)]
+    return {"vida": x["vida"] + t * (y["vida"] - x["vida"]),
+            "ritmo": {c: v + t * (y["ritmo"][c] - v) for c, v in x["ritmo"].items()}}
+
+
+def tabla_de(nivel):
+    """Las tablas del nivel con la vida y el reparto medidos (las compiladas todavia no los traen)."""
+    return ritmo.tabla_de(nivel, ritmo_en(nivel, ritmo.cargar()))
+
+
 def centrar(cruce, nivel):
     """Mueve el ajuste del cruce hasta que el primero gane entre 35 y 65 % (o se acaben los intentos). Devuelve los comandos /mobaf10 que dejan ese valor."""
     a, b = (NUMEROS[x] for x in cruce.split("-"))
-    tabla = base.Nivel(nivel, argparse.Namespace(manos="escudo"))
+    tabla = tabla_de(nivel)
     bajo = alto = None   # ajustes que dejaron al primero bajo 35 % y sobre 65 %: sus victorias suben con el ajuste
     for intento in range(1, 15):
         comandos = tabla.comandos([(a, b)])
@@ -84,7 +102,7 @@ def main():
     casos = args.casos or CASOS
     resultados = {c: [] for c in casos}
     salida = Path(servidor.DEBUG) / f"repetibilidad_{time.strftime('%Y%m%d_%H%M%S')}.json"
-    ajustes = {c: () for c in casos}
+    ajustes = {c: tabla_de(int(c.split("@")[1])).comandos([]) for c in casos}
     if not args.sin_centrar:
         servidor.arrancar()
         for caso in casos:
