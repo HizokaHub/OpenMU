@@ -178,22 +178,11 @@ public static class MobaF10Ledger
         // The Dark Lord's Horse and Raven have no term (2026-11-26): the Earthshake is cast for real and the Raven attacks for real (the duel bots too),
         // so a term here would count them twice.
 
-        // (7) AG of the accessories (Soul Master family): more jumps of the Teleport, which is repositioning, counted as life (a part of the escapes).
-        var agGain = 0.0;
-        if (MobaBlink.UsesGauge(champion))
-        {
-            agGain = AgGateWeight * (MobaBlink.RegenPerSecond(champion) / MobaBlink.RegenPerSecondFor(Array.Empty<int>()) - 1.0);
-        }
-
-        // (8) MOVEMENT (mount of the Dark Lord, wings): position gate, a part of the fights is won or lost by kiting. Counted as life.
-        var speedGain = 0.0;
-        if (attributes is not null)
-        {
-            speedGain = MoveSpeedWeight * Math.Max(0.0, (attributes[Stats.MovementSpeed] / BaseMoveSpeed) - 1.0);
-        }
+        // The AG of the accessories (more Teleports) and the movement speed (mounts, wings) have no term (user decision, 2026-11-28): both act for real in the
+        // match, so adding life for them counted them twice. In duels without movement only that extra life acted.
 
         var offense = GainOffense(sdOffense + manaGain + antiHeal + petDamage);
-        var life = GainLife(sdLife + sustain + petLife + agGain + speedGain);
+        var life = GainLife(sdLife + sustain + petLife);
         return new Extra(offense, life, 0.0);
     }
 
@@ -228,15 +217,6 @@ public static class MobaF10Ledger
 
     /// <summary>Maximum mana a full mana tree gives, as the fraction a mana-pool trait of the pieces gives (a trait of 0.20 is a fifth more mana).</summary>
     private const double TreeManaPoolAtFull = 0.20;
-
-    /// <summary>Share of the life a full AG regeneration (+100 %) of the Soul Master accessories is worth in escapes (first estimate, to be checked by ablation).</summary>
-    private const double AgGateWeight = 0.15;
-
-    /// <summary>Share of the life a +100 % of movement speed would be worth in kiting (first estimate; the mounts give +10 %).</summary>
-    private const double MoveSpeedWeight = 0.30;
-
-    /// <summary>The movement speed of a champion with the wings (native unit).</summary>
-    private const double BaseMoveSpeed = 15.0;
 
     /// <summary>Damage of the black Fenrir (the shop says 10 %).</summary>
     private const double FenrirBlackDamage = 0.10;
@@ -286,7 +266,7 @@ public static class MobaF10Ledger
         new("item:SdPierce", LedgerChannel.Offense, "MobaF10Ledger.ExtraOf"),
         new("item:SdBypass", LedgerChannel.Offense, "MobaF10Ledger.ExtraOf"),
         new("item:SdGuard", LedgerChannel.Life, "MobaF10Ledger.ExtraOf"),
-        new("item:GaugeRegen", LedgerChannel.Gate, "MobaF10Ledger.ExtraOf (AG regeneration of the accessories = more Teleports, counted as life for the Soul Master family)"),
+        new("item:GaugeRegen", LedgerChannel.Live, "MobaBlink.RegenPerSecond (AG regeneration of the accessories = more Teleports in the match)"),
         new("tree:Offense", LedgerChannel.Offense, "MobaF10.PoolsOf"),
         new("tree:Health", LedgerChannel.Life, "MobaF10.PoolsOf"),
         new("tree:Mana", LedgerChannel.Gate, "MobaF10Ledger.ExtraOf (mana gate: tree fraction over the reference tree)"),
@@ -303,7 +283,7 @@ public static class MobaF10Ledger
         new("tree:Other", LedgerChannel.OutsideCombat, "not available"),
         new("stat:attackSpeed", LedgerChannel.Live, "HitRateRatio: pieces, pets, aura and masteries shorten the hit interval (bots: MobaBotPlayer speedFactor; players: the client follows the stat)"),
         new("item:WingAbsorb", LedgerChannel.Durability, "the wings are a piece of the defense pools; their native absorption is taken out between champions (MobaF10.DamageTakenFromChampions)"),
-        new("stat:moveSpeed", LedgerChannel.Life,"MobaF10Ledger.ExtraOf (position gate: speed above the 15 of the wings, counted as life)"),
+        new("stat:moveSpeed", LedgerChannel.Live, "the movement speed of mounts and wings is applied in the match (position, kiting)"),
         new("rule:flatDefense400", LedgerChannel.Durability, "AttackableExtensions: under F10 the flat defense of the level is 0 (it only erased small hits); the mitigation is the percent of the pools"),
         new("rule:penetration", LedgerChannel.Offense, "MobaDefense.PenetrationBySkill (kit, absorbed by the class offset)"),
         new("rule:leech", LedgerChannel.Life, "MobaVampAndSpecial (class intrinsic, absorbed by the class offset)"),
