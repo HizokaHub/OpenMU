@@ -1550,7 +1550,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         // ~20s fight against a kiting Summoner. At 1 tile the melee side nets ground over
         // repeated cycles instead of orbiting at a permanent stalemate distance. Skipped
         // while the bot itself is slowed/CC'd - it can't actually create distance then.
-        if (this._kiteReady && ranged && target is Player && targetHpPct > 0.35 && dist <= range - 1
+        if (this._kiteReady && ranged && !this.DuelStatic && target is Player && targetHpPct > 0.35 && dist <= range - 1
             && !IsHardControlled(this) && !IsSlowed(this))
         {
             this._kiteReady = false;
