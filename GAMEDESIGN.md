@@ -4023,6 +4023,24 @@ Con ajuste usan las 4 skills y repiten: BK 40/40, GM 39/40 contra BK y 35-36/40 
 
 **Sigue:** el usuario pelea con BK y RF. Propuesto: **espejos** (`/mobapractica bk quieto` con testgmDk; `/mobapractica rf quieto` con testgm2Rf), porque en los cruces el resultado lo decide el desbalance y no la forma de jugar. Después leer `[MOBA-PRACTICA]` antes de reiniciar el servidor.
 
+**Peleas del usuario con BK y RF en espejo (2026-11-30, 19:32-19:42; bot quieto, nv 28 con las tablas reajustadas; 8 peleas válidas: sin daño de torres ni monstruos y el rival no se movió; copia en `logs/practica/servidor_bk_rf_20261130_194245.log`).**
+
+| | BK (usuario) | RF (usuario) |
+|---|---|---|
+| Resultado del usuario | pierde 4 de 4 (9,4-10,3 s; espejo de bots 15,1 s) | gana 3 de 4 (12,4 s perdida; 18,8, 16,2 y 27,7 s ganadas; bots 14,4 s) |
+| Golpes básicos del usuario | 0 | 0 |
+| Daño por segundo: usuario / bot contra él / bot en espejo de bots | 5.599 / 9.438 / 8.698 | 17.030 / 19.277 / 19.033 |
+| Parte del daño que el bot hace con básicos (contra el usuario) | 28 % | 14 % |
+| Skills lanzadas por segundo: usuario / bot | 1,44 / 1,79 | 1,94 / 2,42 |
+| Pociones de vida en total: usuario / bot | 18 / 21 | 58 / 45 |
+| Barrera | antes de las peleas 3 y 4, nunca durante | no lleva |
+
+Con GM (17:51) tampoco hubo básicos: **0 básicos en 10 peleas**. En RF el usuario gana pese a pegar un 89 % del bot porque bebió más. Con el clic sostenido el usuario lanza una skill cada ~0,48 s (mediana de RF; el bot, alternando, una cada ~0,41-0,56 s más un básico). Inferencia sin probar: sumar básicos como el bot acercaría al BK a ~93 % y al RF a ~100 % del daño del bot.
+
+**Dos fallos de la práctica hallados (sin corregir):** (1) **la clase no es la misma:** `testgmDk` es Blade Master y `testgm2Rf` Fist Master (con árbol de maestría) y el bot es Blade Knight y Rage Fighter; con los buffs puestos el usuario tenía **9,3 % menos de vida** (57.080/62.965 y 145.543/160.546) y sus golpes de skill sin crítico pegaron entre 0,99 y 1,14 veces los del bot (mediana; compara además defensas distintas, 38 contra 39 %). No son espejos exactos; no explica por sí solo que el BK haga el 64 % del daño. **Afecta también a las partidas:** el campeón usa la clase del personaje, así que un Blade Master y un Blade Knight no rinden igual (pendiente decidir si el MOBA iguala la clase). El GM no tiene el problema (misma clase). (2) Los enfriamientos se limpian al empezar la pelea y no al empezar la cuenta atrás: tras morir, Swell Life seguía en enfriamiento (pelea 2 de BK: sin Swell Life, 54.878 de vida); y una barrera tirada en la cuenta atrás no se anota («barreras persona 0») y podría repetirse en la pelea. Además, en BK el usuario sacó 8 % de excellent en 62 golpes (el bot 24 %; con 20 % fijo bajo F10, parece mala suerte; muestra chica).
+
+**Pendiente de decisión del usuario: qué hacer con los básicos.** Propuesta: contra campeones, que el básico pese poco (cerca de un cuarto de hoy) y las skills suban lo necesario para conservar la duración; contra súbditos, jungla y estructuras no cambian. Habría que especificarlo, aplicarlo igual al bot y volver a ajustar vida y reparto antes de calibrar las fuerzas.
+
 **El usuario pidió aplicar todas las correcciones. Hecho, compilado y subido (456/456 pruebas del MOBA):**
 1. **Capas de DL y RF:** T1 y T2 eran el mismo objeto. Ahora la T1 se vende en **+7** (`MobaShopCatalog.FirstCapeLevel`) y la T2 al máximo (+15); el catálogo las distingue por nivel (`EntryOf`). La T1 cuesta lo de antes (1.460 en los duelos) y la T2 2,5 veces (3.660), como las alas de las demás razas: **DL y RF ahora pagan una pieza más** (cambia el oro para tenerlo todo). Ningún otro precio se movió por construcción.
 2. **Cuervo e invocaciones:** el factor de los golpes sin skill vuelve a aplicarse (Cuervo 0,37; invocaciones sus factores de diseño; no probadas en juego).
