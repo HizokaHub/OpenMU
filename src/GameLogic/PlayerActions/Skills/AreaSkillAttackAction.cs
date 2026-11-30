@@ -10,6 +10,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
@@ -69,6 +70,20 @@ public class AreaSkillAttackAction
         await player.ForEachWorldObserverAsync<IShowAreaSkillAnimationPlugIn>(p => p.ShowAreaSkillAnimationAsync(player, skill, targetAreaCenter, rotation), true).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// Hits like <see cref="AttackAsync"/> for a MOBA champion whose area skill arrived as a targeted skill and is already paid (the Rage Fighter's
+    /// Dragon Roar and Phoenix Shot): the same hits as the area packet, which is what the duel bots use.
+    /// </summary>
+    /// <param name="player">The champion.</param>
+    /// <param name="target">The aimed target.</param>
+    /// <param name="skillEntry">The skill.</param>
+    internal ValueTask PerformChampionHitsAsync(Player player, IAttackable target, SkillEntry skillEntry)
+    {
+        var targetId = target is IIdentifiable identifiable ? identifiable.GetId(player) : (ushort)UndefinedTarget;
+        var rotation = (byte)(player.Position.GetAngleDegreeTo(target.Position) / 360.0 * 255.0);
+        return this.PerformAutomaticHitsAsync(player, targetId, target.Position, skillEntry, skillEntry.Skill!, rotation);
+    }
+
     private static bool AreaSkillSettingsAreDefault([NotNullWhen(true)] AreaSkillSettings? settings)
     {
         if (settings is null)
@@ -89,6 +104,10 @@ public class AreaSkillAttackAction
     {
         var isExtraTargetDefined = extraTargetId != UndefinedTarget;
         var extraTarget = isExtraTargetDefined ? player.GetObject(extraTargetId) as IAttackable : null;
+        if (extraTarget is not null && IsChampionAttack(player, skill) && !MobaAreaTargets.CanHitAimed(player, extraTarget))
+        {
+            extraTarget = null;
+        }
 
         player.Logger.LogDebug(
             "GetTargets: skill={Skill}, extraTargetId={ExtraTargetId}, extraTarget={ExtraTarget}", skill.Name, extraTargetId, extraTarget?.ToString() ?? "null");
@@ -126,11 +145,16 @@ public class AreaSkillAttackAction
         }
     }
 
+    private static bool IsChampionAttack(Player player, Skill skill)
+        => player.IsMobaClone && skill.SkillType is not (SkillType.Buff or SkillType.Regeneration);
+
     private static IEnumerable<IAttackable> GetTargetsInRange(Player player, Point targetAreaCenter, Skill skill, byte rotation)
     {
         var range = skill.AreaSkillSettings?.EffectRange > 0 ? skill.AreaSkillSettings.EffectRange : skill.Range;
+        var isChampionAttack = IsChampionAttack(player, skill);
+        var center = isChampionAttack && MobaAreaTargets.StartsAtCaster(skill) ? player.Position : targetAreaCenter;
         var targetsInRange = player.CurrentMap?
-                    .GetAttackablesInRange(targetAreaCenter, range)
+                    .GetAttackablesInRange(center, range)
                     .Where(a => a != player)
                     .Where(a => !a.IsAtSafezone())
                     .Where(a => a.IsActive())
@@ -144,16 +168,24 @@ public class AreaSkillAttackAction
 
         if (skill.AreaSkillSettings is { UseTargetAreaFilter: true })
         {
-            targetsInRange = targetsInRange.Where(a => a.GetDistanceTo(targetAreaCenter) < skill.AreaSkillSettings.TargetAreaDiameter * 0.5f);
+            targetsInRange = targetsInRange.Where(a => a.GetDistanceTo(center) < skill.AreaSkillSettings.TargetAreaDiameter * 0.5f);
         }
 
-        if (!player.GameContext.Configuration.AreaSkillHitsPlayer)
+        if (isChampionAttack)
         {
-            targetsInRange = targetsInRange.Where(a => a is not Player);
+            // MOBA: every enemy inside the area, champions and summons included, and never an ally (see MobaAreaTargets).
+            targetsInRange = targetsInRange.Where(a => MobaAreaTargets.CanHit(player, a) && MobaAreaTargets.IsInReach(player, skill, a));
         }
+        else
+        {
+            if (!player.GameContext.Configuration.AreaSkillHitsPlayer)
+            {
+                targetsInRange = targetsInRange.Where(a => a is not Player);
+            }
 
-        // Exclude summoned monsters from implicit area attacks
-        targetsInRange = targetsInRange.Where(target => target is not Monster { SummonedBy: not null });
+            // Exclude summoned monsters from implicit area attacks
+            targetsInRange = targetsInRange.Where(target => target is not Monster { SummonedBy: not null });
+        }
 
         targetsInRange = targetsInRange.Where(target => target.CheckSkillTargetRestrictions(player, skill));
 
@@ -204,6 +236,15 @@ public class AreaSkillAttackAction
 
         IAttackable? extraTarget = null;
         var targets = GetTargets(player, targetAreaCenter, skill, rotation, extraTargetId);
+        Player? primaryChampion = null;
+        if (IsChampionAttack(player, skill))
+        {
+            var found = targets.ToList();
+            var aimed = extraTargetId != UndefinedTarget ? player.GetObject(extraTargetId) as IAttackable : null;
+            primaryChampion = MobaAreaTargets.PrimaryChampionOf(found, aimed, targetAreaCenter);
+            targets = found;
+        }
+
         if (skill.AreaSkillSettings is not { } areaSkillSettings
             || AreaSkillSettingsAreDefault(areaSkillSettings))
         {
@@ -215,12 +256,12 @@ public class AreaSkillAttackAction
                     extraTarget = target;
                 }
 
-                await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo).ConfigureAwait(false);
+                await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion).ConfigureAwait(false);
             }
         }
         else
         {
-            extraTarget = await this.AttackTargetsAsync(player, extraTargetId, targetAreaCenter, skillEntry, areaSkillSettings, targets, rotation, isCombo).ConfigureAwait(false);
+            extraTarget = await this.AttackTargetsAsync(player, extraTargetId, targetAreaCenter, skillEntry, areaSkillSettings, targets, rotation, isCombo, primaryChampion).ConfigureAwait(false);
         }
 
         if (isCombo)
@@ -229,7 +270,7 @@ public class AreaSkillAttackAction
         }
     }
 
-    private async Task<IAttackable?> AttackTargetsAsync(Player player, ushort extraTargetId, Point targetAreaCenter, SkillEntry skillEntry, AreaSkillSettings areaSkillSettings, IEnumerable<IAttackable> targets, byte rotation, bool isCombo)
+    private async Task<IAttackable?> AttackTargetsAsync(Player player, ushort extraTargetId, Point targetAreaCenter, SkillEntry skillEntry, AreaSkillSettings areaSkillSettings, IEnumerable<IAttackable> targets, byte rotation, bool isCombo, Player? primaryChampion)
     {
         IAttackable? extraTarget = null;
         var attackCount = 0;
@@ -331,7 +372,7 @@ public class AreaSkillAttackAction
                         // Check if target is still alive and in valid state before attacking
                         if (!target.IsAtSafezone() && target.IsActive())
                         {
-                            await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo).ConfigureAwait(false);
+                            await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion).ConfigureAwait(false);
                         }
                     }
                     else
@@ -343,7 +384,7 @@ public class AreaSkillAttackAction
                             await Task.Delay(attackDelay).ConfigureAwait(false);
                             if (!target.IsAtSafezone() && target.IsActive())
                             {
-                                await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo).ConfigureAwait(false);
+                                await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion).ConfigureAwait(false);
                             }
                         });
                     }
@@ -373,7 +414,7 @@ public class AreaSkillAttackAction
         return extraTarget;
     }
 
-    private async ValueTask ApplySkillAsync(Player player, SkillEntry skillEntry, IAttackable target, Point targetAreaCenter, bool isCombo)
+    private async ValueTask ApplySkillAsync(Player player, SkillEntry skillEntry, IAttackable target, Point targetAreaCenter, bool isCombo, Player? primaryChampion)
     {
         skillEntry.ThrowNotInitializedProperty(skillEntry.Skill is null, nameof(skillEntry.Skill));
         var skill = skillEntry.Skill;
@@ -384,12 +425,14 @@ public class AreaSkillAttackAction
             return;
         }
 
-        var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, 1, skill.NumberOfHitsPerAttack > 1 ? false : null).ConfigureAwait(false);
+        var share = MobaAreaTargets.ShareOf(target, primaryChampion);
+        using var areaShare = MobaAreaTargets.UseShare(share);
+        var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, share, skill.NumberOfHitsPerAttack > 1 ? false : null).ConfigureAwait(false);
         await target.TryApplyElementalEffectsAsync(player, skillEntry, hitInfo).ConfigureAwait(false);
 
         for (int hit = 2; hit <= skill.NumberOfHitsPerAttack; hit++)
         {
-            await target.AttackByAsync(player, skillEntry, isCombo, 1, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
+            await target.AttackByAsync(player, skillEntry, isCombo, share, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
         }
 
         if (player.GameContext.PlugInManager.GetStrategy<short, IAreaSkillPlugIn>(skillEntry.Skill.Number) is { } strategy)

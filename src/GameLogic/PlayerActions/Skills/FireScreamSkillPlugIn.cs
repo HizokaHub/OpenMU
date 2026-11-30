@@ -47,6 +47,12 @@ public class FireScreamSkillPlugIn : IAreaSkillPlugIn
                 return false;
             }
 
+            if (attacker is Player { IsMobaClone: true } champion)
+            {
+                // MOBA: the explosion hurts the other enemies around, never an ally; the champion which was hit takes no second damage from it.
+                return !(attackable == target && target is Player) && PlugIns.Moba.MobaAreaTargets.CanHit(champion, attackable);
+            }
+
             if (attackable is Monster { SummonedBy: null } or Destructible)
             {
                 return true;

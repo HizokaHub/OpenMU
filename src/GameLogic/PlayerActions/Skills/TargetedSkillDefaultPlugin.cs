@@ -30,6 +30,8 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
         { 36, 151 }, // Soldier
     };
 
+    private static readonly AreaSkillAttackAction AreaHits = new();
+
     /// <inheritdoc/>
     public override short Key => 0;
 
@@ -243,7 +245,7 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
                     player.CurrentMap?
                         .GetAttackablesInRange(player.Position, skill.Range)
                         .Where(a => a != player)
-                        .Where(a => player.GameContext.Configuration.AreaSkillHitsPlayer || a is NonPlayerCharacter)
+                        .Where(a => player.IsMobaClone || player.GameContext.Configuration.AreaSkillHitsPlayer || a is NonPlayerCharacter)
                         .Where(a => !a.IsAtSafezone())
                         .Where(a => filterPlugin.IsTargetWithinBounds(player, a, player.Position, rotationToTarget))
                         .ToList();
@@ -260,7 +262,7 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             else if (skill.ImplicitTargetRange > 0)
             {
                 var targetsOfTarget = targetedTarget.CurrentMap?.GetAttackablesInRange(targetedTarget.Position, skill.ImplicitTargetRange) ?? Enumerable.Empty<IAttackable>();
-                if (!player.GameContext.Configuration.AreaSkillHitsPlayer && targetedTarget is Monster)
+                if (!player.IsMobaClone && !player.GameContext.Configuration.AreaSkillHitsPlayer && targetedTarget is Monster)
                 {
                     return targetsOfTarget.OfType<Monster>();
                 }
@@ -312,19 +314,32 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             isCombo = await comboState.RegisterSkillAsync(skill).ConfigureAwait(false);
         }
 
-        // MOBA mode: many area-damage skills (Triple Shot, Penetration, Twisting Slash,
-        // Electric Spike, Multi-Shot, ...) are AreaSkill* type with no MagicEffectDef, so
-        // they would only log a warning here and deal nothing. A champion casts every
-        // skill through this handler (packet 0x19), so treat those as damage too.
-        var mobaAreaDamage = player.IsMobaClone
-            && skill.MagicEffectDef is null
+        // MOBA: an area skill which arrives as a targeted one (the client does that with Dragon Roar and Phoenix Shot) hits like the area packet.
+        // Until 2026-11-30 it only hit the aimed target, and nothing at all if the skill carries an effect (Phoenix Shot).
+        if (player.IsMobaClone
             && skill.SkillType is SkillType.AreaSkillAutomaticHits
                 or SkillType.AreaSkillExplicitHits
-                or SkillType.AreaSkillExplicitTarget;
+                or SkillType.AreaSkillExplicitTarget)
+        {
+            await AreaHits.PerformChampionHitsAsync(player, targetedTarget, skillEntry).ConfigureAwait(false);
+            player.LastAttackedTarget.SetTarget(targetedTarget);
+            return false;
+        }
+
+        // MOBA: the skills which also hit around their target (Death Stab, Force Wave, Fire Burst) hit every enemy there and no ally.
+        Player? primaryChampion = null;
+        if (player.IsMobaClone && skill.Target == SkillTarget.ExplicitWithImplicitInRange)
+        {
+            var enemies = targets
+                .Where(t => ReferenceEquals(t, targetedTarget) ? PlugIns.Moba.MobaAreaTargets.CanHitAimed(player, t) : PlugIns.Moba.MobaAreaTargets.CanHit(player, t))
+                .ToList();
+            primaryChampion = PlugIns.Moba.MobaAreaTargets.PrimaryChampionOf(enemies, targetedTarget, targetedTarget.Position);
+            targets = enemies;
+        }
 
         foreach (var target in targets)
         {
-            if (skill.SkillType == SkillType.DirectHit || skill.SkillType == SkillType.CastleSiegeSkill || mobaAreaDamage)
+            if (skill.SkillType == SkillType.DirectHit || skill.SkillType == SkillType.CastleSiegeSkill)
             {
                 if (player.Attributes![Stats.AmmunitionConsumptionRate] > player.Attributes[Stats.AmmunitionAmount])
                 {
@@ -333,13 +348,15 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
 
                 if (!target.IsAtSafezone() && !player.IsAtSafezone() && target != player)
                 {
-                    var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, 1, skill.NumberOfHitsPerAttack > 1 ? false : null).ConfigureAwait(false);
+                    var share = PlugIns.Moba.MobaAreaTargets.ShareOf(target, primaryChampion);
+                    using var areaShare = PlugIns.Moba.MobaAreaTargets.UseShare(share);
+                    var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, share, skill.NumberOfHitsPerAttack > 1 ? false : null).ConfigureAwait(false);
                     player.LastAttackedTarget.SetTarget(target);
                     success = await target.TryApplyElementalEffectsAsync(player, skillEntry, hitInfo).ConfigureAwait(false) || success;
 
                     for (int hit = 2; hit <= skill.NumberOfHitsPerAttack; hit++)
                     {
-                        await target.AttackByAsync(player, skillEntry, isCombo, 1, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
+                        await target.AttackByAsync(player, skillEntry, isCombo, share, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
                     }
                 }
             }

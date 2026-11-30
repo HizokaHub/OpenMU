@@ -68,6 +68,7 @@ public static class MobaVampAndSpecial
                     var livePart = vAttr is { } va && va[Stats.MaximumHealth] > 0 ? va[Stats.CurrentHealth] / va[Stats.MaximumHealth] : 1f;
                     extra = ((maxHpFrac) + (curHpFrac * livePart)) * referenceLife * (MobaF10.DamageFactor(attacker) / MobaF10.DamageScale);
                 }
+                extra *= MobaAreaTargets.CurrentShare;   // a secondary champion of an area takes its share of this part too
                 var trueDmg = (uint)Math.Max(1, extra);
                 if (extra >= 1)
                 {

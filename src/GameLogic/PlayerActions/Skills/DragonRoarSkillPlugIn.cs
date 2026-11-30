@@ -37,6 +37,11 @@ public class DragonRoarSkillPlugIn : IAreaSkillPlugIn
                 return false;
             }
 
+            if (attacker is Player { IsMobaClone: true } champion)
+            {
+                return PlugIns.Moba.MobaAreaTargets.CanHit(champion, attackable);
+            }
+
             if (attackable is Monster { SummonedBy: null } or Destructible)
             {
                 return true;
@@ -65,26 +70,36 @@ public class DragonRoarSkillPlugIn : IAreaSkillPlugIn
             return false;
         }
 
-        var extraTargets = target.CurrentMap?.GetAttackablesInRange(target.Position, this.Range).Where(FilterTarget).Take(7);
+        var found = target.CurrentMap?.GetAttackablesInRange(target.Position, this.Range).Where(FilterTarget).ToList();
 
-        if (extraTargets is null)
+        if (found is null)
         {
             return;
         }
+
+        var isMobaCast = attacker is Player { IsMobaClone: true };
+        var primaryChampion = !isMobaCast
+            ? null
+            : target as Player ?? PlugIns.Moba.MobaAreaTargets.PrimaryChampionOf(found, null, target.Position);
+
+        // MOBA: the enemy champions go first, and all of them are hit.
+        var extraTargets = isMobaCast ? found.OrderByDescending(a => a is Player).Take(7) : found.Take(7);
 
         int i = 1;
         var skill = skillEntry.Skill!;
         foreach (var extraTarget in extraTargets)
         {
-            if (i <= 3 || Rand.NextRandomBool())
+            var share = isMobaCast ? PlugIns.Moba.MobaAreaTargets.ShareOf(extraTarget, primaryChampion) : 1.0;
+            if (i <= 3 || (isMobaCast && extraTarget is Player) || Rand.NextRandomBool())
             {
                 // first three 100% chance, others 50% chance
-                await extraTarget.AttackByAsync(attacker, skillEntry, false, 1, false).ConfigureAwait(false);
+                using var areaShare = PlugIns.Moba.MobaAreaTargets.UseShare(share);
+                await extraTarget.AttackByAsync(attacker, skillEntry, false, share, false).ConfigureAwait(false);
                 await extraTarget.TryApplyElementalEffectsAsync(attacker, skillEntry).ConfigureAwait(false);
 
                 for (int hit = 2; hit <= skill.NumberOfHitsPerAttack; hit++)
                 {
-                    await extraTarget.AttackByAsync(attacker, skillEntry, false, 1, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
+                    await extraTarget.AttackByAsync(attacker, skillEntry, false, share, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
                 }
             }
 
