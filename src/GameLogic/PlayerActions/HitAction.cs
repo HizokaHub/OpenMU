@@ -77,6 +77,7 @@ public class HitAction
         }
 
         player.Rotation = lookingDirection;
+        PlugIns.Moba.MobaPractice.NoteBasic(player, target);
         await target.AttackByAsync(player, null, false).ConfigureAwait(false);
         if (player.Attributes?[Stats.TransformationSkin] is { } skin and not 0
             && await this.ApplySkinnedMonstersSkillAsync(player, target, (short)skin).ConfigureAwait(false) is var (skill, effectApplied))

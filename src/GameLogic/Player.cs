@@ -1236,6 +1236,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             {
                 var left = this.MobaSkillCooldowns.TryGetValue(skill.Number, out var readyAt) ? (readyAt - DateTime.UtcNow).TotalSeconds : 0;
                 this.Logger.LogInformation("[MOBA-CAST] \"{Name}\" skill #{Skill} REJECTED: cooldown, {Left:F2}s left", this.SelectedCharacter?.Name, skill.Number, left);
+                PlugIns.Moba.MobaPractice.NoteRefused(this, forResources: false);
             }
 
             return false;
@@ -1266,6 +1267,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
                 var missing = skill.ConsumeRequirements.Where(r => RequiredValue(r) > this.Attributes![r.Attribute])
                     .Select(r => $"{r.Attribute?.Designation} need {RequiredValue(r):F0} have {this.Attributes![r.Attribute]:F0}");
                 this.Logger.LogInformation("[MOBA-CAST] \"{Name}\" skill #{Skill} REJECTED: resources ({Missing})", this.SelectedCharacter?.Name, skill.Number, string.Join(", ", missing));
+                PlugIns.Moba.MobaPractice.NoteRefused(this, forResources: true);
             }
 
             return false;
@@ -1300,6 +1302,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             // Heavy skills have a brief recovery lock (wind-up telegraph); shield skills
             // grant a decaying temp shield.
             PlugIns.Moba.MobaRecall.Interrupt(this);
+            PlugIns.Moba.MobaPractice.NoteSkill(this, skill);
             await PlugIns.Moba.MobaCastEffects.OnCastAsync(this, skill).ConfigureAwait(false);
         }
 

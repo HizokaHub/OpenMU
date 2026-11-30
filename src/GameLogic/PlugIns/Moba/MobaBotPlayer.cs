@@ -2023,16 +2023,32 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             return;
         }
 
+        this._developSkillCursor = await SpendPointsAsync(this, this._developSkillCursor).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Spends the skill, buff, stat and master points a champion has, the way the bots do (also used to ready the champion of a person for a practice fight).
+    /// </summary>
+    /// <param name="champion">The champion.</param>
+    /// <param name="skillCursor">Where the round-robin of the skill ranks goes on.</param>
+    /// <returns>The new position of the round-robin.</returns>
+    internal static async ValueTask<int> SpendPointsAsync(Player champion, int skillCursor)
+    {
+        if (champion.SelectedCharacter is not { } character || champion.Attributes is not { } attributes)
+        {
+            return skillCursor;
+        }
+
         // Rank up loadout skills round-robin.
         var learned = character.LearnedSkills
             .Where(s => s.Skill is { } sk && (int)sk.SkillType <= (int)SkillType.AreaSkillExplicitTarget && s.Level < MobaSkills.SkillLevelCap)
             .ToList();
         var guard = 0;
-        while (this.MobaSkillPoints > 0 && learned.Count > 0 && guard++ < 64)
+        while (champion.MobaSkillPoints > 0 && learned.Count > 0 && guard++ < 64)
         {
-            var entry = learned[this._developSkillCursor % learned.Count];
-            this._developSkillCursor++;
-            if (MobaSkills.TryLevelUp(this, entry.Skill!.Number) != MobaSkills.SkillUpResult.Ok)
+            var entry = learned[skillCursor % learned.Count];
+            skillCursor++;
+            if (MobaSkills.TryLevelUp(champion, entry.Skill!.Number) != MobaSkills.SkillUpResult.Ok)
             {
                 learned.Remove(entry);
             }
@@ -2043,10 +2059,10 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             .Where(s => s.Skill is { } sk && MobaSkills.IsBuff((short)sk.Number) && s.Level < MobaSkills.SkillLevelCap)
             .ToList();
         guard = 0;
-        while (this.MobaBuffPoints > 0 && buffs.Count > 0 && guard++ < 64)
+        while (champion.MobaBuffPoints > 0 && buffs.Count > 0 && guard++ < 64)
         {
             var entry = buffs[guard % buffs.Count];
-            if (MobaSkills.TryLevelUp(this, entry.Skill!.Number) != MobaSkills.SkillUpResult.Ok)
+            if (MobaSkills.TryLevelUp(champion, entry.Skill!.Number) != MobaSkills.SkillUpResult.Ok)
             {
                 buffs.Remove(entry);
             }
@@ -2056,7 +2072,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         var available = (int)Math.Max(0, character.LevelUpPoints);
         if (available > 0)
         {
-            var primary = MobaPassives.FamilyOf(this) switch
+            var primary = MobaPassives.FamilyOf(champion) switch
             {
                 MobaFamily.Knight or MobaFamily.RageFighter => Stats.BaseStrength,
                 MobaFamily.Elf => Stats.BaseAgility,
@@ -2080,7 +2096,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
                     break;
                 }
 
-                this.InvestStat(character, attributes, stat, (int)Math.Ceiling(batch * share));
+                InvestStat(character, attributes, stat, (int)Math.Ceiling(batch * share));
             }
 
             // Whatever is left (a stat hit its cap): top up the planned stats, then the other stats of the class.
@@ -2091,7 +2107,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
                     break;
                 }
 
-                this.InvestStat(character, attributes, stat, (int)character.LevelUpPoints);
+                InvestStat(character, attributes, stat, (int)character.LevelUpPoints);
             }
         }
 
@@ -2100,19 +2116,21 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         {
             var action = new PlayerActions.Character.AddMasterPointAction();
             var guardPoints = 0;
-            while (character.MasterLevelUpPoints > 0 && guardPoints++ < 200 && MobaMasterTree.NextNodeToFill(this) is { } node)
+            while (character.MasterLevelUpPoints > 0 && guardPoints++ < 200 && MobaMasterTree.NextNodeToFill(champion) is { } node)
             {
                 var before = character.MasterLevelUpPoints;
-                await action.AddMasterPointAsync(this, (ushort)node.Number).ConfigureAwait(false);
+                await action.AddMasterPointAsync(champion, (ushort)node.Number).ConfigureAwait(false);
                 if (character.MasterLevelUpPoints >= before)
                 {
                     break;
                 }
             }
         }
+
+        return skillCursor;
     }
 
-    private void InvestStat(DataModel.Entities.Character character, IAttributeSystem attributes, AttributeDefinition stat, int wanted)
+    private static void InvestStat(DataModel.Entities.Character character, IAttributeSystem attributes, AttributeDefinition stat, int wanted)
     {
         if (character.CharacterClass?.GetStatAttribute(stat) is not { IncreasableByPlayer: true } || wanted <= 0)
         {

@@ -151,6 +151,18 @@ public static class MobaLoadouts
             inventory.Items.Add(item);
         }
 
+        LearnSkills(context, config, clone, characterClass, chosenSkills);
+    }
+
+    /// <summary>Adds the skills of a match to a clone, all at rank 0.</summary>
+    /// <param name="context">The persistence context.</param>
+    /// <param name="config">The game configuration.</param>
+    /// <param name="clone">The clone.</param>
+    /// <param name="characterClass">The class whose kit is used.</param>
+    /// <param name="chosenSkills">The attacks picked (the clone gets the class buffs besides); <see langword="null"/> gives the whole class kit.</param>
+    public static void LearnSkills(Persistence.IContext context, GameConfiguration config, Character clone, CharacterClass characterClass, IReadOnlyList<short>? chosenSkills)
+    {
+        var family = FamilyOf(characterClass.Number);
         var learned = chosenSkills is null
             ? Skills[family]
             : chosenSkills.Concat(BuffsFor(characterClass.Number)).Concat(SummonsFor(characterClass.Number).Where(_ => !chosenSkills.Any(IsCreatureSummon)).Take(1)).Distinct().ToArray();

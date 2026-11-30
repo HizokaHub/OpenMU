@@ -28,6 +28,7 @@ public static class MobaCombatDebug
     {
         // The champion's own screen shows where the damage came from (works with the trace switched off).
         _ = MobaDamageDirection.NoteAsync(attacker, victim, hit).AsTask();
+        MobaPractice.NoteDamage(attacker, victim, skill, (long)hit.HealthDamage + hit.ShieldDamage);
 
         if (!Enabled || !IsMobaInvolved(attacker, victim))
         {

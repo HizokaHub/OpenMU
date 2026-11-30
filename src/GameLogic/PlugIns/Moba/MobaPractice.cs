@@ -1,0 +1,553 @@
+// <copyright file="MobaPractice.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.PlugIns.Moba;
+
+using System.Collections.Concurrent;
+using System.Globalization;
+using System.Text;
+using Microsoft.Extensions.Logging;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.Pathfinding;
+
+/// <summary>
+/// A practice fight of a PERSON against a duel bot (2026-11-30, <c>/mobapractica</c>): it records every blow the server accepts from the person (basic attack or
+/// skill), to compare how a person really fights with the attack clock of the bots, which alternates a skill and a basic attack without ever missing
+/// (<see cref="MobaAttackRhythm"/>). Everything goes to the log with the tag <c>[MOBA-PRACTICA]</c>.
+/// </summary>
+public static class MobaPractice
+{
+    private const int CountdownSeconds = 10;
+
+    /// <summary>The level of the champion which <c>/mobapractica listo</c> readies without a level.</summary>
+    public const int DefaultLevel = 28;
+
+    private const double TimeoutSeconds = 180;
+
+    private static readonly ConcurrentDictionary<Player, Session> Sessions = new();
+
+    private static MobaBotPlayer? _carrier;
+
+    /// <summary>The kind of an entry of the record of a person.</summary>
+    public enum ActionKind
+    {
+        /// <summary>A basic attack.</summary>
+        Basic,
+
+        /// <summary>An attack skill.</summary>
+        Skill,
+    }
+
+    /// <summary>One blow of the person.</summary>
+    /// <param name="AtSeconds">Seconds since the fight began.</param>
+    /// <param name="Kind">Basic attack or skill.</param>
+    /// <param name="SkillNumber">The skill number, 0 for a basic attack.</param>
+    public readonly record struct Blow(double AtSeconds, ActionKind Kind, short SkillNumber);
+
+    /// <summary>What the blows of a fight look like.</summary>
+    /// <param name="Blows">All blows.</param>
+    /// <param name="Basics">The basic attacks.</param>
+    /// <param name="SkillThenBasic">Of the skills which had a next blow, how many were followed by a basic attack.</param>
+    /// <param name="SkillThenAny">The skills which had a next blow.</param>
+    /// <param name="MedianGapSeconds">The median time between two blows.</param>
+    /// <param name="Sequence">The blows in order: <c>B</c> or the skill number.</param>
+    public sealed record Pattern(int Blows, int Basics, int SkillThenBasic, int SkillThenAny, double MedianGapSeconds, string Sequence);
+
+    /// <summary>Describes the order and the cadence of the blows.</summary>
+    /// <param name="blows">The blows in the order they happened.</param>
+    /// <returns>The pattern.</returns>
+    public static Pattern Describe(IReadOnlyList<Blow> blows)
+    {
+        var basics = 0;
+        var skillThenBasic = 0;
+        var skillThenAny = 0;
+        var gaps = new List<double>();
+        var sequence = new StringBuilder();
+        for (var i = 0; i < blows.Count; i++)
+        {
+            var blow = blows[i];
+            basics += blow.Kind == ActionKind.Basic ? 1 : 0;
+            sequence.Append(i == 0 ? string.Empty : " ")
+                .Append(blow.Kind == ActionKind.Basic ? "B" : blow.SkillNumber.ToString(CultureInfo.InvariantCulture));
+            if (i + 1 >= blows.Count)
+            {
+                continue;
+            }
+
+            gaps.Add(blows[i + 1].AtSeconds - blow.AtSeconds);
+            if (blow.Kind == ActionKind.Skill)
+            {
+                skillThenAny++;
+                skillThenBasic += blows[i + 1].Kind == ActionKind.Basic ? 1 : 0;
+            }
+        }
+
+        gaps.Sort();
+        var median = gaps.Count == 0 ? 0.0 : gaps.Count % 2 == 1 ? gaps[gaps.Count / 2] : (gaps[(gaps.Count / 2) - 1] + gaps[gaps.Count / 2]) / 2.0;
+        return new Pattern(blows.Count, basics, skillThenBasic, skillThenAny, median, sequence.ToString());
+    }
+
+    /// <summary>Whether the person is in a practice fight.</summary>
+    /// <param name="player">The person.</param>
+    /// <returns><see langword="true"/> while a practice runs.</returns>
+    public static bool IsPracticing(Player player) => Sessions.ContainsKey(player);
+
+    /// <summary>Ends the practice fight of a person.</summary>
+    /// <param name="player">The person.</param>
+    /// <returns><see langword="true"/> if there was one.</returns>
+    public static bool Stop(Player player)
+    {
+        if (!Sessions.TryGetValue(player, out var session))
+        {
+            return false;
+        }
+
+        session.Cancel = true;
+        return true;
+    }
+
+    /// <summary>Starts a practice fight: a duel bot of the class at the level, with the skills, buffs and gear of the balance duels.</summary>
+    /// <param name="player">The person.</param>
+    /// <param name="classNumber">The class of the rival.</param>
+    /// <param name="level">The level of the rival.</param>
+    /// <param name="still">Whether the rival fights without moving, like in the balance duels.</param>
+    /// <returns>A message for the person.</returns>
+    public static async ValueTask<string> StartAsync(Player player, byte classNumber, int level, bool still)
+    {
+        if (Sessions.Count > 0)
+        {
+            return "Ya hay una práctica corriendo: /mobapractica fin";
+        }
+
+        var session = new Session { F10Before = MobaF10.Enabled };
+        if (!Sessions.TryAdd(player, session))
+        {
+            return "Ya hay una práctica corriendo: /mobapractica fin";
+        }
+
+        MobaBotPlayer? rival = null;
+        try
+        {
+            MobaF10.Enabled = true;
+            if (MobaTeams.GetTeam(player) == MobaTeam.None)
+            {
+                MobaTeams.Set(player, MobaTeam.Blue);
+            }
+
+            var rivalTeam = MobaTeams.GetTeam(player) == MobaTeam.Red ? MobaTeam.Blue : MobaTeam.Red;
+            var at = MobaLayout.NearestWalkable(Math.Min(250, player.Position.X + (still ? 2 : 6)), player.Position.Y);
+            _carrier ??= new MobaBotPlayer(player.GameContext, MobaTeam.Blue, isDummy: true);
+            rival = await MobaSkillProbe.SpawnAsync(_carrier, classNumber, $"pr{DateTime.UtcNow.Ticks / 10000 % 100000}", rivalTeam, at, 1, dummy: false, duel: true).ConfigureAwait(false);
+            if (rival is null)
+            {
+                Sessions.TryRemove(player, out _);
+                MobaF10.Enabled = session.F10Before;
+                return "No se pudo crear el rival.";
+            }
+
+            rival.DuelStatic = still;
+            MobaItemCaps.Apply(player);   // the life F10 pins
+            await SwitchOnBagPetsAsync(player).ConfigureAwait(false);
+            await rival.PrepareDuelAsync(level, 0).ConfigureAwait(false);
+            await rival.BuyTypicalBuildAsync(level).ConfigureAwait(false);
+            session.Rival = rival;
+        }
+        catch (Exception ex)
+        {
+            player.Logger.LogWarning(ex, "[MOBA-PRACTICA] no se pudo empezar.");
+            Sessions.TryRemove(player, out _);
+            MobaF10.Enabled = session.F10Before;
+            if (rival is not null)
+            {
+                await rival.StopAsync().ConfigureAwait(false);
+            }
+
+            return "No se pudo empezar la práctica (ver el registro del servidor).";
+        }
+
+        _ = Task.Run(() => RunAsync(player, session, rival, level, still));
+        return $"Rival listo (nivel {level}, {(still ? "quieto" : "con movimiento")}). La pelea empieza en {CountdownSeconds} s: sube tus buffs.";
+    }
+
+    /// <summary>
+    /// Readies the champion of a person like a duelist of the balance duels: the level, the four attacks and the buffs of its class, the skill, stat and master
+    /// points spent like a bot, and the gear, pets and potions the gold of the level buys. It needs a champion which just entered the arena (level 1). It switches
+    /// F10 on and leaves it on. The client only shows the new gear after a reconnect, which the caller does.
+    /// </summary>
+    /// <param name="player">The person.</param>
+    /// <param name="level">The level.</param>
+    /// <returns>Whether the champion is ready, and a message for the person.</returns>
+    public static async ValueTask<(bool Ready, string Message)> ReadyAsync(Player player, int level)
+    {
+        if (player.SelectedCharacter is not { CharacterClass: { } characterClass } character || player.Attributes is not { } attributes)
+        {
+            return (false, "No tienes campeón.");
+        }
+
+        if (player.MobaLevel > 1)
+        {
+            return (false, "Necesito un campeón recién creado: /mobaleave, luego /moba y de nuevo /mobapractica listo");
+        }
+
+        level = Math.Clamp(level, 2, MobaLevels.MaxLevel);
+        MobaF10.Enabled = true;
+
+        // The same attacks as a duelist of the family, learned in the same order, so the points give the same ranks.
+        var configuration = player.GameContext.Configuration;
+        var picks = MobaDuel.FullKit ? null : MobaDuel.PicksFor(configuration, DuelClassOf(MobaPassives.FamilyOf(player)));
+        character.LearnedSkills.Clear();
+        MobaLoadouts.LearnSkills(player.PersistenceContext, configuration, character, characterClass, picks);
+        player.MobaSkillPoints = 1;
+        player.MobaBuffPoints = 0;
+        character.LevelUpPoints = 0;
+        character.MasterLevelUpPoints = 0;
+
+        while (player.MobaLevel < level)
+        {
+            player.MobaLevel++;
+            var (skillPoints, buffPoints) = MobaSkills.PointsForReaching(player, player.MobaLevel);
+            player.MobaSkillPoints += skillPoints;
+            player.MobaBuffPoints += buffPoints;
+            character.LevelUpPoints += MobaStatEconomy.PointsPerLevel(player);
+            character.MasterLevelUpPoints += MobaMasterTree.PointsPerLevel;
+        }
+
+        player.MobaExperience = 0;
+        attributes[Stats.MasterLevel] = player.MobaLevel;
+        MobaProgression.ApplyLevelScaling(player);
+        await MobaBotPlayer.SpendPointsAsync(player, 0).ConfigureAwait(false);
+
+        var (worn, left) = await MobaBotEconomy.BuyWithBudgetAsync(player, MobaTypicalBuild.GoldAt(level), MobaTypicalBuild.PhaseAt(level), keepPotions: true).ConfigureAwait(false);
+        MobaItemCaps.Apply(player);
+        Refill(player);
+        await MobaExperience.PushStateAsync(player).ConfigureAwait(false);
+        player.Logger.LogInformation(
+            "[MOBA-PRACTICA] listo: {Class} nivel {Level}, {Count} piezas, sin gastar {Left}, vida {Health:0}: {Pieces}",
+            characterClass.Name,
+            player.MobaLevel,
+            worn.Count,
+            left,
+            attributes[Stats.MaximumHealth],
+            string.Join(" | ", worn.OrderBy(i => i.ItemSlot).Select(i => $"{i.ItemSlot}:{i.Definition?.Name}+{i.Level}")));
+        return (true, FormattableString.Invariant($"Campeón listo: nivel {player.MobaLevel}, {worn.Count} piezas. Reconectando..."));
+    }
+
+    /// <summary>Records an accepted basic attack of a person.</summary>
+    /// <param name="player">The player.</param>
+    /// <param name="target">The target.</param>
+    internal static void NoteBasic(Player player, IAttackable target)
+    {
+        if (Sessions.IsEmpty || !Sessions.TryGetValue(player, out var session) || !ReferenceEquals(target, session.Rival))
+        {
+            return;
+        }
+
+        session.Add(ActionKind.Basic, 0);
+    }
+
+    /// <summary>Records an accepted skill of a person (the buffs are counted apart).</summary>
+    /// <param name="player">The player.</param>
+    /// <param name="skill">The skill.</param>
+    internal static void NoteSkill(Player player, Skill skill)
+    {
+        if (Sessions.IsEmpty || !Sessions.TryGetValue(player, out var session))
+        {
+            return;
+        }
+
+        if (MobaSkills.IsBuff((short)skill.Number))
+        {
+            session.NoteBuff();
+            return;
+        }
+
+        session.Names[(short)skill.Number] = skill.Name.ToString() ?? string.Empty;
+        session.Add(ActionKind.Skill, (short)skill.Number);
+    }
+
+    /// <summary>Records a skill of a person which the server refused.</summary>
+    /// <param name="player">The player.</param>
+    /// <param name="forResources">Whether it was refused for mana or another resource; otherwise it was on cooldown.</param>
+    internal static void NoteRefused(Player player, bool forResources)
+    {
+        if (Sessions.IsEmpty || !Sessions.TryGetValue(player, out var session))
+        {
+            return;
+        }
+
+        session.NoteRefused(forResources);
+    }
+
+    /// <summary>Adds the damage the person does to the rival.</summary>
+    /// <param name="attacker">The attacker.</param>
+    /// <param name="victim">The victim.</param>
+    /// <param name="skill">The skill, <see langword="null"/> for a basic attack.</param>
+    /// <param name="amount">The damage on life and shield.</param>
+    internal static void NoteDamage(IAttacker attacker, Player victim, Skill? skill, long amount)
+    {
+        if (Sessions.IsEmpty || attacker is not Player player || !Sessions.TryGetValue(player, out var session) || !ReferenceEquals(victim, session.Rival))
+        {
+            return;
+        }
+
+        session.NoteDamage(skill is null, amount);
+    }
+
+    private static async Task RunAsync(Player player, Session session, MobaBotPlayer rival, int level, bool still)
+    {
+        try
+        {
+            rival.DuelBuffing = true;
+            rival.DuelOpponent = player;
+            for (var i = 0; i < CountdownSeconds * 10 && !session.Cancel; i++)
+            {
+                await Task.Delay(100).ConfigureAwait(false);
+            }
+
+            if (session.Cancel)
+            {
+                return;
+            }
+
+            Refill(player);
+            Refill(rival);
+            player.MobaSkillCooldowns.Clear();
+            player.MobaSkillGraceEnds.Clear();
+            rival.MobaSkillCooldowns.Clear();
+            rival.MobaSkillGraceEnds.Clear();
+            session.Begin();
+            rival.DuelFightStartUtc = DateTime.UtcNow;
+            rival.DuelBuffing = false;
+            var speedFactor = MobaAttackSpeed.FactorOf(player);
+            player.Logger.LogInformation(
+                "[MOBA-PRACTICA] inicio: persona {Class} nivel {Level} vs {RivalClass} nivel {RivalLevel} ({Mode}); factor de velocidad {Factor:F3}",
+                player.SelectedCharacter?.CharacterClass?.Name,
+                player.MobaLevel,
+                rival.SelectedCharacter?.CharacterClass?.Name,
+                level,
+                still ? "quieto" : "con movimiento",
+                speedFactor);
+            await player.ShowBlueMessageAsync("[practica] ¡PELEA!").ConfigureAwait(false);
+
+            while (!session.Cancel && player.IsAlive && rival.IsAlive && player.CurrentMap is not null && session.Elapsed < TimeoutSeconds)
+            {
+                await Task.Delay(100).ConfigureAwait(false);
+            }
+
+            var seconds = session.Elapsed;
+            var ending = !rival.IsAlive ? (player.IsAlive ? "ganó la persona" : "murieron los dos") : !player.IsAlive ? "ganó el bot" : session.Cancel ? "cortada" : "sin muertes";
+            rival.DuelOpponent = null;
+            await ReportAsync(player, session, ending, seconds, speedFactor).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            player.Logger.LogWarning(ex, "[MOBA-PRACTICA] la práctica falló.");
+        }
+        finally
+        {
+            rival.DuelOpponent = null;
+            Sessions.TryRemove(player, out _);
+            MobaF10.Enabled = session.F10Before;
+            try
+            {
+                await rival.StopAsync().ConfigureAwait(false);
+                await Task.Delay(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+                await rival.DisposeAsync().ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                player.Logger.LogDebug(ex, "[MOBA-PRACTICA] no se pudo liberar el rival.");
+            }
+        }
+    }
+
+    private static async ValueTask ReportAsync(Player player, Session session, string ending, double seconds, double speedFactor)
+    {
+        var (blows, names, buffs, onCooldown, noResources, basicDamage, skillDamage) = session.Snapshot();
+        var pattern = Describe(blows);
+        var share = pattern.Blows == 0 ? 0.0 : (double)pattern.Basics / pattern.Blows;
+        var woven = pattern.SkillThenAny == 0 ? 0.0 : (double)pattern.SkillThenBasic / pattern.SkillThenAny;
+        var damage = basicDamage + skillDamage;
+        var basicDamageShare = damage == 0 ? 0.0 : (double)basicDamage / damage;
+
+        // The pace is measured between the first and the last blow, so the time before reaching the rival does not count.
+        var span = blows.Count < 2 ? 0.0 : blows[^1].AtSeconds - blows[0].AtSeconds;
+        var perSecond = span <= 0 ? 0.0 : (blows.Count - 1) / span;
+        var bySkill = string.Join(
+            ", ",
+            blows.Where(b => b.Kind == ActionKind.Skill).GroupBy(b => b.SkillNumber).OrderByDescending(g => g.Count())
+                .Select(g => FormattableString.Invariant($"{(names.TryGetValue(g.Key, out var n) ? n : "?")}#{g.Key} x{g.Count()}")));
+
+        player.Logger.LogInformation(
+            "[MOBA-PRACTICA] fin ({Ending}) a los {Seconds:F1}s | golpes {Blows}: básicos {Basics} ({Share:P0}) | tras una skill vino un básico {Woven}/{Skills} ({WovenShare:P0}) | {PerSecond:F2} golpes/s (el bot daría {BotPerSecond:F2}) | intervalo mediano {Gap:F2}s",
+            ending,
+            seconds,
+            pattern.Blows,
+            pattern.Basics,
+            share,
+            pattern.SkillThenBasic,
+            pattern.SkillThenAny,
+            woven,
+            perSecond,
+            MobaAttackSpeed.BlowsPerSecond(speedFactor),
+            pattern.MedianGapSeconds);
+        player.Logger.LogInformation(
+            "[MOBA-PRACTICA] daño directo: básicos {Basic} ({BasicShare:P0}), skills {SkillDamage} | skills: {BySkill} | buffs {Buffs} | rechazadas: {OnCooldown} por enfriamiento, {NoResources} por recursos",
+            basicDamage,
+            basicDamageShare,
+            skillDamage,
+            bySkill,
+            buffs,
+            onCooldown,
+            noResources);
+        player.Logger.LogInformation("[MOBA-PRACTICA] secuencia: {Sequence}", pattern.Sequence);
+        await player.ShowBlueMessageAsync(FormattableString.Invariant($"[practica] Fin ({ending}) {seconds:F0}s. {pattern.Blows} golpes, básicos {share * 100:F0}%.")).ConfigureAwait(false);
+        await player.ShowBlueMessageAsync(FormattableString.Invariant($"[practica] {perSecond:F1} golpes/s; daño de básicos {basicDamageShare * 100:F0}%.")).ConfigureAwait(false);
+    }
+
+    private static byte DuelClassOf(MobaFamily family) => family switch
+    {
+        MobaFamily.Wizard => 3,
+        MobaFamily.Knight => 6,
+        MobaFamily.Elf => 11,
+        MobaFamily.MagicGladiator => 12,
+        MobaFamily.DarkLord => 16,
+        MobaFamily.Summoner => 20,
+        _ => 24,
+    };
+
+    // The pets of the bag are switched on per connection: after the reconnect of "listo" they are off again.
+    private static async ValueTask SwitchOnBagPetsAsync(Player player)
+    {
+        var pets = player.Inventory?.Items
+            .Where(i => i.ItemSlot > InventoryConstants.LastEquippableItemSlotIndex && i.Definition is { } d && MobaPets.WorksFromBag(d))
+            .ToList();
+        foreach (var pet in pets ?? new())
+        {
+            var number = pet.Definition!.Number;
+            var isOn = MobaPets.ActiveUtilityNumbers(player).Contains(number)
+                       || (MobaPets.IsHorse(pet.Definition) && MobaPets.IsHorseActive(player))
+                       || (MobaPets.IsInventoryPet(pet.Definition) && !MobaPets.IsHorse(pet.Definition) && MobaPets.IsRavenActive(player));
+            if (!isOn)
+            {
+                await MobaPets.ToggleFromInventoryAsync(player, pet.ItemSlot).ConfigureAwait(false);
+            }
+        }
+    }
+
+    private static void Refill(Player p)
+    {
+        if (p.Attributes is { } a)
+        {
+            a[Stats.CurrentHealth] = a[Stats.MaximumHealth];
+            a[Stats.CurrentMana] = a[Stats.MaximumMana];
+            a[Stats.CurrentShield] = a[Stats.MaximumShield];
+        }
+    }
+
+    private sealed class Session
+    {
+        private readonly object _sync = new();
+
+        private readonly List<Blow> _blows = new();
+
+        private DateTime? _beginUtc;
+
+        private int _buffs;
+
+        private int _onCooldown;
+
+        private int _noResources;
+
+        private long _basicDamage;
+
+        private long _skillDamage;
+
+        public MobaBotPlayer? Rival { get; set; }
+
+        public bool F10Before { get; init; }
+
+        public volatile bool Cancel;
+
+        public ConcurrentDictionary<short, string> Names { get; } = new();
+
+        public double Elapsed => this._beginUtc is { } begin ? (DateTime.UtcNow - begin).TotalSeconds : 0.0;
+
+        public void Begin()
+        {
+            lock (this._sync)
+            {
+                this._beginUtc = DateTime.UtcNow;
+            }
+        }
+
+        public void Add(ActionKind kind, short skillNumber)
+        {
+            lock (this._sync)
+            {
+                if (this._beginUtc is not null)
+                {
+                    this._blows.Add(new Blow(this.Elapsed, kind, skillNumber));
+                }
+            }
+        }
+
+        public void NoteBuff()
+        {
+            lock (this._sync)
+            {
+                this._buffs++;
+            }
+        }
+
+        public void NoteRefused(bool forResources)
+        {
+            lock (this._sync)
+            {
+                if (this._beginUtc is null)
+                {
+                    return;
+                }
+
+                if (forResources)
+                {
+                    this._noResources++;
+                }
+                else
+                {
+                    this._onCooldown++;
+                }
+            }
+        }
+
+        public void NoteDamage(bool basic, long amount)
+        {
+            lock (this._sync)
+            {
+                if (this._beginUtc is null)
+                {
+                    return;
+                }
+
+                if (basic)
+                {
+                    this._basicDamage += amount;
+                }
+                else
+                {
+                    this._skillDamage += amount;
+                }
+            }
+        }
+
+        public (IReadOnlyList<Blow> Blows, IReadOnlyDictionary<short, string> Names, int Buffs, int OnCooldown, int NoResources, long BasicDamage, long SkillDamage) Snapshot()
+        {
+            lock (this._sync)
+            {
+                return (this._blows.ToList(), this.Names, this._buffs, this._onCooldown, this._noResources, this._basicDamage, this._skillDamage);
+            }
+        }
+    }
+}
