@@ -41,7 +41,7 @@ public static class MobaExperience
             return;
         }
 
-        if (amount <= 0 || champion.MobaLevel >= MobaLevels.MaxLevel)
+        if (amount <= 0 || champion.MobaLevel >= MobaLevels.MaxLevel || champion.MobaState.HoldsLevel)
         {
             await PushStateAsync(champion).ConfigureAwait(false);
             return;

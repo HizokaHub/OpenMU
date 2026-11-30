@@ -10,6 +10,7 @@ using System.Text;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
@@ -25,6 +26,9 @@ public static class MobaPractice
     public const int DefaultLevel = 28;
 
     private const double TimeoutSeconds = 180;
+
+    /// <summary>How long after the champion is back in the world its skill bar is sent: the client clears the keys while it loads the scene.</summary>
+    private static readonly TimeSpan SkillBarDelay = TimeSpan.FromSeconds(4);
 
     private static readonly ConcurrentDictionary<Player, Session> Sessions = new();
 
@@ -215,6 +219,8 @@ public static class MobaPractice
         }
 
         player.MobaExperience = 0;
+        player.MobaState.HoldsLevel = true;
+        player.MobaState.PendingSkillBar = true;
         attributes[Stats.MasterLevel] = player.MobaLevel;
         MobaProgression.ApplyLevelScaling(player);
         await MobaBotPlayer.SpendPointsAsync(player, 0).ConfigureAwait(false);
@@ -232,6 +238,101 @@ public static class MobaPractice
             attributes[Stats.MaximumHealth],
             string.Join(" | ", worn.OrderBy(i => i.ItemSlot).Select(i => $"{i.ItemSlot}:{i.Definition?.Name}+{i.Level}")));
         return (true, FormattableString.Invariant($"Campeón listo: nivel {player.MobaLevel}, {worn.Count} piezas. Reconectando..."));
+    }
+
+    /// <summary>
+    /// The key configuration of the client (the 30 bytes after the sub code of its packet): the skills on the keys 1 to 9, a health potion on Q and a mana
+    /// potion on W, with the automatic attack on, which is what the client starts with.
+    /// </summary>
+    /// <param name="skills">The skill numbers for the keys 1, 2, 3...</param>
+    /// <param name="healthPotion">The item number (group 14) and level of the potion of Q.</param>
+    /// <param name="manaPotion">The item number (group 14) and level of the potion of W.</param>
+    /// <returns>The configuration.</returns>
+    public static byte[] BuildKeyConfiguration(IReadOnlyList<short> skills, (byte Number, byte Level)? healthPotion, (byte Number, byte Level)? manaPotion)
+    {
+        const byte NoItem = 0xFF;
+        const byte AutomaticAttack = 0x01;
+        var configuration = new byte[30];
+
+        // Ten keys (0, 1, ... 9) of two bytes, high byte first; 0xFFFF is an empty key. The key 0 stays empty.
+        for (var i = 0; i < 20; i++)
+        {
+            configuration[i] = 0xFF;
+        }
+
+        for (var i = 0; i < Math.Min(skills.Count, 9); i++)
+        {
+            var key = (i + 1) * 2;
+            configuration[key] = (byte)(skills[i] >> 8);
+            configuration[key + 1] = (byte)(skills[i] & 0xFF);
+        }
+
+        configuration[20] = AutomaticAttack;
+        configuration[21] = healthPotion?.Number ?? NoItem;
+        configuration[22] = manaPotion?.Number ?? NoItem;
+        configuration[23] = NoItem;                 // E
+        configuration[25] = NoItem;                 // R
+        configuration[28] = manaPotion?.Level ?? 0;   // the levels of Q W E R are one number, Q in its highest byte
+        configuration[29] = healthPotion?.Level ?? 0;
+        return configuration;
+    }
+
+    /// <summary>
+    /// Sends the skill bar of a champion readied with <see cref="ReadyAsync"/> once it is in the world again. The client fills its bar by itself only the first
+    /// time of a match, so after the reconnect it stayed empty. It waits for the client to finish loading the scene, which clears the keys.
+    /// </summary>
+    /// <param name="player">The player who just entered the map.</param>
+    internal static void SendPendingSkillBar(Player player)
+    {
+        if (!player.MobaState.PendingSkillBar || player is Offline.OfflinePlayer)
+        {
+            return;   // the ghost which stands in for the player during the reconnect has no bar
+        }
+
+        player.MobaState.PendingSkillBar = false;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(SkillBarDelay).ConfigureAwait(false);
+                if (player.SelectedCharacter is not { CharacterClass: { } characterClass } character)
+                {
+                    return;
+                }
+
+                var family = MobaPassives.FamilyOf(player);
+                var attacks = MobaDuel.FullKit
+                    ? Array.Empty<short>()
+                    : MobaDuel.PicksFor(player.GameContext.Configuration, DuelClassOf(family)).ToArray();
+                var buffs = character.LearnedSkills
+                    .Where(s => s.Skill is { } skill && MobaSkills.IsBuff((short)skill.Number))
+                    .Select(s => (short)s.Skill!.Number);
+                character.KeyConfiguration = BuildKeyConfiguration(
+                    attacks.Concat(buffs).ToList(),
+                    PotionOf(player, 3, 2, 1),
+                    PotionOf(player, 6, 5, 4));
+                await player.InvokeViewPlugInAsync<IApplyKeyConfigurationPlugIn>(p => p.ApplyKeyConfigurationAsync()).ConfigureAwait(false);
+                player.Logger.LogInformation("[MOBA-PRACTICA] barra enviada a {Class}: {Skills}", characterClass.Name, string.Join(", ", attacks.Concat(buffs)));
+            }
+            catch (Exception ex)
+            {
+                player.Logger.LogWarning(ex, "[MOBA-PRACTICA] no se pudo enviar la barra.");
+            }
+        });
+    }
+
+    // The best potion the champion carries of the numbers given, from the best to the worst.
+    private static (byte Number, byte Level)? PotionOf(Player player, params short[] numbers)
+    {
+        foreach (var number in numbers)
+        {
+            if (player.Inventory?.Items.FirstOrDefault(i => i.Definition is { Group: 14 } d && d.Number == number) is { } potion)
+            {
+                return ((byte)number, potion.Level);
+            }
+        }
+
+        return null;
     }
 
     /// <summary>Records an accepted basic attack of a person.</summary>

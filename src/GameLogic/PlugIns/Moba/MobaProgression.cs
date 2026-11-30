@@ -126,8 +126,24 @@ public static class MobaProgression
         return atLevel1 + ((atLevelMax - atLevel1) * t);
     }
 
-    private static void SetAbsolute(IAttributeSystem attributes, AttributeDefinition stat, float value)
+    /// <summary>
+    /// Brings an attribute to a value with a flat element. A multiplier on the attribute (master tree, items) multiplies that element too, so it is rescaled
+    /// until the result lands on the value: without it a geared champion which reconnected got a negative maximum of mana and shield (2026-11-30).
+    /// </summary>
+    /// <param name="attributes">The attributes.</param>
+    /// <param name="stat">The attribute.</param>
+    /// <param name="value">The value it must have.</param>
+    internal static void SetAbsolute(IAttributeSystem attributes, AttributeDefinition stat, float value)
     {
-        attributes.AddElement(new SimpleElement(value - attributes[stat], AggregateType.AddRaw), stat);
+        var before = attributes[stat];
+        var delta = value - before;
+        var element = new SimpleElement(delta, AggregateType.AddRaw);
+        attributes.AddElement(element, stat);
+        var effect = attributes[stat] - before;
+        if (Math.Abs(attributes[stat] - value) > 0.5f && Math.Abs(effect) > 0.001f && Math.Sign(effect) == Math.Sign(delta))
+        {
+            attributes.RemoveElement(element, stat);
+            attributes.AddElement(new SimpleElement(delta * (delta / effect), AggregateType.AddRaw), stat);
+        }
     }
 }

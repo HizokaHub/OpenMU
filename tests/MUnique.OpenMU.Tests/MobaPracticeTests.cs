@@ -49,6 +49,20 @@ public class MobaPracticeTests
         Assert.That(pattern.Sequence, Is.Empty);
     }
 
+    /// <summary>The key configuration puts the skills on the keys 1, 2..., the potions on Q and W and leaves E and R empty.</summary>
+    [Test]
+    public void BuildsTheKeyConfiguration()
+    {
+        var configuration = MobaPractice.BuildKeyConfiguration(new short[] { 38, 261 }, (3, 9), (6, 8));
+
+        Assert.That(configuration, Has.Length.EqualTo(30));
+        Assert.That(configuration.Take(2), Is.EqualTo(new byte[] { 0xFF, 0xFF }));   // key 0
+        Assert.That(configuration.Skip(2).Take(4), Is.EqualTo(new byte[] { 0, 38, 1, 5 }));   // keys 1 and 2: 261 = 1 * 256 + 5
+        Assert.That(configuration.Skip(6).Take(14), Is.All.EqualTo((byte)0xFF));
+        Assert.That(configuration.Skip(20).Take(6), Is.EqualTo(new byte[] { 0x01, 3, 6, 0xFF, 0, 0xFF }));
+        Assert.That(configuration.Skip(26), Is.EqualTo(new byte[] { 0, 0, 8, 9 }));
+    }
+
     private static MobaPractice.Blow Skill(double at, short number) => new(at, MobaPractice.ActionKind.Skill, number);
 
     private static MobaPractice.Blow Basic(double at) => new(at, MobaPractice.ActionKind.Basic, 0);

@@ -15,6 +15,12 @@ using MUnique.OpenMU.GameLogic.Attributes;
 /// </summary>
 public sealed class MobaChampionState
 {
+    /// <summary>Gets or sets a value indicating whether the champion earns no experience: a champion readied for a practice fight keeps its level.</summary>
+    public bool HoldsLevel { get; set; }
+
+    /// <summary>Gets or sets a value indicating whether the champion waits for its skill bar, which is sent when it enters the world again.</summary>
+    public bool PendingSkillBar { get; set; }
+
     /// <summary>Gets or sets the champion level (1..30).</summary>
     public int Level { get; set; } = 1;
 
