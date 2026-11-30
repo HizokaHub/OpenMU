@@ -26,10 +26,18 @@ public static class MobaCooldowns
     /// </summary>
     public static readonly TimeSpan GraceWindow = TimeSpan.FromSeconds(3);
 
-    /// <summary>The grace window of a skill: none for the Rush (a second jump inside the window would make it a permanent closing) nor the Earthshake (once per cooldown).</summary>
+    /// <summary>
+    /// The grace window of a skill. None (one cast per cooldown) for the Rush (a second jump inside the window would make it a permanent closing), the Earthshake,
+    /// the barrier of the shields and the buffs (decided on 2026-11-13 and 2026-11-30: every recast inside the window gave the temporary shield back). The Teleport
+    /// keeps it: it is listed with the buffs but it is movement, limited by its own gauge.
+    /// </summary>
     /// <param name="skillNumber">The skill number.</param>
     /// <returns>The grace window.</returns>
-    public static TimeSpan GraceOf(short skillNumber) => skillNumber is MobaRush.SkillNumber or MobaPets.EarthshakeSkill ? TimeSpan.Zero : GraceWindow;
+    public static TimeSpan GraceOf(short skillNumber) => IsOncePerCooldown(skillNumber) ? TimeSpan.Zero : GraceWindow;
+
+    private static bool IsOncePerCooldown(short skillNumber)
+        => skillNumber is MobaRush.SkillNumber or MobaPets.EarthshakeSkill or MobaShieldSkills.ShieldSkillNumber
+           || (skillNumber != MobaBlink.SkillNumber && MobaSkills.IsBuff(skillNumber));
 
     /// <summary>The cooldown reduction of the champion's pieces for a skill: none for the Earthshake (2026-11-26), which always takes the seconds of its rank.</summary>
     /// <param name="champion">The champion.</param>

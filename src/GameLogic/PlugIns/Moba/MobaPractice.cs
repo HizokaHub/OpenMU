@@ -44,6 +44,45 @@ public static class MobaPractice
         Skill,
     }
 
+    /// <summary>Where a piece of damage comes from.</summary>
+    public enum DamageSource
+    {
+        /// <summary>A direct blow without a skill (for the Dark Lord it includes the raven).</summary>
+        Basic,
+
+        /// <summary>The direct blow of a skill.</summary>
+        Skill,
+
+        /// <summary>The damage which is not a blow: burn, share of the maximum life and passives.</summary>
+        Other,
+    }
+
+    /// <summary>Tells where a piece of damage comes from: the damage which is not a blow arrives without a skill, marked as poison.</summary>
+    /// <param name="hasSkill">Whether it arrived with a skill.</param>
+    /// <param name="attributes">The attributes of the hit.</param>
+    /// <returns>The source.</returns>
+    public static DamageSource SourceOf(bool hasSkill, DamageAttributes attributes)
+        => (attributes & DamageAttributes.Poison) != 0 ? DamageSource.Other : hasSkill ? DamageSource.Skill : DamageSource.Basic;
+
+    /// <summary>
+    /// The skills of the bar of a readied champion, in the order of the keys: its attacks, its buffs and the skill of its shield. The skill of a Summoner's
+    /// book is one of its attacks, so it is not repeated.
+    /// </summary>
+    /// <param name="attacks">The attacks.</param>
+    /// <param name="buffs">The buffs.</param>
+    /// <param name="offhandSkill">The skill of the equipped shield or book, if any.</param>
+    /// <returns>The skills.</returns>
+    public static IReadOnlyList<short> BarSkills(IEnumerable<short> attacks, IEnumerable<short> buffs, short? offhandSkill)
+    {
+        var bar = attacks.Concat(buffs).ToList();
+        if (offhandSkill is { } number && !bar.Contains(number))
+        {
+            bar.Add(number);
+        }
+
+        return bar;
+    }
+
     /// <summary>One blow of the person.</summary>
     /// <param name="AtSeconds">Seconds since the fight began.</param>
     /// <param name="Kind">Basic attack or skill.</param>
@@ -307,12 +346,14 @@ public static class MobaPractice
                 var buffs = character.LearnedSkills
                     .Where(s => s.Skill is { } skill && MobaSkills.IsBuff((short)skill.Number))
                     .Select(s => (short)s.Skill!.Number);
+                var offhandSkill = MobaItemPower.OffhandOf(player) is { Item: { HasSkill: true, Definition.Skill: { } ofOffhand } } ? (short?)ofOffhand.Number : null;
+                var bar = BarSkills(attacks, buffs, offhandSkill);
                 character.KeyConfiguration = BuildKeyConfiguration(
-                    attacks.Concat(buffs).ToList(),
+                    bar,
                     PotionOf(player, 3, 2, 1),
                     PotionOf(player, 6, 5, 4));
                 await player.InvokeViewPlugInAsync<IApplyKeyConfigurationPlugIn>(p => p.ApplyKeyConfigurationAsync()).ConfigureAwait(false);
-                player.Logger.LogInformation("[MOBA-PRACTICA] barra enviada a {Class}: {Skills}", characterClass.Name, string.Join(", ", attacks.Concat(buffs)));
+                player.Logger.LogInformation("[MOBA-PRACTICA] barra enviada a {Class}: {Skills}", characterClass.Name, string.Join(", ", bar));
             }
             catch (Exception ex)
             {
@@ -364,6 +405,11 @@ public static class MobaPractice
             return;
         }
 
+        if (MobaShieldSkills.IsShieldSkill((short)skill.Number))
+        {
+            return;   // not an attack: the barrier it raises is counted by NoteBarrier
+        }
+
         session.Names[(short)skill.Number] = skill.Name.ToString() ?? string.Empty;
         session.Add(ActionKind.Skill, (short)skill.Number);
     }
@@ -384,16 +430,43 @@ public static class MobaPractice
     /// <summary>Adds the damage the person does to the rival.</summary>
     /// <param name="attacker">The attacker.</param>
     /// <param name="victim">The victim.</param>
-    /// <param name="skill">The skill, <see langword="null"/> for a basic attack.</param>
+    /// <param name="skill">The skill, <see langword="null"/> for a basic attack and for the damage which is not a blow.</param>
+    /// <param name="attributes">The attributes of the hit.</param>
     /// <param name="amount">The damage on life and shield.</param>
-    internal static void NoteDamage(IAttacker attacker, Player victim, Skill? skill, long amount)
+    internal static void NoteDamage(IAttacker attacker, Player victim, Skill? skill, DamageAttributes attributes, long amount)
     {
         if (Sessions.IsEmpty || attacker is not Player player || !Sessions.TryGetValue(player, out var session) || !ReferenceEquals(victim, session.Rival))
         {
             return;
         }
 
-        session.NoteDamage(skill is null, amount);
+        session.NoteDamage(SourceOf(skill is not null, attributes), amount);
+    }
+
+    /// <summary>Counts a barrier raised by the person or by its rival.</summary>
+    /// <param name="champion">The champion.</param>
+    internal static void NoteBarrier(Player champion)
+    {
+        foreach (var (person, session) in Sessions)
+        {
+            session.NoteBarrier(ReferenceEquals(person, champion), ReferenceEquals(session.Rival, champion));
+        }
+    }
+
+    /// <summary>Counts a potion drunk by the person or by its rival.</summary>
+    /// <param name="champion">The champion.</param>
+    /// <param name="health">Whether it is a health potion.</param>
+    internal static void NotePotion(Player champion, bool health)
+    {
+        if (!health)
+        {
+            return;
+        }
+
+        foreach (var (person, session) in Sessions)
+        {
+            session.NotePotion(ReferenceEquals(person, champion), ReferenceEquals(session.Rival, champion));
+        }
     }
 
     private static async Task RunAsync(Player player, Session session, MobaBotPlayer rival, int level, bool still)
@@ -466,12 +539,14 @@ public static class MobaPractice
 
     private static async ValueTask ReportAsync(Player player, Session session, string ending, double seconds, double speedFactor)
     {
-        var (blows, names, buffs, onCooldown, noResources, basicDamage, skillDamage) = session.Snapshot();
+        var (blows, names, buffs, onCooldown, noResources, basicDamage, skillDamage, otherDamage, barriers, rivalBarriers, potions, rivalPotions) = session.Snapshot();
         var pattern = Describe(blows);
         var share = pattern.Blows == 0 ? 0.0 : (double)pattern.Basics / pattern.Blows;
         var woven = pattern.SkillThenAny == 0 ? 0.0 : (double)pattern.SkillThenBasic / pattern.SkillThenAny;
-        var damage = basicDamage + skillDamage;
+        var damage = basicDamage + skillDamage + otherDamage;
         var basicDamageShare = damage == 0 ? 0.0 : (double)basicDamage / damage;
+        var skillDamageShare = damage == 0 ? 0.0 : (double)skillDamage / damage;
+        var otherDamageShare = damage == 0 ? 0.0 : (double)otherDamage / damage;
 
         // The pace is measured between the first and the last blow, so the time before reaching the rival does not count.
         var span = blows.Count < 2 ? 0.0 : blows[^1].AtSeconds - blows[0].AtSeconds;
@@ -495,14 +570,23 @@ public static class MobaPractice
             MobaAttackSpeed.BlowsPerSecond(speedFactor),
             pattern.MedianGapSeconds);
         player.Logger.LogInformation(
-            "[MOBA-PRACTICA] daño directo: básicos {Basic} ({BasicShare:P0}), skills {SkillDamage} | skills: {BySkill} | buffs {Buffs} | rechazadas: {OnCooldown} por enfriamiento, {NoResources} por recursos",
+            "[MOBA-PRACTICA] daño: golpes básicos {Basic} ({BasicShare:P0}), golpes de skill {SkillDamage} ({SkillShare:P0}), aparte (quemadura, % de vida y pasivas) {Other} ({OtherShare:P0}) | skills: {BySkill} | buffs {Buffs} | rechazadas: {OnCooldown} por enfriamiento, {NoResources} por recursos",
             basicDamage,
             basicDamageShare,
             skillDamage,
+            skillDamageShare,
+            otherDamage,
+            otherDamageShare,
             bySkill,
             buffs,
             onCooldown,
             noResources);
+        player.Logger.LogInformation(
+            "[MOBA-PRACTICA] barreras: persona {Barriers}, bot {RivalBarriers} | pociones de vida: persona {Potions}, bot {RivalPotions}",
+            barriers,
+            rivalBarriers,
+            potions,
+            rivalPotions);
         player.Logger.LogInformation("[MOBA-PRACTICA] secuencia: {Sequence}", pattern.Sequence);
         await player.ShowBlueMessageAsync(FormattableString.Invariant($"[practica] Fin ({ending}) {seconds:F0}s. {pattern.Blows} golpes, básicos {share * 100:F0}%.")).ConfigureAwait(false);
         await player.ShowBlueMessageAsync(FormattableString.Invariant($"[practica] {perSecond:F1} golpes/s; daño de básicos {basicDamageShare * 100:F0}%.")).ConfigureAwait(false);
@@ -566,6 +650,16 @@ public static class MobaPractice
 
         private long _skillDamage;
 
+        private long _otherDamage;
+
+        private int _barriers;
+
+        private int _rivalBarriers;
+
+        private int _potions;
+
+        private int _rivalPotions;
+
         public MobaBotPlayer? Rival { get; set; }
 
         public bool F10Before { get; init; }
@@ -623,7 +717,7 @@ public static class MobaPractice
             }
         }
 
-        public void NoteDamage(bool basic, long amount)
+        public void NoteDamage(DamageSource source, long amount)
         {
             lock (this._sync)
             {
@@ -632,22 +726,50 @@ public static class MobaPractice
                     return;
                 }
 
-                if (basic)
+                switch (source)
                 {
-                    this._basicDamage += amount;
-                }
-                else
-                {
-                    this._skillDamage += amount;
+                    case DamageSource.Basic:
+                        this._basicDamage += amount;
+                        break;
+                    case DamageSource.Skill:
+                        this._skillDamage += amount;
+                        break;
+                    default:
+                        this._otherDamage += amount;
+                        break;
                 }
             }
         }
 
-        public (IReadOnlyList<Blow> Blows, IReadOnlyDictionary<short, string> Names, int Buffs, int OnCooldown, int NoResources, long BasicDamage, long SkillDamage) Snapshot()
+        public void NoteBarrier(bool ofPerson, bool ofRival)
         {
             lock (this._sync)
             {
-                return (this._blows.ToList(), this.Names, this._buffs, this._onCooldown, this._noResources, this._basicDamage, this._skillDamage);
+                if (this._beginUtc is not null)
+                {
+                    this._barriers += ofPerson ? 1 : 0;
+                    this._rivalBarriers += ofRival ? 1 : 0;
+                }
+            }
+        }
+
+        public void NotePotion(bool ofPerson, bool ofRival)
+        {
+            lock (this._sync)
+            {
+                if (this._beginUtc is not null)
+                {
+                    this._potions += ofPerson ? 1 : 0;
+                    this._rivalPotions += ofRival ? 1 : 0;
+                }
+            }
+        }
+
+        public (IReadOnlyList<Blow> Blows, IReadOnlyDictionary<short, string> Names, int Buffs, int OnCooldown, int NoResources, long BasicDamage, long SkillDamage, long OtherDamage, int Barriers, int RivalBarriers, int Potions, int RivalPotions) Snapshot()
+        {
+            lock (this._sync)
+            {
+                return (this._blows.ToList(), this.Names, this._buffs, this._onCooldown, this._noResources, this._basicDamage, this._skillDamage, this._otherDamage, this._barriers, this._rivalBarriers, this._potions, this._rivalPotions);
             }
         }
     }

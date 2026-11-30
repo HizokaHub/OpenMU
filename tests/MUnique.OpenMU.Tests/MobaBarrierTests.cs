@@ -1,0 +1,75 @@
+// <copyright file="MobaBarrierTests.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.Tests;
+
+using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlugIns.Moba;
+
+/// <summary>
+/// Tests the barrier and the buffs, which go once per cooldown, and what the practice fight of a person records about them.
+/// </summary>
+[TestFixture]
+public class MobaBarrierTests
+{
+    /// <summary>The shield skill and the buffs open no grace window, so they cannot be recast to get their shield back.</summary>
+    /// <param name="skill">The skill number.</param>
+    [TestCase((short)210)] // barrier of the shields
+    [TestCase((short)16)] // Soul Barrier
+    [TestCase((short)18)] // Defense
+    [TestCase((short)27)] // Greater Defense
+    [TestCase((short)28)] // Greater Damage
+    [TestCase((short)234)] // Recovery
+    public void TheBarrierAndTheBuffsGoOncePerCooldown(short skill)
+    {
+        Assert.That(MobaCooldowns.GraceOf(skill), Is.EqualTo(TimeSpan.Zero));
+    }
+
+    /// <summary>The attacks keep their window, and so does the Teleport, which is movement.</summary>
+    /// <param name="skill">The skill number.</param>
+    [TestCase((short)6)] // Teleport
+    [TestCase((short)41)] // Twisting Slash
+    [TestCase((short)224)] // Requiem, the skill of a Summoner's book
+    public void TheAttacksAndTheTeleportKeepTheirWindow(short skill)
+    {
+        Assert.That(MobaCooldowns.GraceOf(skill), Is.EqualTo(MobaCooldowns.GraceWindow));
+    }
+
+    /// <summary>The attack of a book raises the barrier once per cooldown of a shield, however often it is cast.</summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task TheBarrierOfABookHasItsOwnClockAsync()
+    {
+        Player champion = await PlayerTestHelper.CreatePlayerAsync();
+        champion.IsMobaClone = true;
+        var start = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc);
+        var cooldown = MobaShieldSkills.CooldownOf(champion) * (1 - MobaCooldowns.ReductionOf(champion, MobaShieldSkills.ShieldSkillNumber));
+
+        Assert.That(MobaCastEffects.TryArmBarrier(champion, 224, start), Is.True);
+        Assert.That(MobaCastEffects.TryArmBarrier(champion, 224, start.AddSeconds(0.4)), Is.False);
+        Assert.That(MobaCastEffects.TryArmBarrier(champion, 224, start + cooldown - TimeSpan.FromMilliseconds(1)), Is.False);
+        Assert.That(MobaCastEffects.TryArmBarrier(champion, 224, start + cooldown), Is.True);
+
+        champion.MobaSkillCooldowns.Clear(); // a new fight
+        Assert.That(MobaCastEffects.TryArmBarrier(champion, 224, start + cooldown), Is.True);
+    }
+
+    /// <summary>The bar carries the skill of the shield after the buffs; the skill of a book is already among the attacks.</summary>
+    [Test]
+    public void TheBarCarriesTheBarrier()
+    {
+        Assert.That(MobaPractice.BarSkills(new short[] { 43, 41 }, new short[] { 18 }, 210), Is.EqualTo(new short[] { 43, 41, 18, 210 }));
+        Assert.That(MobaPractice.BarSkills(new short[] { 224, 225 }, new short[] { 217 }, 224), Is.EqualTo(new short[] { 224, 225, 217 }));
+        Assert.That(MobaPractice.BarSkills(new short[] { 261 }, new short[] { 266 }, null), Is.EqualTo(new short[] { 261, 266 }));
+    }
+
+    /// <summary>The burn and the share of the maximum life arrive marked as poison: they are not basic attacks.</summary>
+    [Test]
+    public void TheDamageWhichIsNotABlowIsCountedApart()
+    {
+        Assert.That(MobaPractice.SourceOf(false, DamageAttributes.Undefined), Is.EqualTo(MobaPractice.DamageSource.Basic));
+        Assert.That(MobaPractice.SourceOf(true, DamageAttributes.Critical), Is.EqualTo(MobaPractice.DamageSource.Skill));
+        Assert.That(MobaPractice.SourceOf(false, DamageAttributes.Poison), Is.EqualTo(MobaPractice.DamageSource.Other));
+    }
+}

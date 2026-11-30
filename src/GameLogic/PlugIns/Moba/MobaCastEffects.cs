@@ -120,10 +120,37 @@ public static class MobaCastEffects
         }
 
         // Casting the skill of the equipped shield (or the Summoner's book) raises the Aegis barrier.
-        if (MobaShieldSkills.IsEquippedOffhandSkill(champion, skill))
+        if (MobaShieldSkills.IsEquippedOffhandSkill(champion, skill) && TryArmBarrier(champion, number, champion.MobaClockUtc))
         {
             await ApplyAegisAsync(champion).ConfigureAwait(false);
+            MobaPractice.NoteBarrier(champion);
         }
+    }
+
+    /// <summary>
+    /// Whether this cast of the off-hand skill raises the barrier, once per cooldown of the barrier. The skill of a shield is limited by its own cooldown. The
+    /// skill of a Summoner's book is one of its attacks, which can be cast far more often, so its barrier has a clock of its own with the cooldown of a shield of
+    /// the same tier. That clock is kept under the number of the shield skill, which a Summoner never has, so whatever clears the cooldowns clears it too.
+    /// </summary>
+    /// <param name="champion">The casting champion.</param>
+    /// <param name="castSkill">The number of the off-hand skill which was cast.</param>
+    /// <param name="now">The time of the champion's clock.</param>
+    /// <returns><see langword="true"/> if the barrier goes up.</returns>
+    public static bool TryArmBarrier(Player champion, short castSkill, DateTime now)
+    {
+        if (castSkill == MobaShieldSkills.ShieldSkillNumber)
+        {
+            return true;
+        }
+
+        if (champion.MobaSkillCooldowns.TryGetValue(MobaShieldSkills.ShieldSkillNumber, out var readyAt) && readyAt > now)
+        {
+            return false;
+        }
+
+        var cooldown = MobaShieldSkills.CooldownOf(champion) * (1 - MobaCooldowns.ReductionOf(champion, MobaShieldSkills.ShieldSkillNumber));
+        champion.MobaSkillCooldowns[MobaShieldSkills.ShieldSkillNumber] = now.Add(cooldown);
+        return true;
     }
 
     /// <summary>

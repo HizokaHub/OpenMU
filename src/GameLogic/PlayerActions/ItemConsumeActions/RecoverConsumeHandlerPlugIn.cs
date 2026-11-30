@@ -89,6 +89,7 @@ public abstract class RecoverConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn, IS
         }
 
         player.PotionCooldownUntil = DateTime.UtcNow.Add(player.IsMobaClone ? MobaPotionCooldown : this.Configuration.CooldownTime);
+        PlugIns.Moba.MobaPractice.NotePotion(player, this.CurrentAttribute == Stats.CurrentHealth);
     }
 
     /// <inheritdoc />
