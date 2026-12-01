@@ -37,56 +37,52 @@ public class MobaBarrierTests
     }
 
     /// <summary>
-    /// A Blade Knight family champion has five casts of each attack, however fast or slow, and the cooldown starts with the fifth; unspent casts are lost
-    /// ten seconds after the first one.
+    /// The attacks of a Blade Knight family champion stay castable for ten seconds after the first cast, however often they are cast, and the cooldown starts
+    /// when the window closes.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task TheAttacksOfABladeKnightCountCastsAsync()
+    public async Task TheAttacksOfABladeKnightHaveALongWindowAsync()
     {
         const short Slash = 41;
         Player champion = await PlayerTestHelper.CreatePlayerAsync();
         champion.IsMobaClone = true;
         champion.SelectedCharacter!.CharacterClass!.Number = 7;
-        var start = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc);
+        var start = new DateTime(2026, 12, 1, 12, 0, 0, DateTimeKind.Utc);
         var cooldown = TimeSpan.FromSeconds(4);
 
-        Assert.That(MobaCooldowns.CountsUses(champion, Slash), Is.True);
-        Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, start), Is.EqualTo(MobaCooldowns.UsesWindow));
-        for (var cast = 2; cast < MobaCooldowns.UsesPerCycle; cast++)
+        Assert.That(MobaCooldowns.HasLongWindow(champion, Slash), Is.True);
+        Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, start), Is.EqualTo(MobaCooldowns.KnightWindow));
+        for (var cast = 1; cast < 20; cast++)
         {
-            Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, start.AddSeconds(cast * 1.5)), Is.Null, $"cast {cast}");
+            var at = start.AddSeconds(cast * 0.45);
+            Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, at), Is.False, $"cast {cast}");
+            Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, at), Is.Null, $"cast {cast}");
         }
 
-        var last = start.AddSeconds(8);   // longer than the 3 s window of the other classes
-        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, last), Is.False);
-        Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, last), Is.EqualTo(TimeSpan.Zero));
-        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, last), Is.True);
-        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, last + cooldown), Is.False);
-
-        // a new cycle has its five casts again, and with only one spent the cooldown starts after ten seconds
-        var again = last + cooldown;
-        Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, again), Is.EqualTo(MobaCooldowns.UsesWindow));
-        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, again + MobaCooldowns.UsesWindow - TimeSpan.FromMilliseconds(1)), Is.False);
-        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, again + MobaCooldowns.UsesWindow), Is.True);
+        var closed = start + MobaCooldowns.KnightWindow;
+        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, closed - TimeSpan.FromMilliseconds(1)), Is.False);
+        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, closed), Is.True);
+        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, closed + cooldown), Is.False);
+        Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, closed + cooldown), Is.EqualTo(MobaCooldowns.KnightWindow));
     }
 
-    /// <summary>The other classes keep the window measured in seconds, and the buffs and the barrier of a Blade Knight go once per cooldown.</summary>
+    /// <summary>The other classes keep the window of three seconds, and the buffs and the barrier of a Blade Knight go once per cooldown.</summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task OnlyTheAttacksOfTheBladeKnightCountCastsAsync()
+    public async Task OnlyTheAttacksOfTheBladeKnightHaveTheLongWindowAsync()
     {
         Player champion = await PlayerTestHelper.CreatePlayerAsync();
         champion.IsMobaClone = true;
         champion.SelectedCharacter!.CharacterClass!.Number = 3;
         var start = new DateTime(2026, 11, 30, 12, 0, 0, DateTimeKind.Utc);
 
-        Assert.That(MobaCooldowns.CountsUses(champion, 39), Is.False);
+        Assert.That(MobaCooldowns.HasLongWindow(champion, 39), Is.False);
         Assert.That(MobaCooldowns.RegisterCast(champion, 39, TimeSpan.FromSeconds(5), start), Is.EqualTo(MobaCooldowns.GraceWindow));
 
         champion.SelectedCharacter!.CharacterClass!.Number = 6;
-        Assert.That(MobaCooldowns.CountsUses(champion, 18), Is.False);
-        Assert.That(MobaCooldowns.CountsUses(champion, 210), Is.False);
+        Assert.That(MobaCooldowns.HasLongWindow(champion, 18), Is.False);
+        Assert.That(MobaCooldowns.HasLongWindow(champion, 210), Is.False);
     }
 
     /// <summary>The attack of a book raises the barrier once per cooldown of a shield, however often it is cast.</summary>

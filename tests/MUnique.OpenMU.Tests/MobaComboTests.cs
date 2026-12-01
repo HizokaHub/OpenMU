@@ -144,15 +144,14 @@ public class MobaComboTests
         Assert.That(MobaCooldowns.GraceOf(MobaRush.SkillNumber), Is.EqualTo(MobaCooldowns.GraceWindow));
     }
 
-    /// <summary>Five casts of an attack of the Blade Knight family take five seconds, and Rageful Blow keeps the time of its own pose.</summary>
+    /// <summary>Only Rageful Blow waits for its pose; the window of the attacks of the family is ten seconds.</summary>
     [Test]
-    public void FiveCastsTakeFiveSeconds()
+    public void OnlyRagefulBlowWaitsForItsPose()
     {
         Assert.Multiple(() =>
         {
-            Assert.That(MobaCastPace.CastSeconds * MobaCooldowns.UsesPerCycle, Is.EqualTo(5.0));
-            Assert.That(MobaCastPace.RagefulBlowSeconds, Is.GreaterThan(MobaCastPace.CastSeconds));
-            Assert.That(MobaCastPace.RagefulBlowSeconds * MobaCooldowns.UsesPerCycle, Is.LessThan(MobaCooldowns.UsesWindow.TotalSeconds));
+            Assert.That(MobaCastPace.RagefulBlowSeconds, Is.EqualTo(1.16));
+            Assert.That(MobaCooldowns.KnightWindow, Is.EqualTo(TimeSpan.FromSeconds(10)));
         });
     }
 
