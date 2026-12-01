@@ -26,6 +26,19 @@ public enum MobaDuelDrinking
     OnlyFirst,
 }
 
+/// <summary>Who chains combos in a balance duel.</summary>
+public enum MobaDuelCombos
+{
+    /// <summary>Both duelists.</summary>
+    Both,
+
+    /// <summary>Nobody: they hold one skill and then the next.</summary>
+    None,
+
+    /// <summary>Only the first class of each cross (with a mirror cross it measures what the combo is worth).</summary>
+    OnlyFirst,
+}
+
 /// <summary>Who takes two weapons instead of weapon and shield in the duels (Blade Knight and Magic Gladiator).</summary>
 public enum MobaDuelHands
 {
@@ -117,6 +130,9 @@ public static class MobaDuel
     /// <summary>Gets or sets who drinks potions in the duels of the real build (<c>/mobaf10 beber on|off|uno</c>; the other modes measure what the potions are worth).</summary>
     public static MobaDuelDrinking Drinking { get; set; } = MobaDuelDrinking.Both;
 
+    /// <summary>Gets or sets who chains combos in the duels (<c>/mobaf10 combobot on|off|uno</c>).</summary>
+    public static MobaDuelCombos Combos { get; set; } = MobaDuelCombos.Both;
+
     /// <summary>
     /// Gets or sets who fights with two weapons instead of weapon and shield, among the Blade Knights and Magic Gladiators of the real build
     /// (<c>/mobaf10 manos escudo|doble|uno</c>; with mirror crosses "uno" measures one option against the other).
@@ -193,7 +209,8 @@ public static class MobaDuel
 
         // The four attacks chosen BY HAND by the designer on 2026-11-25 (they replace the automatic ranking below, which let Stun #67 into the Elf and Ice Storm into the
         // Grand Master). They are the attacks a player of the class really takes into a fight; the controls among them (Ice Arrow, Ice Storm, Ice) stay on purpose.
-        if (HandPicks.TryGetValue(classNumber, out var chosen))
+        // A third class (Blade Master, Fist Master...) takes the attacks of the class of its family which the duels are calibrated with.
+        if (HandPicks.TryGetValue(classNumber, out var chosen) || HandPicks.TryGetValue(MobaPractice.DuelClassOf(MobaPassives.FamilyOf(classNumber)), out chosen))
         {
             return chosen;
         }
@@ -699,7 +716,9 @@ public static class MobaDuel
         var secondDrinks = Drinking == MobaDuelDrinking.Both;
         var firstDual = Hands != MobaDuelHands.Shield;
         var secondDual = Hands == MobaDuelHands.TwoWeapons;
-        var row = await DuelAsync(gm, swap ? classB : classA, swap ? classA : classB, slot, t3, level, swap ? secondDrinks : firstDrinks, swap ? firstDrinks : secondDrinks, swap ? secondDual : firstDual, swap ? firstDual : secondDual, swap ? SecondPets : FirstPets, swap ? FirstPets : SecondPets, swap).ConfigureAwait(false);
+        var firstCombos = Combos != MobaDuelCombos.None;
+        var secondCombos = Combos == MobaDuelCombos.Both;
+        var row = await DuelAsync(gm, swap ? classB : classA, swap ? classA : classB, slot, t3, level, swap ? secondDrinks : firstDrinks, swap ? firstDrinks : secondDrinks, swap ? secondDual : firstDual, swap ? firstDual : secondDual, swap ? SecondPets : FirstPets, swap ? FirstPets : SecondPets, swap, swap ? secondCombos : firstCombos, swap ? firstCombos : secondCombos).ConfigureAwait(false);
         if (swap)
         {
             row = row with
@@ -747,7 +766,7 @@ public static class MobaDuel
         }
     }
 
-    private static async ValueTask<DuelRow> DuelAsync(Player gm, byte classA, byte classB, Point slot, int t3, int level, bool drinksA, bool drinksB, bool dualA, bool dualB, MobaDuelPets petsA, MobaDuelPets petsB, bool firstIsB)
+    private static async ValueTask<DuelRow> DuelAsync(Player gm, byte classA, byte classB, Point slot, int t3, int level, bool drinksA, bool drinksB, bool dualA, bool dualB, MobaDuelPets petsA, MobaDuelPets petsB, bool firstIsB, bool combosA, bool combosB)
     {
         var carrier = CarrierFor(gm, slot);
         var id = Interlocked.Increment(ref _nameCounter) % 100000;
@@ -765,6 +784,8 @@ public static class MobaDuel
 
             a.DuelDrinks = drinksA;
             b.DuelDrinks = drinksB;
+            a.DuelCombos = combosA;
+            b.DuelCombos = combosB;
             a.DualWield = dualA;
             b.DualWield = dualB;
             a.InventoryPets = petsA;

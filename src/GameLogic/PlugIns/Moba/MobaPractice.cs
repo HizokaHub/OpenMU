@@ -174,6 +174,17 @@ public static class MobaPractice
         try
         {
             MobaF10.Enabled = true;
+
+            // A rival of the family of the person takes the very class of the person: a Blade Master and a Blade Knight do not have the same life.
+            if (player.SelectedCharacter?.CharacterClass is { } ownClass && MobaPassives.FamilyOf(ownClass.Number) == MobaPassives.FamilyOf(classNumber))
+            {
+                classNumber = ownClass.Number;
+            }
+
+            // What was cast in an earlier fight must not block the buffs of the countdown.
+            player.MobaSkillCooldowns.Clear();
+            player.MobaSkillGraceEnds.Clear();
+
             if (MobaTeams.GetTeam(player) == MobaTeam.None)
             {
                 MobaTeams.Set(player, MobaTeam.Blue);
@@ -487,8 +498,7 @@ public static class MobaPractice
 
             Refill(player);
             Refill(rival);
-            player.MobaSkillCooldowns.Clear();
-            player.MobaSkillGraceEnds.Clear();
+            ClearAttackCooldowns(player);   // the buffs and the barrier cast during the countdown keep their cooldown
             rival.MobaSkillCooldowns.Clear();
             rival.MobaSkillGraceEnds.Clear();
             session.Begin();
@@ -592,7 +602,10 @@ public static class MobaPractice
         await player.ShowBlueMessageAsync(FormattableString.Invariant($"[practica] {perSecond:F1} golpes/s; daño de básicos {basicDamageShare * 100:F0}%.")).ConfigureAwait(false);
     }
 
-    private static byte DuelClassOf(MobaFamily family) => family switch
+    /// <summary>The class of a family which the duels are calibrated with.</summary>
+    /// <param name="family">The family.</param>
+    /// <returns>The class number.</returns>
+    internal static byte DuelClassOf(MobaFamily family) => family switch
     {
         MobaFamily.Wizard => 3,
         MobaFamily.Knight => 6,
@@ -619,6 +632,15 @@ public static class MobaPractice
             {
                 await MobaPets.ToggleFromInventoryAsync(player, pet.ItemSlot).ConfigureAwait(false);
             }
+        }
+    }
+
+    private static void ClearAttackCooldowns(Player player)
+    {
+        foreach (var number in player.MobaSkillCooldowns.Keys.Where(n => MobaCooldowns.GraceOf(n) == MobaCooldowns.GraceWindow).ToList())
+        {
+            player.MobaSkillCooldowns.Remove(number);
+            player.MobaSkillGraceEnds.Remove(number);
         }
     }
 
@@ -743,13 +765,11 @@ public static class MobaPractice
 
         public void NoteBarrier(bool ofPerson, bool ofRival)
         {
+            // counted from the countdown on: a barrier raised before the first blow is still up during the fight
             lock (this._sync)
             {
-                if (this._beginUtc is not null)
-                {
-                    this._barriers += ofPerson ? 1 : 0;
-                    this._rivalBarriers += ofRival ? 1 : 0;
-                }
+                this._barriers += ofPerson ? 1 : 0;
+                this._rivalBarriers += ofRival ? 1 : 0;
             }
         }
 

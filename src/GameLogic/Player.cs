@@ -1285,13 +1285,9 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             var cooldown = TimeSpan.FromTicks((long)(baseCooldown.Ticks * (1 - PlugIns.Moba.MobaCooldowns.ReductionOf(this, skill.Number))));
             var now = this.MobaClockUtc;
 
-            // Only the first cast of a fresh cycle arms the cooldown; recasts during the
-            // grace window ride the same timers so the champion can keep firing.
-            if (PlugIns.Moba.MobaCooldowns.IsFreshCast(this, skill.Number, now))
+            // The first cast of a cycle opens the window to keep firing the skill (seconds, or casts for the Blade Knight family).
+            if (PlugIns.Moba.MobaCooldowns.RegisterCast(this, skill.Number, cooldown, now) is { } grace)
             {
-                var grace = PlugIns.Moba.MobaCooldowns.GraceOf(skill.Number);
-                this.MobaSkillGraceEnds[skill.Number] = now.Add(grace);
-                this.MobaSkillCooldowns[skill.Number] = now.Add(grace).Add(cooldown);
                 await this.InvokeViewPlugInAsync<Views.Moba.IMobaSkillCooldownPlugIn>(
                     p => p.ShowSkillCooldownAsync(skill.Number, (int)cooldown.TotalMilliseconds, (int)grace.TotalMilliseconds)).ConfigureAwait(false);
             }

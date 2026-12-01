@@ -193,7 +193,12 @@ public static class MobaSkillDamage
     /// </summary>
     /// <param name="champion">The comboing champion.</param>
     /// <returns>The flat combo bonus damage.</returns>
-    public static int GetComboBonus(Player champion)
+    public static int GetComboBonus(Player champion) => (int)(ComboBonusBase(champion) * ComboBonusScale);
+
+    /// <summary>Gets or sets the factor on the combo bonus (tuned with <c>/mobaf10 combo</c>): the reward for chaining the combo instead of holding one skill.</summary>
+    public static double ComboBonusScale { get; set; } = 1.0;
+
+    private static int ComboBonusBase(Player champion)
     {
         const double comboFlatBase = 175;      // above every Table entry's Base
         const double comboMaxStatBonus = 0.95; // rewards a maxed build like a heavy hitter

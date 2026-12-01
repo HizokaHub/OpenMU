@@ -2202,7 +2202,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         // stage 2 asked for skills that only count as a first step, so no combo was ever completed). Each step needs one of its skills, different from the one of the step
         // before; if a later step has nothing ready the combo is abandoned (skipping a step would break it) and the normal rotation goes on.
         var comboDefinition = this.SelectedCharacter?.CharacterClass?.ComboDefinition;
-        if (skills.Count > 0 && this.ComboState is not null && comboDefinition is not null && manaPct > 0.15f)
+        if (skills.Count > 0 && this.ComboState is not null && comboDefinition is not null && manaPct > 0.15f && (!this.DuelMode || this.DuelCombos))
         {
             var orders = comboDefinition.Steps.Select(st => st.Order).Distinct().OrderBy(o => o).ToList();
             if (this._comboStep >= orders.Count || now > this._comboResetUtc)

@@ -35,6 +35,65 @@ public static class MobaCooldowns
     /// <returns>The grace window.</returns>
     public static TimeSpan GraceOf(short skillNumber) => IsOncePerCooldown(skillNumber) ? TimeSpan.Zero : GraceWindow;
 
+    /// <summary>The casts a Blade Knight family champion has with each of its attacks before the cooldown starts.</summary>
+    public const int UsesPerCycle = 5;
+
+    /// <summary>How long after the first of those casts the cooldown starts anyway, so unspent casts cannot be kept for later.</summary>
+    public static readonly TimeSpan UsesWindow = TimeSpan.FromSeconds(10);
+
+    /// <summary>
+    /// Whether the skill of the champion is limited by a number of casts instead of the grace window (2026-11-30): the attacks of the Blade Knight family. Its
+    /// combo chains three different attacks, and with a window measured in seconds that spent the windows of all three at once, so whoever comboed cast less than
+    /// whoever held a single skill.
+    /// </summary>
+    /// <param name="champion">The champion.</param>
+    /// <param name="skillNumber">The skill number.</param>
+    /// <returns><see langword="true"/> if it counts casts.</returns>
+    public static bool CountsUses(Player champion, short skillNumber)
+        => skillNumber != MobaBlink.SkillNumber && !IsOncePerCooldown(skillNumber) && MobaPassives.FamilyOf(champion) == MobaFamily.Knight;
+
+    /// <summary>
+    /// Arms the window and the cooldown for an accepted cast: the first one of a cycle opens the window (seconds, or casts for the skills of
+    /// <see cref="CountsUses"/>), and the last counted cast closes it, so the cooldown starts right away.
+    /// </summary>
+    /// <param name="champion">The champion.</param>
+    /// <param name="skillNumber">The skill number.</param>
+    /// <param name="cooldown">The cooldown of this champion for the skill.</param>
+    /// <param name="now">The time of the champion's clock.</param>
+    /// <returns>The window to announce to the client with the cooldown, or <see langword="null"/> when its timers do not change.</returns>
+    public static TimeSpan? RegisterCast(Player champion, short skillNumber, TimeSpan cooldown, DateTime now)
+    {
+        TimeSpan? announce = null;
+        var counts = CountsUses(champion, skillNumber);
+        var fresh = IsFreshCast(champion, skillNumber, now);
+
+        // Only the first cast of a fresh cycle arms the cooldown; recasts inside the window ride the same timers.
+        if (fresh)
+        {
+            var window = counts ? UsesWindow : GraceOf(skillNumber);
+            champion.MobaSkillGraceEnds[skillNumber] = now.Add(window);
+            champion.MobaSkillCooldowns[skillNumber] = now.Add(window).Add(cooldown);
+            announce = window;
+        }
+
+        if (!counts)
+        {
+            return announce;
+        }
+
+        var uses = champion.MobaState.SkillUses;
+        var left = (fresh || !uses.TryGetValue(skillNumber, out var before) ? UsesPerCycle : before) - 1;
+        uses[skillNumber] = left;
+        if (left <= 0)
+        {
+            champion.MobaSkillGraceEnds[skillNumber] = now;
+            champion.MobaSkillCooldowns[skillNumber] = now.Add(cooldown);
+            announce = TimeSpan.Zero;
+        }
+
+        return announce;
+    }
+
     private static bool IsOncePerCooldown(short skillNumber)
         => skillNumber is MobaRush.SkillNumber or MobaPets.EarthshakeSkill or MobaShieldSkills.ShieldSkillNumber
            || (skillNumber != MobaBlink.SkillNumber && MobaSkills.IsBuff(skillNumber));

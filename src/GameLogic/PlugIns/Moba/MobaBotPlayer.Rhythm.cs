@@ -58,8 +58,10 @@ public sealed partial class MobaBotPlayer
             this.EngageNote("attacking", target);
             await this.CastOnClockAsync(target, beat).ConfigureAwait(false);
         }
-        else
+        else if (!this.DuelMode || !this.HasAttackReady(this.MobaClockUtc))
         {
+            // The balance does not count on weaving basic attacks between skills (2026-11-30: a person with the mouse of this client does not do it). A duelist
+            // only hits with the basic when it has no attack to cast, which is what happens at the low levels, with one or two skills on cooldown.
             this._kiteReady = true;
             this.EngageNote("weaving basic between skills", target);
             await target.AttackByAsync(this, null, false).ConfigureAwait(false);
@@ -67,6 +69,13 @@ public sealed partial class MobaBotPlayer
 
         return true;
     }
+
+    private bool HasAttackReady(DateTime now)
+        => this.SelectedCharacter?.LearnedSkills.Any(s => s.Skill is { } sk
+               && (int)sk.SkillType <= (int)MUnique.OpenMU.DataModel.Configuration.SkillType.AreaSkillExplicitTarget
+               && !MobaSkills.IsBuff((short)sk.Number)
+               && !MobaSkills.IsInactive(this, s)
+               && !MobaCooldowns.IsOnCooldown(this, sk.Number, now)) == true;
 
     private async ValueTask CastOnClockAsync(IAttackable target, MobaAttackBeat beat)
     {

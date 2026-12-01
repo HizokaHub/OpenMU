@@ -107,6 +107,14 @@ public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommand
                 PlayerActions.ItemConsumeActions.RecoverConsumeHandlerPlugIn.MobaHealthPotionScale = Math.Clamp(potionScale, 0, 1);
                 message = FormattableString.Invariant($"escala de la poción de vida = {PlayerActions.ItemConsumeActions.RecoverConsumeHandlerPlugIn.MobaHealthPotionScale}");
                 break;
+            case "combo" when double.TryParse(arguments.Key, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var comboScale):
+                MobaSkillDamage.ComboBonusScale = Math.Clamp(comboScale, 0, 4);
+                message = FormattableString.Invariant($"premio del combo x{MobaSkillDamage.ComboBonusScale}");
+                break;
+            case "combobot" when arguments.Key is "on" or "off" or "uno":
+                MobaDuel.Combos = arguments.Key switch { "on" => MobaDuelCombos.Both, "off" => MobaDuelCombos.None, _ => MobaDuelCombos.OnlyFirst };
+                message = arguments.Key switch { "on" => "los duelistas encadenan combos", "off" => "los duelistas NO encadenan combos", _ => "en los duelos encadena combos SOLO el primero de cada cruce" };
+                break;
             case "beber" when arguments.Key is "on" or "off" or "uno":
                 MobaDuel.Drinking = arguments.Key switch { "on" => MobaDuelDrinking.Both, "off" => MobaDuelDrinking.None, _ => MobaDuelDrinking.OnlyFirst };
                 message = arguments.Key switch { "on" => "los duelos CON pociones", "off" => "los duelos SIN pociones", _ => "en los duelos bebe SOLO el primero de cada cruce" };
