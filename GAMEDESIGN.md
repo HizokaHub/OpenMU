@@ -4009,7 +4009,7 @@ El detalle de la tarde (barrera, peleas del usuario, primer reajuste del nivel 2
 5. Menores: la barrera se ve negra (sin ícono); la práctica anota «ganó la persona» aunque otro mate al rival; barra vacía al reconectar; bots de partida con un solo objetivo; en partidas el campeón usa la clase del personaje (Blade Master y Blade Knight no rinden igual: decidir si se iguala); los otros 29 niveles sin reparto; área de skills sin probar en juego.
 
 **Metas:** cada cruce 45-55 % (mínimo 30-70 %), respetando los counters; duelos de 13 a 17 s (hasta ~20) usando las 4 skills y repitiendo alguna; informar victorias reales aparte de los parejos por vida.
-**Reglas de trabajo:** preguntar si juega antes de compilar o medir; no compilar mientras se mide; avisar a «MOBA: cámaras, sonido, torretas y repeticiones» antes y después; decir cuánto dura antes de usar mouse o teclado; no tocar cambios ajenos sin commit; no usar agentes sin pedirlo; al terminar, servidor normal y portal encendidos (`.	ools\iniciar-todo.ps1`, sin `MOBA_F10`). `/mobapractica` deja F10 encendido. Responder en español.
+**Reglas de trabajo:** preguntar si juega antes de compilar o medir; no compilar mientras se mide; avisar a «MOBA: cámaras, sonido, torretas y repeticiones» antes y después; decir cuánto dura antes de usar mouse o teclado; no tocar cambios ajenos sin commit; no usar agentes sin pedirlo; al terminar, servidor normal y portal encendidos (`.\tools\iniciar-todo.ps1`, sin `MOBA_F10`). `/mobapractica` deja F10 encendido. Responder en español.
 
 ## ESTADO Y PENDIENTES F10 (2026-11-29, ~20:45): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~20:00)
 
