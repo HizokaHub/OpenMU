@@ -5,7 +5,6 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns.Moba;
 
 using System.Collections.Concurrent;
-using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
@@ -46,16 +45,8 @@ public static class MobaRush
     /// <summary>The closest the rush is worth it: inside this the champion is already in melee range.</summary>
     public const int MinTiles = 3;
 
-    /// <summary>
-    /// The wait between two jumps at rank 1, in seconds; each further rank takes one off (the game of S21 has 1 second, which would make it a permanent closing;
-    /// 20 validated in duels of 10 s). The blow has its own casts and cooldown, like the Cyclone it replaces (see <see cref="MobaCooldowns"/>).
-    /// </summary>
-    public static double CooldownSeconds { get; set; } = 20;
-
     /// <summary>The "powerful blow": a factor on the damage of the carrier skill.</summary>
     public static double BlowFactor { get; set; } = 1.0;
-
-    private static readonly ConditionalWeakTable<Player, Cooldown> Cooldowns = new();
 
     /// <summary>Gets or sets a value indicating whether the rush exists (default: on; <c>MOBA_RUSH=0</c> turns it off).</summary>
     public static bool Enabled { get; set; } = Environment.GetEnvironmentVariable("MOBA_RUSH") != "0";
@@ -68,11 +59,6 @@ public static class MobaRush
     /// <returns><see langword="true"/> if it can rush.</returns>
     public static bool Has(Player champion)
         => Enabled && champion.IsMobaClone && MobaPassives.FamilyOf(champion) == MobaFamily.Knight && LevelOf(champion) > 0;
-
-    /// <summary>The wait between two jumps at a rank of the node.</summary>
-    /// <param name="rank">The rank 1..5.</param>
-    /// <returns>The seconds.</returns>
-    public static double JumpSecondsOf(int rank) => Math.Max(1.0, CooldownSeconds - (Math.Clamp(rank, 1, MaximumRank) - 1));
 
     /// <summary>
     /// What a skill counts as in the combo of a champion with the rush: the rush stands in for the Cyclone, and the Cyclone no longer opens a combo.
@@ -136,8 +122,9 @@ public static class MobaRush
         => champion.SelectedCharacter?.LearnedSkills.FirstOrDefault(e => e.Skill?.Number == SkillNumber)?.Level ?? 0;
 
     /// <summary>
-    /// Casts the rush at the target. Next to it, it only hits. From <see cref="MinTiles"/> to <see cref="RangeTiles"/> tiles it also jumps next to it, once
-    /// per <see cref="JumpSecondsOf"/>; while the jump waits, nothing happens at that distance. Either way it is a combo cast.
+    /// Casts the rush at the target. Next to it, it only hits. From <see cref="MinTiles"/> to <see cref="RangeTiles"/> tiles it also jumps next to it, on every
+    /// one of its casts (2026-12-01, user decision: once close, the champion can follow the rival with all of them). Either way it is a combo cast, limited by
+    /// the casts and cooldown of the Cyclone it replaces (see <see cref="MobaCooldowns"/>).
     /// </summary>
     /// <param name="champion">The rushing champion.</param>
     /// <param name="target">The enemy.</param>
@@ -168,14 +155,12 @@ public static class MobaRush
             return false;
         }
 
-        var cooldown = Cooldowns.GetOrCreateValue(champion);
-        var now = champion.MobaClockUtc;
         Point landing = default;
         if (jumps)
         {
             // The landing tile: on the line to the target, about a tile and a half short of it, on a walkable tile.
             var reach = Math.Max(1, (int)Math.Floor(distance - 1.5));
-            if (now < cooldown.ReadyUtc || !MobaBlink.TryClampTarget(champion, target.Position, reach, out landing))
+            if (!MobaBlink.TryClampTarget(champion, target.Position, reach, out landing))
             {
                 return false;
             }
@@ -191,11 +176,6 @@ public static class MobaRush
         if (!await consume().ConfigureAwait(false))
         {
             return false;
-        }
-
-        if (jumps)
-        {
-            cooldown.ReadyUtc = now.AddSeconds(JumpSecondsOf(LevelOf(champion)));
         }
 
         // The echo first (the client plays the pose and the flash where the champion stands), then the jump itself.
@@ -232,10 +212,5 @@ public static class MobaRush
         }
 
         return true;
-    }
-
-    private sealed class Cooldown
-    {
-        public DateTime ReadyUtc;
     }
 }

@@ -1040,7 +1040,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         // The class buffs: one cast per second at most.
         await this.TickBuffsAsync(c).ConfigureAwait(false);
 
-        // Aegis (skill 210, the skill of the equipped shield / book): in a fight, as soon as it is no longer healthy.
+        // Aegis (the skill of the equipped book, see MobaShieldSkills): in a fight, as soon as it is no longer healthy.
         if ((c.EnemyChampsInRange.Count > 0 || c.InCombat) && c.HpPct < 0.8f
             && this.SkillList?.GetSkill((ushort)MobaShieldSkills.ShieldSkillNumber) is { Skill: { } aegis } aegisEntry
             && MobaShieldSkills.IsEquippedOffhandSkill(this, aegis)
@@ -1051,7 +1051,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         }
         else if ((c.EnemyChampsInRange.Count > 0 || c.InCombat) && c.HpPct < 0.8f && c.Now >= this._nextAegisDiagUtc
                  && this.Inventory?.Items.FirstOrDefault(i => i.ItemSlot == InventoryConstants.RightHandSlot) is { } offhand
-                 && (offhand.Definition?.Group == 6 || offhand.Definition?.Skill?.Number == MobaShieldSkills.ShieldSkillNumber || (offhand.Definition?.Name.ToString() ?? string.Empty).Contains("Book", StringComparison.Ordinal)))
+                 && (offhand.Definition?.Name.ToString() ?? string.Empty).Contains("Book", StringComparison.Ordinal))
         {
             // Diagnostic: it holds an off-hand item but did not raise the Aegis - say why (throttled).
             this._nextAegisDiagUtc = c.Now + TimeSpan.FromSeconds(20);

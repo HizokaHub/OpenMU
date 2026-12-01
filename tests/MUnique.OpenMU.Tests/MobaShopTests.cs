@@ -208,13 +208,27 @@ public class MobaShopTests
         });
     }
 
-    /// <summary>Every shield / book of the catalog carries a skill its classes can cast, with a cooldown, and the pieces are sold with it.</summary>
+    /// <summary>No shield gives a skill, neither bought nor dropped.</summary>
     [Test]
-    public void EveryOffhandItemCarriesACastableSkill()
+    public void ShieldsGiveNoSkill()
     {
-        MobaShieldSkills.EnsureConfigured(this._gameConfiguration);
+        var withSkill = MobaShopCatalog.Entries
+            .Where(e => e.Category == MobaShopCategory.Offhand && e.Group == 6)
+            .Select(e => (Entry: e, Definition: this._gameConfiguration.Items.First(d => d.Group == e.Group && d.Number == e.Number)))
+            .Where(c => MobaShop.CreateItem(c.Definition, c.Entry).HasSkill
+                        || MobaShop.CreateRolledItem(c.Definition, 9, 2, true, 1, true, MobaShopVariant.Standard).HasSkill)
+            .Select(c => c.Definition.Name.ToString())
+            .ToList();
+
+        Assert.That(withSkill, Is.Empty);
+    }
+
+    /// <summary>Every book of the catalog carries a skill its classes can cast, and the pieces are sold with it.</summary>
+    [Test]
+    public void EveryBookCarriesACastableSkill()
+    {
         var problems = new List<string>();
-        foreach (var entry in MobaShopCatalog.Entries.Where(e => e.Category == MobaShopCategory.Offhand))
+        foreach (var entry in MobaShopCatalog.Entries.Where(e => e.Category == MobaShopCategory.Offhand && e.Group != 6))
         {
             var definition = this._gameConfiguration.Items.First(d => d.Group == entry.Group && d.Number == entry.Number);
             if (definition.Skill is not { } skill)
@@ -227,11 +241,6 @@ public class MobaShopTests
             if (missing.Count > 0)
             {
                 problems.Add($"{definition.Name}: skill {skill.Number} not castable by {string.Join(", ", missing)}");
-            }
-
-            if (entry.Group == 6 && !MobaShieldSkills.IsShieldSkill((short)skill.Number))
-            {
-                problems.Add($"{definition.Name}: skill {skill.Number} is not the shield skill");
             }
         }
 

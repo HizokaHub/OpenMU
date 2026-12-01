@@ -125,7 +125,7 @@ public static class MobaCooldowns
 
         // --- Gap-closer ---
         [20] = new[] { 5.0, 4.5, 4.0, 3.5, 3.0 },   // Lunge
-        [638] = new[] { 7.0, 6.5, 6.0, 5.5, 5.0 },  // Rush: the blow waits like the Cyclone it replaces; its jump has its own wait (MobaRush.JumpSecondsOf)
+        [638] = new[] { 7.0, 6.5, 6.0, 5.5, 5.0 },  // Rush: waits like the Cyclone it replaces; every cast of the cycle can jump
 
         // --- Mid-cost nukes ---
         [4] = new[] { 6.0, 5.5, 5.0, 4.5, 4.0 },    // Fire Ball

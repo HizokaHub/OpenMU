@@ -134,16 +134,14 @@ public class MobaComboTests
         Assert.That(MobaRush.InPlaceOf(false, MobaRush.ReplacedComboSkill), Is.EqualTo(MobaRush.ReplacedComboSkill));
     }
 
-    /// <summary>The blow of the rush waits like the Cyclone, and its jump has its own wait which shrinks with the rank.</summary>
+    /// <summary>The rush waits like the Cyclone it replaces; its jump has no wait of its own.</summary>
     /// <param name="rank">The rank.</param>
-    /// <param name="jumpSeconds">The wait of the jump.</param>
-    [TestCase(1, 20)]
-    [TestCase(5, 16)]
-    public void TheRushBlowAndJumpWaitApart(int rank, double jumpSeconds)
+    [TestCase(1)]
+    [TestCase(5)]
+    public void TheRushWaitsLikeTheCyclone(int rank)
     {
         Assert.That(MobaCooldowns.SecondsOf(MobaRush.SkillNumber, rank), Is.EqualTo(MobaCooldowns.SecondsOf(MobaRush.ReplacedComboSkill, rank)));
         Assert.That(MobaCooldowns.GraceOf(MobaRush.SkillNumber), Is.EqualTo(MobaCooldowns.GraceWindow));
-        Assert.That(MobaRush.JumpSecondsOf(rank), Is.EqualTo(jumpSeconds));
     }
 
     /// <summary>Swell Life gives a fifth of the life at rank 1 and two fifths at rank 5; Increase Health keeps its own share.</summary>

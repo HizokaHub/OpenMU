@@ -494,9 +494,11 @@ public class GameContext : AsyncDisposable, IGameContext
     public async ValueTask SendGlobalNotificationAsync(string message)
     {
         // The notices of the classic events (Chaos Castle, Blood Castle, Devil Square, Castle Siege...) mean nothing in a MOBA match and used to be
-        // drawn over the arena, so the players of a match do not get them. The notices of the administrators go through SendGlobalMessageAsync instead.
+        // drawn over the arena, so the players of a match do not get them. They are not sent either to a connection which has not entered the world: the
+        // champion of the player is one object and the connection of its client at the login screen another one, and that one drew them (found 2026-12-01).
+        // The notices of the administrators go through SendGlobalMessageAsync instead.
         var sendingMessage = message.TrimStart('!');
-        await this.ForEachPlayerAsync(player => player.IsMobaClone
+        await this.ForEachPlayerAsync(player => player.IsMobaClone || player.PlayerState.CurrentState != PlayerState.EnteredWorld
             ? Task.CompletedTask
             : player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(sendingMessage, MessageType.GoldenCenter)).AsTask()).ConfigureAwait(false);
     }

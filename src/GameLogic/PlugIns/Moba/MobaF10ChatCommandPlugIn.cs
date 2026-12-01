@@ -71,10 +71,6 @@ public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommand
                 MobaRush.BlowFactor = Math.Clamp(rb, 0.1, 10);
                 message = FormattableString.Invariant($"Rush: factor del golpe = {MobaRush.BlowFactor}");
                 break;
-            case "rushcd" when double.TryParse(arguments.Key, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var rc):
-                MobaRush.CooldownSeconds = Math.Clamp(rc, 1, 120);
-                message = FormattableString.Invariant($"Rush: enfriamiento = {MobaRush.CooldownSeconds} s");
-                break;
             case "caps" when arguments.Key is "on" or "off":
                 MobaF10.HitCapAndBrake = arguments.Key == "on";
                 message = $"tope por golpe y freno de ráfaga: {(MobaF10.HitCapAndBrake ? "ACTIVOS" : "APAGADOS")} bajo F10";

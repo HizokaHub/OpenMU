@@ -55,6 +55,9 @@ public static class MobaShop
     // Zen per price point: equipment is scored by grade + upgrades, consumables are cheap.
     private const int PricePerPoint = 10;
 
+    /// <summary>The item group of the shields.</summary>
+    private const int ShieldItemGroup = 6;
+
     /// <summary>The price of a teleport scroll (fixed; it is limited by its 5 minute cooldown, not by gold).</summary>
     public const int TeleportScrollPrice = 900;
 
@@ -478,7 +481,6 @@ public static class MobaShop
     {
         EnsureTierPrices(configuration);
         MobaPets.EnsureConfigured(configuration);
-        MobaShieldSkills.EnsureConfigured(configuration);
         MobaBuffs.EnsureConfigured(configuration);
         MobaBorrowedSets.EnsureConfigured(configuration);
         MobaItemTraits.EnsureShopShieldOptions(configuration);
@@ -849,7 +851,7 @@ public static class MobaShop
         var hasSkill = definition.Skill is not null && entry.Tier != MobaShopTier.T1;
         if (entry.Category == MobaShopCategory.Offhand)
         {
-            // Every shield / book carries its skill from tier 1 (it raises the Aegis barrier).
+            // Every book carries its skill from tier 1 (it raises the Aegis barrier); the shields carry none (see CreateItemCore).
             hasSkill = definition.Skill is not null;
         }
 
@@ -963,7 +965,8 @@ public static class MobaShop
             item.PetExperience = MobaPets.PetExperienceOfLevel(item.Level);
         }
 
-        item.HasSkill = hasSkill;
+        // No shield gives a skill (2026-12-01, user decision): neither the former shield skill nor the native one of the item.
+        item.HasSkill = hasSkill && definition.Group != ShieldItemGroup;
         return item;
     }
 

@@ -103,7 +103,6 @@ public static class MobaCloneFactory
     private static async ValueTask<Character> BuildCloneCoreAsync(Player player, CharacterClass characterClass, string name, byte slot, CharacterStatus status, IReadOnlyList<short>? loadout)
     {
         MobaPets.EnsureConfigured(player.GameContext.Configuration);
-        MobaShieldSkills.EnsureConfigured(player.GameContext.Configuration);
         MobaBuffs.EnsureConfigured(player.GameContext.Configuration);
         MobaBorrowedSets.EnsureConfigured(player.GameContext.Configuration);
         var context = player.PersistenceContext;

@@ -8,14 +8,14 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
 
 /// <summary>
-/// The green aura around the blacksmith (Hanzo, the vendor) of every base (2026-10-25): the living champions of the team within
+/// The healing zone around the blacksmith (Hanzo, the vendor) of every base (2026-10-25): the living champions of the team within
 /// <see cref="RadiusTiles"/> of him recover <see cref="Fraction"/> of their maximum life, mana and shield every second, in or out of
-/// combat. The client draws the aura at the same position and radius (<c>World/Moba/MobaBaseAura</c>).
+/// combat. The client draws a round stone floor at the same position and radius (<c>World/Moba/MobaBaseAura</c>; 4.75 tiles since 2026-12-01).
 /// </summary>
 public static class MobaBaseAura
 {
     /// <summary>The radius of the aura in tiles, around the vendor of the team.</summary>
-    public const double RadiusTiles = 4;
+    public const double RadiusTiles = 4.75;
 
     /// <summary>The fraction of the maximum life, mana and shield recovered per second.</summary>
     public const double Fraction = 0.20;
