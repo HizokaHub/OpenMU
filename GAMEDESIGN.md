@@ -4039,6 +4039,14 @@ El detalle de la tarde (barrera, peleas del usuario, primer reajuste del nivel 2
 
 **PEDIDO DEL USUARIO (2026-12-01): reemplazar la esfera verde de la tienda** (`mu-main/src/source/World/Moba/MobaBaseAura.cpp`) por un **piso circular** un poco más grande que ella, con símbolos dibujados, algo de relieve sobre el suelo y, si se puede, la textura del suelo de la ciudad de Lorencia.
 
+**PENDIENTES EN ORDEN (2026-12-01 ~15:35; reemplaza la lista «Pendientes en orden» de arriba).**
+1. **Piso de la tienda** (el pedido de arriba). Hoy `World/Moba/MobaBaseAura.cpp` (rama `moba-camera` de `mu-main`) crea una media esfera (`MODEL_SHIELD_CRASH2`, `EnsureDome`), destellos verdes (`Glow`) y tiñe el suelo (`ApplyToTerrainLight`) en (118,13) y (118,244). La curación del servidor es de **4 casillas** (`MobaBaseAura.RadiusTiles`): si el piso es más grande, preguntar si la curación crece con él. Compilar con `tools/build_cliente.bat` (solo Release) y mostrar capturas.
+2. El usuario prueba Rush (**el salto de 3 a 7 casillas no se ha visto en el juego**), Swell Life y el muñeco. Leer `[MOBA-PRACTICA]` antes de reiniciar.
+3. Avisos de Chaos Castle: leer `[MOBA-NOTICE]` en `logs/servidor.log`.
+4. Reajustar vida y reparto del nivel 28 a la meta de 15 a 25-30 s (`f10_ritmo.py`, ~25 min; pasos en el pendiente 2 de la lista anterior) y volver a medir la ventaja del combo.
+5. Preguntar por las pasivas de Elfa y MG que dependen del básico y por Increase Health bajo F10. Revisar que el bot usa solo 3 skills al combinar.
+6. Calibrar la fuerza por cruce y los menores (además: la barra del cliente cambia de orden sola).
+
 **DECIDIDO (usuario, 2026-11-30, ~23:20):**
 - **Premio del combo: queda en x1 (+24 % de daño por segundo).** Es el valor del servidor; no hubo que cambiar código.
 - **META DE DURACIÓN NUEVA (reemplaza la de 13 a 17 s en todo lo anterior): mínimo 15 s, máximo 25 a 30 s.** Motivo: jugando, ~10 s es muy poco; sin básicos en el balance hay más margen. Límites cambiados en `medir_30_niveles_f10.py` y `calibrar_rapido_f10.py` (15-30). `f10_ritmo.py` ajusta los espejos a 21 s y acepta 18-25 (propuesta de Claude: con la medición vieja los cruces duraban 12 a 19 % menos que los espejos). Sin medir con la meta nueva; en el pendiente 2 el tiempo sube a ~20-25 min.
