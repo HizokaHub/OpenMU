@@ -151,6 +151,9 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     }
     private int _skillCursor;
     private readonly Dictionary<short, DateTime> _lastSkillUseUtc = new();
+
+    /// <summary>Until when each attack of the Blade Knight family cannot be cast again (<see cref="MobaCastPace"/>).</summary>
+    private readonly Dictionary<short, DateTime> _pacedUntilUtc = new();
     private DateTime _nextKiteUtc;
     private DateTime _nextBlinkUtc;
     private DateTime _manaConserveUntilUtc;
@@ -2277,7 +2280,8 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
 
             foreach (var entry in ordered)
             {
-                if (MobaCooldowns.IsOnCooldown(this, entry.Skill!.Number, now))
+                if (MobaCooldowns.IsOnCooldown(this, entry.Skill!.Number, now)
+                    || (this._pacedUntilUtc.TryGetValue((short)entry.Skill!.Number, out var pacedUntil) && pacedUntil > DateTime.UtcNow))
                 {
                     continue;
                 }
@@ -2357,10 +2361,10 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         await this.ForEachWorldObserverAsync<Views.World.IShowSkillAnimationPlugIn>(
             p => p.ShowSkillAnimationAsync(this, target, skill, effectApplied), true).ConfigureAwait(false);
 
-        // The same time between two attacks as a person (MobaCastPace): the next blow of the clock waits for the pose.
+        // The same rule as a person (MobaCastPace): the same attack cannot be cast again before its pose is over; another one can follow at once (the combo).
         if (MobaCastPace.Of(this, (short)skill.Number) is { Ticks: > 0 } pace)
         {
-            this._rhythm.Delay(DateTime.UtcNow, pace);
+            this._pacedUntilUtc[(short)skill.Number] = DateTime.UtcNow + pace;
         }
     }
 

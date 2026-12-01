@@ -5,9 +5,9 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns.Moba;
 
 /// <summary>
-/// How long one cast of an attack of the Blade Knight family takes (2026-12-01, user decision: five casts must last five seconds). A person holding the button
-/// cannot cast faster: the client stretches the poses to this time and waits for it (<c>World/Moba/MobaSkillPace</c> of the client). The bots keep the same
-/// time between two attacks, so the person and the bot cast just as often.
+/// How long the same attack of the Blade Knight family must wait to be cast again (2026-12-01, user decision: five casts must last five seconds). A person
+/// holding the button cannot repeat faster: the client stretches the repeated pose to this time and waits for it (<c>World/Moba/MobaSkillPace</c> of the client).
+/// A different attack is not held back (the combo goes at the pace of the poses, as before). The bots follow the same rule.
 /// </summary>
 public static class MobaCastPace
 {
