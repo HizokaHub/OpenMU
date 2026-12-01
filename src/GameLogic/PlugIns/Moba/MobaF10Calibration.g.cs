@@ -319,15 +319,15 @@ internal static class MobaF10Calibration
         MobaF10.SetPsi(MobaFamily.DarkLord, 0.1270, 28);
         MobaF10.SetPsi(MobaFamily.Summoner, 0.0138, 28);
         MobaF10.SetPsi(MobaFamily.RageFighter, -0.1612, 28);
-        MobaF10.SetPace(MobaFamily.Wizard, 0.0412, 28);
-        MobaF10.SetPace(MobaFamily.Knight, -0.1801, 28);
-        MobaF10.SetPace(MobaFamily.Elf, -0.0389, 28);
-        MobaF10.SetPace(MobaFamily.MagicGladiator, -0.0503, 28);
-        MobaF10.SetPace(MobaFamily.DarkLord, -0.3363, 28);
-        MobaF10.SetPace(MobaFamily.Summoner, -0.0765, 28);
-        MobaF10.SetPace(MobaFamily.RageFighter, 0.6050, 28);
+        MobaF10.SetPace(MobaFamily.Wizard, 0.0354, 28);
+        MobaF10.SetPace(MobaFamily.Knight, -0.0633, 28);
+        MobaF10.SetPace(MobaFamily.Elf, -0.1878, 28);
+        MobaF10.SetPace(MobaFamily.MagicGladiator, -0.0766, 28);
+        MobaF10.SetPace(MobaFamily.DarkLord, -0.3583, 28);
+        MobaF10.SetPace(MobaFamily.Summoner, -0.1076, 28);
+        MobaF10.SetPace(MobaFamily.RageFighter, 0.7224, 28);
         MobaF10.SetDamageKnot(28, 1.0000);
-        MobaF10.SetHealthKnot(28, 1.4284);
+        MobaF10.SetHealthKnot(28, 1.2301);
         // nivel 29
         MobaF10.ClearPairPsi(29);
         MobaF10.SetPsi(MobaFamily.Wizard, 0.1927, 29);
