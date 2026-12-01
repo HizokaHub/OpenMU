@@ -29,6 +29,17 @@ public static class MobaSkills
     public static bool IsBuff(short skillNumber) => MobaLoadouts.IsBuff(skillNumber);
 
     /// <summary>
+    /// Whether the skill leaves its target where it is, although in the normal game it moves it to a random tile next to it. In the MOBA the Cyclone does
+    /// (user, 2026-12-01: the rival which moved on every cast was hard to follow with the mouse).
+    /// </summary>
+    /// <param name="isMobaChampion">Whether a champion of the MOBA casts it.</param>
+    /// <param name="baseSkillNumber">The number of the base skill.</param>
+    /// <returns><see langword="true"/> if the target is not moved.</returns>
+    public static bool KeepsTargetInPlace(bool isMobaChampion, short baseSkillNumber) => isMobaChampion && baseSkillNumber == CycloneSkillNumber;
+
+    private const short CycloneSkillNumber = 22;
+
+    /// <summary>
     /// The points granted for reaching a champion level: one for the attack skills up to level 20, and the points of the
     /// class buffs at the milestone levels (2 when the class has 1-2 buffs, 3 for 3-4, 4 for 5).
     /// </summary>

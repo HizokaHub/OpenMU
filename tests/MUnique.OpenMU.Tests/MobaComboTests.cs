@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Tests;
 
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 
 /// <summary>
 /// Tests the combo of the champions of the MOBA, which tolerates the repeats of a held attack button, against the one of the normal game.
@@ -86,6 +87,34 @@ public class MobaComboTests
         await this.CastAsync(combo, this._third, 0.4).ConfigureAwait(false);
 
         Assert.That(await this.CastAsync(combo, this._third, 0.4).ConfigureAwait(false), Is.False);
+    }
+
+    /// <summary>Going back to the first step in the middle of a combo starts a new one for a champion; in the normal game it only breaks it.</summary>
+    /// <param name="tolerant">Whether it is the combo of a champion.</param>
+    /// <returns>The task.</returns>
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task TheStarterInTheMiddleRestartsTheComboOfAChampionAsync(bool tolerant)
+    {
+        var combo = this.CreateCombo(tolerant);
+        await this.CastAsync(combo, this._starter, 0).ConfigureAwait(false);
+        await this.CastAsync(combo, this._second, 0.4).ConfigureAwait(false);
+        await this.CastAsync(combo, this._starter, 0.4).ConfigureAwait(false);
+        await this.CastAsync(combo, this._second, 0.4).ConfigureAwait(false);
+
+        Assert.That(await this.CastAsync(combo, this._third, 0.4).ConfigureAwait(false), Is.EqualTo(tolerant));
+    }
+
+    /// <summary>Only the Cyclone of a champion leaves its target in place; the other skills which move it still do.</summary>
+    /// <param name="isChampion">Whether a champion casts it.</param>
+    /// <param name="skill">The skill number.</param>
+    /// <param name="stays">Whether the target stays.</param>
+    [TestCase(true, (short)22, true)] // Cyclone
+    [TestCase(false, (short)22, false)] // Cyclone of the normal game
+    [TestCase(true, (short)23, false)] // Slash
+    public void OnlyTheCycloneOfAChampionLeavesTheTargetInPlace(bool isChampion, short skill, bool stays)
+    {
+        Assert.That(MobaSkills.KeepsTargetInPlace(isChampion, skill), Is.EqualTo(stays));
     }
 
     private ValueTask<bool> CastAsync(ComboStateMachine combo, Skill skill, double secondsLater)

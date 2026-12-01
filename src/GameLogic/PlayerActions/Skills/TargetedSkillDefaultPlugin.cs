@@ -174,7 +174,7 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
             await player.MoveAsync(target.Position).ConfigureAwait(false);
         }
 
-        if (skill.MovesTarget)
+        if (skill.MovesTarget && !PlugIns.Moba.MobaSkills.KeepsTargetInPlace(player.IsMobaClone, (short)skill.GetBaseSkill().Number))
         {
             await target.MoveRandomlyAsync().ConfigureAwait(false);
         }

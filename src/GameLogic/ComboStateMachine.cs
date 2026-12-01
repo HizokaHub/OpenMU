@@ -58,7 +58,7 @@ public sealed class ComboStateMachine : StateMachine
     /// <param name="isTolerant">
     /// Asked on every skill. When it returns <see langword="true"/> (the champions of the MOBA, 2026-12-01), casting the skill of the current step again does not
     /// break the combo, and the maximum completion time counts for each new step instead of for the whole combo: a held attack button repeats the skill every
-    /// few tenths of a second. A repeat does not extend the time.
+    /// few tenths of a second. A repeat does not extend the time. A first step cast in the middle of a combo starts a new one.
     /// </param>
     /// <param name="clock">The clock, for tests.</param>
     /// <returns>The created <see cref="ComboStateMachine"/>.</returns>.
@@ -93,7 +93,13 @@ public sealed class ComboStateMachine : StateMachine
         {
             // If it's the wrong skill, reset to initial state.
             await this.TryAdvanceToAsync(this.InitialState).ConfigureAwait(false);
-            return false;
+
+            // The combo of a champion starts over with it when it is a first step (2026-12-01): going back to the Cyclone opens a new attempt.
+            nextPossibleSkillState = tolerant ? this.CurrentState?.PossibleTransitions?.OfType<ComboState>().FirstOrDefault(t => t.RequiredSkill == skill.GetBaseSkill()) : null;
+            if (nextPossibleSkillState is null)
+            {
+                return false;
+            }
         }
 
         if (this.CurrentState == this.InitialState)
