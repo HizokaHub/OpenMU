@@ -128,8 +128,8 @@ def main():
     ap.add_argument("--niveles", default="8,18,28")
     ap.add_argument("--duelos", type=int, default=60)
     ap.add_argument("--pasadas", type=int, default=6)
-    ap.add_argument("--meta", type=float, default=15.0)
-    ap.add_argument("--aceptar", default="14,16.5", help="segundos entre los que se da por bueno un espejo (la meta de los cruces es 13 a 17 s)")
+    ap.add_argument("--meta", type=float, default=21.0)
+    ap.add_argument("--aceptar", default="18,25", help="segundos entre los que se da por bueno un espejo (la meta de los cruces es 15 a 30 s y suelen durar menos que los espejos)")
     args = ap.parse_args()
     niveles = [int(n) for n in args.niveles.split(",")]
     inicio = time.time()
