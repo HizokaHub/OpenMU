@@ -39,6 +39,13 @@ public class ShowMessagePlugIn : IShowMessagePlugIn
             Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(this._player.Logger, "[MOBA-NOTICE] golden notice to a champion: {Message} | {Stack}", message, new System.Diagnostics.StackTrace().ToString());
         }
 
+        // The golden notices (the invasions, the mini game entrances, the happy hour...) mean nothing to a connection which has not entered the world, but its
+        // client draws them over the arena: the champion of a player and the connection of its client at the login screen are two players (found 2026-12-01).
+        if (messageType == OpenMU.Interfaces.MessageType.GoldenCenter && this._player.PlayerState.CurrentState != GameLogic.PlayerState.EnteredWorld)
+        {
+            return;
+        }
+
         const int maxMessageLength = 241;
 
         if (Encoding.UTF8.GetByteCount(message) > maxMessageLength)
