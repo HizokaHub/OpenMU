@@ -2356,6 +2356,12 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
 
         await this.ForEachWorldObserverAsync<Views.World.IShowSkillAnimationPlugIn>(
             p => p.ShowSkillAnimationAsync(this, target, skill, effectApplied), true).ConfigureAwait(false);
+
+        // The same time between two attacks as a person (MobaCastPace): the next blow of the clock waits for the pose.
+        if (MobaCastPace.Of(this, (short)skill.Number) is { Ticks: > 0 } pace)
+        {
+            this._rhythm.Delay(DateTime.UtcNow, pace);
+        }
     }
 
     private int GetMeleeAttackRange()

@@ -144,6 +144,18 @@ public class MobaComboTests
         Assert.That(MobaCooldowns.GraceOf(MobaRush.SkillNumber), Is.EqualTo(MobaCooldowns.GraceWindow));
     }
 
+    /// <summary>Five casts of an attack of the Blade Knight family take five seconds, and Rageful Blow keeps the time of its own pose.</summary>
+    [Test]
+    public void FiveCastsTakeFiveSeconds()
+    {
+        Assert.Multiple(() =>
+        {
+            Assert.That(MobaCastPace.CastSeconds * MobaCooldowns.UsesPerCycle, Is.EqualTo(5.0));
+            Assert.That(MobaCastPace.RagefulBlowSeconds, Is.GreaterThan(MobaCastPace.CastSeconds));
+            Assert.That(MobaCastPace.RagefulBlowSeconds * MobaCooldowns.UsesPerCycle, Is.LessThan(MobaCooldowns.UsesWindow.TotalSeconds));
+        });
+    }
+
     /// <summary>Swell Life gives a fifth of the life at rank 1 and two fifths at rank 5; Increase Health keeps its own share.</summary>
     /// <param name="rank">The rank.</param>
     /// <param name="swell">The share of Swell Life.</param>
