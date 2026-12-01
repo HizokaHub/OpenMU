@@ -111,6 +111,9 @@ public sealed class MobaChampionState
     /// <summary>Gets the skill cooldowns: skill number mapped to the UTC instant it is usable again.</summary>
     public Dictionary<short, DateTime> SkillCooldowns { get; } = new();
 
+    /// <summary>Gets the casts left in the window of the attacks of the Blade Knight family (see <see cref="MobaCooldowns.CastsPerWindow"/>).</summary>
+    public Dictionary<short, int> SkillUses { get; } = new();
+
     /// <summary>Gets the cast-grace window ends: skill number mapped to the UTC instant the window closes.</summary>
     public Dictionary<short, DateTime> SkillGraceEnds { get; } = new();
 

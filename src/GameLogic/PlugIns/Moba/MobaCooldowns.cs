@@ -43,6 +43,14 @@ public static class MobaCooldowns
     public static readonly TimeSpan KnightWindow = TimeSpan.FromSeconds(10);
 
     /// <summary>
+    /// The most casts of each attack of a Blade Knight family champion in one window (2026-12-01, user decision: «de ser necesario, un tope»); the cooldown
+    /// starts with the last one. Without it a person holding Death Stab casts it three times a second (3,000 damage each, the strongest of its attacks) and the
+    /// combos are not worth it. Measured with the bots (level 28, Knight against Knight): the combo gives +10 % of damage per second at x1, +17 % at x2.
+    /// Adjustable in the game with <c>/mobaf10 usos &lt;n&gt;</c>.
+    /// </summary>
+    public static int CastsPerWindow { get; set; } = 8;
+
+    /// <summary>
     /// Whether the skill of the champion has the long window <see cref="KnightWindow"/>: the attacks of the Blade Knight family (not its buffs, the Earthshake or
     /// the barrier of the shields).
     /// </summary>
@@ -63,15 +71,34 @@ public static class MobaCooldowns
     /// <returns>The window to announce to the client with the cooldown, or <see langword="null"/> when its timers do not change.</returns>
     public static TimeSpan? RegisterCast(Player champion, short skillNumber, TimeSpan cooldown, DateTime now)
     {
-        if (!IsFreshCast(champion, skillNumber, now))
+        var counts = HasLongWindow(champion, skillNumber);
+        var fresh = IsFreshCast(champion, skillNumber, now);
+        TimeSpan? announce = null;
+        if (fresh)
+        {
+            var window = counts ? KnightWindow : GraceOf(skillNumber);
+            champion.MobaSkillGraceEnds[skillNumber] = now.Add(window);
+            champion.MobaSkillCooldowns[skillNumber] = now.Add(window).Add(cooldown);
+            announce = window;
+        }
+
+        return counts ? CountCast(champion, skillNumber, cooldown, now, fresh) ?? announce : announce;
+    }
+
+    private static TimeSpan? CountCast(Player champion, short skillNumber, TimeSpan cooldown, DateTime now, bool fresh)
+    {
+        var uses = champion.MobaState.SkillUses;
+        var left = (fresh || !uses.TryGetValue(skillNumber, out var before) ? CastsPerWindow : before) - 1;
+        uses[skillNumber] = left;
+        if (left > 0)
         {
             return null;
         }
 
-        var window = HasLongWindow(champion, skillNumber) ? KnightWindow : GraceOf(skillNumber);
-        champion.MobaSkillGraceEnds[skillNumber] = now.Add(window);
-        champion.MobaSkillCooldowns[skillNumber] = now.Add(window).Add(cooldown);
-        return window;
+        // the last cast of the window: the cooldown starts now
+        champion.MobaSkillGraceEnds[skillNumber] = now;
+        champion.MobaSkillCooldowns[skillNumber] = now.Add(cooldown);
+        return TimeSpan.Zero;
     }
 
     private static bool IsOncePerCooldown(short skillNumber)

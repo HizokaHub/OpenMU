@@ -37,12 +37,12 @@ public class MobaBarrierTests
     }
 
     /// <summary>
-    /// The attacks of a Blade Knight family champion stay castable for ten seconds after the first cast, however often they are cast, and the cooldown starts
-    /// when the window closes.
+    /// The attacks of a Blade Knight family champion stay castable for ten seconds after the first cast, up to the cap of casts of the window; the cooldown starts
+    /// with the last cast or when the window closes.
     /// </summary>
     /// <returns>The task.</returns>
     [Test]
-    public async Task TheAttacksOfABladeKnightHaveALongWindowAsync()
+    public async Task TheAttacksOfABladeKnightHaveALongWindowWithACapAsync()
     {
         const short Slash = 41;
         Player champion = await PlayerTestHelper.CreatePlayerAsync();
@@ -50,21 +50,28 @@ public class MobaBarrierTests
         champion.SelectedCharacter!.CharacterClass!.Number = 7;
         var start = new DateTime(2026, 12, 1, 12, 0, 0, DateTimeKind.Utc);
         var cooldown = TimeSpan.FromSeconds(4);
+        var casts = MobaCooldowns.CastsPerWindow;
 
         Assert.That(MobaCooldowns.HasLongWindow(champion, Slash), Is.True);
         Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, start), Is.EqualTo(MobaCooldowns.KnightWindow));
-        for (var cast = 1; cast < 20; cast++)
+        for (var cast = 2; cast < casts; cast++)
         {
-            var at = start.AddSeconds(cast * 0.45);
+            var at = start.AddSeconds(cast);
             Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, at), Is.False, $"cast {cast}");
             Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, at), Is.Null, $"cast {cast}");
         }
 
-        var closed = start + MobaCooldowns.KnightWindow;
-        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, closed - TimeSpan.FromMilliseconds(1)), Is.False);
-        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, closed), Is.True);
-        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, closed + cooldown), Is.False);
-        Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, closed + cooldown), Is.EqualTo(MobaCooldowns.KnightWindow));
+        // the last cast of the window starts the cooldown at once
+        var last = start.AddSeconds(casts);
+        Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, last), Is.EqualTo(TimeSpan.Zero));
+        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, last), Is.True);
+        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, last + cooldown), Is.False);
+
+        // a new cycle: with a single cast the cooldown starts when the ten seconds are over
+        var again = last + cooldown;
+        Assert.That(MobaCooldowns.RegisterCast(champion, Slash, cooldown, again), Is.EqualTo(MobaCooldowns.KnightWindow));
+        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, again + MobaCooldowns.KnightWindow - TimeSpan.FromMilliseconds(1)), Is.False);
+        Assert.That(MobaCooldowns.IsOnCooldown(champion, Slash, again + MobaCooldowns.KnightWindow), Is.True);
     }
 
     /// <summary>The other classes keep the window of three seconds, and the buffs and the barrier of a Blade Knight go once per cooldown.</summary>

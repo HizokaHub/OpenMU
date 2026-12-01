@@ -196,7 +196,7 @@ public static class MobaSkillDamage
     public static int GetComboBonus(Player champion) => (int)(ComboBonusBase(champion) * ComboBonusScale);
 
     /// <summary>Gets or sets the factor on the combo bonus (tuned with <c>/mobaf10 combo</c>): the reward for chaining the combo instead of holding one skill.</summary>
-    public static double ComboBonusScale { get; set; } = 1.0;
+    public static double ComboBonusScale { get; set; } = 2.0;
 
     private static int ComboBonusBase(Player champion)
     {

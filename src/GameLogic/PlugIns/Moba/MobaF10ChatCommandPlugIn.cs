@@ -103,6 +103,10 @@ public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommand
                 PlayerActions.ItemConsumeActions.RecoverConsumeHandlerPlugIn.MobaHealthPotionScale = Math.Clamp(potionScale, 0, 1);
                 message = FormattableString.Invariant($"escala de la poción de vida = {PlayerActions.ItemConsumeActions.RecoverConsumeHandlerPlugIn.MobaHealthPotionScale}");
                 break;
+            case "usos" when int.TryParse(arguments.Key, out var castsPerWindow):
+                MobaCooldowns.CastsPerWindow = Math.Clamp(castsPerWindow, 1, 100);
+                message = $"tope de lanzamientos por ventana de 10 s del Knight = {MobaCooldowns.CastsPerWindow}";
+                break;
             case "combo" when double.TryParse(arguments.Key, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var comboScale):
                 MobaSkillDamage.ComboBonusScale = Math.Clamp(comboScale, 0, 4);
                 message = FormattableString.Invariant($"premio del combo x{MobaSkillDamage.ComboBonusScale}");
