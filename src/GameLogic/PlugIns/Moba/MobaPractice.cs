@@ -273,6 +273,7 @@ public static class MobaPractice
         player.MobaState.PendingSkillBar = true;
         attributes[Stats.MasterLevel] = player.MobaLevel;
         MobaProgression.ApplyLevelScaling(player);
+        await MobaRush.GrantAsync(player).ConfigureAwait(false);   // before the tree takes the points
         await MobaBotPlayer.SpendPointsAsync(player, 0).ConfigureAwait(false);
 
         var (worn, left) = await MobaBotEconomy.BuyWithBudgetAsync(player, MobaTypicalBuild.GoldAt(level), MobaTypicalBuild.PhaseAt(level), keepPotions: true).ConfigureAwait(false);
@@ -353,7 +354,7 @@ public static class MobaPractice
                 var family = MobaPassives.FamilyOf(player);
                 var attacks = MobaDuel.FullKit
                     ? Array.Empty<short>()
-                    : MobaDuel.PicksFor(player.GameContext.Configuration, DuelClassOf(family)).ToArray();
+                    : MobaDuel.PicksFor(player.GameContext.Configuration, DuelClassOf(family)).Select(n => MobaRush.InPlaceOf(MobaRush.Has(player), n)).ToArray();
                 var buffs = character.LearnedSkills
                     .Where(s => s.Skill is { } skill && MobaSkills.IsBuff((short)skill.Number))
                     .Select(s => (short)s.Skill!.Number);

@@ -1446,7 +1446,9 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         if (dist > range && !(this.DuelStatic && dist <= range + 2))
         {
             // Rush (S21 skill 813): a melee champion closes the gap with a jump and a blow instead of walking in (off unless MobaRush.Enabled).
-            if (target is Player && await MobaRush.TryRushAsync(this, target).ConfigureAwait(false))
+            if (target is Player && this.SkillList?.GetSkill((ushort)MobaRush.SkillNumber) is { Skill: not null } rush
+                && !MobaCooldowns.IsOnCooldown(this, MobaRush.SkillNumber, this.MobaClockUtc)
+                && await MobaRush.TryRushAsync(this, target, () => this.TryConsumeForSkillAsync(rush), jumpOnly: true).ConfigureAwait(false))
             {
                 this.EngageNote("rush", target);
                 return;
@@ -2039,6 +2041,12 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             return skillCursor;
         }
 
+        // The rush comes first once the level allows it, with its master points, before the rest of the tree takes them. A person walks the tree instead.
+        if (champion is MobaBotPlayer)
+        {
+            await MobaRush.GrantAsync(champion).ConfigureAwait(false);
+        }
+
         // Rank up loadout skills round-robin.
         var learned = character.LearnedSkills
             .Where(s => s.Skill is { } sk && (int)sk.SkillType <= (int)SkillType.AreaSkillExplicitTarget && s.Level < MobaSkills.SkillLevelCap)
@@ -2198,6 +2206,13 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             skills.Add(quake);
         }
 
+        // With the rush, the Cyclone leaves the attacks: the rush takes its place, also as the first step of the combo (2026-12-01).
+        var hasRush = MobaRush.Has(this);
+        if (hasRush)
+        {
+            skills.RemoveAll(s => s.Skill?.Number == MobaRush.ReplacedComboSkill);
+        }
+
         // A combo class walks the steps of ITS combo definition (the server's, so the bot completes the same combo a player does: 2026-11-24 the stages were guessed and
         // stage 2 asked for skills that only count as a first step, so no combo was ever completed). Each step needs one of its skills, different from the one of the step
         // before; if a later step has nothing ready the combo is abandoned (skipping a step would break it) and the normal rotation goes on.
@@ -2213,7 +2228,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
 
             var order = orders[this._comboStep];
             var last = orders.Count - 1 == this._comboStep;
-            var pool = comboDefinition.Steps.Where(st => st.Order == order && st.Skill is not null && (!last || st.IsFinalStep)).Select(st => (short)st.Skill!.Number).ToHashSet();
+            var pool = comboDefinition.Steps.Where(st => st.Order == order && st.Skill is not null && (!last || st.IsFinalStep)).Select(st => MobaRush.InPlaceOf(hasRush, (short)st.Skill!.Number)).ToHashSet();
             var core = CorePriority.TryGetValue(MobaPassives.FamilyOf(this), out var comboCore) ? comboCore : Array.Empty<short>();
             var comboEntry = skills
                 .Where(sk => pool.Contains((short)sk.Skill!.Number) && (this._comboStep == 0 || (short)sk.Skill.Number != this._lastComboSkill) && !MobaCooldowns.IsOnCooldown(this, sk.Skill.Number, now))

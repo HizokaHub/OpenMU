@@ -52,8 +52,10 @@ public static class MobaItemCaps
         if (MobaF10.Enabled)
         {
             // F10: life and SD are PINNED to the model's value (up or down): every life source counts, there is no +20 % cap.
+            // Swell Life is on top of the model's life: without it in the target, the pin would take it away again.
             var target = MobaF10.HealthOf(champion);
-            PinAttribute(attributes, Stats.MaximumHealth, target, ref state.HealthElement, Stats.CurrentHealth);
+            var life = target + MobaBuffPower.TemporaryLifeOf(champion);
+            PinAttribute(attributes, Stats.MaximumHealth, life, ref state.HealthElement, Stats.CurrentHealth);
             PinAttribute(attributes, Stats.MaximumShield, (target * MobaProgression.ShieldPerHealth) + MobaCastEffects.TemporaryShieldOf(champion), ref state.ShieldElement, Stats.CurrentShield);
             attributes[Stats.CurrentShield] = Math.Min(attributes[Stats.CurrentShield], attributes[Stats.MaximumShield]);
             var manaCap = MobaProgression.ManaAt(champion.MobaLevel) * MaxResourceMultiplier;

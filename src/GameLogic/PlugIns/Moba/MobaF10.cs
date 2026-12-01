@@ -395,8 +395,9 @@ public static class MobaF10
         // Buffs whose real effect stays alive under F10 are NOT here (they would count twice): Defense 18 and Second Wind (DamageReceiveDecrement),
         // Damage Reflection 217 (reflect, see MobaDefense.ReflectedDamage), Increase Block 268 (crowd-control resistance, see MobaCc.ShapeHardCc).
         // Their real effect on the hit is switched off under F10 and the pool carries it: Soul Barrier 16, Ignore Defense 266, the crit bonus of 64.
+        // Swell Life 48 left the pool on 2026-12-01: it is a share of the life on top of the model (MobaBuffPower.SwellLifeShare).
         var buffOff = BuffPool(0.10 * Buff(MobaBuffPower.ExpansionOfWizardry), 0.05 * Buff(218), 0.10 * Buff(28), 0.08 * Buff(77), 0.06 * Buff(MobaBuffPower.IncreaseCriticalDamage), 0.05 * Buff(266));
-        var buffLife = BuffPool(0.10 * Buff(48), 0.10 * Buff(267), 0.05 * Buff(218), 0.10 * Buff(26), 0.10 * Buff(234));
+        var buffLife = BuffPool(0.10 * Buff(267), 0.05 * Buff(218), 0.10 * Buff(26), 0.10 * Buff(234));
         var buffDur = BuffPool(0.10 * Buff(16), 0.06 * Buff(27));
 
         var offense = (0.5 * Sat(prim, SatStat)) + (0.5 * Sat(treeOff, SatTree)) + (WeaponPool * itemOff) + (0.25 * ArmourPool * itemDef) + (3.0 * spellPower) + buffOff;

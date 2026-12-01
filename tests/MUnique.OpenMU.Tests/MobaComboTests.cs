@@ -117,6 +117,48 @@ public class MobaComboTests
         Assert.That(MobaSkills.KeepsTargetInPlace(isChampion, skill), Is.EqualTo(stays));
     }
 
+    /// <summary>With the rush, the rush opens the combo in place of the Cyclone and the Cyclone no longer does.</summary>
+    [Test]
+    public void TheRushTakesThePlaceOfTheCyclone()
+    {
+        var rush = new Skill { Number = MobaRush.SkillNumber };
+        var cyclone = new Skill { Number = MobaRush.ReplacedComboSkill };
+        var other = new Skill { Number = 43 };
+        Skill? Find(short number) => number == rush.Number ? rush : number == cyclone.Number ? cyclone : null;
+
+        Assert.That(MobaRush.ComboStandIn(true, rush, Find), Is.SameAs(cyclone));
+        Assert.That(MobaRush.ComboStandIn(true, cyclone, Find), Is.SameAs(rush));
+        Assert.That(MobaRush.ComboStandIn(true, other, Find), Is.SameAs(other));
+        Assert.That(MobaRush.ComboStandIn(false, cyclone, Find), Is.SameAs(cyclone));
+        Assert.That(MobaRush.InPlaceOf(true, MobaRush.ReplacedComboSkill), Is.EqualTo(MobaRush.SkillNumber));
+        Assert.That(MobaRush.InPlaceOf(false, MobaRush.ReplacedComboSkill), Is.EqualTo(MobaRush.ReplacedComboSkill));
+    }
+
+    /// <summary>The blow of the rush waits like the Cyclone, and its jump has its own wait which shrinks with the rank.</summary>
+    /// <param name="rank">The rank.</param>
+    /// <param name="jumpSeconds">The wait of the jump.</param>
+    [TestCase(1, 20)]
+    [TestCase(5, 16)]
+    public void TheRushBlowAndJumpWaitApart(int rank, double jumpSeconds)
+    {
+        Assert.That(MobaCooldowns.SecondsOf(MobaRush.SkillNumber, rank), Is.EqualTo(MobaCooldowns.SecondsOf(MobaRush.ReplacedComboSkill, rank)));
+        Assert.That(MobaCooldowns.GraceOf(MobaRush.SkillNumber), Is.EqualTo(MobaCooldowns.GraceWindow));
+        Assert.That(MobaRush.JumpSecondsOf(rank), Is.EqualTo(jumpSeconds));
+    }
+
+    /// <summary>Swell Life gives a fifth of the life at rank 1 and two fifths at rank 5; Increase Health keeps its own share.</summary>
+    /// <param name="rank">The rank.</param>
+    /// <param name="swell">The share of Swell Life.</param>
+    /// <param name="increase">The share of Increase Health.</param>
+    [TestCase(0, 0.0, 0.0)]
+    [TestCase(1, 0.20, 0.12)]
+    [TestCase(5, 0.40, 0.24)]
+    public void SwellLifeGivesAShareOfTheLife(int rank, double swell, double increase)
+    {
+        Assert.That(MobaBuffPower.SwellLifeShare(rank), Is.EqualTo(swell).Within(1e-9));
+        Assert.That(MobaBuffPower.LifeBoostShare(rank), Is.EqualTo(increase).Within(1e-9));
+    }
+
     private ValueTask<bool> CastAsync(ComboStateMachine combo, Skill skill, double secondsLater)
     {
         this._now = this._now.AddSeconds(secondsLater);

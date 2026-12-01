@@ -27,7 +27,7 @@ public static class MobaCooldowns
     public static readonly TimeSpan GraceWindow = TimeSpan.FromSeconds(3);
 
     /// <summary>
-    /// The grace window of a skill. None (one cast per cooldown) for the Rush (a second jump inside the window would make it a permanent closing), the Earthshake,
+    /// The grace window of a skill. None (one cast per cooldown) for the Earthshake,
     /// the barrier of the shields and the buffs (decided on 2026-11-13 and 2026-11-30: every recast inside the window gave the temporary shield back). The Teleport
     /// keeps it: it is listed with the buffs but it is movement, limited by its own gauge.
     /// </summary>
@@ -95,7 +95,7 @@ public static class MobaCooldowns
     }
 
     private static bool IsOncePerCooldown(short skillNumber)
-        => skillNumber is MobaRush.SkillNumber or MobaPets.EarthshakeSkill or MobaShieldSkills.ShieldSkillNumber
+        => skillNumber is MobaPets.EarthshakeSkill or MobaShieldSkills.ShieldSkillNumber
            || (skillNumber != MobaBlink.SkillNumber && MobaSkills.IsBuff(skillNumber));
 
     /// <summary>The cooldown reduction of the champion's pieces for a skill: none for the Earthshake (2026-11-26), which always takes the seconds of its rank.</summary>
@@ -125,7 +125,7 @@ public static class MobaCooldowns
 
         // --- Gap-closer ---
         [20] = new[] { 5.0, 4.5, 4.0, 3.5, 3.0 },   // Lunge
-        [638] = new[] { 20.0, 19.0, 18.0, 17.0, 16.0 }, // Rush (closing jump; validated in duels with 20 s, see MobaRush)
+        [638] = new[] { 7.0, 6.5, 6.0, 5.5, 5.0 },  // Rush: the blow waits like the Cyclone it replaces; its jump has its own wait (MobaRush.JumpSecondsOf)
 
         // --- Mid-cost nukes ---
         [4] = new[] { 6.0, 5.5, 5.0, 4.5, 4.0 },    // Fire Ball

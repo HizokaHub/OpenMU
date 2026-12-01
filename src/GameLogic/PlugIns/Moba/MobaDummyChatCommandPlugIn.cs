@@ -77,6 +77,13 @@ public class MobaDummyChatCommandPlugIn : ChatCommandPlugInBase<MobaDummyChatCom
             if (await dummy.StartMobaAsync(account, clone, spawn).ConfigureAwait(false))
             {
                 spawned++;
+
+                // The dummy has the life and the gear of a rival of the caller's level: at level 1 one blow of a high level champion killed it (2026-12-01).
+                if (player.MobaLevel > 1)
+                {
+                    await dummy.PrepareDuelAsync(player.MobaLevel, 0).ConfigureAwait(false);
+                    await dummy.BuyTypicalBuildAsync(player.MobaLevel).ConfigureAwait(false);
+                }
             }
         }
 

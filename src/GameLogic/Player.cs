@@ -1947,7 +1947,10 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         this.SetReclaimableAttributesBeforeEnterGame();
         if (this.DetermineComboDefinition() is { } comboDefinition)
         {
-            this._comboStateLazy = new Lazy<ComboStateMachine>(() => ComboStateMachine.Create(comboDefinition, () => this.IsMobaClone));
+            this._comboStateLazy = new Lazy<ComboStateMachine>(() => ComboStateMachine.Create(
+                comboDefinition,
+                () => this.IsMobaClone,
+                standIn: cast => PlugIns.Moba.MobaRush.ComboStandIn(PlugIns.Moba.MobaRush.Has(this), cast, number => this.GameContext.Configuration.Skills.FirstOrDefault(s => s.Number == number))));
         }
 
         await this.InvokeViewPlugInAsync<IUpdateCharacterStatsPlugIn>(p => p.UpdateCharacterStatsAsync()).ConfigureAwait(false);

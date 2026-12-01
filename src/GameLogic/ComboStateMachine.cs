@@ -18,6 +18,7 @@ public sealed class ComboStateMachine : StateMachine
     private readonly TimeSpan _maximumCompletionTime;
     private readonly Func<bool>? _isTolerant;
     private readonly Func<DateTime> _clock;
+    private readonly Func<Skill, Skill>? _standIn;
     private DateTime _lastStartedCombo;
     private DateTime _lastAdvance;
 
@@ -29,11 +30,13 @@ public sealed class ComboStateMachine : StateMachine
     /// <param name="maximumCompletionTime">The maximum completion time for combos.</param>
     /// <param name="isTolerant">Tells whether the combo tolerates repeats; see <see cref="Create"/>.</param>
     /// <param name="clock">The clock.</param>
-    private ComboStateMachine(ComboState initial, ComboState final, TimeSpan maximumCompletionTime, Func<bool>? isTolerant, Func<DateTime>? clock)
+    /// <param name="standIn">What a skill counts as; see <see cref="Create"/>.</param>
+    private ComboStateMachine(ComboState initial, ComboState final, TimeSpan maximumCompletionTime, Func<bool>? isTolerant, Func<DateTime>? clock, Func<Skill, Skill>? standIn)
         : base(initial)
     {
         this._maximumCompletionTime = maximumCompletionTime;
         this._isTolerant = isTolerant;
+        this._standIn = standIn;
         this._clock = clock ?? (() => DateTime.UtcNow);
         this.InitialState = initial;
         this.FinalState = final;
@@ -61,11 +64,12 @@ public sealed class ComboStateMachine : StateMachine
     /// few tenths of a second. A repeat does not extend the time. A first step cast in the middle of a combo starts a new one.
     /// </param>
     /// <param name="clock">The clock, for tests.</param>
+    /// <param name="standIn">Maps the base skill which is cast to the one the combo sees, for a skill which takes the place of a step (the Rush of the MOBA).</param>
     /// <returns>The created <see cref="ComboStateMachine"/>.</returns>.
-    public static ComboStateMachine Create(SkillComboDefinition comboDefinition, Func<bool>? isTolerant = null, Func<DateTime>? clock = null)
+    public static ComboStateMachine Create(SkillComboDefinition comboDefinition, Func<bool>? isTolerant = null, Func<DateTime>? clock = null, Func<Skill, Skill>? standIn = null)
     {
         var states = GetOrCreateStates(comboDefinition);
-        return new ComboStateMachine(states.Initial, states.Final, comboDefinition.MaximumCompletionTime, isTolerant, clock);
+        return new ComboStateMachine(states.Initial, states.Final, comboDefinition.MaximumCompletionTime, isTolerant, clock, standIn);
     }
 
     /// <summary>
@@ -75,6 +79,8 @@ public sealed class ComboStateMachine : StateMachine
     /// <returns><see langword="true"/>, if the combo completed; otherwise, <see langword="false"/>.</returns>
     public async ValueTask<bool> RegisterSkillAsync(Skill skill)
     {
+        var seen = skill.GetBaseSkill();
+        seen = this._standIn?.Invoke(seen) ?? seen;
         var now = this._clock();
         var tolerant = this._isTolerant?.Invoke() ?? false;
         if (now - (tolerant ? this._lastAdvance : this._lastStartedCombo) > this._maximumCompletionTime)
@@ -83,19 +89,19 @@ public sealed class ComboStateMachine : StateMachine
             await this.TryAdvanceToAsync(this.InitialState).ConfigureAwait(false);
         }
 
-        if (tolerant && this.CurrentState is ComboState { RequiredSkill: { } currentSkill } && currentSkill == skill.GetBaseSkill())
+        if (tolerant && this.CurrentState is ComboState { RequiredSkill: { } currentSkill } && currentSkill == seen)
         {
             return false;
         }
 
-        var nextPossibleSkillState = this.CurrentState?.PossibleTransitions?.OfType<ComboState>().FirstOrDefault(t => t.RequiredSkill == skill.GetBaseSkill());
+        var nextPossibleSkillState = this.CurrentState?.PossibleTransitions?.OfType<ComboState>().FirstOrDefault(t => t.RequiredSkill == seen);
         if (nextPossibleSkillState is null)
         {
             // If it's the wrong skill, reset to initial state.
             await this.TryAdvanceToAsync(this.InitialState).ConfigureAwait(false);
 
             // The combo of a champion starts over with it when it is a first step (2026-12-01): going back to the Cyclone opens a new attempt.
-            nextPossibleSkillState = tolerant ? this.CurrentState?.PossibleTransitions?.OfType<ComboState>().FirstOrDefault(t => t.RequiredSkill == skill.GetBaseSkill()) : null;
+            nextPossibleSkillState = tolerant ? this.CurrentState?.PossibleTransitions?.OfType<ComboState>().FirstOrDefault(t => t.RequiredSkill == seen) : null;
             if (nextPossibleSkillState is null)
             {
                 return false;

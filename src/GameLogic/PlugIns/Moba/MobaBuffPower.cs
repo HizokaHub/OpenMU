@@ -193,10 +193,15 @@ public static class MobaBuffPower
     /// <returns>0.15 to 0.30.</returns>
     public static double ReflectShare(int rank) => rank <= 0 ? 0 : Scale(rank, 0.15, 0.30);
 
-    /// <summary>Swell Life and Increase Health: extra maximum life (0 when not active).</summary>
+    /// <summary>Increase Health: extra maximum life (0 when not active).</summary>
     /// <param name="rank">The rank on the receiver.</param>
     /// <returns>0.12 to 0.24.</returns>
     public static double LifeBoostShare(int rank) => rank <= 0 ? 0 : Scale(rank, 0.12, 0.24);
+
+    /// <summary>Swell Life: extra maximum life (0 when not active). A share of the life under F10 too (user, 2026-12-01: it gave only about 4 % there).</summary>
+    /// <param name="rank">The rank on the receiver.</param>
+    /// <returns>0.20 to 0.40.</returns>
+    public static double SwellLifeShare(int rank) => rank <= 0 ? 0 : Scale(rank, 0.20, 0.40);
 
     /// <summary>Heal: share of the maximum life of the target it gives back at a rank.</summary>
     /// <param name="rank">The rank of the skill (1-5).</param>
@@ -254,7 +259,9 @@ public static class MobaBuffPower
     /// <param name="skillNumber">The skill number of the buff.</param>
     public static void ApplyLifeBoost(Player receiver, short skillNumber)
     {
-        if (MobaF10.Enabled || skillNumber is not (SwellLife or IncreaseHealth) || receiver.Attributes is not { } a || !EffectNumbers.TryGetValue(skillNumber, out var effectNumber))
+        // Under F10 Increase Health only counts inside the life pool of the model; Swell Life is applied on top of it there too.
+        if (skillNumber is not (SwellLife or IncreaseHealth) || (MobaF10.Enabled && skillNumber != SwellLife)
+            || receiver.Attributes is not { } a || !EffectNumbers.TryGetValue(skillNumber, out var effectNumber))
         {
             return;
         }
@@ -268,7 +275,8 @@ public static class MobaBuffPower
                 holds.Remove(skillNumber);
             }
 
-            var amount = (float)(a[Stats.MaximumHealth] * LifeBoostShare(RankOn(receiver, skillNumber)));
+            var rank = RankOn(receiver, skillNumber);
+            var amount = (float)(a[Stats.MaximumHealth] * (skillNumber == SwellLife ? SwellLifeShare(rank) : LifeBoostShare(rank)));
             if (amount <= 0)
             {
                 return;

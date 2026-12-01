@@ -49,8 +49,10 @@ def regla(informe):
     for par in json.load(open(informe, encoding="utf-8"))["pairs"]:
         clase = par["a"]
         filas = [(d[lado]["casts"], d["seconds"]) for d in par["duels"] for lado in ("aX", "bX")]
-        usadas = [sum(1 for s in SKILLS[clase] if c.get(str(s), 0) > 0) for c, _ in filas]
-        totales = [sum(c.get(str(s), 0) for s in SKILLS[clase]) for c, _ in filas]
+        # el Blade Knight con Rush (638) lo usa en el lugar del Cyclone (22)
+        veces = lambda c, s: c.get(str(s), 0) + (c.get("638", 0) if s == 22 else 0)
+        usadas = [sum(1 for s in SKILLS[clase] if veces(c, s) > 0) for c, _ in filas]
+        totales = [sum(veces(c, s) for s in SKILLS[clase]) for c, _ in filas]
         salida[clase] = {"segundos": st.mean(s for _, s in filas), "mediana": st.median(s for _, s in filas),
                          "usan4": sum(u == 4 for u in usadas) / len(filas),
                          "repiten": sum(u == 4 and t > 4 for u, t in zip(usadas, totales)) / len(filas),

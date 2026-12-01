@@ -33,6 +33,12 @@ public class ShowMessagePlugIn : IShowMessagePlugIn
             return;
         }
 
+        // Diagnostic (2026-12-01): the notices of the classic events reach champions of the MOBA although GameContext leaves them out; this shows who sends them.
+        if (this._player.IsMobaClone && messageType == OpenMU.Interfaces.MessageType.GoldenCenter)
+        {
+            Microsoft.Extensions.Logging.LoggerExtensions.LogInformation(this._player.Logger, "[MOBA-NOTICE] golden notice to a champion: {Message} | {Stack}", message, new System.Diagnostics.StackTrace().ToString());
+        }
+
         const int maxMessageLength = 241;
 
         if (Encoding.UTF8.GetByteCount(message) > maxMessageLength)
