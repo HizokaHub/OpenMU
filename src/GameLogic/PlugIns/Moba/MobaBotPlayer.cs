@@ -2201,7 +2201,8 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         // A combo class walks the steps of ITS combo definition (the server's, so the bot completes the same combo a player does: 2026-11-24 the stages were guessed and
         // stage 2 asked for skills that only count as a first step, so no combo was ever completed). Each step needs one of its skills, different from the one of the step
         // before; if a later step has nothing ready the combo is abandoned (skipping a step would break it) and the normal rotation goes on.
-        var comboDefinition = this.SelectedCharacter?.CharacterClass?.ComboDefinition;
+        // The definition of an earlier class counts too, like for a player: only the Blade Knight carries it, so a Blade Master bot never combined (2026-12-01).
+        var comboDefinition = this.SelectedCharacter?.CharacterClass is null ? null : this.DetermineComboDefinition();
         if (skills.Count > 0 && this.ComboState is not null && comboDefinition is not null && manaPct > 0.15f && (!this.DuelMode || this.DuelCombos))
         {
             var orders = comboDefinition.Steps.Select(st => st.Order).Distinct().OrderBy(o => o).ToList();

@@ -16,7 +16,10 @@ public sealed class ComboStateMachine : StateMachine
     private static readonly ConcurrentDictionary<SkillComboDefinition, (ComboState Inital, ComboState Final)> StateCache = new();
 
     private readonly TimeSpan _maximumCompletionTime;
+    private readonly Func<bool>? _isTolerant;
+    private readonly Func<DateTime> _clock;
     private DateTime _lastStartedCombo;
+    private DateTime _lastAdvance;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ComboStateMachine"/> class.
@@ -24,10 +27,14 @@ public sealed class ComboStateMachine : StateMachine
     /// <param name="initial">The initial state.</param>
     /// <param name="final">The final state.</param>
     /// <param name="maximumCompletionTime">The maximum completion time for combos.</param>
-    private ComboStateMachine(ComboState initial, ComboState final, TimeSpan maximumCompletionTime)
+    /// <param name="isTolerant">Tells whether the combo tolerates repeats; see <see cref="Create"/>.</param>
+    /// <param name="clock">The clock.</param>
+    private ComboStateMachine(ComboState initial, ComboState final, TimeSpan maximumCompletionTime, Func<bool>? isTolerant, Func<DateTime>? clock)
         : base(initial)
     {
         this._maximumCompletionTime = maximumCompletionTime;
+        this._isTolerant = isTolerant;
+        this._clock = clock ?? (() => DateTime.UtcNow);
         this.InitialState = initial;
         this.FinalState = final;
     }
@@ -48,11 +55,17 @@ public sealed class ComboStateMachine : StateMachine
     /// Creates the specified combo definition, based on the <see cref="SkillComboDefinition"/>.
     /// </summary>
     /// <param name="comboDefinition">The combo definition.</param>
+    /// <param name="isTolerant">
+    /// Asked on every skill. When it returns <see langword="true"/> (the champions of the MOBA, 2026-12-01), casting the skill of the current step again does not
+    /// break the combo, and the maximum completion time counts for each new step instead of for the whole combo: a held attack button repeats the skill every
+    /// few tenths of a second. A repeat does not extend the time.
+    /// </param>
+    /// <param name="clock">The clock, for tests.</param>
     /// <returns>The created <see cref="ComboStateMachine"/>.</returns>.
-    public static ComboStateMachine Create(SkillComboDefinition comboDefinition)
+    public static ComboStateMachine Create(SkillComboDefinition comboDefinition, Func<bool>? isTolerant = null, Func<DateTime>? clock = null)
     {
         var states = GetOrCreateStates(comboDefinition);
-        return new ComboStateMachine(states.Initial, states.Final, comboDefinition.MaximumCompletionTime);
+        return new ComboStateMachine(states.Initial, states.Final, comboDefinition.MaximumCompletionTime, isTolerant, clock);
     }
 
     /// <summary>
@@ -62,10 +75,17 @@ public sealed class ComboStateMachine : StateMachine
     /// <returns><see langword="true"/>, if the combo completed; otherwise, <see langword="false"/>.</returns>
     public async ValueTask<bool> RegisterSkillAsync(Skill skill)
     {
-        if (DateTime.UtcNow - this._lastStartedCombo > this._maximumCompletionTime)
+        var now = this._clock();
+        var tolerant = this._isTolerant?.Invoke() ?? false;
+        if (now - (tolerant ? this._lastAdvance : this._lastStartedCombo) > this._maximumCompletionTime)
         {
             // If it took to long, reset to initial state.
             await this.TryAdvanceToAsync(this.InitialState).ConfigureAwait(false);
+        }
+
+        if (tolerant && this.CurrentState is ComboState { RequiredSkill: { } currentSkill } && currentSkill == skill.GetBaseSkill())
+        {
+            return false;
         }
 
         var nextPossibleSkillState = this.CurrentState?.PossibleTransitions?.OfType<ComboState>().FirstOrDefault(t => t.RequiredSkill == skill.GetBaseSkill());
@@ -78,9 +98,10 @@ public sealed class ComboStateMachine : StateMachine
 
         if (this.CurrentState == this.InitialState)
         {
-            this._lastStartedCombo = DateTime.UtcNow;
+            this._lastStartedCombo = now;
         }
 
+        this._lastAdvance = now;
         await this.TryAdvanceToAsync(nextPossibleSkillState).ConfigureAwait(false);
 
         var canComplete = this.CurrentState?.PossibleTransitions?.Contains(this.FinalState) ?? false;
