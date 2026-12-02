@@ -259,8 +259,9 @@ public static class MobaBuffPower
     /// <param name="skillNumber">The skill number of the buff.</param>
     public static void ApplyLifeBoost(Player receiver, short skillNumber)
     {
-        // Under F10 Increase Health only counts inside the life pool of the model; Swell Life is applied on top of it there too.
-        if (skillNumber is not (SwellLife or IncreaseHealth) || (MobaF10.Enabled && skillNumber != SwellLife)
+        // Swell Life and Increase Health are a share of the maximum life on top of the model under F10 too (Swell Life since 2026-12-01, Increase Health since 2026-12-02,
+        // both by user decision: inside the life pool they gave only a few percent).
+        if (skillNumber is not (SwellLife or IncreaseHealth)
             || receiver.Attributes is not { } a || !EffectNumbers.TryGetValue(skillNumber, out var effectNumber))
         {
             return;
