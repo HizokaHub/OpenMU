@@ -101,14 +101,12 @@ public static class MobaPassives
                 case MobaFamily.Wizard when skill is not null:
                     MobaCombustionPassive.OnSpellHit(champion, victim, hit);
                     break;
-                case MobaFamily.Elf when skill is null:
-                    MobaHuntersMarkPassive.OnBasicHit(champion, victim);
+                case MobaFamily.Elf:
+                    // Any hit marks (2026-12-02, user decision): the passive no longer depends on weaving basic attacks, which the bots of the balance do not do.
+                    MobaHuntersMarkPassive.OnHit(champion, victim);
                     break;
                 case MobaFamily.MagicGladiator when skill is not null:
-                    MobaHybridSurgePassive.OnSpellHit(champion);
-                    break;
-                case MobaFamily.MagicGladiator:
-                    MobaHybridSurgePassive.OnBasicHit(champion, victim, hit);
+                    MobaHybridSurgePassive.OnSpellHit(champion, victim, hit, (short)skill.Number);
                     break;
                 case MobaFamily.Summoner when skill is not null:
                     MobaSpiritEchoPassive.OnSpellHit(champion, victim, hit);

@@ -7,41 +7,29 @@ namespace MUnique.OpenMU.GameLogic.PlugIns.Moba;
 using System.Runtime.CompilerServices;
 
 /// <summary>
-/// Magic Gladiator passive "Impulso híbrido": alternating attack types feed each other.
-/// After a spell hit, the next basic attack within <see cref="Window"/> deals
-/// <see cref="EmpoweredBasicBonus"/> extra damage; after a basic hit, the next skill
-/// within <see cref="Window"/> costs <see cref="SpellManaMultiplier"/> of its mana.
+/// Magic Gladiator passive "Impulso híbrido": chaining different spells feeds them (2026-12-02, user decision; until then it needed basic attacks, which the
+/// bots of the balance do not use). After a spell hit, a DIFFERENT spell cast within <see cref="Window"/> costs <see cref="SpellManaMultiplier"/> of its mana
+/// and deals <see cref="ChainBonus"/> extra damage. Repeating the same spell gives neither.
 /// </summary>
 /// <remarks>Magnitudes are first-pass (balance pass).</remarks>
 public static class MobaHybridSurgePassive
 {
-    /// <summary>Extra fraction of health damage on the empowered basic attack.</summary>
-    private const float EmpoweredBasicBonus = 0.40f;
+    /// <summary>Extra fraction of health damage on the spell which follows a different one.</summary>
+    private const float ChainBonus = 0.10f;
 
-    /// <summary>Mana-cost multiplier for the discounted skill (0.70 = -30%).</summary>
+    /// <summary>Mana-cost multiplier for the discounted spell (0.70 = -30%).</summary>
     private const float SpellManaMultiplier = 0.70f;
 
     private static readonly TimeSpan Window = TimeSpan.FromSeconds(3);
 
     private static readonly ConditionalWeakTable<Player, State> States = new();
 
-    /// <summary>Arms the empowered basic after a Magic Gladiator spell hit.</summary>
+    /// <summary>Applies the chain bonus if the spell follows a different one, and opens the window for the next.</summary>
     /// <param name="gladiator">The Magic Gladiator champion.</param>
-    public static void OnSpellHit(Player gladiator)
-    {
-        if (!gladiator.IsMobaClone)
-        {
-            return;
-        }
-
-        States.GetOrCreateValue(gladiator).EmpoweredBasicUntil = DateTime.UtcNow + Window;
-    }
-
-    /// <summary>Consumes the empowered basic (if armed) and arms the cheap-spell window.</summary>
-    /// <param name="gladiator">The Magic Gladiator champion.</param>
-    /// <param name="victim">The victim of the basic attack.</param>
+    /// <param name="victim">The victim of the spell.</param>
     /// <param name="hit">The hit info.</param>
-    public static void OnBasicHit(Player gladiator, IAttackable victim, HitInfo hit)
+    /// <param name="spellNumber">The number of the spell which hit.</param>
+    public static void OnSpellHit(Player gladiator, IAttackable victim, HitInfo hit, short spellNumber)
     {
         if (!gladiator.IsMobaClone)
         {
@@ -52,39 +40,30 @@ public static class MobaHybridSurgePassive
         var state = States.GetOrCreateValue(gladiator);
 
         if (hit.HealthDamage > 0
-            && now < state.EmpoweredBasicUntil
+            && now < state.ChainUntil
+            && state.LastSpell != spellNumber
             && victim.IsAlive
             && !MobaTeams.AreAllies(gladiator, victim))
         {
-            state.EmpoweredBasicUntil = default;
-            var bonus = (uint)Math.Max(1, hit.HealthDamage * EmpoweredBasicBonus);
+            var bonus = (uint)Math.Max(1, hit.HealthDamage * ChainBonus);
             _ = victim.ApplyPoisonDamageAsync(gladiator, bonus);
         }
 
-        state.CheapSpellUntil = now + Window;
+        state.LastSpell = spellNumber;
+        state.ChainUntil = now + Window;
     }
 
-    /// <summary>
-    /// Returns the mana-cost multiplier for the champion's next skill, consuming the
-    /// cheap-spell window if it is active. 1.0 when there is no discount.
-    /// </summary>
+    /// <summary>Returns the mana-cost multiplier for a spell the champion is about to cast: 0.70 if it follows a different spell within the window, otherwise 1.0.</summary>
     /// <param name="champion">The champion about to cast.</param>
-    /// <returns>0.70 while the window is open, otherwise 1.0.</returns>
-    public static float ConsumeSpellManaMultiplier(Player champion)
-    {
-        if (!States.TryGetValue(champion, out var state) || DateTime.UtcNow >= state.CheapSpellUntil)
-        {
-            return 1f;
-        }
-
-        state.CheapSpellUntil = default;
-        return SpellManaMultiplier;
-    }
+    /// <param name="spellNumber">The number of the spell.</param>
+    /// <returns>The multiplier.</returns>
+    public static float SpellManaMultiplierFor(Player champion, short spellNumber)
+        => States.TryGetValue(champion, out var state) && DateTime.UtcNow < state.ChainUntil && state.LastSpell != spellNumber ? SpellManaMultiplier : 1f;
 
     private sealed class State
     {
-        public DateTime EmpoweredBasicUntil;
+        public short LastSpell;
 
-        public DateTime CheapSpellUntil;
+        public DateTime ChainUntil;
     }
 }

@@ -7,7 +7,7 @@ namespace MUnique.OpenMU.GameLogic.PlugIns.Moba;
 using System.Runtime.CompilerServices;
 
 /// <summary>
-/// Elf passive "Marca del cazador": the Elf's basic attack marks an enemy for
+/// Elf passive "Marca del cazador": any hit of the Elf (a skill or a basic attack, since 2026-12-02) marks an enemy for
 /// <see cref="Duration"/>; while marked, every champion on the Elf's team that hits it
 /// deals <see cref="BonusFraction"/> extra damage (applied as a small follow-up hit).
 /// </summary>
@@ -24,10 +24,10 @@ public static class MobaHuntersMarkPassive
 
     private static readonly ConditionalWeakTable<IAttackable, Mark> Marks = new();
 
-    /// <summary>Marks an enemy hit by the Elf's basic attack.</summary>
+    /// <summary>Marks an enemy hit by the Elf (a skill or a basic attack).</summary>
     /// <param name="elf">The Elf champion.</param>
     /// <param name="victim">The enemy that got hit.</param>
-    public static void OnBasicHit(Player elf, IAttackable victim)
+    public static void OnHit(Player elf, IAttackable victim)
     {
         var team = MobaTeams.GetTeam(elf);
         if (team == MobaTeam.None || ReferenceEquals(elf, victim) || MobaTeams.AreAllies(elf, victim) || !victim.IsAlive)
