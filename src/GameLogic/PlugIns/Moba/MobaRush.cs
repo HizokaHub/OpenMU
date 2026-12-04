@@ -42,8 +42,11 @@ public static class MobaRush
     /// <summary>The reach in tiles (the S21 tooltip says 7).</summary>
     public const int RangeTiles = 7;
 
-    /// <summary>The closest the rush is worth it: inside this the champion is already in melee range.</summary>
-    public const int MinTiles = 3;
+    /// <summary>The closest a person can rush from (2026-12-04, user decision: 1 to 7 tiles); from 2 tiles on it also jumps, at 1 it only hits.</summary>
+    public const int MinTiles = 1;
+
+    /// <summary>The closest the bots rush from (they only use it to close in; keeps the measured balance).</summary>
+    public const int BotMinTiles = 3;
 
     /// <summary>The "powerful blow": a factor on the damage of the carrier skill.</summary>
     public static double BlowFactor { get; set; } = 1.0;
@@ -149,8 +152,8 @@ public static class MobaRush
             return false;
         }
 
-        var jumps = distance >= MinTiles;
-        if (jumpOnly && !jumps)
+        var jumps = distance >= 2;
+        if (jumpOnly && distance < BotMinTiles)
         {
             return false;
         }

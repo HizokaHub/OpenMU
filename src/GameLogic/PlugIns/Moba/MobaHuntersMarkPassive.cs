@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns.Moba;
 
 using System.Runtime.CompilerServices;
+using Microsoft.Extensions.Logging;
 
 /// <summary>
 /// Elf passive "Marca del cazador": any hit of the Elf (a skill or a basic attack, since 2026-12-02) marks an enemy for
@@ -36,8 +37,13 @@ public static class MobaHuntersMarkPassive
         }
 
         var mark = Marks.GetOrCreateValue(victim);
+        var renewed = mark.ExpiresUtc > DateTime.UtcNow;
         mark.Team = team;
         mark.ExpiresUtc = DateTime.UtcNow + Duration;
+        if (elf is not MobaBotPlayer)
+        {
+            elf.Logger.LogInformation("[MOBA-PASIVA] Marca del cazador: \"{Elf}\" {Action} a \"{Victim}\" por {Seconds} s (+{Percent} % de dano del equipo).", elf.SelectedCharacter?.Name, renewed ? "renueva la marca" : "marca", (victim as Player)?.SelectedCharacter?.Name ?? victim.GetType().Name, Duration.TotalSeconds, BonusFraction * 100);
+        }
     }
 
     /// <summary>
@@ -62,6 +68,11 @@ public static class MobaHuntersMarkPassive
         }
 
         var bonus = (uint)Math.Max(1, hit.HealthDamage * BonusFraction);
+        if (attacker is not MobaBotPlayer)
+        {
+            attacker.Logger.LogInformation("[MOBA-PASIVA] Marca del cazador: golpe de \"{Attacker}\" de {Damage} + {Bonus} extra sobre el marcado.", attacker.SelectedCharacter?.Name, hit.HealthDamage, bonus);
+        }
+
         _ = victim.ApplyPoisonDamageAsync(attacker, bonus);
     }
 

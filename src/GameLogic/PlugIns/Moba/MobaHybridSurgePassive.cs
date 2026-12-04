@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns.Moba;
 
 using System.Runtime.CompilerServices;
+using Microsoft.Extensions.Logging;
 
 /// <summary>
 /// Magic Gladiator passive "Impulso híbrido": chaining different spells feeds them (2026-12-02, user decision; until then it needed basic attacks, which the
@@ -46,7 +47,17 @@ public static class MobaHybridSurgePassive
             && !MobaTeams.AreAllies(gladiator, victim))
         {
             var bonus = (uint)Math.Max(1, hit.HealthDamage * ChainBonus);
+            if (gladiator is not MobaBotPlayer)
+            {
+                gladiator.Logger.LogInformation("[MOBA-PASIVA] Impulso hibrido: hechizo {Spell} tras {Last}: {Damage} + {Bonus} extra (y -30 % de mana si el siguiente es distinto).", spellNumber, state.LastSpell, hit.HealthDamage, bonus);
+            }
+
             _ = victim.ApplyPoisonDamageAsync(gladiator, bonus);
+        }
+
+        if (gladiator is not MobaBotPlayer && state.LastSpell != spellNumber)
+        {
+            gladiator.Logger.LogInformation("[MOBA-PASIVA] Impulso hibrido: ventana de 3 s abierta con el hechizo {Spell}; uno distinto cuesta -30 % de mana.", spellNumber);
         }
 
         state.LastSpell = spellNumber;
