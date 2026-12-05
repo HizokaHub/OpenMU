@@ -15,7 +15,7 @@ using Microsoft.Extensions.Logging;
 /// <remarks>Magnitudes are first-pass (balance pass).</remarks>
 public static class MobaHybridSurgePassive
 {
-    /// <summary>Extra fraction of health damage on the spell which follows a different one.</summary>
+    /// <summary>Extra fraction of the damage (life + shield) on the spell which follows a different one.</summary>
     private const float ChainBonus = 0.10f;
 
     /// <summary>Mana-cost multiplier for the discounted spell (0.70 = -30%).</summary>
@@ -40,16 +40,17 @@ public static class MobaHybridSurgePassive
         var now = DateTime.UtcNow;
         var state = States.GetOrCreateValue(gladiator);
 
-        if (hit.HealthDamage > 0
+        var dealt = hit.HealthDamage + hit.ShieldDamage;   // 2026-12-04: the bonus follows the whole hit (life + shield)
+        if (dealt > 0
             && now < state.ChainUntil
             && state.LastSpell != spellNumber
             && victim.IsAlive
             && !MobaTeams.AreAllies(gladiator, victim))
         {
-            var bonus = (uint)Math.Max(1, hit.HealthDamage * ChainBonus);
+            var bonus = (uint)Math.Max(1, dealt * ChainBonus);
             if (gladiator is not MobaBotPlayer)
             {
-                gladiator.Logger.LogInformation("[MOBA-PASIVA] Impulso hibrido: hechizo {Spell} tras {Last}: {Damage} + {Bonus} extra (y -30 % de mana si el siguiente es distinto).", spellNumber, state.LastSpell, hit.HealthDamage, bonus);
+                gladiator.Logger.LogInformation("[MOBA-PASIVA] Impulso hibrido: hechizo {Spell} tras {Last}: {Damage} + {Bonus} extra (y -30 % de mana si el siguiente es distinto).", spellNumber, state.LastSpell, dealt, bonus);
             }
 
             _ = victim.ApplyPoisonDamageAsync(gladiator, bonus);

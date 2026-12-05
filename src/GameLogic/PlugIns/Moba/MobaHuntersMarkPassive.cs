@@ -18,7 +18,7 @@ using Microsoft.Extensions.Logging;
 /// </remarks>
 public static class MobaHuntersMarkPassive
 {
-    /// <summary>Extra fraction of the hit's health damage dealt to a marked target.</summary>
+    /// <summary>Extra fraction of the hit's damage (life + shield) dealt to a marked target.</summary>
     private const float BonusFraction = 0.08f;
 
     private static readonly TimeSpan Duration = TimeSpan.FromSeconds(4);
@@ -55,7 +55,8 @@ public static class MobaHuntersMarkPassive
     /// <param name="hit">The hit info.</param>
     public static void OnAnyChampionHit(Player attacker, IAttackable victim, HitInfo hit)
     {
-        if (hit.HealthDamage == 0 || !victim.IsAlive)
+        var dealt = hit.HealthDamage + hit.ShieldDamage;   // 2026-12-04: the bonus follows the whole hit (life + shield), not only the part which reaches the life
+        if (dealt == 0 || !victim.IsAlive)
         {
             return;
         }
@@ -67,10 +68,10 @@ public static class MobaHuntersMarkPassive
             return;
         }
 
-        var bonus = (uint)Math.Max(1, hit.HealthDamage * BonusFraction);
+        var bonus = (uint)Math.Max(1, dealt * BonusFraction);
         if (attacker is not MobaBotPlayer)
         {
-            attacker.Logger.LogInformation("[MOBA-PASIVA] Marca del cazador: golpe de \"{Attacker}\" de {Damage} + {Bonus} extra sobre el marcado.", attacker.SelectedCharacter?.Name, hit.HealthDamage, bonus);
+            attacker.Logger.LogInformation("[MOBA-PASIVA] Marca del cazador: golpe de \"{Attacker}\" de {Damage} + {Bonus} extra sobre el marcado.", attacker.SelectedCharacter?.Name, dealt, bonus);
         }
 
         _ = victim.ApplyPoisonDamageAsync(attacker, bonus);
