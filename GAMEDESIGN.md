@@ -4097,7 +4097,34 @@ Niveles 2, 8, 14, 15, 21 y 24 recalibrados con calibrar_rapido (terminaron a las
 ### Bono de Elfa y MG sobre vida + escudo (2026-12-04, decisión del usuario; el combo del BM «está bien» tras probarlo)
 - `MobaHuntersMarkPassive` (+8 %) y `MobaHybridSurgePassive` (+10 %) ahora calculan el bono sobre el golpe completo (vida + escudo), no solo la vida; siguen entrando como golpe de veneno (bajo F10 la mitad pasa por la mitigación).
 - **Nivel 28 recalibrado** (`tools/f10_nivel28_pasivas_20261204.sh`: reparto, cruces y medición; 508/508 pruebas): vida x1,24, ritmo igual que antes; cruces con 1 ajuste de 3 pasos, 0/21 desparejos por vida. **Medición final (40 duelos, 2 tandas): OK, 19,6 s; 21/21 cruces en 30-70 (10/21 en 45-55), ninguno sobre 80; razas DL 43 % a MG 61 %; diferencia entre tandas hasta 40 %.** Registros `logs/*_pasivas2_20261204.log`.
-- **Pendiente:** los otros 29 niveles siguen con las tablas anteriores (el bono nuevo solo se afinó en el 28); no se probó en vivo con el bono nuevo (ver el efecto en `[MOBA-PASIVA]`).
+- **Recalibración de los otros 29 niveles (2026-12-05/06, PAUSADA).** `tools/f10_29niveles_pasivas_20261205.sh` + `tools/f10_29niveles_reanudar_20261206.sh`: ajuste de vida y ritmo de los 29 niveles hecho (103 min, todos dentro de 18-25 s) y calibración de cruces hecha en los niveles **1-25** (duelos de 17-21 s, entre 0 y 6 cruces fuera de 30-70 por nivel, máx. 3 sobre 80; el peor es el nv 18). **Faltan los niveles 26, 27, 29 y 30** y la medición final (`medir_30_niveles_f10.py --duelos 40 --tandas 2 --rehacer`). Los resultados parciales están en `tools/f10_calibracion.json`, `tools/f10_ritmo.json` y `MobaF10Calibration.g.cs`, **sin commitear** (las tablas del servidor aún no llevan los cruces). Para retomar: `calibrar_rapido_f10.py "26 27 29 30" --duelos 24 --comprobar 40`, luego generar tablas, compilar y medir. Aún no se vio el bono nuevo en vivo (ver `[MOBA-PASIVA]`).
+
+## PRUEBAS DE CAPACIDAD, PASOS 1-3 (2026-12-06): servidor y cliente con criaturas al máximo
+
+**Contexto:** el usuario quiere eventos de servidor completo (torneo con partidas 10v10 que se enlazan y una final de ~100 jugadores), y pidió medir antes cuánto aguanta el sistema. Todo en este PC (i5-6600K, GTX 960), servidor compilado en **Release** (`src/Startup/bin/Release`; para compilarlo hizo falta `dotnet build src/Persistence/SourceGenerator/MUnique.OpenMU.Persistence.SourceGenerator.csproj -c Release` antes), un solo observador (el GM). Herramientas: `/mobastress`, `$stress on` en el chat del cliente (escribe `[MOBA-STRESS]` en `MuError.log`), muestreo de CPU y RAM del proceso cada ~6 s.
+
+| Escenario | Servidor CPU (% del PC, prom / máx) | RAM servidor | Retraso de tick (prom / máx) | Veredicto del servidor | Cliente |
+|---|---|---|---|---|---|
+| 5v5 normal (torres, jungla, oleadas, 10 bots) | 1,6 / 2,9 | 729 MB | n/d | n/d | 60 FPS, p99 16,8 ms, trabajo 5,5 ms, hasta **191** personajes vivos |
+| 100 criaturas | 0,2 / 0,5 | 737 MB | 3,1 / 15 ms | VERDE | 60 FPS |
+| 200 | 0,3 / 0,6 | 739 MB | 3,2 / 16 ms | VERDE | 60 FPS |
+| 300 | 0,4 / 0,8 | 755 MB | 3,3 / 38 ms | VERDE | 60 FPS |
+| 400 | 0,5 / 1,2 | 754 MB | 3,3 / 19 ms | VERDE | 60 FPS, 400 vivos, **overflow** (el cliente descarta objetos al pasar de 400) |
+| 100 con `aoe=5` | 0,2 / 0,7 | 760 MB | 3,3 / 16 ms | VERDE | 60 FPS |
+| 200 con `aoe=5` | 0,2 / 0,3 | 764 MB | 3,2 / 16 ms | VERDE | 60 FPS |
+| 300 con `aoe=5` | 0,5 / 1,4 | 775 MB | 3,3 / 15 ms | **AMARILLO** (2 recolecciones de memoria gen2 por minuto) | 60 FPS |
+| 400 con `aoe=5` | 0,9 / 2,1 | 785 MB | 3,2 / 40 ms | **AMARILLO** (gen2 5,5/min) | 60 FPS |
+
+**Lo que NO dicen estos números (importante):**
+- **Un solo observador.** El tráfico crece con jugadores × objetos (los jugadores del MOBA ven todo el mapa, `InfoRange 255`); con 100 jugadores reales la red y las escrituras serán mucho mayores. Falta el **paso 4: bots en cantidad** (10v10, 25v25, 50v50), que hoy requiere un parámetro de tamaño de equipo (solo hay 1v1 a 5v5 y `/mobabot` suelto).
+- **La multitud casi no se dibujó en las corridas del servidor** (el GM queda en el borde de la arena y se ven 2-9 personajes). Aparte se midió con el GM en medio (`/move testgmDk 200 45 160`): **135 personajes dibujados, 60 FPS, trabajo 6,8 ms** (contra 5,0 ms sin multitud, unos 0,013 ms por personaje dibujado). Con el GM sin equipo el servidor mandó solo ~175-245 objetos por el rango de visión; con visión total de un jugador con equipo llegarían los 400.
+- **Los bots campeones cuestan más que las criaturas:** el 5v5 normal (10 campeones + oleadas) usó 1,6 % del PC y 400 criaturas solo 0,5-0,9 %. Una proyección lineal a 100 campeones daría ~16 % del PC (~0,6 núcleo), sin contar la difusión de eventos a todos.
+- **El tope de 400 personajes del cliente (`MAX_CHARACTERS_CLIENT`) es por lo que ve cada cliente a la vez**, no por servidor ni por mapa; con 400 vivos hubo `overflow` (objetos descartados). Un 5v5 normal ya llega a ~190 vivos (torres, jungla, criaturas), así que quedan ~210 de margen para una final.
+- La partida del servidor mostró su propio `cpu=` casi en 0 %: fiarse del muestreo del proceso, no de ese campo.
+
+**Cómo repetirlo:** servidor Release arrancado a mano (`MUnique.OpenMU.Startup.exe -autostart -resolveIp:172.27.71.8` desde `bin\Release`), `piloto.py entrar 320 /moba`, `chat "$stress on"`, `chat "/mobastress <n> 70 [aoe=5]"`. El registro del servidor rota a `log<fecha>_001.txt` a los 4 MB: ojo al seguirlo. `/mobafight 4` + `/mobabot blue he 1` + `/mobabot red he 2` arma un 5v5 con torres, jungla y oleadas. Al terminar, `iniciar-todo.ps1 -Parar -Forzar` y luego `iniciar-todo.ps1` devuelven el servidor normal (Debug).
+
+**Pendiente:** paso 4 (bots en cantidad, requiere parámetro de tamaño de equipo y probablemente visión por rango en vez de mapa completo), paso 5 (subir el límite de 400 del cliente y recompilar) y paso 6 (repetir mediciones). Calibración F10: **pausada** en los niveles 26, 27, 29 y 30 (1-25 y 28 hechos, ver abajo); falta repetirla y la medición final de los 30 niveles.
 
 ## ESTADO Y PENDIENTES F10 (2026-11-29, ~20:45): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~20:00)
 
