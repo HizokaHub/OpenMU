@@ -214,7 +214,13 @@ if ($Parar) {
 # --- Arrancar ---------------------------------------------------------------------------------
 
 Paso '1/3  Comprobaciones'
-if (-not (Test-ZeroTier)) { exit 1 }
+$resolverIp = $VpnIp
+if (-not (Test-ZeroTier)) {
+    # En modo de pedidos (calibracion y mediciones, sin cliente) no hace falta la VPN: un corte de internet no debe frenarlas.
+    if (-not $env:MOBA_DUEL_JOBS) { exit 1 }
+    Aviso 'Modo de pedidos: sigo sin ZeroTier, con el servidor solo en este PC.'
+    $resolverIp = 'loopback'
+}
 if (-not (Test-Postgres)) { exit 1 }
 [void](Test-Firewall)
 if (-not (Test-Path $serverExe)) { Mal "No existe $serverExe. Compila la solucion primero (dotnet build)."; exit 1 }
@@ -226,7 +232,7 @@ if (Get-PidDelPuerto $gamePort) {
 } else {
     Limpiar-LogsAntiguos
     Rotar-Log 'servidor'
-    $p = Start-Process -FilePath $serverExe -ArgumentList '-autostart', "-resolveIp:$VpnIp" `
+    $p = Start-Process -FilePath $serverExe -ArgumentList '-autostart', "-resolveIp:$resolverIp" `
         -WorkingDirectory (Split-Path $serverExe) -WindowStyle Minimized `
         -RedirectStandardOutput (Join-Path $logDir 'servidor.log') -RedirectStandardError (Join-Path $logDir 'servidor.err.log') -PassThru
     Write-Host "  Arrancando (PID $($p.Id)); esperando al puerto $gamePort (hasta 120 s)..."
