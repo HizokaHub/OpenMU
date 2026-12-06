@@ -4154,6 +4154,28 @@ Niveles 2, 8, 14, 15, 21 y 24 recalibrados con calibrar_rapido (terminaron a las
 
 **Corrige lo dicho antes:** la primera pasada no permite afirmar que el servidor aguanta 50v50 con un cliente conectado (se cayó a los 3,5 min), y el tope de 400 **sí se alcanza** en una partida larga.
 
+## TERCERA PASADA 50v50 SIN `/move` (2026-12-06, 18:36-19:00): el atasco se repite; las pilas apuntan al candado del mapa y al registro
+
+**Método:** igual que la anterior (servidor Release en consola minimizada, `/mobafight 4` + los mismos 12 comandos `/mobabot`, cliente conectado) y **sin `/move`**. No se compiló nada.
+
+**Resultado:** unos 14 min normales (CPU ~12 % del PC, 24-41 hilos, 211-225 muertes por lado a los 865 s). Hacia las 18:52 (~minuto 15) el registro pasó de ~5.000 líneas cada 10 s a decenas; a las 18:54-18:55 la CPU estaba bajo 1 % y los hilos subían (53 → 77). A las 18:59 había vuelto en parte (13,6 %, 59 hilos): esta vez no fue permanente. **El `/move` queda descartado como causa.** No hubo desconexión ni errores en el registro.
+
+**Cliente:** 60 FPS hasta ~min 14; después 50-59 de media, mínimo 34, un fotograma de 282 ms; llegó al tope de 400 (`overflow` 36-63).
+
+**Pilas (`dotnet-stack`, instalado con permiso del usuario; 3 capturas 18:58-18:59, ya con recuperación parcial):**
+
+| Captura | Hilos con pila | Esperando el candado del mapa (`Bucket`) | En el registro (Serilog) | En envío/red | Ociosos |
+|---|---|---|---|---|---|
+| 1 | 27 | 1 | 8 | 0 | 13 |
+| 2 | 36 | 11 | 0 | 0 | 20 |
+| 3 | 44 | 15 | 9 | 0 | 14 |
+
+1. **Candado del mapa.** `Bucket{T}.LockingEnumerator` toma un `ReaderLock()` **bloqueante** sobre un `AsyncReaderWriterLock`. Los bots recorren el **mapa entero** (`GetAttackablesInRange((128,128), 400)`) en `FrontEnemyTurret`, `FrontEnemyInhibitor`, `FrontEnemyObjective` y `ClampToLaneLimit`: varias pasadas por bot y por paso. **Inferencia por el código, sin demostrar:** un escritor (`await WriterLockAsync()`) obtiene el candado pero su continuación espera un hilo libre, y los hilos están bloqueados pidiendo lectura; de ahí los hilos que suben con la CPU baja.
+2. **Registro síncrono.** Consola y archivo se escriben desde el hilo del juego (~300.000 líneas en 19 min, sobre todo `[MOBA-AI]` y `[MOBA-DMG]`); varios hilos esperan el candado del archivo.
+3. **La ruta de envío a observadores no apareció** (hipótesis (a) sin apoyo; `dotnet-stack` no muestra tareas asíncronas en espera, así que no queda descartada del todo).
+
+**Propuesta, SIN programar (decide el usuario):** (a) que los bots usen una lista de estructuras compartida por mapa en vez de barrer todo (cambio chico, solo bots); (b) poder bajar el registro detallado por bot/golpe en partidas grandes, sin quitarlo de las prácticas y mediciones que lo leen; (c) más adelante, revisar el candado de `Bucket` (motor, afecta a todo el servidor). Luego repetir los 15 min. Con 100 personas reales no habría barridos de bots, pero el candado y el envío a 100 clientes siguen sin medirse.
+
 ## ESTADO Y PENDIENTES F10 (2026-11-29, ~20:45): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~20:00)
 
 **Antes de recalibrar (2026-11-30): ¿una persona intercala básicos como el bot?** El usuario lo duda: el bot alterna skill y básico sin fallar (`MobaAttackRhythm`) y los básicos son 12,8 a 44,9 % del daño. Pidió que lo midan a él. Hecho `/mobapractica` (463/463 pruebas del MOBA; probado en el juego con el bot, ver abajo): `/mobapractica listo [nivel]` (tras `/moba`, con el campeón en nivel 1) lo deja como un duelista de nivel 28 (mismas 4 skills y buffs, puntos y compras del bot), activa F10 y desconecta para que el cliente muestre el equipo; `/mobapractica gm|bk|he|mg|dl|sum|rf [quieto]` pone un rival de duelo y registra cada golpe aceptado; `/mobapractica fin` corta. Registro: `[MOBA-PRACTICA]` en `logs/servidor.log` (básicos, skills, cuántas skills van seguidas de un básico, golpes/s contra los del bot, daño, rechazos y la secuencia). Personajes: `testgm` (testgmDw, testgmDk, testgmElf, testgmMg, testgmDl) y `testgm2` (testgm2Rf, testgm2Sum). Ideas sin decidir: reducir o quitar básicos; que decidan o no el duelo.
