@@ -48,6 +48,9 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
     /// <summary>Cap so the C1 length byte never overflows (5 + n*5 &lt;= 255).</summary>
     private const int MaxEntries = 48;
 
+    /// <summary>The most pets one <c>D5 2C</c> packet lists: the C1 length byte holds 5 + 4 * count, so 62 is the largest count that fits (253).</summary>
+    private const int MaxPetEntries = 62;
+
     /// <inheritdoc />
     public void ForceStart()
     {
@@ -347,14 +350,20 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
     /// </summary>
     private static async ValueTask SendExtraPetsAsync(IConnection connection, Player viewer, IEnumerable<Player> champions, GameMap map)
     {
-        var entries = new List<(ushort Key, ushort Mask)>();
+        var withPets = new List<(ushort Key, ushort Mask, bool Ally)>();
         foreach (var champion in champions)
         {
             if (champion.IsMobaClone && ReferenceEquals(champion.CurrentMap, map) && MobaPets.ExtraMaskOf(champion) is var mask and not 0)
             {
-                entries.Add((champion.GetId(viewer), mask));
+                withPets.Add((champion.GetId(viewer), mask, MobaTeams.AreAllies(viewer, champion)));
             }
         }
+
+        // The length of a C1 packet is one byte: more than MaxPetEntries entries overflow it (InvalidPacketHeaderException, the
+        // connection dies; seen in a 50v50 with bots). The allies of the viewer come first, so a trim only drops far enemy pets.
+        var entries = withPets.Count <= MaxPetEntries
+            ? withPets.Select(e => (e.Key, e.Mask)).ToList()
+            : withPets.OrderByDescending(e => e.Ally).Take(MaxPetEntries).Select(e => (e.Key, e.Mask)).ToList();
 
         var length = 5 + (entries.Count * 4);
         int Write()
