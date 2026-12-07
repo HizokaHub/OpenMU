@@ -4348,3 +4348,4 @@ Después: usos del oro sobrante (ariete, elixires, recompra), el MG paga 31 % m�
 6. Al terminar: borrar `portal\updates\diagnostico`, `MuAsan.exe`/`Main.pdb`/DLL de ASan y `MuMobaTest.exe` en el notebook.
 
 **Resultado (2026-12-06, ~23:10):** en el login, `StreamUpload=1` da ~35 FPS (0 → ~2; 2 → ~3-11) y el usuario lo ve bien y fluido. Pendiente 1: medir en ciudad y en partida, y decidir si `1` queda automático en el modo seguro.
+**Confirmado en ciudad (23:34):** `StreamUpload=1` pasa de 3 a 40-49 FPS (R7, World1, sin cierres en 60 s). Sin punto caliente dominante. El notebook quedó con la build de prueba y esa opción en `config.ini`. Falta: confirmación visual del usuario en ciudad, probar una partida, hacer `1` automático en modo seguro (drivers AMD antiguos) y publicar (con permiso; el actualizador revertiría hoy la build de prueba).
