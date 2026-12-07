@@ -4208,6 +4208,8 @@ Niveles 2, 8, 14, 15, 21 y 24 recalibrados con calibrar_rapido (terminaron a las
 
 **TRAMPA DE COMPILACIÓN DEL CLIENTE:** 503 de 735 objetos no tenían sus encabezados registrados en ninja, así que al cambiar un `.h` (aquí un campo nuevo en `CHARACTER`) no se recompilaban y el juego se caía al llegar a la selección de personaje (`0xC0000005`). Tras cambiar un encabezado: borrar los `.obj` de `out/build/windows-x64/src/CMakeFiles/MuClient.dir/Release` y ejecutar `tools/build_cliente.bat` (~10 min). Por qué faltan no se investigó.
 
+**Juicio del usuario (2026-12-07 ~00:00):** los bots ya se mueven mejor, «un 98 %» fluidos; queda un pequeño tic (sin investigar; revisar `[MOBA-WALKSYNC]` y `[MOBA-WALK]`).
+
 **Pendientes al 2026-12-06 23:20 (reemplazan a los de las 22:25):** (1) juicio del usuario sobre el caminar de los bots; quedó abierto un 5v5; (2) medición final de los 30 niveles F10 (`python -I -X utf8 -u tools/medir_30_niveles_f10.py --duelos 40 --tandas 2 --rehacer`, ~3,5 h, preguntar antes); (3) tope de 400 del cliente o enviar solo lo visible; (4) diseño de eventos de servidor (10v10, final ~100, teletransporte por misión, sub-servidores, nombres ocultos); (5) menores: la práctica anota «ganó la persona», barra vacía al reconectar, íconos que cambian de orden; (6) vigilar bots `IDLE` en el centro y FPS en peleas grandes; (7) el servidor Release no tiene nada de lo de hoy desde el reagrupado ni la velocidad (compilarlo antes de usarlo); (8) hay 4 archivos del cliente sin commitear de la sesión del notebook (`LogFps`, `StreamUpload`): no son de este trabajo.
 
 ## ESTADO Y PENDIENTES F10 (2026-11-29, ~20:45): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~20:00)
