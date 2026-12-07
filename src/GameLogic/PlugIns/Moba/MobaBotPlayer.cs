@@ -381,6 +381,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             try
             {
                 await this.PulseAttackAsync(now).ConfigureAwait(false);
+                await this.PulseWalkAsync().ConfigureAwait(false);
             }
             catch (Exception ex)
             {
@@ -397,6 +398,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         // Like the attack clock, the thoughts are scheduled from the scheduled time of the last one: every 280 ms on average, whatever the timer does.
         this._nextThinkUtc = (now - this._nextThinkUtc > MobaAttackRhythm.MaxCarry ? now : this._nextThinkUtc) + TickInterval;
         this._engagedTarget = null;
+        this._walkGoal = null;
         var nowMs = Environment.TickCount64;
         if (this._lastTickStartMs != 0)
         {
@@ -1659,7 +1661,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     /// <param name="pos">Current position.</param>
     private async ValueTask MarchLaneAsync(Point pos)
     {
-        if (this._lane.Count == 0 || this.IsWalking || this.CurrentMap is not { } map)
+        if (this._lane.Count == 0 || this.CurrentMap is not { } map)
         {
             return;
         }
@@ -1778,6 +1780,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     /// </summary>
     private async ValueTask WalkTowardAsync(Point target)
     {
+        this._walkGoal = target;
         if (this.IsWalking || this.CurrentMap is not { } map || this.Position.EuclideanDistanceTo(target) < 1.0)
         {
             return;
@@ -1829,6 +1832,35 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         }
 
         await this.WalkToAsync(cursor, steps.ToArray()).ConfigureAwait(false);
+        this._stretchStarted = this.IsWalking;
+    }
+
+    /// <summary>Where the last thought wanted to walk to; <see langword="null"/> if it did not want to walk.</summary>
+    private Point? _walkGoal;
+
+    /// <summary>A stretch of steps was started and its end has not been handled yet.</summary>
+    private bool _stretchStarted;
+
+    /// <summary>
+    /// A walk is a short stretch of steps. When it ends between two thoughts and the last one wanted to go further, the next stretch
+    /// starts at once: waiting for the next thought left the bot standing for up to <see cref="TickInterval"/> every few tiles.
+    /// One try per stretch, so a bot which cannot advance does not search a path on every pulse. Duelists keep the old way, which
+    /// the balance of the duels was measured with.
+    /// </summary>
+    private async ValueTask PulseWalkAsync()
+    {
+        if (!this._stretchStarted || this.IsWalking)
+        {
+            return;
+        }
+
+        this._stretchStarted = false;
+        if (this.DuelMode || this._walkGoal is not { } goal || !this.IsAlive || MobaRecall.IsChanneling(this))
+        {
+            return;
+        }
+
+        await this.WalkTowardAsync(goal).ConfigureAwait(false);
     }
 
     /// <summary>
