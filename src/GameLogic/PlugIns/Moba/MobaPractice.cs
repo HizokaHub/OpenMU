@@ -83,6 +83,25 @@ public static class MobaPractice
         return bar;
     }
 
+    /// <summary>
+    /// How a practice ended. A death only counts as a win of the other side when that side caused it: a champion can also die to a monster or a tower in the
+    /// middle of the fight.
+    /// </summary>
+    /// <param name="person">The death of the person, <see langword="null"/> while alive.</param>
+    /// <param name="rival">The death of the rival, <see langword="null"/> while alive.</param>
+    /// <param name="cancelled">Whether the practice was cut.</param>
+    /// <returns>The words of the report.</returns>
+    public static string EndingOf((bool ByOpponent, string Killer)? person, (bool ByOpponent, string Killer)? rival, bool cancelled)
+        => (person, rival) switch
+        {
+            ({ }, { }) => "murieron los dos",
+            (null, { ByOpponent: true }) => "ganó la persona",
+            (null, { } death) => $"al rival lo mató {death.Killer}",
+            ({ ByOpponent: true }, null) => "ganó el bot",
+            ({ } death, null) => $"a la persona la mató {death.Killer}",
+            _ => cancelled ? "cortada" : "sin muertes",
+        };
+
     /// <summary>One blow of the person.</summary>
     /// <param name="AtSeconds">Seconds since the fight began.</param>
     /// <param name="Kind">Basic attack or skill.</param>
@@ -354,10 +373,13 @@ public static class MobaPractice
                 var family = MobaPassives.FamilyOf(player);
                 var attacks = MobaDuel.FullKit
                     ? Array.Empty<short>()
-                    : MobaDuel.PicksFor(player.GameContext.Configuration, DuelClassOf(family)).Select(n => MobaRush.InPlaceOf(MobaRush.Has(player), n)).ToArray();
+                    : MobaDuel.PicksFor(player.GameContext.Configuration, DuelClassOf(family)).Order().Select(n => MobaRush.InPlaceOf(MobaRush.Has(player), n)).ToArray();
+
+                // Ascending like the skill list of a match, from which the client fills its bar: the keys keep the same skills in both.
                 var buffs = character.LearnedSkills
                     .Where(s => s.Skill is { } skill && MobaSkills.IsBuff((short)skill.Number))
-                    .Select(s => (short)s.Skill!.Number);
+                    .Select(s => (short)s.Skill!.Number)
+                    .Order();
                 var offhandSkill = MobaItemPower.OffhandOf(player) is { Item: { HasSkill: true, Definition.Skill: { } ofOffhand } } ? (short?)ofOffhand.Number : null;
                 var bar = BarSkills(attacks, buffs, offhandSkill);
                 character.KeyConfiguration = BuildKeyConfiguration(
@@ -522,7 +544,7 @@ public static class MobaPractice
             }
 
             var seconds = session.Elapsed;
-            var ending = !rival.IsAlive ? (player.IsAlive ? "ganó la persona" : "murieron los dos") : !player.IsAlive ? "ganó el bot" : session.Cancel ? "cortada" : "sin muertes";
+            var ending = EndingOf(DeathOf(player, rival), DeathOf(rival, player), session.Cancel);
             rival.DuelOpponent = null;
             await ReportAsync(player, session, ending, seconds, speedFactor).ConfigureAwait(false);
         }
@@ -546,6 +568,19 @@ public static class MobaPractice
                 player.Logger.LogDebug(ex, "[MOBA-PRACTICA] no se pudo liberar el rival.");
             }
         }
+    }
+
+    // Whether the champion is dead, and whether its opponent (or the opponent's summon) is who killed it.
+    private static (bool ByOpponent, string Killer)? DeathOf(Player champion, Player opponent)
+    {
+        if (champion.IsAlive)
+        {
+            return null;
+        }
+
+        var death = champion.LastDeath;
+        var byOpponent = death is not null && (death.KillerId == opponent.Id || death.KillerId == opponent.Summon?.Item1.Id);
+        return (byOpponent, string.IsNullOrEmpty(death?.KillerName) ? "otra causa" : death.KillerName);
     }
 
     private static async ValueTask ReportAsync(Player player, Session session, string ending, double seconds, double speedFactor)

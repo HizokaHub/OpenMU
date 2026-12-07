@@ -120,6 +120,22 @@ public class MobaBarrierTests
         Assert.That(MobaPractice.BarSkills(new short[] { 261 }, new short[] { 266 }, null), Is.EqualTo(new short[] { 261, 266 }));
     }
 
+    /// <summary>A practice is only won when the opponent is who killed: a monster or a tower is nobody's win.</summary>
+    [Test]
+    public void APracticeIsWonOnlyByTheKiller()
+    {
+        (bool ByOpponent, string Killer)? byOpponent = (true, "rival");
+        (bool ByOpponent, string Killer)? byGolem = (false, "Stone Golem");
+
+        Assert.That(MobaPractice.EndingOf(null, byOpponent, false), Is.EqualTo("ganó la persona"));
+        Assert.That(MobaPractice.EndingOf(byOpponent, null, false), Is.EqualTo("ganó el bot"));
+        Assert.That(MobaPractice.EndingOf(null, byGolem, false), Is.EqualTo("al rival lo mató Stone Golem"));
+        Assert.That(MobaPractice.EndingOf(byGolem, null, false), Is.EqualTo("a la persona la mató Stone Golem"));
+        Assert.That(MobaPractice.EndingOf(byGolem, byOpponent, false), Is.EqualTo("murieron los dos"));
+        Assert.That(MobaPractice.EndingOf(null, null, true), Is.EqualTo("cortada"));
+        Assert.That(MobaPractice.EndingOf(null, null, false), Is.EqualTo("sin muertes"));
+    }
+
     /// <summary>The burn and the share of the maximum life arrive marked as poison: they are not basic attacks.</summary>
     [Test]
     public void TheDamageWhichIsNotABlowIsCountedApart()
