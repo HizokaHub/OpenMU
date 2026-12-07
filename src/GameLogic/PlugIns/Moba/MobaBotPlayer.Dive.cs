@@ -287,7 +287,7 @@ public sealed partial class MobaBotPlayer
             return false;
         }
 
-        await this.StopWalkingAsync().ConfigureAwait(false);
+        await this.StopWalkingAndShowAsync().ConfigureAwait(false);
         var context = this.BuildContext(map, this.Position, now);
         await this.EngageAsync(context, rival).ConfigureAwait(false);
         return true;

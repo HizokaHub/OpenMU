@@ -39,6 +39,8 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
     private const byte PacketSubCode = 0x10;
     private const int EntrySize = 5;
     private const byte CreepsSubCode = 0x25;
+
+    private const byte WalkSpeedsSubCode = 0x37;
     private const int CreepHeaderLength = 7;
     private const int CreepEntrySize = 3;
     private const int MaxCreepDots = 400;
@@ -154,6 +156,7 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
             await SendSummonAsync(connection, player).ConfigureAwait(false);
             await SendSummonSizesAsync(connection, players, map).ConfigureAwait(false);
             await SendExtraPetsAsync(connection, player, players, map).ConfigureAwait(false);
+            await SendWalkSpeedsAsync(connection, player, players, map).ConfigureAwait(false);
             await SendGoldenAsync(connection, map).ConfigureAwait(false);
         }
     }
@@ -388,6 +391,59 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
         }
 
         await connection.SendAsync(Write).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The walking speed of every other champion, as the server walks it: <c>C2 hi lo D5 37 count(u16 LE) [ keyLo keyHi speed*10 ] * count</c>.
+    /// The client cannot tell it from the looks of a champion, so it drew them slower (or faster) than they really move and then hurried.
+    /// </summary>
+    private static async ValueTask SendWalkSpeedsAsync(IConnection connection, Player viewer, IEnumerable<Player> champions, GameMap map)
+    {
+        const int HeaderLength = 7;
+        const int EntryLength = 3;
+        var entries = new List<(ushort Key, byte Speed)>();
+        foreach (var champion in champions)
+        {
+            if (champion != viewer && champion.IsMobaClone && ReferenceEquals(champion.CurrentMap, map))
+            {
+                entries.Add((champion.GetId(viewer), EncodeWalkSpeed(champion.StepDelay)));
+            }
+        }
+
+        var length = HeaderLength + (entries.Count * EntryLength);
+        int Write()
+        {
+            var span = connection.Output.GetSpan(length)[..length];
+            span[0] = 0xC2;
+            span[1] = (byte)(length >> 8);
+            span[2] = (byte)(length & 0xFF);
+            span[3] = PacketCode;
+            span[4] = WalkSpeedsSubCode;
+            span[5] = (byte)(entries.Count & 0xFF);
+            span[6] = (byte)(entries.Count >> 8);
+            var offset = HeaderLength;
+            foreach (var (key, speed) in entries)
+            {
+                span[offset] = (byte)(key & 0xFF);
+                span[offset + 1] = (byte)(key >> 8);
+                span[offset + 2] = speed;
+                offset += EntryLength;
+            }
+
+            return length;
+        }
+
+        await connection.SendAsync(Write).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The speed in the units of the client (world units per 40 ms frame; a tile is 100 units), times ten.
+    /// </summary>
+    private static byte EncodeWalkSpeed(TimeSpan tileDelay)
+    {
+        const double SpeedTimesDelayMs = 100.0 * 40.0;
+        var speed = SpeedTimesDelayMs / Math.Max(1.0, tileDelay.TotalMilliseconds);
+        return (byte)Math.Clamp(Math.Round(speed * 10.0), 0, byte.MaxValue);
     }
 
     /// <summary>

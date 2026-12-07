@@ -75,6 +75,9 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
 
     private static readonly TimeSpan RegroupCooldown = TimeSpan.FromSeconds(25);
 
+    /// <summary>A regroup taken up again within this time is the same episode (same budget).</summary>
+    private static readonly TimeSpan RegroupResumeWindow = TimeSpan.FromSeconds(8);
+
     /// <summary>How far (Y tiles) short of the enemy nexus a bot stands to hit it.</summary>
     private const int NexusStandOffTiles = 1;
 
@@ -655,6 +658,11 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
 
     private DateTime _regroupCooldownUtc;
 
+    private DateTime _regroupLastUtc;
+
+    /// <summary>The running regroup is a walk away from a larger group (not a walk to join an ally's fight).</summary>
+    private bool _regroupOutnumbered;
+
     private IAttackable? _focus;
 
     private enum BotState
@@ -959,17 +967,22 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
                         && c.AllEnemies.Any(e => e.GetDistanceTo(a.Position) <= 18))
             .OrderBy(a => a.GetDistanceTo(c.Pos))
             .FirstOrDefault();
+        // A bot already walking away from a larger group keeps going while it stays outnumbered: a few tiles away the fight is no
+        // longer "forced", and deciding on that alone sent it back to farm and away again every couple of seconds.
+        var stillOutnumberedRetreat = this._state == BotState.Regroup && this._regroupOutnumbered;
         if (joinable is not null && !c.InCombat)
         {
             target = joinable.Position;
+            this._regroupOutnumbered = false;
         }
-        else if (forcedFight && !c.InCombat && c.EnemyChampsNear.Count > c.AllyChampsNear.Count)
+        else if ((forcedFight || stillOutnumberedRetreat) && !c.InCombat && c.EnemyChampsNear.Count > c.AllyChampsNear.Count)
         {
             var ally = c.AllAllies
                 .Where(a => !ReferenceEquals(a, this) && !c.AllyChampsNear.Contains(a) && a.GetDistanceTo(c.Pos) <= maxTiles)
                 .OrderBy(a => a.GetDistanceTo(c.Pos))
                 .FirstOrDefault();
             target = ally?.Position;
+            this._regroupOutnumbered = true;
         }
 
         if (target is null)
@@ -977,7 +990,10 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             return null;
         }
 
-        if (this._state != BotState.Regroup)
+        // A regroup left a moment ago is the same episode: its budget keeps running, so going in and out of it also ends.
+        var sameEpisode = this._state == BotState.Regroup || now - this._regroupLastUtc < RegroupResumeWindow;
+        this._regroupLastUtc = now;
+        if (!sameEpisode)
         {
             this._regroupStartUtc = now;
             if (this._role == MobaBotRole.Jungle && now - this._lastGankLogUtc > TimeSpan.FromSeconds(10))
@@ -1831,8 +1847,34 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             return;
         }
 
+        var from = this.Position;
         await this.WalkToAsync(cursor, steps.ToArray()).ConfigureAwait(false);
         this._stretchStarted = this.IsWalking;
+
+        // The trail of the stretches: a bot that goes back and forth is found by comparing the direction of consecutive lines.
+        MobaLog.Detail(this).LogInformation(
+            "[MOBA-WALK] {Name} {FromX},{FromY} -> {ToX},{ToY} state={State}",
+            this.Name,
+            from.X,
+            from.Y,
+            cursor.X,
+            cursor.Y,
+            this._state);
+    }
+
+    /// <summary>
+    /// Stops a walk under way and tells the observers where the bot stayed: without it their clients keep walking to the end of the
+    /// stretch and have to come back with the next one.
+    /// </summary>
+    private async ValueTask StopWalkingAndShowAsync()
+    {
+        if (!this.IsWalking)
+        {
+            return;
+        }
+
+        await this.StopWalkingAsync().ConfigureAwait(false);
+        await this.ForEachWorldObserverAsync<Views.World.IObjectMovedPlugIn>(p => p.ObjectMovedAsync(this, Views.World.MoveType.Instant), false).ConfigureAwait(false);
     }
 
     /// <summary>Where the last thought wanted to walk to; <see langword="null"/> if it did not want to walk.</summary>
