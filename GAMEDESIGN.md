@@ -4324,3 +4324,25 @@ Después: usos del oro sobrante (ariete, elixires, recompra), el MG paga 31 % m�
 **Tiempos:** no recalculados para la recalibración completa (el plan viejo estimaba ~21 h de PC con la confirmación de 400). Referencia de hoy: 1.400 duelos espejo con 60 a la vez ≈ 2 a 2,5 min.
 
 **Reglas de trabajo.** Dar avances sin que los pidan y avisar si algo se detiene. **Preguntar o confirmar que el usuario no esté jugando antes de compilar o medir** (usa el PC; los duelos dependen de los tiempos). No compilar mientras se mide. La conversación «MOBA: cámaras, sonido, torretas y repeticiones» comparte carpeta, rama, servidor y equipo: revisar si usa el servidor y avisarle antes de medir, compilar o reiniciar, y al terminar. Antes de usar mouse o teclado, decir cuánto dura. Si otro atributo necesita lo mismo que la velocidad de ataque, avisar antes. No tocar cambios sin commit ajenos. Los scripts de medición apagan el servidor: al terminar, `.\tools\iniciar-todo.ps1` (sin `MOBA_F10`).
+
+## Sesión 2026-12-06 (noche): cliente en el notebook propio (HP Pavilion 15) — EN CURSO
+
+**Equipo:** DESKTOP-KOAT98J, A10-4655M, Radeon R7 M260 + HD 7620G, driver AMD 15.201 (el de 2020 deja la R7 en error 43). ZeroTier 172.27.157.50. Juego en `C:\Program Files\Eclipse Arena`; diagnósticos en `C:\MU-diagnostico`.
+
+**Cómo se trabaja:** una sesión de Claude Code en el notebook (título «Eclipse Arena pantalla negra») con Remote Control; desde el PC, activar Remote Control, `ListAgents` y `SendMessage`. Las descargas las aprueba el usuario en la sesión del notebook. La clave de `testgm2` la escribe solo el usuario (quedó recordada: RememberMe=1, SavePassword=1).
+
+**Hallazgos:**
+- Actualizado a 2611231959. Red correcta.
+- En ventana, la R7 no presenta imagen (tampoco una prueba OpenGL mínima). A pantalla completa (`[Window] Windowed=0`, 1366x768) SÍ se ve. Las capturas de pantalla engañan en esa ruta: preguntar al usuario. Respaldo si hiciera falta ventana: glReadPixels + StretchDIBits funcionó (92-140 FPS sin escena).
+- La R7 se elige por el nombre `Main.exe`; con otro nombre (`MuMobaTest.exe`, quedó en la carpeta) usa la integrada, que el usuario considera injugable.
+- **3 FPS** en el mundo: ~90 % del hilo principal dentro de `atio6axx.dll`, entrando por `glMapBufferRange` en `RHI AppendBuffer` (desde `IR::Flush`). `SafeMode=0` no sirve (4 de 4 cierres).
+- **Cambio (mu-main 81e59b2b):** `[Render] StreamUpload` = 0 map (defecto) / 1 glBufferSubData / 2 orphan+SubData, y `[Render] LogFps=1` (línea `[FPS]` en MuError.log cada 5 s).
+- Build de prueba (incluye además d5ff4e10): `http://172.27.71.8:8080/updates/diagnostico/Main-fps-20261206.zip`, enviada al notebook; **falta medir**. Respaldo allá: `Main.exe.publicado`.
+
+**Pendiente:**
+1. Medir StreamUpload 0/1/2 en el notebook y elegir; si ninguno basta, muestrear la pila otra vez (hipótesis sin confirmar: el driver recorre todos los VAO en cada mapeo).
+2. Cierre intermitente al arrancar `0xc0000374` (ntdll+0xff489), muy frecuente. ASan (en la iGPU) no lo reprodujo; siguiente: Page Heap en el notebook (cambia registro de Windows: pedir permiso).
+3. Fallos `0xc0000005` en combase.dll al salir y tras el corte por inactividad en el login. Volcados en `C:\MU-diagnostico`.
+4. Solución permanente: publicar el cliente (pedir permiso) y que pantalla completa y StreamUpload queden configurados en ese equipo.
+5. El usuario aún no ha creado una cuenta nueva (juega con `testgm2`).
+6. Al terminar: borrar `portal\updates\diagnostico`, `MuAsan.exe`/`Main.pdb`/DLL de ASan y `MuMobaTest.exe` en el notebook.
