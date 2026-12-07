@@ -81,7 +81,7 @@ function Json-Estado([long]$build, $archivos) {
 
 # Lo que NO forma parte del juego instalado (ajustes del usuario, registros, restos de la compilacion).
 $excluir = @(
-    '^config\.ini$', '^config\.ini\.template$', '^MuError\.log$', '^MuClient\.lib$', '^actualizador/', '\.pdb$', '\.ilk$', '\.exp$',
+    '^config\.ini$', '^config\.ini\.template$', '^MuError\.log$', '^MuClient\.lib$', '^actualizador/', '\.pdb$', '\.ilk$', '\.exp$', '\.dmp$',
     '^logs?/', '^Screenshot', '(^|/)Thumbs\.db$'
 )
 
