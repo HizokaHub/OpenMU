@@ -4190,7 +4190,11 @@ Niveles 2, 8, 14, 15, 21 y 24 recalibrados con calibrar_rapido (terminaron a las
 
 **A mirar:** avisos de bot parado `IDLE` 11,5/min (anterior 6,1/min; la segunda pasada tuvo 720 en total), la mitad en el centro (108-120, 120-132), paradas de hasta 302 s. Ya ocurría antes; no se sabe si el cambio influye.
 
-**Caminar de los bots (reportado por el usuario: «avanzan, paran y siguen»):** causa según el código: tramos de hasta 8 casillas y el siguiente recién en el próximo pensamiento (hasta 280 ms parado). Arreglo: `PulseWalkAsync` encadena el tramo siguiente en el pulso de 20 ms si el último pensamiento quería seguir; velocidad igual; duelistas sin cambio. 517/517 pruebas. **Sin ver todavía en el juego** (falta reiniciar y probar un 5v5).
+**Caminar de los bots (reportado por el usuario: «avanzan, paran y siguen»):** causa según el código: tramos de hasta 8 casillas y el siguiente recién en el próximo pensamiento (hasta 280 ms parado). Arreglo: `PulseWalkAsync` encadena el tramo siguiente en el pulso de 20 ms si el último pensamiento quería seguir; velocidad igual; duelistas sin cambio. 517/517 pruebas. **Sin juzgar todavía por el usuario:** servidor Debug reiniciado y 5v5 armado el 2026-12-06 ~22:20 (`/mobafight 4` + `/mobabot blue he 1` + `/mobabot red he 2`, 9 bots + GM, sin errores en el registro). El binario Release NO tiene este arreglo.
+
+**Trampa al apagar un servidor Release:** `iniciar-todo.ps1 -Parar` deja `apagar.flag` en la carpeta **Debug**; si el que se apaga es el Release, borrar `src\Startup\bin\Debug\apagar.flag` o el próximo servidor normal se apaga solo a los ~20 s (pasó el 2026-12-06 22:15).
+
+**Pendientes al 2026-12-06 22:25:** (1) juicio del usuario sobre el caminar; (2) medición final de los 30 niveles F10 (`python -I -X utf8 -u tools/medir_30_niveles_f10.py --duelos 40 --tandas 2 --rehacer`, ~3,5 h, preguntar antes); (3) tope de 400 del cliente o enviar solo lo visible; (4) diseño de eventos de servidor (10v10, final ~100, teletransporte por misión, sub-servidores, nombres ocultos); (5) menores: la práctica anota «ganó la persona», barra vacía al reconectar, íconos que cambian de orden; (6) a mirar: bots `IDLE` en el centro y FPS del cliente en peleas grandes.
 
 ## ESTADO Y PENDIENTES F10 (2026-11-29, ~20:45): LEER ESTO PARA CONTINUAR EL BALANCE (reemplaza al de ~20:00)
 
