@@ -4329,6 +4329,15 @@ Después: usos del oro sobrante (ariete, elixires, recompra), el MG paga 31 % m�
 
 ## Sesión 2026-12-06 (noche): cliente en el notebook propio (HP Pavilion 15) — EN CURSO
 
+**PENDIENTES VIGENTES (2026-12-07 ~00:45; reemplazan a las listas de pendientes de más abajo en esta sección):**
+1. Pasar el binario actual de `mu-main` (`5e549138`) al notebook (zip en `portal\updates\diagnostico`; pedir permiso al usuario; la descarga la aprueba allá) y medir en la R7 el modo ventana (`Windowed=1`, `GdiPresent=1`, `Main.exe`) y la detección automática de `StreamUpload` (quitar la línea). En pantalla completa dio 30,7 FPS en 5v5.
+2. Tic restante de los bots (usuario: 98 % fluidos): revisar los ritmos >= 1,5 de `[MOBA-WALKSYNC]` y el atraso de `[MOBA-LAG]` de jugadores.
+3. Cierre al arrancar `0xc0000374` (Page Heap en el notebook: pedir permiso), cierres `combase.dll`, y el menú «Salir» que reconecta solo.
+4. Publicar el cliente (pedir permiso; revisar antes todo lo que cambió desde el 23-11).
+5. Limpieza al terminar (ver punto 6 de la lista de abajo) y cuenta nueva del usuario.
+Después, los pendientes del MOBA de «CAMINAR DE LOS BOTS» (30 niveles F10, tope de 400 del cliente, eventos de servidor, errores menores, servidor Release).
+**Cómo probar con el notebook:** Remote Control + `SendMessage` a «Eclipse Arena pantalla negra»; pide confirmación al usuario allá. En pantalla completa en la R7 sus capturas salen negras e Impr Pant no sirve (OneDrive). Para dejar un 5v5: `piloto.py entrar`, luego `chat "/mobafight 5"`.
+
 **Equipo:** DESKTOP-KOAT98J, A10-4655M, Radeon R7 M260 + HD 7620G, driver AMD 15.201 (el de 2020 deja la R7 en error 43). ZeroTier 172.27.157.50. Juego en `C:\Program Files\Eclipse Arena`; diagnósticos en `C:\MU-diagnostico`.
 
 **Cómo se trabaja:** una sesión de Claude Code en el notebook (título «Eclipse Arena pantalla negra») con Remote Control; desde el PC, activar Remote Control, `ListAgents` y `SendMessage`. Las descargas las aprueba el usuario en la sesión del notebook. La clave de `testgm2` la escribe solo el usuario (quedó recordada: RememberMe=1, SavePassword=1).
