@@ -73,7 +73,7 @@ public static class MobaVampAndSpecial
                 if (extra >= 1)
                 {
                     _ = champVictim.ApplyPoisonDamageAsync(attacker, trueDmg);
-                    champVictim.Logger.LogInformation(
+                    MobaLog.Detail(champVictim, attacker).LogInformation(
                         "[MOBA-DMG] \"{Attacker}\" -> \"{Victim}\" | \"{Skill}#{Num}\" | true={True} (special)",
                         attacker.SelectedCharacter?.Name,
                         champVictim.SelectedCharacter?.Name,

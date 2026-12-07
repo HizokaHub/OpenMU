@@ -35,7 +35,7 @@ public static class MobaCombatDebug
             return;
         }
 
-        victim.Logger.LogInformation(
+        MobaLog.Detail(victim, attacker as Player).LogInformation(
             "[MOBA-DMG] {Attacker} -> {Victim} | {Skill} | hp-dmg={HpDmg} sd-dmg={SdDmg} {Attrs}",
             Name(attacker),
             victim.Name,
@@ -60,7 +60,7 @@ public static class MobaCombatDebug
             return;
         }
 
-        victim.Logger.LogInformation(
+        MobaLog.Detail(victim, attacker as Player).LogInformation(
             "[MOBA-DMG] {Attacker} -> {Victim} | {Skill} | NO DAMAGE ({Reason})",
             Name(attacker),
             victim.Name,

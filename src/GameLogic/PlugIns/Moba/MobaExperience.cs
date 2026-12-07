@@ -51,8 +51,7 @@ public static class MobaExperience
         // cannot run away with the game.
         if (champion.CurrentMap is { } map)
         {
-            var leaderLevel = map.GetAttackablesInRange(new Point(128, 128), 400)
-                .OfType<Player>()
+            var leaderLevel = MobaMapSnapshot.Champions(map)
                 .Where(p => p.IsMobaClone)
                 .Select(p => p.MobaLevel)
                 .DefaultIfEmpty(champion.MobaLevel)

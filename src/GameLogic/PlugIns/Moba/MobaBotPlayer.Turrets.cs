@@ -112,7 +112,7 @@ public sealed partial class MobaBotPlayer
 
             // A walk already under way may lead further in: it is replaced by the way home.
             await this.StopWalkingAsync().ConfigureAwait(false);
-            this.Logger.LogInformation(
+            MobaLog.Detail(this).LogInformation(
                 "[MOBA-AI] {Name} {What} (turret @ {X},{Y}, covered by wave: {Covered})",
                 this.Name,
                 turret.IsTargetingPlayer(this) ? "leaving turret fire" : "leaving turret reach",
@@ -168,7 +168,7 @@ public sealed partial class MobaBotPlayer
                 this._hittingMinionsWhileWaiting = true;
 
                 // Written once per wait: the engage notes of the minion fight would otherwise alternate with this one on every tick.
-                this.Logger.LogInformation(
+                MobaLog.Detail(this).LogInformation(
                     "[MOBA-AI] {Name} hitting minions while waiting under the turret (turret @ {X},{Y}, minion @ {Mx},{My})",
                     this.Name,
                     structure.Position.X,

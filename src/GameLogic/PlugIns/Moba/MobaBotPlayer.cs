@@ -517,7 +517,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         {
             var heldFor = this._stateEnteredUtc == default ? 0.0 : (now - this._stateEnteredUtc).TotalSeconds;
             this._stateEnteredUtc = now;
-            this.Logger.LogInformation(
+            MobaLog.Detail(this).LogInformation(
                 "[MOBA-AI] {Name} {From}({Held:F1}s)->{To} @ {X},{Y} hp={Hp:P0} | enemyNear={En}(nearest {NearDist:F0}t) allyNear={Al} inCombat={Ic} allyPow={AllyPow:F0} enemyPow={EnemyPow:F0} allyLv={AllyLv:F1} enemyLv={EnemyLv:F1} deadAllies={Dead} frontStruct={Struct} waveFront={Wave} alliedCreeps={Creeps}",
                 this.Name,
                 prevState,
@@ -572,7 +572,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             var inEnemyHalf = myTeam == MobaTeam.Blue ? pos.Y > 134 : pos.Y < 122;
             var overextended = inEnemyHalf && ctx.AllyChampsNear.Count <= 1 && this._state is not BotState.Retreat and not BotState.Recalling;
 
-            this.Logger.LogInformation(
+            MobaLog.Detail(this).LogInformation(
                 "[MOBA-AI] {Name} @ {X},{Y} state={State} intent={Intent} hp={Hp:P0} moved={Moved:F1}t/{Beat}s idle~{Idle:F0}s enemyNear={En} allyNear={Al}{Over}",
                 this.Name,
                 pos.X,
@@ -703,8 +703,8 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             .ToList();
 
         // Everyone in the match, split by side and by "near me" (a local fight radius).
-        var everyone = map.GetAttackablesInRange(new Point(128, 128), 400).OfType<Player>()
-            .Where(p => p.IsMobaClone && p is not MobaBotPlayer { IsDummy: true } && !MobaCommanderBody.IsParked(p))
+        var everyone = this.MapChampions(map)
+            .Where(p => p is not MobaBotPlayer { IsDummy: true } && !MobaCommanderBody.IsParked(p))
             .ToList();
         var myTeam = MobaTeams.GetTeam(this);
         var allies = everyone.Where(p => !ReferenceEquals(p, this) && MobaTeams.GetTeam(p) == myTeam).ToList();
@@ -778,7 +778,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         {
             if (c.EnemyChampsNear.Any(e => e.GetDistanceTo(c.Pos) <= RecallCancelTiles) || this.IsHuntedByJungle(c))
             {
-                this.Logger.LogInformation(
+                MobaLog.Detail(this).LogInformation(
                     "[MOBA-AI] {Name} recall INTERRUPTED @ {X},{Y} - enemy within {Tiles}t, retreating",
                     this.Name,
                     c.Pos.X,
@@ -1132,7 +1132,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         {
             this._recallStartUtc = c.Now;
             this._recallHpPctAtStart = c.HpPct;
-            this.Logger.LogInformation(
+            MobaLog.Detail(this).LogInformation(
                 "[MOBA-AI] {Name} recall START @ {X},{Y} hp={Hp:P0} (safeSpot={Safe})",
                 this.Name,
                 c.Pos.X,
@@ -1144,7 +1144,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         // Stand still and channel. Done -> blink home, full heal, back to lane.
         if (c.Now - this._recallStartUtc >= RecallChannel)
         {
-            this.Logger.LogInformation(
+            MobaLog.Detail(this).LogInformation(
                 "[MOBA-AI] {Name} recall DONE (channelled {Sec:F1}s, hp {Start:P0}->full)",
                 this.Name,
                 (c.Now - this._recallStartUtc).TotalSeconds,
@@ -1386,7 +1386,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         }
 
         this._lastEngageNote = note;
-        this.Logger.LogInformation(
+        MobaLog.Detail(this).LogInformation(
             "[MOBA-AI] {Name} engage: {Note} (target {Target} @ {Tx},{Ty})",
             this.Name,
             note,
@@ -1571,9 +1571,8 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     private NPC.Monster? OwnFrontTurret(GameMap map)
     {
         var myTeam = MobaTeams.GetTeam(this);
-        var turrets = map.GetAttackablesInRange(new Point(128, 128), 400)
-            .OfType<NPC.Monster>()
-            .Where(m => m.IsAlive && MobaStructures.IsStructure(m) && MobaTeams.GetTeam(m) == myTeam)
+        var turrets = this.MapStructures(map)
+            .Where(m => m.IsAlive && MobaTeams.GetTeam(m) == myTeam)
             .ToList();
 
         // "Front" = the turret of MY lane closest to the enemy (it used to be the one with the highest Y of ANY lane, which sent
@@ -1852,9 +1851,8 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         var enemyNexus = MobaLayout.NexusOf(enemyTeam);
         var length = MobaLayout.LengthOf(this.BlueToRed);
 
-        var enemyStructures = map.GetAttackablesInRange(new Point(128, 128), 400)
-            .OfType<NPC.Monster>()
-            .Where(m => m.IsAlive && MobaStructures.IsStructure(m) && MobaTeams.AreEnemies(this, m))
+        var enemyStructures = this.MapStructures(map)
+            .Where(m => m.IsAlive && MobaTeams.AreEnemies(this, m))
             .ToList();
 
         // Front enemy turret = the live turret of MY lane closest to my own base; once they are down, the inhibitor of my lane takes its place.
@@ -1921,7 +1919,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             if (this._lastClampReason != key)
             {
                 this._lastClampReason = key;
-                this.Logger.LogInformation(
+                MobaLog.Detail(this).LogInformation(
                     "[MOBA-AI] {Name} movement clamped {Tx},{Ty} -> {Cx},{Cy} (lane {Lane}, limit={Limit}, {Reason})",
                     this.Name,
                     target.X,
@@ -1979,19 +1977,32 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         return towers.Length == 0 ? 20 : towers.Average(tw => this.Progress(tw.Position.X, tw.Position.Y));
     }
 
+    /// <summary>
+    /// The structures of the whole map, from the picture all bots share (<see cref="MobaMapSnapshot"/>). A duelist looks for
+    /// itself, as it did when the balance of the duels was measured.
+    /// </summary>
+    private IEnumerable<NPC.Monster> MapStructures(GameMap map)
+        => this.DuelMode
+            ? map.GetAttackablesInRange(new Point(128, 128), 400).OfType<NPC.Monster>().Where(m => MobaStructures.IsStructure(m))
+            : MobaMapSnapshot.Structures(map);
+
+    /// <summary>The champions of the whole map; like <see cref="MapStructures"/>.</summary>
+    private IEnumerable<Player> MapChampions(GameMap map)
+        => this.DuelMode
+            ? map.GetAttackablesInRange(new Point(128, 128), 400).OfType<Player>().Where(p => p.IsMobaClone)
+            : MobaMapSnapshot.Champions(map).Where(p => p.IsMobaClone && ReferenceEquals(p.CurrentMap, map));
+
     /// <summary>The live enemy turret of my lane nearest to my own base (what I must beat next).</summary>
     private NPC.Monster? FrontEnemyTurret(GameMap map)
-        => map.GetAttackablesInRange(new Point(128, 128), 400)
-            .OfType<NPC.Monster>()
-            .Where(m => m.IsAlive && MobaStructures.IsStructure(m) && MobaTeams.AreEnemies(this, m)
+        => this.MapStructures(map)
+            .Where(m => m.IsAlive && MobaTeams.AreEnemies(this, m)
                 && MobaStructures.GetStructureType(m) == MobaStructureType.Turret && MobaStructureSpawner.LaneOf(m) == this._laneNo)
             .OrderBy(m => this.Progress(m.Position.X, m.Position.Y))
             .FirstOrDefault();
 
     /// <summary>The live enemy inhibitor of my lane (what I must beat after its turrets).</summary>
     private NPC.Monster? FrontEnemyInhibitor(GameMap map)
-        => map.GetAttackablesInRange(new Point(128, 128), 400)
-            .OfType<NPC.Monster>()
+        => this.MapStructures(map)
             .FirstOrDefault(m => m.IsAlive && MobaTeams.AreEnemies(this, m)
                 && MobaStructures.GetStructureType(m) == MobaStructureType.Inhibitor && MobaStructureSpawner.LaneOf(m) == this._laneNo);
 
@@ -1999,9 +2010,8 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     private NPC.Monster? FrontEnemyObjective(GameMap map)
         => this.FrontEnemyTurret(map)
             ?? this.FrontEnemyInhibitor(map)
-            ?? map.GetAttackablesInRange(new Point(128, 128), 400)
-                .OfType<NPC.Monster>()
-                .FirstOrDefault(m => m.IsAlive && MobaStructures.IsStructure(m) && MobaTeams.AreEnemies(this, m)
+            ?? this.MapStructures(map)
+                .FirstOrDefault(m => m.IsAlive && MobaTeams.AreEnemies(this, m)
                     && MobaStructures.GetStructureType(m) == MobaStructureType.Nexus && !MobaStructureSpawner.IsShielded(m));
 
     /// <summary>
@@ -2299,7 +2309,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
                 if (manaPct < 0.30f)
                 {
                     this._manaConserveUntilUtc = now + ManaConserve;
-                    this.Logger.LogInformation(
+                    MobaLog.Detail(this).LogInformation(
                         "[MOBA-AI] {Name} OUT OF MANA ({Pct:P0}) - auto-attacks only for {Sec}s",
                         this.Name,
                         manaPct,
@@ -2311,7 +2321,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         else if (a is not null && manaPct <= 0.10f && this._manaConserveUntilUtc == default)
         {
             this._manaConserveUntilUtc = now + ManaConserve;
-            this.Logger.LogInformation("[MOBA-AI] {Name} OUT OF MANA ({Pct:P0}) - auto-attacks only for {Sec}s", this.Name, manaPct, (int)ManaConserve.TotalSeconds);
+            MobaLog.Detail(this).LogInformation("[MOBA-AI] {Name} OUT OF MANA ({Pct:P0}) - auto-attacks only for {Sec}s", this.Name, manaPct, (int)ManaConserve.TotalSeconds);
         }
 
         // Nothing castable this tick: basic attack.
@@ -2339,7 +2349,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         }
 
         var mana = this.Attributes?[Stats.CurrentMana] ?? 0f;
-        this.Logger.LogInformation(
+        MobaLog.Detail(this).LogInformation(
             "[MOBA-AI] {Name} cast {Skill}#{Num}{Combo} -> {Target} @ {Tx},{Ty} (comboStep {Step}, mana {Mana:F0})",
             this.Name,
             skill.Name,

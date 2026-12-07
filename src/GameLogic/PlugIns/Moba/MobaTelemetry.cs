@@ -279,7 +279,7 @@ public static class MobaTelemetry
             if (burstSum >= maxHp * BurstFraction)
             {
                 vs.BurstEvents++;
-                victim.Logger.LogInformation(
+                MobaLog.Detail(victim, attacker as Player).LogInformation(
                     "[MOBA-BURST] {Victim} took {Burst:F0} ({Pct:P0} of max HP) in <{Win}s - last: {Attacker} {Skill}",
                     victim.Name,
                     burstSum,
@@ -304,6 +304,11 @@ public static class MobaTelemetry
             }
 
             ProbeObserver?.Invoke(new MobaProbeHit(attacker, victim, skill, hit.HealthDamage, hit.ShieldDamage, probeRaw, isCrit, isCombo, dist, pctOfMax, hit.Attributes));
+
+            if (!MobaLog.IsDetailed(victim, attacker as Player))
+            {
+                return;
+            }
 
             var lvlTag = LevelTag(attacker, victim);
             if (attacker is Player { IsMobaClone: true } mobaAttacker)
@@ -438,7 +443,7 @@ public static class MobaTelemetry
 
             HealObserver?.Invoke(champion, amount, source);
             StatsTable.GetOrCreateValue(champion).Healed += (long)amount;
-            champion.Logger.LogInformation(
+            MobaLog.Detail(champion).LogInformation(
                 "[MOBA-HEAL] {Champion} +{Amount:F0} ({Source}) -> {Hp:F0}/{MaxHp:F0}",
                 champion.Name,
                 amount,
