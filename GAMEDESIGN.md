@@ -4346,3 +4346,5 @@ Después: usos del oro sobrante (ariete, elixires, recompra), el MG paga 31 % m�
 4. Solución permanente: publicar el cliente (pedir permiso) y que pantalla completa y StreamUpload queden configurados en ese equipo.
 5. El usuario aún no ha creado una cuenta nueva (juega con `testgm2`).
 6. Al terminar: borrar `portal\updates\diagnostico`, `MuAsan.exe`/`Main.pdb`/DLL de ASan y `MuMobaTest.exe` en el notebook.
+
+**Resultado (2026-12-06, ~23:10):** en el login, `StreamUpload=1` da ~35 FPS (0 → ~2; 2 → ~3-11) y el usuario lo ve bien y fluido. Pendiente 1: medir en ciudad y en partida, y decidir si `1` queda automático en el modo seguro.
