@@ -12,6 +12,7 @@ Sirve para repetir pruebas de la interfaz (tienda, HUD, menus) despues de cada c
 
 ## Comandos (`python -I piloto.py ...`)
 `lanzar`, `foto <nombre>`, `clic X Y [derecho]`, `mover X Y`, `escribir "texto"`, `tecla enter`, `chat "/moba"`, `login`, `log [N]`, `estado`, `cerrar`.
+Las órdenes de chat que empiezan con `/` se mandan desde PowerShell: Git Bash las convierte en rutas (`C:/Program Files/Git/...`) y salen como chat (o usar `MSYS_NO_PATHCONV=1`).
 Las coordenadas son las de la captura (ventana de 1366x768). Las capturas quedan en `capturas/` (ignoradas por git).
 
 ## Recorrido conocido (ventana de 1366x768, cuenta GM `testgmDw`)
