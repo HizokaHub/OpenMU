@@ -16,12 +16,17 @@ cap-t1-100 100 t1
 cap-t1-150 150 t1
 cap-t1-200 200 t1
 cap-t2-10 10 t2
+cap-t2-15 15 t2
+cap-t2-20 20 t2
 cap-t2-25 25 t2
 cap-t2-50 50 t2
 cap-t2-100 100 t2
 cap-t2-150 150 t2
 cap-t2-200 200 t2
+cap-t3-5 5 t3
 cap-t3-10 10 t3
+cap-t3-15 15 t3
+cap-t3-20 20 t3
 cap-t3-25 25 t3
 cap-t3-50 50 t3
 cap-t3-100 100 t3
@@ -42,6 +47,21 @@ parte-sinjoints 100 t3 sinjoints
 parte-desnudos 100 t0
 parte-desnudos-sinsombras 100 t0 sinsombras
 parte-todo-final 100 t3
+
+# Peso por parte con una pelea realista (20 campeones T3, sin skills)
+p20-todo 20 t3
+p20-sinset 20 t3 sinset
+p20-sinarmas 20 t3 sinarmas
+p20-sinalas 20 t3 sinalas
+p20-sinmascota 20 t3 sinmascota
+p20-sinbrillo 20 t3 sinbrillo
+p20-sinsombras 20 t3 sinsombras
+p20-sinparticulas 20 t3 sinparticulas
+p20-sinsprites 20 t3 sinsprites
+p20-sinjoints 20 t3 sinjoints
+p20-sinefectos 20 t3 sinefectos
+p20-desnudos 20 t0
+p20-todo-final 20 t3
 
 # Con skills (cada campeon lanza una por segundo)
 skill-t3-10 10 t3 skills

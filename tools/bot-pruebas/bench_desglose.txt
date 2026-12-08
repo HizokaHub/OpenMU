@@ -1,0 +1,28 @@
+# Segunda ronda de $bench: desglose por item dentro de lo mas pesado (20 campeones T3) y comprobacion del tope de personajes y monturas.
+base 0
+
+d-todo 20 t3
+d-sincasco 20 t3 sincasco
+d-sinpecho 20 t3 sinpecho
+d-sinpantalon 20 t3 sinpantalon
+d-singuantes 20 t3 singuantes
+d-sinbotas 20 t3 sinbotas
+d-sinexc 20 t3 sinexc
+d-nivel0 20 t3 nivel0
+d-nivel7 20 t3 nivel7
+d-nivel9 20 t3 nivel9
+d-nivel11 20 t3 nivel11
+d-nivel13 20 t3 nivel13
+d-sinbrillo 20 t3 sinbrillo
+# Solo una mascota para todos: 1 Fenrir, 2 Demon, 3 Spirit of Guardian
+d-mascota1 20 t3 mascota1
+d-mascota2 20 t3 mascota2
+d-mascota3 20 t3 mascota3
+d-sinmascota 20 t3 sinmascota
+d-todo-final 20 t3
+
+# Tope: 700 T1 usa unas 466 monturas (el tope anterior era 400); 900 + las unidades del mapa pasa de 1000 a proposito.
+tope-700-t1 700 t1
+tope-850-t3 850 t3
+tope-900-t0 900 t0
+base-final 0

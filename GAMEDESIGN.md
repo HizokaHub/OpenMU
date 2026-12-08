@@ -4418,7 +4418,7 @@ Primera medición completa con las tablas calibradas con el bono de Elfa y MG so
 **Medidor actual:** `$stress on` → `[MOBA-STRESS]` con FrameProfiler (personajes, skinning, efectos, sprites, partículas, joints). **No separa por ítem** (alas, armas, set, brillo +N/excelente, mascotas, sombras): hoy no hay datos para la tabla.
 **Plan de medición propuesto, SIN aprobar:** interruptores de prueba para apagar cada componente; contadores de descartes por cada tope; copias locales de campeones equipados (solo cliente, repetible) en escalones 10/25/50/100/150/200 y sin equipo/T1/T2/T3; tabla % por componente y luego por ítem dentro del más pesado; capacidad = primer escalón bajo ~55 FPS o con descartes. PC (GTX 960) y, si el usuario quiere, notebook (R7).
 
-### MEDICIÓN: HERRAMIENTA PROGRAMADA, SIN COMPILAR NI MEDIR (2026-12-08, ~18:40). LEER ESTO PARA CONTINUAR
+### MEDICIÓN: HERRAMIENTA PROGRAMADA (2026-12-08, ~18:40; histórico: los pasos ya se hicieron, ver «RESULTADOS»)
 
 El usuario aprobó ejecutar el plan. **Hallazgo por lectura de código:** `MAX_MOUNTS` era **10**: con más de 10 monturas a la vez (Fenrir, Dinorant, Uniria, caballo oscuro, Guardian Angel, Imp) las demás no se creaban.
 
@@ -4435,3 +4435,42 @@ El usuario aprobó ejecutar el plan. **Hallazgo por lectura de código:** `MAX_M
 4. Comprobar con captura que en los pasos `tope-*` y en 200 copias **se ve todo** (dibujados contra pedidos; con la grilla de 15×15 casillas puede que no todos queden en pantalla). Revisar que las copias salgan bien vestidas y que las skills se vean.
 5. Informe: capacidad = primer escalón bajo ~55 FPS (> 18,2 ms) o con descartes; tabla en % (diferencia en ms al quitar cada parte, de mayor a menor) y luego por ítem dentro de la más pesada. Medido en ventana 1366×768 (`config.ini`), GTX 960; las copias no incluyen red ni servidor.
 6. Si va bien: commit y push de ambos repos, anunciar a la sesión de cámaras, dejar servidor normal y portal encendidos. Publicar el cliente: **todavía no**.
+
+### RESULTADOS DE LA MEDICIÓN (2026-12-08, ~19:20-20:25). LEER ESTO PARA CONTINUAR
+
+Compilado Release, medido dos veces y verificado con capturas. GTX 960, i5-6600K, ventana 1366x768, vsync off. Copias solo locales, apiladas alrededor del héroe (peor caso: una pelea con todos en pantalla); no incluyen red ni servidor. Datos completos: `tools/bot-pruebas/resultados_bench_20261208.txt`; planes `bench_rendimiento.txt` y `bench_desglose.txt`; el notebook (R7) no se midió.
+
+**Capacidad (campeones extra en pantalla).** «Se pierden» = primer escalón donde alguna lista del cliente se llena (partículas 3000, sprites 1000, joints 500, efectos 200).
+
+| Equipo | 55 FPS hasta | 30 FPS hasta | Se pierden efectos desde |
+|---|---|---|---|
+| Sin equipo | ~175 | más de 200 | sin skills: nunca; con skills: ya con 50 (joints) |
+| T1 | ~28 | ~65 | entre 10 y 25 |
+| T2 | ~21 | ~53 | entre 15 y 20 |
+| T3 (+15) | ~17 | ~52 | entre 5 y 10 |
+
+Con skills (T3): 10 = 72 FPS, 25 = 45, 50 = 30, 100 = 17. Con equipo T3 las listas ya van llenas por el brillo, así que **los efectos de las skills compiten y se pierden**. No se vieron tirones: el percentil 95 queda a pocos ms del promedio.
+
+**Peso por parte (T3, sin skills):** % del tiempo que agregan los campeones que se ahorra al quitar cada parte. Se solapan: no suman 100.
+
+| Parte | 20 campeones | 100 campeones |
+|---|---|---|
+| Brillo (+15 y excelente) | 46 % | 56 % |
+| Set | 38 % | 49 % |
+| Partículas (dibujo) | 29 % | 5 % |
+| Mascota | 20 % | 7 % |
+| Sombras | 16 % | 22 % |
+| Armas | 14 % | 15 % |
+| Alas | 11 % | 12 % |
+| Joints | 7 % | 2 % |
+| Efectos | 6 % | no medido |
+| Sprites | 4 % | 2 % |
+| (cuerpos sin equipo) | 10 % | 14 % |
+
+**Por ítem dentro del brillo y el set (20 T3; cuadro completo 20,7 ms; ruido ~0,6 ms):** pasar de +13 a +15 cuesta ~5,5 ms (más que de +0 a +13, ~1,6 ms); excelente ≤ 0,9 ms. Quitar una sola pieza cualquiera ahorra ~2-2,7 ms y deja en cero partículas y joints: es el efecto de set completo, no la pieza. Mascotas (todos la misma, contra ninguna): Demon +2,5 ms, Fenrir +1,2, Spirit of Guardian +1,1.
+
+**Tope de personajes:** `MAX_CHARACTERS_CLIENT` 400 → 1000 (incluye minions, torres y monstruos del mapa: ~126 en la arena al empezar) y `MAX_MOUNTS` 10 → 3 x personajes. Verificado: 700 (T1) y 850 (T3) dibujados completos sin descartes de personajes ni monturas; con 900 se descartan los 26 que pasan de 1000; el mouse selecciona una copia sobre el índice 400; al quitarlas la escena queda limpia y no hubo caídas. **Sin probar:** cambio de mapa con más de 400 y más de 400 personajes reales llegados por red.
+
+**Herramienta:** el contador ahora incluye lo que no cabe al crear (antes salía 0). Interruptores nuevos: `sincasco sinpecho sinpantalon singuantes sinbotas sinexc nivel<0..15> mascota<1..3>`. `$copias` y `$bench` quedan en el cliente (solo locales).
+
+**Por decidir (nada programado):** (1) mostrar el +15 de los demás como +13 (o una opción «efectos reducidos»); (2) reservar sitio para las skills en las listas de efectos, o ampliarlas (cuesta FPS). **Pendientes después:** prueba del salto entre dos arenas, eventos de servidor, servidor Release y publicar el cliente (el usuario dijo «todavía no»). F10 cerrado.
