@@ -4417,3 +4417,21 @@ Primera medición completa con las tablas calibradas con el bono de Elfa y MG so
 **Ampliar 400:** `CharactersClient` se reserva con la constante (`Winmain.cpp:2056`); la búsqueda de «400» escrito a mano no halló otros (búsqueda limitada). 158 usos en 35 archivos: hay que probarlo. Cambiar `_define.h` exige borrar los `.obj` y recompilar (ver «TRAMPA DE COMPILACIÓN DEL CLIENTE»). Subirlo no mejora FPS.
 **Medidor actual:** `$stress on` → `[MOBA-STRESS]` con FrameProfiler (personajes, skinning, efectos, sprites, partículas, joints). **No separa por ítem** (alas, armas, set, brillo +N/excelente, mascotas, sombras): hoy no hay datos para la tabla.
 **Plan de medición propuesto, SIN aprobar:** interruptores de prueba para apagar cada componente; contadores de descartes por cada tope; copias locales de campeones equipados (solo cliente, repetible) en escalones 10/25/50/100/150/200 y sin equipo/T1/T2/T3; tabla % por componente y luego por ítem dentro del más pesado; capacidad = primer escalón bajo ~55 FPS o con descartes. PC (GTX 960) y, si el usuario quiere, notebook (R7).
+
+### MEDICIÓN: HERRAMIENTA PROGRAMADA, SIN COMPILAR NI MEDIR (2026-12-08, ~18:40). LEER ESTO PARA CONTINUAR
+
+El usuario aprobó ejecutar el plan. **Hallazgo por lectura de código:** `MAX_MOUNTS` era **10**: con más de 10 monturas a la vez (Fenrir, Dinorant, Uniria, caballo oscuro, Guardian Angel, Imp) las demás no se creaban.
+
+**Cambios en `mu-main` (rama `moba-camera`), SIN commit porque no se han compilado; son de esta tarea, no de otra sesión:**
+- Nuevo `World/Moba/MobaBench.{h,cpp}`: `$copias <n> [t0..t3] [flags]`, `$bench <archivo>`, `$bench stop`. Copias solo locales (claves 30000+), con el equipo estándar de cada tier de las 7 familias; `skills` hace que cada copia lance una skill por segundo con paquetes falsos (`ReceiveMagic` / `ReceiveMagicContinue`). Cada paso: 5 s de calentamiento + 8 s medidos y una línea `[MOBA-BENCH]` en `MuError.log` (ms, fps, p95, dibujados, descartes por lista).
+- Contadores de descartes: personajes, monturas, partículas, sprites, joints, efectos, blurs, números de daño. Interruptor de sombras en `BMD::RenderBodyShadow`.
+- Topes: `MAX_CHARACTERS_CLIENT` 400 → **1000**; `MAX_MOUNTS` 10 → **400** (`_define.h`).
+- En este repo: `tools/bot-pruebas/bench_rendimiento.txt` (plan de pasos: capacidad, peso por parte, skills, tope).
+
+**Pasos que faltan:**
+1. Preguntar al usuario si está jugando; avisar a la sesión de cámaras («MOBA: cámaras, sonido, torretas y repeticiones»).
+2. Cambió `_define.h`: borrar los `.obj` de `out/build/windows-x64/src/CMakeFiles/MuClient.dir/Release` y correr `tools/build_cliente.bat` (~10 min). Corregir lo que no compile.
+3. Copiar `bench_rendimiento.txt` junto a `Main.exe`; `piloto.py entrar` (a `/moba`), chat `$vsync off` y `$bench bench_rendimiento.txt` (~13 min, sin tocar mouse ni teclado, sin compilar a la vez).
+4. Comprobar con captura que en los pasos `tope-*` y en 200 copias **se ve todo** (dibujados contra pedidos; con la grilla de 15×15 casillas puede que no todos queden en pantalla). Revisar que las copias salgan bien vestidas y que las skills se vean.
+5. Informe: capacidad = primer escalón bajo ~55 FPS (> 18,2 ms) o con descartes; tabla en % (diferencia en ms al quitar cada parte, de mayor a menor) y luego por ítem dentro de la más pesada. Medido en ventana 1366×768 (`config.ini`), GTX 960; las copias no incluyen red ni servidor.
+6. Si va bien: commit y push de ambos repos, anunciar a la sesión de cámaras, dejar servidor normal y portal encendidos. Publicar el cliente: **todavía no**.

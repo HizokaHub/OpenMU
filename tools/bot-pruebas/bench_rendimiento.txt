@@ -1,0 +1,70 @@
+# Plan de medicion de rendimiento del cliente ($bench). Una linea por paso: nombre cantidad [t0..t3] [flags]
+# Copiar junto a Main.exe y escribir en el chat: $vsync off  y  $bench bench_rendimiento.txt
+base 0
+
+# Capacidad sin skills: cantidad x equipo
+cap-t0-10 10 t0
+cap-t0-25 25 t0
+cap-t0-50 50 t0
+cap-t0-100 100 t0
+cap-t0-150 150 t0
+cap-t0-200 200 t0
+cap-t1-10 10 t1
+cap-t1-25 25 t1
+cap-t1-50 50 t1
+cap-t1-100 100 t1
+cap-t1-150 150 t1
+cap-t1-200 200 t1
+cap-t2-10 10 t2
+cap-t2-25 25 t2
+cap-t2-50 50 t2
+cap-t2-100 100 t2
+cap-t2-150 150 t2
+cap-t2-200 200 t2
+cap-t3-10 10 t3
+cap-t3-25 25 t3
+cap-t3-50 50 t3
+cap-t3-100 100 t3
+cap-t3-150 150 t3
+cap-t3-200 200 t3
+
+# Peso por parte (100 campeones T3, sin skills): se quita una cosa a la vez
+parte-todo 100 t3
+parte-sinset 100 t3 sinset
+parte-sinarmas 100 t3 sinarmas
+parte-sinalas 100 t3 sinalas
+parte-sinmascota 100 t3 sinmascota
+parte-sinbrillo 100 t3 sinbrillo
+parte-sinsombras 100 t3 sinsombras
+parte-sinparticulas 100 t3 sinparticulas
+parte-sinsprites 100 t3 sinsprites
+parte-sinjoints 100 t3 sinjoints
+parte-desnudos 100 t0
+parte-desnudos-sinsombras 100 t0 sinsombras
+parte-todo-final 100 t3
+
+# Con skills (cada campeon lanza una por segundo)
+skill-t3-10 10 t3 skills
+skill-t3-25 25 t3 skills
+skill-t3-50 50 t3 skills
+skill-t3-75 75 t3 skills
+skill-t3-100 100 t3 skills
+skill-t3-150 150 t3 skills
+skill-t0-50 50 t0 skills
+
+# Peso por parte con skills (50 campeones T3)
+sk50-todo 50 t3 skills
+sk50-sinparticulas 50 t3 skills sinparticulas
+sk50-sinsprites 50 t3 skills sinsprites
+sk50-sinjoints 50 t3 skills sinjoints
+sk50-sinefectos 50 t3 skills sinefectos
+sk50-sinmodelos 50 t3 skills sinmodelos
+sk50-sinsombras 50 t3 skills sinsombras
+sk50-sin-skills 50 t3
+
+# Tope nuevo: mas de 400 personajes
+tope-399 399 t3
+tope-500 500 t3
+tope-700 700 t1
+tope-900 900 t0
+base-final 0
