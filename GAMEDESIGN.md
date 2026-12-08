@@ -4335,7 +4335,7 @@ Después: usos del oro sobrante (ariete, elixires, recompra), el MG paga 31 % m�
 3. Publicar el cliente (pedir permiso). **Revisado el 2026-12-07; el usuario dijo «todavía no».** Respecto de la publicada (`2611231959`) cambian `Main.exe`, dos texturas nuevas (`Data/Custom/Moba/BaseFloor*.OZJ`) y el número de versión; propuesto con `-ExigirActualizacion`. `publicar-cliente.ps1` ya excluye los `.dmp` (habría publicado `MuCrash.dmp`). El `Main.exe` de las 18:18 suma los arreglos de la barra. Sin registro de prueba en juego del cuadro de cantidad de pociones (`mu-main 341e42cc`).
 4. **Notebook: el usuario lo dio por terminado** (2026-12-07 ~01:05); no retomar salvo que lo pida. Resultado del modo ventana: (2026-12-07 00:40-01:00, `mu-main 5e549138` en el notebook, respaldo `Main.exe.fps-20261206`): en la R7 el modo ventana con `GdiPresent=1` **muestra imagen** (el usuario la vio, y sobre la prueba 5v5 en ventana dijo «Sí, fluida») y `StreamUpload=1` se detecta solo. A 1366x768 la ventana no cabe (barra de título fuera): quedó en 1152x648. 5v5 en ventana: media 21,4 FPS (106 muestras, p10 15,9, p90 27,8, sin cierres) en dos tramos con corte brusco: 26,9 hasta ~00:54:25 y 17,0 después. No comparable limpio con pantalla completa (30,7 a 1366x768): el campeón quedó trabado contra una pared en (150,135) y en las capturas no se ve ninguna pelea. Queda: causa de los escalones (ya vistos en ciudad en pantalla completa; hipótesis sin comprobar: baja de reloj por temperatura o energía, CPU a 82 °C al terminar; medir el reloj durante una corrida). Registro: `C:\MU-diagnostico\MuError-5v5-R7-ventana-20261207.log`.
    Quedó sin hacer allá: cierres `0xc0000374` / `combase.dll`, menú «Salir» que reconecta solo, cuenta nueva y limpieza (`portal\updates\diagnostico` en el PC; ejecutables de prueba en el notebook).
-Después, los pendientes del MOBA de «CAMINAR DE LOS BOTS»: 30 niveles F10 (~3,5 h, preguntar antes; apaga el servidor al terminar), tope de 400 del cliente, eventos de servidor y servidor Release. Los errores menores quedaron hechos (abajo).
+Después, los pendientes del MOBA de «CAMINAR DE LOS BOTS»: tope de 400 del cliente, eventos de servidor y servidor Release. Los errores menores quedaron hechos (abajo). La medición final de los 30 niveles F10 se hizo el 2026-12-07 (ver «MEDICIÓN FINAL DE LOS 30 NIVELES F10», al final del documento); queda decidir si se recalibran los niveles 12 y 20.
 
 **ERRORES MENORES CORREGIDOS (2026-12-07 ~18:30), compilados (servidor Debug y cliente Release), 518/518 pruebas del MOBA, probados con el bot (`testgmDw`):**
 - **Práctica:** el final se decide por quién mató (`MobaPractice.EndingOf`/`DeathOf`; cuenta también la invocación). Una muerte por monstruo u otra causa se anota así. En el juego se vio «ganó el bot» (16 s, nivel 28); los otros finales solo en prueba automática. Dentro de la base no muere nadie (dos prácticas «sin muertes» de 180 s): pelear fuera.
@@ -4380,3 +4380,17 @@ Leído de `logs/servidor.log` del `/mobafight 5` de las 17:59-18:03 (prueba del 
 - **Propuesta sin aplicar (falta el OK del usuario):** en `AssessDive`, contar al rival como «bajo la torreta» si está a alcance + 2 (`rivalUnder`).
 - **Sin comprobar:** el golpe base medido por campeón no llegó a usarse (todas las estimaciones usaron el mínimo de 200); en los 5 disparos reales el golpe base fue 43-181.
 - **Sin investigar:** hay golpes de «Stone Golem» a campeones sin línea `[MOBA-STRUCT]` ni daño verdadero (~40 o ~150 cada 1,1 s). No son disparos del código de torretas.
+
+## MEDICIÓN FINAL DE LOS 30 NIVELES F10 (2026-12-07, 18:46-21:59)
+
+Primera medición completa con las tablas calibradas con el bono de Elfa y MG sobre vida + escudo (`9b7e28e4e`). `medir_30_niveles_f10.py --duelos 40 --tandas 2 --rehacer`, sin errores ni avisos, retraso máximo 286 ms. Datos en `tools/f10_medicion_40_2t.json`; registro `logs/medicion30_20261207.log`.
+
+- **22 OK** (1 2 4 6 8 9 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29), **6 REVISAR** (3 5 7 10 11 30), **2 FALLA** (12 20).
+- Duración media por nivel: 18,1 a 21,2 s (todas dentro de 15-30).
+- 630 cruces: 218 en 45-55 %, 561 en 30-70 %, 17 sobre 80 %; 617 parejos por vida (margen 10 % o menos).
+- Razas, promedio de los 30 niveles: BK 53 %, MG 53 %, FE 50 %, GM 50 %, DL 49 %, SUM 48 %, RF 45 %.
+- Nivel 12: GM>RF 88 % (margen 11 %) y BK>FE 82 % (margen 10 %). Nivel 20: DL>GM 85 % (margen 13 %) y GM>SUM 72 % (margen 11 %). Los cuatro quedan apenas sobre el margen que perdona.
+- Cruces que repiten 80 % o más en las dos tandas aunque la vida los perdone: DL>RF en los niveles 10, 18 y 23; GM>RF en 12 y 29; BK>RF y MG>RF en 30.
+- La diferencia de un cruce entre las dos tandas (20 duelos cada una) llega a 50 %: un nivel en el borde puede cambiar de veredicto en otra medición.
+- La medición anterior (18 OK, 12 REVISAR, 0 FALLA) era de otras tablas en 29 de los 30 niveles: no sirve para comparar nivel a nivel.
+- **Pendiente de decidir:** recalibrar 12 y 20 (requiere compilar el servidor) o darlos por buenos.
