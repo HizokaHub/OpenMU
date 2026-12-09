@@ -1,0 +1,17 @@
+# Cuarta ronda de $bench: cuanto daria un detalle rebajado para grupos grandes, cuanto va por la ruta lenta (rebuilt=) y
+# si la reserva deja crear mas efectos de skill (lineas skillCreated).
+base 0 perfil
+p-todo 20 t3 perfil
+g-todo 60 t3 perfil
+g-reducidos 60 t3 perfil reducidos
+g-sinsombras 60 t3 perfil sinsombras
+g-sinmascota 60 t3 perfil sinmascota
+g-multitud 60 t3 perfil reducidos sinsombras sinmascota sinexc sinaura
+g-sin-equipo 60 t0 perfil
+r-10-sinreserva 10 t3 skills sinreserva
+r-10 10 t3 skills
+r-25-sinreserva 25 t3 skills sinreserva
+r-25 25 t3 skills
+r-50-sinreserva 50 t3 skills sinreserva
+r-50 50 t3 skills
+base-final 0

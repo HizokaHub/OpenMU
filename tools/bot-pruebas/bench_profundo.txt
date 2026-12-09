@@ -1,0 +1,49 @@
+# Tercera ronda de $bench: que hay dentro de cada parte pesada. Con "perfil" cada paso deja ademas lineas [MOBA-PERF] (tiempo de
+# procesador y de tarjeta por fase), [MOBA-GL] (llamadas de dibujo) y [MOBA-TYPES] (particulas/sprites/joints creados por tipo).
+base 0 perfil
+p-sin-equipo 20 t0 perfil
+p-todo 20 t3 perfil
+p-todo-sinperfil 20 t3
+
+# Que hace pesado al +15 y al brillo
+p-sin15modelos 20 t3 perfil sin15modelos
+p-sin15luces 20 t3 perfil sin15luces
+p-nivel13 20 t3 perfil nivel13
+p-reducidos 20 t3 perfil reducidos
+p-sinaura 20 t3 perfil sinaura
+p-sinpasadas 20 t3 perfil sinpasadas
+p-sinexc 20 t3 perfil sinexc
+p-nivel0 20 t3 perfil nivel0
+
+# Resto del equipo
+p-sinset 20 t3 perfil sinset
+p-sinalas 20 t3 perfil sinalas
+p-sinarmas 20 t3 perfil sinarmas
+p-sinsombras 20 t3 perfil sinsombras
+p-sinparticulas 20 t3 perfil sinparticulas
+p-sinsprites 20 t3 perfil sinsprites
+p-sinjoints 20 t3 perfil sinjoints
+
+# Mascotas: 1 Fenrir, 2 Demon, 3 Spirit of Guardian
+p-sinmascota 20 t3 perfil sinmascota
+p-mascota1 20 t3 perfil mascota1
+p-mascota2 20 t3 perfil mascota2
+p-mascota2-sinfx 20 t3 perfil mascota2 sinfxmascota
+p-mascota3 20 t3 perfil mascota3
+p-mascota3-sinfx 20 t3 perfil mascota3 sinfxmascota
+p-todo-final 20 t3 perfil
+
+# Grupo grande
+g-todo 60 t3 perfil
+g-reducidos 60 t3 perfil reducidos
+g-sin-equipo 60 t0 perfil
+
+# Reserva para skills: "joints/particles..." menos decorationDrops = efectos de skill perdidos
+r-10-sinreserva 10 t3 skills sinreserva
+r-10 10 t3 skills
+r-25-sinreserva 25 t3 skills sinreserva
+r-25 25 t3 skills
+r-25-reducidos 25 t3 skills reducidos
+r-50-sinreserva 50 t3 skills sinreserva
+r-50 50 t3 skills
+base-final 0

@@ -1,0 +1,8 @@
+# Comprobacion final: reserva con 85 % de sprites y orden de particulas por textura ([Render] SortParticleDraws en config.ini).
+base 0 perfil
+p-todo 20 t3 perfil
+g-todo 60 t3 perfil
+r-10 10 t3 skills
+r-25 25 t3 skills
+r-50 50 t3 skills
+base-final 0

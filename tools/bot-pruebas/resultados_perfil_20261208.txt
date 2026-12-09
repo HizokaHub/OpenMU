@@ -1,0 +1,1151 @@
+# MOBA-BENCH 2026-12-08, 3a ronda: perfil detallado (GTX 960, ventana 1366x768, vsync off), con reserva para skills y efectos reducidos.
+start bench_profundo.txt steps=37
+step=base n=0 tier=3 ms=5.87 fps=170.5 p95=6.29 max=7.96 frames=1364 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base decorationDrops particles=0 sprites=0 joints=0 effects=0
+[MOBA-PERF] step=base pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=base pass=Objects cpu=0.75 gpu=0.04 draws=258 uploads=240
+[MOBA-PERF] step=base pass=Chars cpu=0.22 gpu=0.04 draws=50 uploads=22
+[MOBA-PERF] step=base pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=base pass=Effects cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=base pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22
+[MOBA-PERF] step=base pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=base pass=MoveFx cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=base pass=MovePart cpu=0.32 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=base pass=Skinning cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=base pass=UI cpu=0.68 gpu=0.53 draws=231 uploads=249
+[MOBA-PERF] step=base pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=base pass=Sprites cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=base pass=Particles cpu=0.24 gpu=0.10 draws=41 uploads=41
+[MOBA-PERF] step=base pass=Joints cpu=0.17 gpu=0.30 draws=0 uploads=0
+[MOBA-PERF] step=base pass=Overlay cpu=0.67 gpu=0.00 draws=41 uploads=43
+[MOBA-PERF] step=base pass=MoveChars cpu=0.19 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=base calls=2417 draws=647 uploads=621 programs=46 textures=362 uniforms=605 quadDraws=321 quadVertices=41048
+[MOBA-TYPES] step=base pool=particles 32066=92.0 32071=0.1 32048=0.0
+[MOBA-TYPES] step=base pool=sprites 32002=2.9
+[MOBA-TYPES] step=base pool=joints 32222=0.0
+step=p-sin-equipo n=20 tier=0 ms=7.42 fps=134.8 p95=8.23 max=11.21 frames=1079 drawn=25 alive=146 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=p-sin-equipo decorationDrops particles=0 sprites=0 joints=0 effects=0
+[MOBA-PERF] step=p-sin-equipo pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sin-equipo pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=p-sin-equipo pass=Chars cpu=1.65 gpu=0.34 draws=298 uploads=84
+[MOBA-PERF] step=p-sin-equipo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=Effects cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22
+[MOBA-PERF] step=p-sin-equipo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=MoveFx cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=Skinning cpu=0.03 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=UI cpu=0.71 gpu=0.56 draws=231 uploads=249
+[MOBA-PERF] step=p-sin-equipo pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=Sprites cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=Particles cpu=0.20 gpu=0.13 draws=37 uploads=37
+[MOBA-PERF] step=p-sin-equipo pass=Joints cpu=0.15 gpu=0.11 draws=0 uploads=0
+[MOBA-PERF] step=p-sin-equipo pass=Overlay cpu=0.66 gpu=0.00 draws=41 uploads=43
+[MOBA-PERF] step=p-sin-equipo pass=MoveChars cpu=0.29 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sin-equipo calls=4491 draws=890 uploads=677 programs=312 textures=398 uniforms=1715 quadDraws=328 quadVertices=44609
+[MOBA-TYPES] step=p-sin-equipo pool=particles 32066=92.0 32071=0.2 32048=0.1
+[MOBA-TYPES] step=p-sin-equipo pool=sprites 32002=94.1
+[MOBA-TYPES] step=p-sin-equipo pool=joints 32222=0.1
+step=p-todo n=20 tier=3 ms=17.93 fps=55.8 p95=19.54 max=22.85 frames=447 drawn=25 alive=146 drops chars=0 mounts=0 particles=14424 sprites=485512 joints=4851 effects=4472 blurs=0 points=0
+step=p-todo decorationDrops particles=14424 sprites=485512 joints=4851 effects=4472
+[MOBA-PERF] step=p-todo pass=Terrain cpu=0.32 gpu=0.14 draws=9 uploads=3
+[MOBA-PERF] step=p-todo pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-todo pass=Chars cpu=7.81 gpu=6.11 draws=1487 uploads=1383
+[MOBA-PERF] step=p-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo pass=Effects cpu=0.35 gpu=0.15 draws=120 uploads=192
+[MOBA-PERF] step=p-todo pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo pass=UI cpu=0.76 gpu=0.61 draws=231 uploads=249
+[MOBA-PERF] step=p-todo pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo pass=Sprites cpu=0.47 gpu=0.77 draws=305 uploads=305
+[MOBA-PERF] step=p-todo pass=Particles cpu=2.30 gpu=2.36 draws=1209 uploads=1209
+[MOBA-PERF] step=p-todo pass=Joints cpu=0.71 gpu=0.60 draws=15 uploads=15
+[MOBA-PERF] step=p-todo pass=Overlay cpu=0.80 gpu=0.00 draws=49 uploads=51
+[MOBA-PERF] step=p-todo pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-todo calls=15677 draws=3765 uploads=3733 programs=729 textures=2935 uniforms=3086 quadDraws=1844 quadVertices=109538
+[MOBA-TYPES] step=p-todo pool=particles 32066=92.0 32271=41.7 32287=20.0 32387=4.9 32388=4.8 32389=4.7 32260=2.6 32049=1.9 32113=1.1 32071=0.5
+[MOBA-TYPES] step=p-todo pool=sprites 32002=240.3 32140=87.0 32374=78.2 32118=72.0 32131=26.0 32260=25.0 32114=24.3 32378=16.0 32231=15.0 32119=6.2
+[MOBA-TYPES] step=p-todo pool=joints 32223=8.2 32222=0.1 32131=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-todo pool=effects 388=9.8 300=0.3 435=0.0
+step=p-todo-sinperfil n=20 tier=3 ms=17.10 fps=58.5 p95=18.83 max=24.33 frames=468 drawn=25 alive=146 drops chars=0 mounts=0 particles=14353 sprites=507559 joints=4983 effects=4944 blurs=0 points=0
+step=p-todo-sinperfil decorationDrops particles=14353 sprites=507559 joints=4983 effects=4944
+step=p-sin15modelos n=20 tier=3 ms=14.74 fps=67.8 p95=16.48 max=19.06 frames=543 drawn=25 alive=146 drops chars=0 mounts=0 particles=14344 sprites=586458 joints=4947 effects=6118 blurs=0 points=0
+step=p-sin15modelos decorationDrops particles=14344 sprites=586458 joints=4947 effects=6118
+[MOBA-PERF] step=p-sin15modelos pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sin15modelos pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sin15modelos pass=Chars cpu=4.59 gpu=3.62 draws=875 uploads=591
+[MOBA-PERF] step=p-sin15modelos pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15modelos pass=Effects cpu=0.36 gpu=0.23 draws=116 uploads=194
+[MOBA-PERF] step=p-sin15modelos pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sin15modelos pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15modelos pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15modelos pass=MovePart cpu=0.29 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15modelos pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15modelos pass=UI cpu=0.77 gpu=0.68 draws=231 uploads=249
+[MOBA-PERF] step=p-sin15modelos pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15modelos pass=Sprites cpu=0.45 gpu=0.74 draws=302 uploads=302
+[MOBA-PERF] step=p-sin15modelos pass=Particles cpu=2.30 gpu=2.29 draws=1215 uploads=1215
+[MOBA-PERF] step=p-sin15modelos pass=Joints cpu=0.75 gpu=0.56 draws=13 uploads=14
+[MOBA-PERF] step=p-sin15modelos pass=Overlay cpu=0.79 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-sin15modelos pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sin15modelos calls=12495 draws=3151 uploads=2945 programs=513 textures=2378 uniforms=2582 quadDraws=1845 quadVertices=115022
+[MOBA-TYPES] step=p-sin15modelos pool=particles 32066=92.0 32271=35.2 32287=16.3 32389=4.1 32388=4.0 32387=3.9 32260=1.9 32049=1.6 32113=1.0 32071=0.4
+[MOBA-TYPES] step=p-sin15modelos pool=sprites 32002=241.7 32140=87.0 32374=77.2 32118=72.0 32131=26.0 32260=25.0 32114=24.7 32378=16.0 32231=15.0 32119=5.3
+[MOBA-TYPES] step=p-sin15modelos pool=joints 32223=6.8 32222=0.1 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-sin15modelos pool=effects 388=8.6 300=0.2 435=0.0
+step=p-sin15luces n=20 tier=3 ms=16.90 fps=59.2 p95=18.50 max=20.76 frames=474 drawn=25 alive=146 drops chars=0 mounts=0 particles=11437 sprites=167526 joints=4839 effects=5271 blurs=0 points=0
+step=p-sin15luces decorationDrops particles=11437 sprites=167526 joints=4839 effects=5271
+[MOBA-PERF] step=p-sin15luces pass=Terrain cpu=0.33 gpu=0.15 draws=9 uploads=3
+[MOBA-PERF] step=p-sin15luces pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sin15luces pass=Chars cpu=7.30 gpu=5.39 draws=1487 uploads=1383
+[MOBA-PERF] step=p-sin15luces pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15luces pass=Effects cpu=0.35 gpu=0.17 draws=118 uploads=195
+[MOBA-PERF] step=p-sin15luces pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sin15luces pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15luces pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15luces pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15luces pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15luces pass=UI cpu=0.73 gpu=0.40 draws=231 uploads=249
+[MOBA-PERF] step=p-sin15luces pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sin15luces pass=Sprites cpu=0.22 gpu=0.38 draws=91 uploads=91
+[MOBA-PERF] step=p-sin15luces pass=Particles cpu=2.04 gpu=2.56 draws=1144 uploads=1144
+[MOBA-PERF] step=p-sin15luces pass=Joints cpu=0.72 gpu=0.50 draws=15 uploads=15
+[MOBA-PERF] step=p-sin15luces pass=Overlay cpu=0.80 gpu=0.00 draws=49 uploads=51
+[MOBA-PERF] step=p-sin15luces pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sin15luces calls=14821 draws=3485 uploads=3458 programs=729 textures=2630 uniforms=3085 quadDraws=1565 quadVertices=110879
+[MOBA-TYPES] step=p-sin15luces pool=particles 32066=92.0 32271=41.9 32287=19.5 32260=3.4 32049=1.9 32113=1.3 32391=0.6 32071=0.4 32119=0.1 32048=0.1
+[MOBA-TYPES] step=p-sin15luces pool=sprites 32002=360.5 32260=60.8 32131=60.0 32114=43.0 32378=32.0 32119=12.4 32374=12.3 32278=8.0 32003=4.0 32049=3.0
+[MOBA-TYPES] step=p-sin15luces pool=joints 32223=7.8 32222=0.1 32132=0.0 32131=0.0
+[MOBA-TYPES] step=p-sin15luces pool=effects 388=8.5 300=0.5
+step=p-nivel13 n=20 tier=3 ms=13.74 fps=72.8 p95=15.43 max=22.33 frames=583 drawn=25 alive=146 drops chars=0 mounts=0 particles=11316 sprites=185053 joints=0 effects=7286 blurs=0 points=0
+step=p-nivel13 decorationDrops particles=11316 sprites=185053 joints=0 effects=7286
+[MOBA-PERF] step=p-nivel13 pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-nivel13 pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-nivel13 pass=Chars cpu=4.18 gpu=2.96 draws=875 uploads=591
+[MOBA-PERF] step=p-nivel13 pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel13 pass=Effects cpu=0.35 gpu=0.04 draws=119 uploads=201
+[MOBA-PERF] step=p-nivel13 pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-nivel13 pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel13 pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel13 pass=MovePart cpu=0.29 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel13 pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel13 pass=UI cpu=0.74 gpu=0.42 draws=231 uploads=249
+[MOBA-PERF] step=p-nivel13 pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel13 pass=Sprites cpu=0.18 gpu=0.18 draws=65 uploads=65
+[MOBA-PERF] step=p-nivel13 pass=Particles cpu=2.18 gpu=2.69 draws=1199 uploads=1199
+[MOBA-PERF] step=p-nivel13 pass=Joints cpu=0.60 gpu=0.53 draws=19 uploads=20
+[MOBA-PERF] step=p-nivel13 pass=Overlay cpu=0.79 gpu=0.00 draws=47 uploads=49
+[MOBA-PERF] step=p-nivel13 pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-nivel13 calls=11739 draws=2906 uploads=2704 programs=513 textures=2100 uniforms=2582 quadDraws=1596 quadVertices=99853
+[MOBA-TYPES] step=p-nivel13 pool=particles 32066=92.0 32271=33.8 32287=15.9 32260=3.0 32049=1.5 32113=1.0 32391=0.5 32071=0.3 32119=0.2 32048=0.1
+[MOBA-TYPES] step=p-nivel13 pool=sprites 32002=371.0 32260=75.0 32131=60.0 32114=43.0 32378=32.0 32278=8.0 32003=4.0 32049=3.0 32400=2.0 32115=2.0
+[MOBA-TYPES] step=p-nivel13 pool=joints 32223=1.0 32222=0.1 32131=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-nivel13 pool=effects 388=7.2 300=0.4 435=0.0
+step=p-reducidos n=20 tier=3 ms=13.64 fps=73.3 p95=15.26 max=19.93 frames=587 drawn=25 alive=146 drops chars=0 mounts=0 particles=11106 sprites=186273 joints=0 effects=7553 blurs=0 points=0
+step=p-reducidos decorationDrops particles=11106 sprites=186273 joints=0 effects=7553
+[MOBA-PERF] step=p-reducidos pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-reducidos pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=p-reducidos pass=Chars cpu=4.17 gpu=2.84 draws=875 uploads=591
+[MOBA-PERF] step=p-reducidos pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-reducidos pass=Effects cpu=0.35 gpu=0.03 draws=119 uploads=199
+[MOBA-PERF] step=p-reducidos pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-reducidos pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-reducidos pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-reducidos pass=MovePart cpu=0.29 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-reducidos pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-reducidos pass=UI cpu=0.72 gpu=0.40 draws=231 uploads=249
+[MOBA-PERF] step=p-reducidos pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-reducidos pass=Sprites cpu=0.19 gpu=0.21 draws=65 uploads=65
+[MOBA-PERF] step=p-reducidos pass=Particles cpu=2.11 gpu=2.65 draws=1180 uploads=1180
+[MOBA-PERF] step=p-reducidos pass=Joints cpu=0.61 gpu=0.48 draws=19 uploads=19
+[MOBA-PERF] step=p-reducidos pass=Overlay cpu=0.79 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-reducidos pass=MoveChars cpu=0.30 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-reducidos calls=11690 draws=2887 uploads=2683 programs=513 textures=2092 uniforms=2582 quadDraws=1577 quadVertices=100596
+[MOBA-TYPES] step=p-reducidos pool=particles 32066=92.0 32271=34.1 32287=16.0 32260=2.8 32049=1.6 32113=0.9 32391=0.4 32071=0.3 32119=0.2 32048=0.1
+[MOBA-TYPES] step=p-reducidos pool=sprites 32002=371.0 32260=75.0 32131=60.0 32114=43.0 32378=32.0 32278=8.0 32003=4.0 32049=3.0 32400=2.0 32115=2.0
+[MOBA-TYPES] step=p-reducidos pool=joints 32223=1.0 32222=0.1 32132=0.0 32131=0.0 322=0.0
+[MOBA-TYPES] step=p-reducidos pool=effects 388=6.8 300=0.4 435=0.0
+step=p-sinaura n=20 tier=3 ms=17.74 fps=56.4 p95=19.51 max=21.87 frames=452 drawn=25 alive=146 drops chars=0 mounts=0 particles=6056 sprites=421071 joints=0 effects=4507 blurs=0 points=0
+step=p-sinaura decorationDrops particles=6056 sprites=421071 joints=0 effects=4507
+[MOBA-PERF] step=p-sinaura pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sinaura pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinaura pass=Chars cpu=7.70 gpu=5.75 draws=1487 uploads=1383
+[MOBA-PERF] step=p-sinaura pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinaura pass=Effects cpu=0.34 gpu=0.03 draws=119 uploads=201
+[MOBA-PERF] step=p-sinaura pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinaura pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinaura pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinaura pass=MovePart cpu=0.21 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinaura pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinaura pass=UI cpu=0.77 gpu=0.63 draws=231 uploads=249
+[MOBA-PERF] step=p-sinaura pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinaura pass=Sprites cpu=0.48 gpu=0.71 draws=322 uploads=322
+[MOBA-PERF] step=p-sinaura pass=Particles cpu=2.49 gpu=2.65 draws=1206 uploads=1206
+[MOBA-PERF] step=p-sinaura pass=Joints cpu=0.53 gpu=0.59 draws=11 uploads=11
+[MOBA-PERF] step=p-sinaura pass=Overlay cpu=0.77 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-sinaura pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinaura calls=15550 draws=3773 uploads=3751 programs=729 textures=2782 uniforms=3085 quadDraws=1852 quadVertices=94768
+[MOBA-TYPES] step=p-sinaura pool=particles 32066=92.0 32271=48.2 32260=7.4 32387=5.5 32389=5.3 32388=5.3 32049=2.2 32113=1.4 32391=1.4 32071=0.5
+[MOBA-TYPES] step=p-sinaura pool=sprites 32002=203.8 32140=98.0 32118=81.0 32374=81.0 32260=41.2 32114=26.0 32131=26.0 32231=17.0 32378=16.0 32278=4.0
+[MOBA-TYPES] step=p-sinaura pool=joints 32223=1.4 32222=0.1 322=0.0
+[MOBA-TYPES] step=p-sinaura pool=effects 388=9.8 300=0.3 435=0.0
+step=p-sinpasadas n=20 tier=3 ms=17.65 fps=56.7 p95=19.42 max=30.05 frames=454 drawn=25 alive=146 drops chars=0 mounts=0 particles=14080 sprites=492619 joints=4955 effects=4694 blurs=0 points=0
+step=p-sinpasadas decorationDrops particles=14080 sprites=492619 joints=4955 effects=4694
+[MOBA-PERF] step=p-sinpasadas pass=Terrain cpu=0.32 gpu=0.14 draws=9 uploads=3
+[MOBA-PERF] step=p-sinpasadas pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinpasadas pass=Chars cpu=7.58 gpu=5.20 draws=1487 uploads=1386
+[MOBA-PERF] step=p-sinpasadas pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinpasadas pass=Effects cpu=0.35 gpu=0.10 draws=119 uploads=202
+[MOBA-PERF] step=p-sinpasadas pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinpasadas pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinpasadas pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinpasadas pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinpasadas pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinpasadas pass=UI cpu=0.79 gpu=0.84 draws=231 uploads=249
+[MOBA-PERF] step=p-sinpasadas pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinpasadas pass=Sprites cpu=0.46 gpu=0.91 draws=305 uploads=305
+[MOBA-PERF] step=p-sinpasadas pass=Particles cpu=2.22 gpu=1.96 draws=1176 uploads=1176
+[MOBA-PERF] step=p-sinpasadas pass=Joints cpu=0.71 gpu=0.52 draws=17 uploads=17
+[MOBA-PERF] step=p-sinpasadas pass=Overlay cpu=0.81 gpu=0.00 draws=49 uploads=51
+[MOBA-PERF] step=p-sinpasadas pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinpasadas calls=15573 draws=3733 uploads=3716 programs=705 textures=2930 uniforms=3078 quadDraws=1800 quadVertices=104177
+[MOBA-TYPES] step=p-sinpasadas pool=particles 32066=92.0 32271=42.7 32287=19.7 32388=5.1 32387=4.9 32389=4.9 32049=2.0 32260=1.6 32113=1.3 32071=0.5
+[MOBA-TYPES] step=p-sinpasadas pool=sprites 32002=240.2 32140=87.0 32374=78.2 32118=72.0 32131=26.0 32260=25.0 32114=24.4 32378=16.0 32231=15.0 32119=6.2
+[MOBA-TYPES] step=p-sinpasadas pool=joints 32223=8.1 32222=0.0 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-sinpasadas pool=effects 388=9.4 300=0.3 435=0.0
+step=p-sinexc n=20 tier=3 ms=17.54 fps=57.0 p95=19.25 max=23.40 frames=457 drawn=25 alive=146 drops chars=0 mounts=0 particles=14273 sprites=496305 joints=5023 effects=4567 blurs=0 points=0
+step=p-sinexc decorationDrops particles=14273 sprites=496305 joints=5023 effects=4567
+[MOBA-PERF] step=p-sinexc pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sinexc pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinexc pass=Chars cpu=7.53 gpu=5.47 draws=1273 uploads=1174
+[MOBA-PERF] step=p-sinexc pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinexc pass=Effects cpu=0.36 gpu=0.17 draws=119 uploads=200
+[MOBA-PERF] step=p-sinexc pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinexc pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinexc pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinexc pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinexc pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinexc pass=UI cpu=0.79 gpu=0.83 draws=231 uploads=249
+[MOBA-PERF] step=p-sinexc pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinexc pass=Sprites cpu=0.46 gpu=0.94 draws=305 uploads=305
+[MOBA-PERF] step=p-sinexc pass=Particles cpu=2.20 gpu=2.00 draws=1178 uploads=1178
+[MOBA-PERF] step=p-sinexc pass=Joints cpu=0.69 gpu=0.45 draws=10 uploads=10
+[MOBA-PERF] step=p-sinexc pass=Overlay cpu=0.80 gpu=0.00 draws=49 uploads=51
+[MOBA-PERF] step=p-sinexc pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinexc calls=15009 draws=3514 uploads=3497 programs=725 textures=2761 uniforms=3085 quadDraws=1808 quadVertices=109478
+[MOBA-TYPES] step=p-sinexc pool=particles 32066=92.0 32271=42.5 32287=19.8 32388=5.0 32389=5.0 32387=4.8 32049=2.1 32260=1.4 32113=1.2 32071=0.5
+[MOBA-TYPES] step=p-sinexc pool=sprites 32002=239.9 32140=87.0 32374=78.4 32118=72.0 32131=26.0 32260=25.0 32114=24.3 32378=16.0 32231=15.0 32119=6.4
+[MOBA-TYPES] step=p-sinexc pool=joints 32223=8.2 32222=0.2 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-sinexc pool=effects 388=9.9 300=0.2 435=0.0
+step=p-nivel0 n=20 tier=3 ms=13.39 fps=74.7 p95=14.99 max=19.15 frames=598 drawn=25 alive=146 drops chars=0 mounts=0 particles=4366 sprites=112869 joints=0 effects=7953 blurs=0 points=0
+step=p-nivel0 decorationDrops particles=4366 sprites=112869 joints=0 effects=7953
+[MOBA-PERF] step=p-nivel0 pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-nivel0 pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-nivel0 pass=Chars cpu=3.70 gpu=1.69 draws=875 uploads=594
+[MOBA-PERF] step=p-nivel0 pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel0 pass=Effects cpu=0.35 gpu=0.04 draws=117 uploads=199
+[MOBA-PERF] step=p-nivel0 pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-nivel0 pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel0 pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel0 pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel0 pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel0 pass=UI cpu=0.75 gpu=0.61 draws=231 uploads=249
+[MOBA-PERF] step=p-nivel0 pass=Present cpu=0.26 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-nivel0 pass=Sprites cpu=0.19 gpu=0.17 draws=71 uploads=71
+[MOBA-PERF] step=p-nivel0 pass=Particles cpu=2.45 gpu=2.65 draws=1217 uploads=1217
+[MOBA-PERF] step=p-nivel0 pass=Joints cpu=0.54 gpu=0.92 draws=8 uploads=8
+[MOBA-PERF] step=p-nivel0 pass=Overlay cpu=0.79 gpu=0.00 draws=47 uploads=49
+[MOBA-PERF] step=p-nivel0 pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-nivel0 calls=11537 draws=2916 uploads=2717 programs=489 textures=1925 uniforms=2574 quadDraws=1597 quadVertices=91130
+[MOBA-TYPES] step=p-nivel0 pool=particles 32066=92.0 32271=36.0 32260=7.9 32391=1.5 32049=1.0 32113=0.9 32071=0.3 32119=0.2 32048=0.0
+[MOBA-TYPES] step=p-nivel0 pool=sprites 32002=351.0 32260=75.0 32131=71.0 32114=45.0 32378=32.0 32278=12.0 32003=6.0 32049=3.0 32400=3.0 32115=2.0
+[MOBA-TYPES] step=p-nivel0 pool=joints 32223=1.0 32222=0.0 322=0.0
+[MOBA-TYPES] step=p-nivel0 pool=effects 388=6.3 300=0.4 435=0.0
+step=p-sinset n=20 tier=3 ms=13.48 fps=74.2 p95=15.09 max=16.95 frames=594 drawn=25 alive=146 drops chars=0 mounts=0 particles=5793 sprites=230679 joints=0 effects=7749 blurs=0 points=0
+step=p-sinset decorationDrops particles=5793 sprites=230679 joints=0 effects=7749
+[MOBA-PERF] step=p-sinset pass=Terrain cpu=0.32 gpu=0.14 draws=9 uploads=3
+[MOBA-PERF] step=p-sinset pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=p-sinset pass=Chars cpu=3.61 gpu=1.82 draws=630 uploads=402
+[MOBA-PERF] step=p-sinset pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinset pass=Effects cpu=0.35 gpu=0.06 draws=118 uploads=199
+[MOBA-PERF] step=p-sinset pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinset pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinset pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinset pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinset pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinset pass=UI cpu=0.74 gpu=0.61 draws=231 uploads=249
+[MOBA-PERF] step=p-sinset pass=Present cpu=0.24 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinset pass=Sprites cpu=0.26 gpu=0.30 draws=133 uploads=133
+[MOBA-PERF] step=p-sinset pass=Particles cpu=2.56 gpu=2.96 draws=1250 uploads=1250
+[MOBA-PERF] step=p-sinset pass=Joints cpu=0.55 gpu=0.64 draws=10 uploads=10
+[MOBA-PERF] step=p-sinset pass=Overlay cpu=0.76 gpu=0.00 draws=47 uploads=49
+[MOBA-PERF] step=p-sinset pass=MoveChars cpu=0.30 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinset calls=11071 draws=2769 uploads=2622 programs=511 textures=1869 uniforms=2467 quadDraws=1703 quadVertices=93686
+[MOBA-TYPES] step=p-sinset pool=particles 32066=92.0 32271=36.5 32260=6.0 32388=4.1 32389=4.0 32387=4.0 32049=1.7 32391=1.1 32113=0.9 32071=0.3
+[MOBA-TYPES] step=p-sinset pool=sprites 32002=350.0 32131=60.0 32260=50.0 32114=34.0 32378=32.0 32140=28.0 32231=28.0 32278=8.0 32003=4.0 32049=2.0
+[MOBA-TYPES] step=p-sinset pool=joints 32223=1.0 32222=0.0 322=0.0
+[MOBA-TYPES] step=p-sinset pool=effects 388=6.6 300=0.4 435=0.0
+step=p-sinalas n=20 tier=3 ms=17.81 fps=56.1 p95=19.66 max=25.07 frames=450 drawn=25 alive=146 drops chars=0 mounts=0 particles=2967 sprites=334966 joints=4912 effects=4745 blurs=0 points=0
+step=p-sinalas decorationDrops particles=2967 sprites=334966 joints=4912 effects=4745
+[MOBA-PERF] step=p-sinalas pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sinalas pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinalas pass=Chars cpu=6.84 gpu=4.42 draws=1400 uploads=1296
+[MOBA-PERF] step=p-sinalas pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinalas pass=Effects cpu=0.36 gpu=0.11 draws=120 uploads=193
+[MOBA-PERF] step=p-sinalas pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinalas pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinalas pass=MoveFx cpu=0.03 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinalas pass=MovePart cpu=0.29 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinalas pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinalas pass=UI cpu=0.75 gpu=0.67 draws=231 uploads=249
+[MOBA-PERF] step=p-sinalas pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinalas pass=Sprites cpu=0.56 gpu=0.86 draws=397 uploads=397
+[MOBA-PERF] step=p-sinalas pass=Particles cpu=2.98 gpu=3.13 draws=1451 uploads=1451
+[MOBA-PERF] step=p-sinalas pass=Joints cpu=0.74 gpu=0.61 draws=17 uploads=17
+[MOBA-PERF] step=p-sinalas pass=Overlay cpu=0.77 gpu=0.00 draws=49 uploads=51
+[MOBA-PERF] step=p-sinalas pass=MoveChars cpu=0.34 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinalas calls=15804 draws=4014 uploads=3983 programs=665 textures=2929 uniforms=2855 quadDraws=2172 quadVertices=104331
+[MOBA-TYPES] step=p-sinalas pool=particles 32066=92.0 32287=23.7 32260=11.2 32388=5.5 32389=5.5 32387=5.5 32391=2.2 32049=2.2 32071=0.5 32119=0.2
+[MOBA-TYPES] step=p-sinalas pool=sprites 32002=187.0 32140=116.5 32374=103.5 32118=95.2 32114=26.0 32231=21.0 32378=16.0 32131=10.0 32119=8.7 32278=8.0
+[MOBA-TYPES] step=p-sinalas pool=joints 32223=8.2 32222=0.2 32131=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-sinalas pool=effects 388=9.1 300=0.4 435=0.0
+step=p-sinarmas n=20 tier=3 ms=16.26 fps=61.5 p95=17.88 max=21.49 frames=493 drawn=25 alive=146 drops chars=0 mounts=0 particles=9186 sprites=345209 joints=3952 effects=5024 blurs=0 points=0
+step=p-sinarmas decorationDrops particles=9186 sprites=345209 joints=3952 effects=5024
+[MOBA-PERF] step=p-sinarmas pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sinarmas pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinarmas pass=Chars cpu=6.63 gpu=5.08 draws=1242 uploads=1152
+[MOBA-PERF] step=p-sinarmas pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinarmas pass=Effects cpu=0.35 gpu=0.03 draws=121 uploads=204
+[MOBA-PERF] step=p-sinarmas pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinarmas pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinarmas pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinarmas pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinarmas pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinarmas pass=UI cpu=0.79 gpu=0.90 draws=231 uploads=249
+[MOBA-PERF] step=p-sinarmas pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinarmas pass=Sprites cpu=0.46 gpu=0.58 draws=311 uploads=311
+[MOBA-PERF] step=p-sinarmas pass=Particles cpu=2.03 gpu=2.01 draws=1085 uploads=1086
+[MOBA-PERF] step=p-sinarmas pass=Joints cpu=0.54 gpu=0.53 draws=9 uploads=9
+[MOBA-PERF] step=p-sinarmas pass=Overlay cpu=0.77 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-sinarmas pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinarmas calls=13845 draws=3397 uploads=3390 programs=603 textures=2571 uniforms=2644 quadDraws=1713 quadVertices=90994
+[MOBA-TYPES] step=p-sinarmas pool=particles 32066=92.0 32271=42.1 32287=19.9 32260=4.1 32113=1.1 32391=0.7 32071=0.4 32048=0.1 32131=0.0
+[MOBA-TYPES] step=p-sinarmas pool=sprites 32002=218.2 32374=100.9 32140=93.6 32118=93.3 32260=50.0 32131=36.0 32119=8.0
+[MOBA-TYPES] step=p-sinarmas pool=joints 32223=8.1 32222=0.1 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-sinarmas pool=effects 388=9.7 300=0.2
+step=p-sinsombras n=20 tier=3 ms=15.69 fps=63.7 p95=17.33 max=21.44 frames=511 drawn=25 alive=146 drops chars=0 mounts=0 particles=13472 sprites=552383 joints=4901 effects=6144 blurs=0 points=0
+step=p-sinsombras decorationDrops particles=13472 sprites=552383 joints=4901 effects=6144
+[MOBA-PERF] step=p-sinsombras pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sinsombras pass=Objects cpu=0.77 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinsombras pass=Chars cpu=5.85 gpu=3.88 draws=1117 uploads=1229
+[MOBA-PERF] step=p-sinsombras pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsombras pass=Effects cpu=0.30 gpu=0.06 draws=99 uploads=169
+[MOBA-PERF] step=p-sinsombras pass=Other cpu=0.00 gpu=0.00 draws=64 uploads=88
+[MOBA-PERF] step=p-sinsombras pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsombras pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsombras pass=MovePart cpu=0.29 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsombras pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsombras pass=UI cpu=0.78 gpu=0.76 draws=231 uploads=249
+[MOBA-PERF] step=p-sinsombras pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsombras pass=Sprites cpu=0.46 gpu=0.82 draws=303 uploads=303
+[MOBA-PERF] step=p-sinsombras pass=Particles cpu=2.26 gpu=2.28 draws=1199 uploads=1200
+[MOBA-PERF] step=p-sinsombras pass=Joints cpu=0.63 gpu=0.77 draws=26 uploads=26
+[MOBA-PERF] step=p-sinsombras pass=Overlay cpu=0.79 gpu=0.00 draws=49 uploads=51
+[MOBA-PERF] step=p-sinsombras pass=MoveChars cpu=0.30 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinsombras calls=11029 draws=3355 uploads=3557 programs=47 textures=2939 uniforms=463 quadDraws=1843 quadVertices=100463
+[MOBA-TYPES] step=p-sinsombras pool=particles 32066=92.0 32271=38.6 32287=17.4 32387=4.4 32389=4.4 32388=4.3 32049=1.7 32260=1.6 32113=1.1 32071=0.4
+[MOBA-TYPES] step=p-sinsombras pool=sprites 32002=241.2 32140=87.0 32374=77.6 32118=72.0 32131=26.0 32260=25.0 32114=24.6 32378=16.0 32231=15.0 32119=5.6
+[MOBA-TYPES] step=p-sinsombras pool=joints 32223=7.2 32222=0.1 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-sinsombras pool=effects 388=7.9 300=0.1 435=0.0
+step=p-sinparticulas n=20 tier=3 ms=15.43 fps=64.8 p95=17.16 max=38.81 frames=519 drawn=25 alive=146 drops chars=0 mounts=0 particles=14626 sprites=560707 joints=4938 effects=6189 blurs=0 points=0
+step=p-sinparticulas decorationDrops particles=14626 sprites=560707 joints=4938 effects=6189
+[MOBA-PERF] step=p-sinparticulas pass=Terrain cpu=0.32 gpu=0.14 draws=9 uploads=3
+[MOBA-PERF] step=p-sinparticulas pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinparticulas pass=Chars cpu=7.83 gpu=5.89 draws=1487 uploads=1383
+[MOBA-PERF] step=p-sinparticulas pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinparticulas pass=Effects cpu=0.29 gpu=0.11 draws=98 uploads=176
+[MOBA-PERF] step=p-sinparticulas pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinparticulas pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinparticulas pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinparticulas pass=MovePart cpu=0.29 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinparticulas pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinparticulas pass=UI cpu=0.73 gpu=0.51 draws=231 uploads=249
+[MOBA-PERF] step=p-sinparticulas pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinparticulas pass=Sprites cpu=0.47 gpu=1.04 draws=303 uploads=303
+[MOBA-PERF] step=p-sinparticulas pass=Particles cpu=0.00 gpu=0.01 draws=0 uploads=0
+[MOBA-PERF] step=p-sinparticulas pass=Joints cpu=0.62 gpu=0.47 draws=21 uploads=21
+[MOBA-PERF] step=p-sinparticulas pass=Overlay cpu=0.72 gpu=0.00 draws=44 uploads=46
+[MOBA-PERF] step=p-sinparticulas pass=MoveChars cpu=0.35 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinparticulas calls=12026 draws=2534 uploads=2508 programs=729 textures=1751 uniforms=3082 quadDraws=634 quadVertices=87061
+[MOBA-TYPES] step=p-sinparticulas pool=particles 32066=92.0 32271=36.0 32287=16.7 32388=4.3 32387=4.3 32389=4.1 32260=2.0 32049=1.7 32113=1.1 32071=0.4
+[MOBA-TYPES] step=p-sinparticulas pool=sprites 32002=241.1 32140=87.0 32374=77.5 32118=72.0 32131=26.0 32260=25.0 32114=24.8 32378=16.0 32231=15.0 32119=5.5
+[MOBA-TYPES] step=p-sinparticulas pool=joints 32223=7.2 32222=0.0 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-sinparticulas pool=effects 388=8.1 300=0.1 435=0.0
+step=p-sinsprites n=20 tier=3 ms=17.24 fps=58.0 p95=18.86 max=22.54 frames=464 drawn=25 alive=146 drops chars=0 mounts=0 particles=13754 sprites=782041 joints=5048 effects=5197 blurs=0 points=0
+step=p-sinsprites decorationDrops particles=13754 sprites=779853 joints=5048 effects=5197
+[MOBA-PERF] step=p-sinsprites pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sinsprites pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinsprites pass=Chars cpu=7.96 gpu=6.01 draws=1487 uploads=1383
+[MOBA-PERF] step=p-sinsprites pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsprites pass=Effects cpu=0.29 gpu=0.03 draws=99 uploads=168
+[MOBA-PERF] step=p-sinsprites pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinsprites pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsprites pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsprites pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsprites pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsprites pass=UI cpu=0.75 gpu=0.63 draws=231 uploads=249
+[MOBA-PERF] step=p-sinsprites pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsprites pass=Sprites cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinsprites pass=Particles cpu=2.20 gpu=2.58 draws=1189 uploads=1189
+[MOBA-PERF] step=p-sinsprites pass=Joints cpu=0.61 gpu=0.56 draws=26 uploads=26
+[MOBA-PERF] step=p-sinsprites pass=Overlay cpu=0.73 gpu=0.00 draws=45 uploads=47
+[MOBA-PERF] step=p-sinsprites pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinsprites calls=14678 draws=3427 uploads=3393 programs=729 textures=2623 uniforms=3082 quadDraws=1526 quadVertices=93895
+[MOBA-TYPES] step=p-sinsprites pool=particles 32066=92.0 32271=41.8 32287=19.4 32389=4.9 32387=4.8 32388=4.7 32049=1.9 32260=1.7 32113=1.3 32071=0.4
+[MOBA-TYPES] step=p-sinsprites pool=joints 32223=7.9 32222=0.1 32131=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-sinsprites pool=effects 388=8.8 300=0.1 435=0.0
+step=p-sinjoints n=20 tier=3 ms=17.24 fps=58.0 p95=18.95 max=22.48 frames=464 drawn=25 alive=146 drops chars=0 mounts=0 particles=14103 sprites=503115 joints=5012 effects=5680 blurs=0 points=0
+step=p-sinjoints decorationDrops particles=14103 sprites=503115 joints=5012 effects=5680
+[MOBA-PERF] step=p-sinjoints pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-sinjoints pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-sinjoints pass=Chars cpu=7.92 gpu=6.97 draws=1487 uploads=1383
+[MOBA-PERF] step=p-sinjoints pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinjoints pass=Effects cpu=0.28 gpu=0.01 draws=98 uploads=166
+[MOBA-PERF] step=p-sinjoints pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-sinjoints pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinjoints pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinjoints pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinjoints pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinjoints pass=UI cpu=0.76 gpu=0.64 draws=231 uploads=249
+[MOBA-PERF] step=p-sinjoints pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinjoints pass=Sprites cpu=0.49 gpu=0.41 draws=304 uploads=305
+[MOBA-PERF] step=p-sinjoints pass=Particles cpu=2.34 gpu=2.32 draws=1215 uploads=1215
+[MOBA-PERF] step=p-sinjoints pass=Joints cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinjoints pass=Overlay cpu=0.73 gpu=0.00 draws=45 uploads=47
+[MOBA-PERF] step=p-sinjoints pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinjoints calls=15589 draws=3731 uploads=3694 programs=727 textures=2925 uniforms=3082 quadDraws=1829 quadVertices=50863
+[MOBA-TYPES] step=p-sinjoints pool=particles 32066=92.0 32271=41.2 32287=19.2 32389=4.8 32387=4.6 32388=4.6 32260=2.3 32049=1.8 32113=1.2 32071=0.4
+[MOBA-TYPES] step=p-sinjoints pool=sprites 32002=240.6 32140=87.0 32374=78.3 32118=72.0 32131=26.0 32260=25.0 32114=23.8 32378=16.0 32231=15.0 32119=6.3
+[MOBA-TYPES] step=p-sinjoints pool=joints 32223=8.0 32222=0.1 32131=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-sinjoints pool=effects 388=7.5 300=0.3 435=0.0
+step=p-sinmascota n=20 tier=3 ms=16.70 fps=59.9 p95=18.47 max=24.11 frames=479 drawn=25 alive=146 drops chars=0 mounts=0 particles=5094 sprites=433476 joints=4825 effects=0 blurs=0 points=0
+step=p-sinmascota decorationDrops particles=5094 sprites=433476 joints=4825 effects=0
+[MOBA-PERF] step=p-sinmascota pass=Terrain cpu=0.32 gpu=0.14 draws=9 uploads=3
+[MOBA-PERF] step=p-sinmascota pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=p-sinmascota pass=Chars cpu=7.77 gpu=4.75 draws=1487 uploads=1383
+[MOBA-PERF] step=p-sinmascota pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinmascota pass=Effects cpu=0.05 gpu=0.02 draws=5 uploads=6
+[MOBA-PERF] step=p-sinmascota pass=Other cpu=0.00 gpu=0.00 draws=15 uploads=21
+[MOBA-PERF] step=p-sinmascota pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinmascota pass=MoveFx cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinmascota pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinmascota pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinmascota pass=UI cpu=0.77 gpu=0.73 draws=231 uploads=249
+[MOBA-PERF] step=p-sinmascota pass=Present cpu=0.24 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-sinmascota pass=Sprites cpu=0.47 gpu=0.82 draws=303 uploads=303
+[MOBA-PERF] step=p-sinmascota pass=Particles cpu=2.03 gpu=2.02 draws=1115 uploads=1115
+[MOBA-PERF] step=p-sinmascota pass=Joints cpu=0.60 gpu=0.40 draws=25 uploads=25
+[MOBA-PERF] step=p-sinmascota pass=Overlay cpu=0.80 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-sinmascota pass=MoveChars cpu=0.28 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-sinmascota calls=14772 draws=3496 uploads=3393 programs=708 textures=2802 uniforms=3001 quadDraws=1756 quadVertices=98326
+[MOBA-TYPES] step=p-sinmascota pool=particles 32066=92.0 32271=42.0 32287=19.6 32389=4.9 32387=4.7 32388=4.7 32049=1.9 32113=1.2 32071=0.4 32260=0.3
+[MOBA-TYPES] step=p-sinmascota pool=sprites 32002=241.3 32140=87.0 32374=77.6 32118=72.0 32131=26.0 32260=25.0 32114=24.4 32378=16.0 32231=15.0 32119=5.7
+[MOBA-TYPES] step=p-sinmascota pool=joints 32223=7.7 32222=0.1 32131=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-sinmascota pool=effects 388=0.1 435=0.0
+step=p-mascota1 n=20 tier=3 ms=17.54 fps=57.0 p95=19.54 max=25.51 frames=457 drawn=25 alive=146 drops chars=0 mounts=0 particles=4937 sprites=484606 joints=4956 effects=14001 blurs=0 points=0
+step=p-mascota1 decorationDrops particles=4937 sprites=484606 joints=4956 effects=14001
+[MOBA-PERF] step=p-mascota1 pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-mascota1 pass=Objects cpu=0.77 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=p-mascota1 pass=Chars cpu=7.83 gpu=5.24 draws=1487 uploads=1383
+[MOBA-PERF] step=p-mascota1 pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota1 pass=Effects cpu=0.28 gpu=0.03 draws=99 uploads=129
+[MOBA-PERF] step=p-mascota1 pass=Other cpu=0.00 gpu=0.00 draws=115 uploads=101
+[MOBA-PERF] step=p-mascota1 pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota1 pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota1 pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota1 pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota1 pass=UI cpu=0.76 gpu=0.58 draws=231 uploads=249
+[MOBA-PERF] step=p-mascota1 pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota1 pass=Sprites cpu=0.47 gpu=0.81 draws=304 uploads=304
+[MOBA-PERF] step=p-mascota1 pass=Particles cpu=2.06 gpu=2.08 draws=1109 uploads=1109
+[MOBA-PERF] step=p-mascota1 pass=Joints cpu=0.60 gpu=0.37 draws=26 uploads=26
+[MOBA-PERF] step=p-mascota1 pass=Overlay cpu=0.81 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-mascota1 pass=MoveChars cpu=0.30 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-mascota1 calls=15619 draws=3685 uploads=3592 programs=767 textures=2878 uniforms=3242 quadDraws=1752 quadVertices=96958
+[MOBA-TYPES] step=p-mascota1 pool=particles 32066=92.0 32271=44.3 32287=20.9 32389=5.1 32387=5.1 32388=5.0 32049=2.1 32113=1.2 32071=0.4 32260=0.2
+[MOBA-TYPES] step=p-mascota1 pool=sprites 32002=237.8 32140=87.0 32374=78.1 32118=72.0 32131=34.0 32260=25.0 32114=19.4 32378=16.0 32231=15.0 32119=6.1
+[MOBA-TYPES] step=p-mascota1 pool=joints 32223=8.0 32222=0.1 32131=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-mascota1 pool=effects 388=9.5 435=0.0
+step=p-mascota2 n=20 tier=3 ms=17.28 fps=57.9 p95=18.99 max=22.77 frames=463 drawn=25 alive=146 drops chars=0 mounts=0 particles=29767 sprites=475095 joints=4872 effects=0 blurs=0 points=0
+step=p-mascota2 decorationDrops particles=29767 sprites=475095 joints=4872 effects=0
+[MOBA-PERF] step=p-mascota2 pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-mascota2 pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-mascota2 pass=Chars cpu=7.77 gpu=5.22 draws=1487 uploads=1383
+[MOBA-PERF] step=p-mascota2 pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2 pass=Effects cpu=0.04 gpu=0.02 draws=3 uploads=4
+[MOBA-PERF] step=p-mascota2 pass=Other cpu=0.00 gpu=0.00 draws=75 uploads=81
+[MOBA-PERF] step=p-mascota2 pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2 pass=MoveFx cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2 pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2 pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2 pass=UI cpu=0.79 gpu=0.84 draws=231 uploads=249
+[MOBA-PERF] step=p-mascota2 pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2 pass=Sprites cpu=0.47 gpu=0.92 draws=304 uploads=304
+[MOBA-PERF] step=p-mascota2 pass=Particles cpu=2.22 gpu=2.00 draws=1188 uploads=1188
+[MOBA-PERF] step=p-mascota2 pass=Joints cpu=0.60 gpu=0.33 draws=24 uploads=24
+[MOBA-PERF] step=p-mascota2 pass=Overlay cpu=0.79 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-mascota2 pass=MoveChars cpu=0.28 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-mascota2 calls=15141 draws=3628 uploads=3526 programs=708 textures=2903 uniforms=3002 quadDraws=1830 quadVertices=97094
+[MOBA-TYPES] step=p-mascota2 pool=particles 32066=92.0 32271=41.3 32287=19.5 32388=4.8 32387=4.7 32389=4.6 32049=1.9 32260=1.9 32113=1.3 32071=0.4
+[MOBA-TYPES] step=p-mascota2 pool=sprites 32002=240.9 32140=87.0 32374=78.0 32118=72.0 32131=26.0 32260=25.0 32114=24.1 32378=16.0 32231=15.0 32119=6.0
+[MOBA-TYPES] step=p-mascota2 pool=joints 32223=7.9 32222=0.1 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-mascota2 pool=effects 388=0.1 435=0.0
+step=p-mascota2-sinfx n=20 tier=3 ms=16.80 fps=59.5 p95=18.49 max=21.13 frames=477 drawn=25 alive=146 drops chars=0 mounts=0 particles=4722 sprites=432004 joints=4868 effects=0 blurs=0 points=0
+step=p-mascota2-sinfx decorationDrops particles=4722 sprites=432004 joints=4868 effects=0
+[MOBA-PERF] step=p-mascota2-sinfx pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-mascota2-sinfx pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=p-mascota2-sinfx pass=Chars cpu=7.71 gpu=4.72 draws=1487 uploads=1383
+[MOBA-PERF] step=p-mascota2-sinfx pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2-sinfx pass=Effects cpu=0.04 gpu=0.02 draws=3 uploads=4
+[MOBA-PERF] step=p-mascota2-sinfx pass=Other cpu=0.00 gpu=0.00 draws=75 uploads=81
+[MOBA-PERF] step=p-mascota2-sinfx pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2-sinfx pass=MoveFx cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2-sinfx pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2-sinfx pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2-sinfx pass=UI cpu=0.74 gpu=0.57 draws=231 uploads=249
+[MOBA-PERF] step=p-mascota2-sinfx pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota2-sinfx pass=Sprites cpu=0.46 gpu=0.83 draws=304 uploads=304
+[MOBA-PERF] step=p-mascota2-sinfx pass=Particles cpu=1.99 gpu=2.08 draws=1092 uploads=1092
+[MOBA-PERF] step=p-mascota2-sinfx pass=Joints cpu=0.59 gpu=0.38 draws=23 uploads=23
+[MOBA-PERF] step=p-mascota2-sinfx pass=Overlay cpu=0.79 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-mascota2-sinfx pass=MoveChars cpu=0.28 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-mascota2-sinfx calls=14877 draws=3530 uploads=3428 programs=708 textures=2836 uniforms=3002 quadDraws=1733 quadVertices=97097
+[MOBA-TYPES] step=p-mascota2-sinfx pool=particles 32066=92.0 32271=42.6 32287=19.2 32388=5.0 32389=4.9 32387=4.8 32049=1.9 32113=1.2 32071=0.4 32119=0.2
+[MOBA-TYPES] step=p-mascota2-sinfx pool=sprites 32002=241.0 32140=87.0 32374=78.0 32118=72.0 32131=26.0 32260=25.0 32114=24.0 32378=16.0 32231=15.0 32119=6.0
+[MOBA-TYPES] step=p-mascota2-sinfx pool=joints 32223=7.9 32222=0.1 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-mascota2-sinfx pool=effects 388=0.1
+step=p-mascota3 n=20 tier=3 ms=17.35 fps=57.6 p95=19.22 max=21.18 frames=461 drawn=25 alive=146 drops chars=0 mounts=0 particles=4533 sprites=536775 joints=4897 effects=8492 blurs=0 points=0
+step=p-mascota3 decorationDrops particles=4533 sprites=536775 joints=4897 effects=8492
+[MOBA-PERF] step=p-mascota3 pass=Terrain cpu=0.32 gpu=0.14 draws=9 uploads=3
+[MOBA-PERF] step=p-mascota3 pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=p-mascota3 pass=Chars cpu=7.72 gpu=4.86 draws=1487 uploads=1383
+[MOBA-PERF] step=p-mascota3 pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3 pass=Effects cpu=0.29 gpu=0.04 draws=99 uploads=141
+[MOBA-PERF] step=p-mascota3 pass=Other cpu=0.00 gpu=0.00 draws=55 uploads=81
+[MOBA-PERF] step=p-mascota3 pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3 pass=MoveFx cpu=0.03 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3 pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3 pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3 pass=UI cpu=0.75 gpu=0.54 draws=231 uploads=249
+[MOBA-PERF] step=p-mascota3 pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3 pass=Sprites cpu=0.47 gpu=0.91 draws=305 uploads=305
+[MOBA-PERF] step=p-mascota3 pass=Particles cpu=2.01 gpu=2.10 draws=1103 uploads=1103
+[MOBA-PERF] step=p-mascota3 pass=Joints cpu=0.58 gpu=0.52 draws=22 uploads=23
+[MOBA-PERF] step=p-mascota3 pass=Overlay cpu=0.80 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-mascota3 pass=MoveChars cpu=0.28 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-mascota3 calls=15109 draws=3617 uploads=3576 programs=708 textures=2832 uniforms=3001 quadDraws=1744 quadVertices=96747
+[MOBA-TYPES] step=p-mascota3 pool=particles 32066=92.0 32271=44.0 32287=20.3 32389=5.1 32387=5.0 32388=4.9 32049=2.0 32113=1.2 32071=0.4 32260=0.3
+[MOBA-TYPES] step=p-mascota3 pool=sprites 32002=239.8 32140=87.0 32374=78.3 32118=72.0 32131=26.0 32260=25.0 32114=24.6 32378=16.0 32231=15.0 32119=6.3
+[MOBA-TYPES] step=p-mascota3 pool=joints 32223=8.0 32222=0.0 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-mascota3 pool=effects 300=1.7 388=0.0 435=0.0
+step=p-mascota3-sinfx n=20 tier=3 ms=16.79 fps=59.5 p95=18.44 max=21.21 frames=477 drawn=25 alive=146 drops chars=0 mounts=0 particles=4807 sprites=430275 joints=4869 effects=0 blurs=0 points=0
+step=p-mascota3-sinfx decorationDrops particles=4807 sprites=430275 joints=4869 effects=0
+[MOBA-PERF] step=p-mascota3-sinfx pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-mascota3-sinfx pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=p-mascota3-sinfx pass=Chars cpu=7.70 gpu=4.85 draws=1487 uploads=1383
+[MOBA-PERF] step=p-mascota3-sinfx pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3-sinfx pass=Effects cpu=0.04 gpu=0.02 draws=5 uploads=5
+[MOBA-PERF] step=p-mascota3-sinfx pass=Other cpu=0.00 gpu=0.00 draws=55 uploads=81
+[MOBA-PERF] step=p-mascota3-sinfx pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3-sinfx pass=MoveFx cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3-sinfx pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3-sinfx pass=Skinning cpu=0.05 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3-sinfx pass=UI cpu=0.75 gpu=0.67 draws=231 uploads=249
+[MOBA-PERF] step=p-mascota3-sinfx pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-mascota3-sinfx pass=Sprites cpu=0.46 gpu=0.80 draws=304 uploads=304
+[MOBA-PERF] step=p-mascota3-sinfx pass=Particles cpu=1.99 gpu=1.99 draws=1102 uploads=1102
+[MOBA-PERF] step=p-mascota3-sinfx pass=Joints cpu=0.59 gpu=0.38 draws=24 uploads=25
+[MOBA-PERF] step=p-mascota3-sinfx pass=Overlay cpu=0.79 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-mascota3-sinfx pass=MoveChars cpu=0.28 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-mascota3-sinfx calls=14880 draws=3524 uploads=3441 programs=708 textures=2832 uniforms=3001 quadDraws=1745 quadVertices=97389
+[MOBA-TYPES] step=p-mascota3-sinfx pool=particles 32066=92.0 32271=42.6 32287=19.4 32389=4.9 32388=4.8 32387=4.8 32049=2.0 32113=1.1 32071=0.4 32260=0.3
+[MOBA-TYPES] step=p-mascota3-sinfx pool=sprites 32002=239.7 32140=87.1 32374=77.9 32118=72.0 32131=26.0 32114=25.3 32260=25.0 32378=16.0 32231=15.1 32119=6.0
+[MOBA-TYPES] step=p-mascota3-sinfx pool=joints 32223=7.9 32222=0.1 32131=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-mascota3-sinfx pool=effects 388=0.1 435=0.0
+step=p-todo-final n=20 tier=3 ms=17.68 fps=56.5 p95=19.54 max=23.03 frames=453 drawn=25 alive=146 drops chars=0 mounts=0 particles=14499 sprites=490187 joints=4766 effects=5187 blurs=0 points=0
+step=p-todo-final decorationDrops particles=14499 sprites=490187 joints=4766 effects=5187
+[MOBA-PERF] step=p-todo-final pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=p-todo-final pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=p-todo-final pass=Chars cpu=7.81 gpu=5.27 draws=1487 uploads=1383
+[MOBA-PERF] step=p-todo-final pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo-final pass=Effects cpu=0.29 gpu=0.03 draws=100 uploads=158
+[MOBA-PERF] step=p-todo-final pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88
+[MOBA-PERF] step=p-todo-final pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo-final pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo-final pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo-final pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo-final pass=UI cpu=0.78 gpu=0.62 draws=231 uploads=249
+[MOBA-PERF] step=p-todo-final pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=p-todo-final pass=Sprites cpu=0.47 gpu=0.89 draws=305 uploads=305
+[MOBA-PERF] step=p-todo-final pass=Particles cpu=2.20 gpu=2.14 draws=1166 uploads=1166
+[MOBA-PERF] step=p-todo-final pass=Joints cpu=0.60 gpu=0.50 draws=27 uploads=28
+[MOBA-PERF] step=p-todo-final pass=Overlay cpu=0.81 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=p-todo-final pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=p-todo-final calls=15531 draws=3714 uploads=3668 programs=729 textures=2912 uniforms=3086 quadDraws=1812 quadVertices=96903
+[MOBA-TYPES] step=p-todo-final pool=particles 32066=92.0 32271=42.3 32287=20.4 32389=5.0 32387=5.0 32388=4.9 32049=1.9 32260=1.7 32113=1.1 32071=0.4
+[MOBA-TYPES] step=p-todo-final pool=sprites 32002=239.8 32140=87.1 32374=78.1 32118=72.0 32131=26.0 32260=25.0 32114=24.8 32378=16.0 32231=15.0 32119=6.1
+[MOBA-TYPES] step=p-todo-final pool=joints 32223=8.1 32131=0.0 32222=0.0 32132=0.0 322=0.0
+[MOBA-TYPES] step=p-todo-final pool=effects 388=8.5 300=0.1 435=0.0
+step=g-todo n=60 tier=3 ms=33.85 fps=29.5 p95=37.00 max=39.56 frames=237 drawn=65 alive=186 drops chars=0 mounts=0 particles=113599 sprites=1064423 joints=27306 effects=16385 blurs=0 points=0
+step=g-todo decorationDrops particles=113599 sprites=1064423 joints=27306 effects=16385
+[MOBA-PERF] step=g-todo pass=Terrain cpu=0.32 gpu=0.15 draws=9 uploads=3
+[MOBA-PERF] step=g-todo pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=239
+[MOBA-PERF] step=g-todo pass=Chars cpu=23.46 gpu=22.54 draws=4378 uploads=4119
+[MOBA-PERF] step=g-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-todo pass=Effects cpu=0.03 gpu=0.01 draws=2 uploads=2
+[MOBA-PERF] step=g-todo pass=Other cpu=0.00 gpu=0.00 draws=216 uploads=222
+[MOBA-PERF] step=g-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-todo pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-todo pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-todo pass=Skinning cpu=0.14 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-todo pass=UI cpu=0.77 gpu=0.66 draws=231 uploads=249
+[MOBA-PERF] step=g-todo pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-todo pass=Sprites cpu=0.46 gpu=0.71 draws=316 uploads=316
+[MOBA-PERF] step=g-todo pass=Particles cpu=1.79 gpu=1.59 draws=956 uploads=956
+[MOBA-PERF] step=g-todo pass=Joints cpu=0.47 gpu=0.25 draws=30 uploads=30
+[MOBA-PERF] step=g-todo pass=Overlay cpu=0.78 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=g-todo pass=MoveChars cpu=0.46 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=g-todo calls=31711 draws=6443 uploads=6186 programs=2121 textures=4923 uniforms=8058 quadDraws=1678 quadVertices=119680
+[MOBA-TYPES] step=g-todo pool=particles 32066=92.0 32271=84.4 32287=39.6 32389=10.1 32388=10.0 32387=9.8 32049=4.0 32113=2.6 32071=0.9 32260=0.6
+[MOBA-TYPES] step=g-todo pool=sprites 32002=236.3 32140=87.0 32374=83.9 32118=72.0 32131=26.0 32260=25.0 32114=17.7 32378=16.0 32231=15.0 32119=11.9
+[MOBA-TYPES] step=g-todo pool=joints 32223=15.3 32222=0.2 32132=0.1 32131=0.1
+[MOBA-TYPES] step=g-todo pool=effects 432=0.0 388=0.0
+step=g-reducidos n=60 tier=3 ms=22.23 fps=45.0 p95=25.27 max=31.65 frames=360 drawn=65 alive=186 drops chars=0 mounts=0 particles=92642 sprites=758549 joints=0 effects=23073 blurs=0 points=0
+step=g-reducidos decorationDrops particles=92642 sprites=758549 joints=0 effects=23073
+[MOBA-PERF] step=g-reducidos pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=g-reducidos pass=Objects cpu=0.77 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=g-reducidos pass=Chars cpu=12.34 gpu=12.62 draws=2533 uploads=1735
+[MOBA-PERF] step=g-reducidos pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-reducidos pass=Effects cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-reducidos pass=Other cpu=0.00 gpu=0.00 draws=216 uploads=222
+[MOBA-PERF] step=g-reducidos pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-reducidos pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-reducidos pass=MovePart cpu=0.25 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-reducidos pass=Skinning cpu=0.11 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-reducidos pass=UI cpu=0.76 gpu=0.62 draws=231 uploads=249
+[MOBA-PERF] step=g-reducidos pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-reducidos pass=Sprites cpu=0.17 gpu=0.23 draws=65 uploads=65
+[MOBA-PERF] step=g-reducidos pass=Particles cpu=1.47 gpu=1.56 draws=896 uploads=897
+[MOBA-PERF] step=g-reducidos pass=Joints cpu=0.81 gpu=0.43 draws=79 uploads=79
+[MOBA-PERF] step=g-reducidos pass=Overlay cpu=0.78 gpu=0.00 draws=48 uploads=50
+[MOBA-PERF] step=g-reducidos pass=MoveChars cpu=0.46 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=g-reducidos calls=21235 draws=4335 uploads=3538 programs=1445 textures=2985 uniforms=6482 quadDraws=1416 quadVertices=143192
+[MOBA-TYPES] step=g-reducidos pool=particles 32066=92.0 32271=64.0 32287=29.6 32049=2.9 32113=1.8 32071=0.6 32119=0.1 32131=0.1
+[MOBA-TYPES] step=g-reducidos pool=sprites 32002=371.0 32260=75.0 32131=60.0 32114=43.0 32378=32.0 32278=8.0 32003=4.0 32049=3.0 32400=2.0 32115=2.0
+[MOBA-TYPES] step=g-reducidos pool=joints 32223=4.9 32131=0.3 32132=0.2
+step=g-sin-equipo n=60 tier=0 ms=10.10 fps=99.0 p95=12.71 max=14.41 frames=792 drawn=65 alive=186 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=g-sin-equipo decorationDrops particles=0 sprites=0 joints=0 effects=0
+[MOBA-PERF] step=g-sin-equipo pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3
+[MOBA-PERF] step=g-sin-equipo pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239
+[MOBA-PERF] step=g-sin-equipo pass=Chars cpu=4.26 gpu=2.94 draws=792 uploads=208
+[MOBA-PERF] step=g-sin-equipo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=Effects cpu=0.01 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22
+[MOBA-PERF] step=g-sin-equipo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=MoveFx cpu=0.00 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=MovePart cpu=0.21 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=Skinning cpu=0.07 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=UI cpu=0.71 gpu=0.80 draws=231 uploads=249
+[MOBA-PERF] step=g-sin-equipo pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=Sprites cpu=0.04 gpu=0.00 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=Particles cpu=0.17 gpu=0.30 draws=33 uploads=33
+[MOBA-PERF] step=g-sin-equipo pass=Joints cpu=0.15 gpu=0.02 draws=0 uploads=0
+[MOBA-PERF] step=g-sin-equipo pass=Overlay cpu=0.67 gpu=0.00 draws=41 uploads=43
+[MOBA-PERF] step=g-sin-equipo pass=MoveChars cpu=0.45 gpu=0.00 draws=0 uploads=0
+[MOBA-GL] step=g-sin-equipo calls=8653 draws=1380 uploads=797 programs=843 textures=478 uniforms=3933 quadDraws=346 quadVertices=52805
+[MOBA-TYPES] step=g-sin-equipo pool=particles 32066=92.0 32071=0.2 32048=0.1
+[MOBA-TYPES] step=g-sin-equipo pool=sprites 32002=244.8
+[MOBA-TYPES] step=g-sin-equipo pool=joints 32222=0.1
+step=r-10-sinreserva n=10 tier=3 ms=13.80 fps=72.5 p95=15.15 max=17.40 frames=580 drawn=15 alive=136 drops chars=0 mounts=0 particles=0 sprites=0 joints=1008 effects=1937 blurs=0 points=0
+step=r-10-sinreserva decorationDrops particles=0 sprites=0 joints=14 effects=1819
+step=r-10 n=10 tier=3 ms=13.98 fps=71.5 p95=15.38 max=18.39 frames=573 drawn=15 alive=136 drops chars=0 mounts=0 particles=180 sprites=169196 joints=3287 effects=3492 blurs=0 points=0
+step=r-10 decorationDrops particles=180 sprites=169196 joints=1262 effects=3492
+step=r-25-sinreserva n=25 tier=3 ms=22.68 fps=44.1 p95=24.44 max=35.76 frames=353 drawn=30 alive=151 drops chars=0 mounts=0 particles=41575 sprites=397810 joints=19835 effects=4194 blurs=0 points=0
+step=r-25-sinreserva decorationDrops particles=8336 sprites=397810 joints=3794 effects=3829
+step=r-25 n=25 tier=3 ms=21.47 fps=46.6 p95=23.81 max=28.53 frames=373 drawn=30 alive=151 drops chars=0 mounts=0 particles=59646 sprites=594965 joints=28004 effects=7576 blurs=0 points=0
+step=r-25 decorationDrops particles=25836 sprites=594965 joints=7207 effects=7576
+step=r-25-reducidos n=25 tier=3 ms=16.56 fps=60.4 p95=18.29 max=24.81 frames=484 drawn=30 alive=151 drops chars=0 mounts=0 particles=48094 sprites=303784 joints=12938 effects=10652 blurs=0 points=0
+step=r-25-reducidos decorationDrops particles=21051 sprites=303784 joints=44 effects=10649
+step=r-50-sinreserva n=50 tier=3 ms=34.57 fps=28.9 p95=37.59 max=43.38 frames=232 drawn=55 alive=176 drops chars=0 mounts=0 particles=82159 sprites=757945 joints=52686 effects=6917 blurs=0 points=0
+step=r-50-sinreserva decorationDrops particles=59119 sprites=757945 joints=14987 effects=6210
+step=r-50 n=50 tier=3 ms=33.86 fps=29.5 p95=36.53 max=58.04 frames=237 drawn=55 alive=176 drops chars=0 mounts=0 particles=125375 sprites=890619 joints=62220 effects=12133 blurs=0 points=0
+step=r-50 decorationDrops particles=84028 sprites=890619 joints=18187 effects=11778
+step=base-final n=0 tier=3 ms=5.22 fps=191.6 p95=5.65 max=8.18 frames=1533 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base-final decorationDrops particles=0 sprites=0 joints=0 effects=0
+done
+# Cuarta ronda (bench_causa): detalle para multitudes, ruta lenta (rebuilt) y skills creados.
+start bench_causa.txt steps=15
+step=base n=0 tier=3 ms=5.93 fps=168.6 p95=6.62 max=10.73 frames=1349 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=base skillCreated particles=124382 sprites=6666 joints=56 effects=0
+[MOBA-PERF] step=base pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=base pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=240 rebuilt=0
+[MOBA-PERF] step=base pass=Chars cpu=0.23 gpu=0.03 draws=50 uploads=22 rebuilt=0
+[MOBA-PERF] step=base pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Effects cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22 rebuilt=0
+[MOBA-PERF] step=base pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=MoveFx cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=MovePart cpu=0.32 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Skinning cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=UI cpu=0.68 gpu=0.61 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=base pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Sprites cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Particles cpu=0.23 gpu=0.10 draws=37 uploads=37 rebuilt=0
+[MOBA-PERF] step=base pass=Joints cpu=0.16 gpu=0.13 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Overlay cpu=0.66 gpu=0.00 draws=41 uploads=43 rebuilt=0
+[MOBA-PERF] step=base pass=MoveChars cpu=0.22 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=base calls=2402 draws=642 uploads=616 programs=46 textures=355 uniforms=605 quadDraws=316 quadVertices=40860
+[MOBA-TYPES] step=base pool=particles 32066=92.0 32071=0.2 32048=0.0
+[MOBA-TYPES] step=base pool=sprites 32002=4.9
+[MOBA-TYPES] step=base pool=joints 32222=0.0
+step=p-todo n=20 tier=3 ms=17.93 fps=55.8 p95=19.87 max=24.97 frames=447 drawn=25 alive=146 drops chars=0 mounts=0 particles=14598 sprites=485496 joints=4901 effects=4828 blurs=0 points=0
+step=p-todo decorationDrops particles=14598 sprites=485496 joints=4901 effects=4828
+step=p-todo skillCreated particles=41594 sprites=2105 joints=56 effects=0
+[MOBA-PERF] step=p-todo pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=p-todo pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Chars cpu=7.80 gpu=5.23 draws=1487 uploads=1383 rebuilt=180
+[MOBA-PERF] step=p-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Effects cpu=0.36 gpu=0.05 draws=120 uploads=184 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88 rebuilt=0
+[MOBA-PERF] step=p-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MoveFx cpu=0.03 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=UI cpu=0.85 gpu=0.94 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Sprites cpu=0.43 gpu=1.13 draws=304 uploads=304 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Particles cpu=2.18 gpu=1.59 draws=1220 uploads=1220 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Joints cpu=0.78 gpu=0.77 draws=21 uploads=22 rebuilt=1
+[MOBA-PERF] step=p-todo pass=Overlay cpu=0.79 gpu=0.00 draws=49 uploads=51 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MoveChars cpu=0.33 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=p-todo calls=15901 draws=3783 uploads=3744 programs=729 textures=2948 uniforms=3086 quadDraws=1861 quadVertices=115120
+[MOBA-TYPES] step=p-todo pool=particles 32066=92.0 32271=41.9 32287=19.8 32389=5.0 32387=4.9 32388=4.7 32260=2.7 32049=2.0 32113=1.2 32071=0.5
+[MOBA-TYPES] step=p-todo pool=sprites 32002=240.5 32140=87.0 32374=78.2 32118=72.0 32131=26.0 32260=25.0 32114=24.0 32378=16.0 32231=15.0 32119=6.2
+[MOBA-TYPES] step=p-todo pool=joints 32223=8.2 32222=0.1 32132=0.0 32131=0.0
+[MOBA-TYPES] step=p-todo pool=effects 388=8.9 300=0.4 435=0.0
+step=g-todo n=60 tier=3 ms=34.15 fps=29.3 p95=37.22 max=44.32 frames=235 drawn=65 alive=186 drops chars=0 mounts=0 particles=113737 sprites=1055823 joints=27369 effects=16485 blurs=0 points=0
+step=g-todo decorationDrops particles=113737 sprites=1055823 joints=27369 effects=16485
+step=g-todo skillCreated particles=21920 sprites=1098 joints=56 effects=0
+[MOBA-PERF] step=g-todo pass=Terrain cpu=0.33 gpu=0.14 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-todo pass=Objects cpu=0.77 gpu=0.04 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Chars cpu=23.67 gpu=22.86 draws=4378 uploads=4120 rebuilt=540
+[MOBA-PERF] step=g-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Effects cpu=0.02 gpu=0.00 draws=1 uploads=1 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Other cpu=0.00 gpu=0.00 draws=216 uploads=222 rebuilt=0
+[MOBA-PERF] step=g-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Skinning cpu=0.12 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=UI cpu=0.74 gpu=0.49 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Sprites cpu=0.46 gpu=0.82 draws=316 uploads=316 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Particles cpu=1.62 gpu=1.58 draws=865 uploads=865 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Joints cpu=0.67 gpu=0.36 draws=28 uploads=28 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Overlay cpu=0.80 gpu=0.00 draws=48 uploads=50 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MoveChars cpu=0.49 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-todo calls=31968 draws=6349 uploads=6092 programs=2120 textures=4830 uniforms=8057 quadDraws=1585 quadVertices=137691
+[MOBA-TYPES] step=g-todo pool=particles 32066=92.0 32271=85.5 32287=39.7 32387=10.0 32389=9.9 32388=9.7 32049=4.0 32113=2.6 32071=0.9 32048=0.2
+[MOBA-TYPES] step=g-todo pool=sprites 32002=236.0 32140=87.0 32374=84.1 32118=72.0 32131=26.0 32260=25.0 32114=17.6 32378=16.0 32231=15.0 32119=12.1
+[MOBA-TYPES] step=g-todo pool=joints 32223=15.0 32222=0.2 32131=0.2 32132=0.1
+[MOBA-TYPES] step=g-todo pool=effects 432=0.0
+step=g-reducidos n=60 tier=3 ms=22.53 fps=44.4 p95=25.33 max=29.62 frames=356 drawn=65 alive=186 drops chars=0 mounts=0 particles=94484 sprites=750078 joints=15 effects=22603 blurs=0 points=0
+step=g-reducidos decorationDrops particles=94484 sprites=750078 joints=15 effects=22603
+step=g-reducidos skillCreated particles=33011 sprites=1410 joints=80 effects=0
+[MOBA-PERF] step=g-reducidos pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-reducidos pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Chars cpu=12.44 gpu=12.69 draws=2533 uploads=1735 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Effects cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Other cpu=0.00 gpu=0.00 draws=216 uploads=222 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=MovePart cpu=0.25 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Skinning cpu=0.09 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=UI cpu=0.76 gpu=0.65 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Sprites cpu=0.17 gpu=0.28 draws=65 uploads=65 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Particles cpu=1.44 gpu=1.49 draws=910 uploads=910 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Joints cpu=0.96 gpu=0.53 draws=83 uploads=84 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=Overlay cpu=0.77 gpu=0.00 draws=48 uploads=50 rebuilt=0
+[MOBA-PERF] step=g-reducidos pass=MoveChars cpu=0.48 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-reducidos calls=21291 draws=4353 uploads=3556 programs=1445 textures=3004 uniforms=6483 quadDraws=1434 quadVertices=161136
+[MOBA-TYPES] step=g-reducidos pool=particles 32066=92.0 32271=63.8 32287=29.6 32049=2.9 32113=1.9 32071=0.5 32048=0.2 32119=0.2 32131=0.1
+[MOBA-TYPES] step=g-reducidos pool=sprites 32002=371.0 32260=75.0 32131=60.0 32114=43.0 32378=32.0 32278=8.0 32003=4.0 32049=3.0 32400=2.0 32115=2.0
+[MOBA-TYPES] step=g-reducidos pool=joints 32223=5.1 32131=0.3 32222=0.2 32132=0.2
+step=g-sinsombras n=60 tier=3 ms=28.03 fps=35.7 p95=31.19 max=35.63 frames=286 drawn=65 alive=186 drops chars=0 mounts=0 particles=113552 sprites=1274560 joints=23100 effects=17980 blurs=0 points=0
+step=g-sinsombras decorationDrops particles=113552 sprites=1274560 joints=23100 effects=17980
+step=g-sinsombras skillCreated particles=26582 sprites=1238 joints=56 effects=0
+[MOBA-PERF] step=g-sinsombras pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-sinsombras pass=Objects cpu=0.78 gpu=0.04 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Chars cpu=17.62 gpu=17.03 draws=3298 uploads=3654 rebuilt=540
+[MOBA-PERF] step=g-sinsombras pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Effects cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Other cpu=0.00 gpu=0.00 draws=171 uploads=222 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Skinning cpu=0.11 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=UI cpu=0.77 gpu=0.66 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Sprites cpu=0.46 gpu=0.99 draws=312 uploads=312 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Particles cpu=1.75 gpu=1.52 draws=971 uploads=971 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Joints cpu=0.83 gpu=0.59 draws=56 uploads=56 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=Overlay cpu=0.78 gpu=0.00 draws=48 uploads=50 rebuilt=0
+[MOBA-PERF] step=g-sinsombras pass=MoveChars cpu=0.48 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-sinsombras calls=19025 draws=5355 uploads=5756 programs=137 textures=4960 uniforms=497 quadDraws=1716 quadVertices=151218
+[MOBA-TYPES] step=g-sinsombras pool=particles 32066=92.0 32271=69.4 32287=33.2 32389=8.3 32387=8.1 32388=7.9 32049=3.3 32113=2.1 32071=0.7 32048=0.2
+[MOBA-TYPES] step=g-sinsombras pool=sprites 32002=237.8 32140=87.0 32374=81.8 32118=72.0 32131=26.0 32260=25.0 32114=19.9 32378=16.0 32231=15.0 32119=9.8
+[MOBA-TYPES] step=g-sinsombras pool=joints 32223=11.0 32222=0.2 32132=0.1 32131=0.1
+step=g-sinmascota n=60 tier=3 ms=32.65 fps=30.6 p95=35.66 max=40.58 frames=246 drawn=65 alive=186 drops chars=0 mounts=0 particles=89345 sprites=974144 joints=23018 effects=812 blurs=0 points=0
+step=g-sinmascota decorationDrops particles=89345 sprites=974144 joints=23018 effects=812
+step=g-sinmascota skillCreated particles=22874 sprites=1214 joints=48 effects=0
+[MOBA-PERF] step=g-sinmascota pass=Terrain cpu=0.33 gpu=0.15 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-sinmascota pass=Objects cpu=0.77 gpu=0.04 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Chars cpu=23.38 gpu=21.87 draws=4378 uploads=4120 rebuilt=540
+[MOBA-PERF] step=g-sinmascota pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Effects cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Skinning cpu=0.11 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=UI cpu=0.77 gpu=0.66 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Sprites cpu=0.45 gpu=1.01 draws=315 uploads=315 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Particles cpu=1.75 gpu=1.44 draws=972 uploads=972 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Joints cpu=0.79 gpu=0.50 draws=54 uploads=54 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=Overlay cpu=0.78 gpu=0.00 draws=48 uploads=50 rebuilt=0
+[MOBA-PERF] step=g-sinmascota pass=MoveChars cpu=0.45 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-sinmascota calls=31363 draws=6281 uploads=6024 programs=2060 textures=4780 uniforms=7818 quadDraws=1717 quadVertices=149121
+[MOBA-TYPES] step=g-sinmascota pool=particles 32066=92.0 32271=82.0 32287=39.7 32388=9.8 32387=9.7 32389=9.4 32049=3.9 32113=2.5 32071=0.8 32048=0.2
+[MOBA-TYPES] step=g-sinmascota pool=sprites 32002=236.6 32140=87.0 32374=83.6 32118=72.0 32131=26.0 32260=25.0 32114=17.9 32378=16.0 32231=15.0 32119=11.6
+[MOBA-TYPES] step=g-sinmascota pool=joints 32223=12.8 32222=0.2 32131=0.1 32132=0.0
+step=g-multitud n=60 tier=3 ms=15.67 fps=63.8 p95=18.60 max=21.81 frames=511 drawn=65 alive=186 drops chars=0 mounts=0 particles=34193 sprites=625151 joints=0 effects=1897 blurs=0 points=0
+step=g-multitud decorationDrops particles=34193 sprites=625151 joints=0 effects=1897
+step=g-multitud skillCreated particles=47275 sprites=2242 joints=76 effects=0
+[MOBA-PERF] step=g-multitud pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-multitud pass=Objects cpu=0.77 gpu=0.03 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Chars cpu=7.63 gpu=6.40 draws=1049 uploads=875 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Effects cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Other cpu=0.00 gpu=0.00 draws=11 uploads=22 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=MovePart cpu=0.21 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Skinning cpu=0.08 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=UI cpu=0.73 gpu=0.32 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Sprites cpu=0.18 gpu=0.46 draws=74 uploads=74 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Particles cpu=1.02 gpu=1.65 draws=552 uploads=552 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Joints cpu=0.88 gpu=0.64 draws=39 uploads=39 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=Overlay cpu=0.76 gpu=0.00 draws=47 uploads=49 rebuilt=0
+[MOBA-PERF] step=g-multitud pass=MoveChars cpu=0.45 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-multitud calls=7600 draws=2270 uploads=2102 programs=121 textures=1975 uniforms=497 quadDraws=1040 quadVertices=160419
+[MOBA-TYPES] step=g-multitud pool=particles 32066=92.0 32271=71.4 32049=3.4 32113=2.0 32071=0.4 32119=0.3 32048=0.1
+[MOBA-TYPES] step=g-multitud pool=sprites 32002=353.0 32260=75.0 32131=65.0 32114=49.0 32378=32.0 32278=12.0 32003=6.0 32049=3.0 32400=3.0 32115=2.0
+[MOBA-TYPES] step=g-multitud pool=joints 32223=3.6 32222=0.1
+step=g-sin-equipo n=60 tier=0 ms=10.27 fps=97.4 p95=12.89 max=18.91 frames=780 drawn=65 alive=186 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=g-sin-equipo decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=g-sin-equipo skillCreated particles=72047 sprites=2997 joints=80 effects=0
+[MOBA-PERF] step=g-sin-equipo pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-sin-equipo pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Chars cpu=4.38 gpu=3.02 draws=792 uploads=208 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Effects cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=MoveFx cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=MovePart cpu=0.20 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Skinning cpu=0.07 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=UI cpu=0.71 gpu=0.76 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Sprites cpu=0.04 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Particles cpu=0.17 gpu=0.37 draws=37 uploads=37 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Joints cpu=0.16 gpu=0.03 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=Overlay cpu=0.67 gpu=0.00 draws=41 uploads=43 rebuilt=0
+[MOBA-PERF] step=g-sin-equipo pass=MoveChars cpu=0.47 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-sin-equipo calls=8669 draws=1385 uploads=802 programs=843 textures=483 uniforms=3933 quadDraws=351 quadVertices=52834
+[MOBA-TYPES] step=g-sin-equipo pool=particles 32066=92.0 32071=0.3 32048=0.1
+[MOBA-TYPES] step=g-sin-equipo pool=sprites 32002=243.8
+[MOBA-TYPES] step=g-sin-equipo pool=joints 32222=0.1
+step=r-10-sinreserva n=10 tier=3 ms=13.80 fps=72.5 p95=15.21 max=17.19 frames=580 drawn=15 alive=136 drops chars=0 mounts=0 particles=0 sprites=0 joints=1437 effects=1901 blurs=0 points=0
+step=r-10-sinreserva decorationDrops particles=0 sprites=0 joints=39 effects=1750
+step=r-10-sinreserva skillCreated particles=54297 sprites=4395 joints=4947 effects=3059
+step=r-10 n=10 tier=3 ms=13.74 fps=72.8 p95=15.15 max=22.81 frames=583 drawn=15 alive=136 drops chars=0 mounts=0 particles=196 sprites=171468 joints=2873 effects=3578 blurs=0 points=0
+step=r-10 decorationDrops particles=196 sprites=171468 joints=1142 effects=3578
+step=r-10 skillCreated particles=56893 sprites=18207 joints=6705 effects=2972
+step=r-25-sinreserva n=25 tier=3 ms=22.41 fps=44.6 p95=24.27 max=28.66 frames=358 drawn=30 alive=151 drops chars=0 mounts=0 particles=42650 sprites=403226 joints=18910 effects=4942 blurs=0 points=0
+step=r-25-sinreserva decorationDrops particles=7642 sprites=403226 joints=3550 effects=4583
+step=r-25-sinreserva skillCreated particles=604 sprites=5519 joints=313 effects=741
+step=r-25 n=25 tier=3 ms=21.38 fps=46.8 p95=23.63 max=25.91 frames=375 drawn=30 alive=151 drops chars=0 mounts=0 particles=60764 sprites=596970 joints=27687 effects=8101 blurs=0 points=0
+step=r-25 decorationDrops particles=25937 sprites=596970 joints=7127 effects=8094
+step=r-25 skillCreated particles=17481 sprites=33765 joints=5333 effects=5442
+step=r-50-sinreserva n=50 tier=3 ms=33.63 fps=29.7 p95=36.52 max=42.75 frames=238 drawn=55 alive=176 drops chars=0 mounts=0 particles=81895 sprites=770805 joints=47975 effects=12797 blurs=0 points=0
+step=r-50-sinreserva decorationDrops particles=58513 sprites=770805 joints=14966 effects=12029
+step=r-50-sinreserva skillCreated particles=0 sprites=881 joints=128 effects=8
+step=r-50 n=50 tier=3 ms=30.39 fps=32.9 p95=33.07 max=37.77 frames=264 drawn=55 alive=176 drops chars=0 mounts=0 particles=83530 sprites=956605 joints=43055 effects=19773 blurs=0 points=0
+step=r-50 decorationDrops particles=83530 sprites=956605 joints=18238 effects=14396
+step=r-50 skillCreated particles=25183 sprites=1039 joints=12029 effects=660
+step=base-final n=0 tier=3 ms=5.26 fps=190.3 p95=5.66 max=7.08 frames=1523 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base-final decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=base-final skillCreated particles=140395 sprites=7529 joints=56 effects=0
+done
+# Comprobacion final (sprites al 85 %, SortParticleDraws=0). Tarjeta al 25-27 % y un nucleo del procesador al 100 % con 60 campeones T3.
+start bench_final.txt steps=7
+step=base n=0 tier=3 ms=5.86 fps=170.8 p95=6.26 max=7.62 frames=1367 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=base skillCreated particles=125996 sprites=2883 joints=28 effects=0
+[MOBA-PERF] step=base pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=base pass=Objects cpu=0.77 gpu=0.03 draws=258 uploads=240 rebuilt=0
+[MOBA-PERF] step=base pass=Chars cpu=0.23 gpu=0.03 draws=50 uploads=22 rebuilt=0
+[MOBA-PERF] step=base pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Effects cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22 rebuilt=0
+[MOBA-PERF] step=base pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=MoveFx cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=MovePart cpu=0.32 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Skinning cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=UI cpu=0.67 gpu=0.58 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=base pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Sprites cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Particles cpu=0.23 gpu=0.09 draws=37 uploads=37 rebuilt=0
+[MOBA-PERF] step=base pass=Joints cpu=0.15 gpu=0.13 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Overlay cpu=0.66 gpu=0.00 draws=41 uploads=43 rebuilt=0
+[MOBA-PERF] step=base pass=MoveChars cpu=0.19 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=base calls=2406 draws=642 uploads=617 programs=46 textures=359 uniforms=605 quadDraws=316 quadVertices=40703
+[MOBA-TYPES] step=base pool=particles 32066=92.0 32071=0.1 32048=0.0
+[MOBA-TYPES] step=base pool=sprites 32002=2.1
+[MOBA-TYPES] step=base pool=joints 32222=0.0
+step=p-todo n=20 tier=3 ms=18.53 fps=54.0 p95=20.32 max=21.50 frames=432 drawn=25 alive=146 drops chars=0 mounts=0 particles=14083 sprites=362716 joints=4930 effects=4104 blurs=0 points=0
+step=p-todo decorationDrops particles=14083 sprites=362716 joints=4930 effects=4104
+step=p-todo skillCreated particles=40058 sprites=2159 joints=32 effects=0
+[MOBA-PERF] step=p-todo pass=Terrain cpu=0.32 gpu=0.14 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=p-todo pass=Objects cpu=0.78 gpu=0.03 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Chars cpu=8.25 gpu=5.86 draws=1487 uploads=1383 rebuilt=180
+[MOBA-PERF] step=p-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Effects cpu=0.34 gpu=0.04 draws=119 uploads=190 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88 rebuilt=0
+[MOBA-PERF] step=p-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=UI cpu=0.83 gpu=0.99 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Sprites cpu=0.65 gpu=1.24 draws=425 uploads=425 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Particles cpu=2.16 gpu=1.64 draws=1156 uploads=1156 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Joints cpu=0.76 gpu=0.75 draws=14 uploads=14 rebuilt=1
+[MOBA-PERF] step=p-todo pass=Overlay cpu=0.77 gpu=0.00 draws=49 uploads=51 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=p-todo calls=16053 draws=3830 uploads=3798 programs=729 textures=3006 uniforms=3086 quadDraws=1909 quadVertices=115365
+[MOBA-TYPES] step=p-todo pool=particles 32066=92.0 32271=45.1 32287=21.1 32389=5.3 32388=5.1 32387=5.1 32049=2.2 32260=1.5 32113=1.2 32071=0.4
+[MOBA-TYPES] step=p-todo pool=sprites 32002=334.6 32140=120.0 32374=109.2 32118=99.0 32260=50.0 32131=46.0 32114=28.0 32231=21.0 32378=16.0 32119=10.2
+[MOBA-TYPES] step=p-todo pool=joints 32223=8.6 32222=0.1 32131=0.0 32132=0.0
+[MOBA-TYPES] step=p-todo pool=effects 388=10.4 300=0.2
+step=g-todo n=60 tier=3 ms=36.15 fps=27.7 p95=38.96 max=40.58 frames=222 drawn=65 alive=186 drops chars=0 mounts=0 particles=112934 sprites=944344 joints=27148 effects=15005 blurs=0 points=0
+step=g-todo decorationDrops particles=112934 sprites=944344 joints=27148 effects=15005
+step=g-todo skillCreated particles=21023 sprites=886 joints=44 effects=0
+[MOBA-PERF] step=g-todo pass=Terrain cpu=0.33 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-todo pass=Objects cpu=0.78 gpu=0.04 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Chars cpu=25.17 gpu=24.38 draws=4378 uploads=4120 rebuilt=540
+[MOBA-PERF] step=g-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Effects cpu=0.04 gpu=0.01 draws=5 uploads=5 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Other cpu=0.00 gpu=0.00 draws=215 uploads=221 rebuilt=0
+[MOBA-PERF] step=g-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MoveFx cpu=0.03 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Skinning cpu=0.14 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=UI cpu=0.77 gpu=0.70 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Sprites cpu=0.70 gpu=0.97 draws=444 uploads=444 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Particles cpu=1.76 gpu=1.50 draws=907 uploads=907 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Joints cpu=0.65 gpu=0.35 draws=24 uploads=24 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Overlay cpu=0.78 gpu=0.00 draws=48 uploads=50 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MoveChars cpu=0.46 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-todo calls=32482 draws=6519 uploads=6262 programs=2122 textures=5001 uniforms=8058 quadDraws=1751 quadVertices=139758
+[MOBA-TYPES] step=g-todo pool=particles 32271=92.2 32066=92.0 32287=42.6 32387=10.8 32389=10.5 32388=10.5 32049=4.2 32113=2.7 32260=1.5 32071=1.0
+[MOBA-TYPES] step=g-todo pool=sprites 32002=319.1 32140=120.0 32374=117.2 32118=99.0 32260=50.0 32131=46.0 32114=27.6 32231=21.0 32119=18.2 32378=16.0
+[MOBA-TYPES] step=g-todo pool=joints 32223=15.3 32222=0.2 32131=0.1 32132=0.1 322=0.0
+[MOBA-TYPES] step=g-todo pool=effects 435=0.0 432=0.0
+step=r-10 n=10 tier=3 ms=14.34 fps=69.7 p95=15.66 max=16.91 frames=558 drawn=15 alive=136 drops chars=0 mounts=0 particles=153 sprites=26525 joints=4068 effects=3366 blurs=0 points=0
+step=r-10 decorationDrops particles=153 sprites=26525 joints=1263 effects=3366
+step=r-10 skillCreated particles=55404 sprites=18856 joints=6254 effects=2851
+step=r-25 n=25 tier=3 ms=22.45 fps=44.5 p95=24.39 max=25.63 frames=357 drawn=30 alive=151 drops chars=0 mounts=0 particles=61731 sprites=479328 joints=28247 effects=8702 blurs=0 points=0
+step=r-25 decorationDrops particles=26768 sprites=479328 joints=7183 effects=8702
+step=r-25 skillCreated particles=17505 sprites=32645 joints=7049 effects=4455
+step=r-50 n=50 tier=3 ms=34.77 fps=28.8 p95=37.66 max=39.90 frames=231 drawn=55 alive=176 drops chars=0 mounts=0 particles=118073 sprites=804532 joints=64135 effects=14092 blurs=0 points=0
+step=r-50 decorationDrops particles=84612 sprites=804532 joints=22051 effects=13297
+step=r-50 skillCreated particles=16111 sprites=21329 joints=12301 effects=5225
+step=base-final n=0 tier=3 ms=5.24 fps=190.9 p95=5.54 max=6.79 frames=1528 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base-final decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=base-final skillCreated particles=140812 sprites=6847 joints=32 effects=0
+done
+# bench_final A/B: SortParticleDraws=0
+start bench_final.txt steps=7
+step=base n=0 tier=3 ms=5.87 fps=170.3 p95=6.45 max=8.18 frames=1363 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=base skillCreated particles=125644 sprites=5908 joints=64 effects=0
+[MOBA-PERF] step=base pass=Terrain cpu=0.34 gpu=0.12 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=base pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=240 rebuilt=0
+[MOBA-PERF] step=base pass=Chars cpu=0.22 gpu=0.03 draws=50 uploads=22 rebuilt=0
+[MOBA-PERF] step=base pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Effects cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22 rebuilt=0
+[MOBA-PERF] step=base pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=MoveFx cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=MovePart cpu=0.32 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Skinning cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=UI cpu=0.67 gpu=0.62 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=base pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Sprites cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Particles cpu=0.23 gpu=0.12 draws=41 uploads=41 rebuilt=0
+[MOBA-PERF] step=base pass=Joints cpu=0.17 gpu=0.23 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Overlay cpu=0.67 gpu=0.00 draws=41 uploads=43 rebuilt=0
+[MOBA-PERF] step=base pass=MoveChars cpu=0.19 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=base calls=2417 draws=646 uploads=621 programs=46 textures=361 uniforms=605 quadDraws=320 quadVertices=40994
+step=p-todo n=20 tier=3 ms=18.27 fps=54.7 p95=19.98 max=21.01 frames=438 drawn=25 alive=146 drops chars=0 mounts=0 particles=13559 sprites=366796 joints=4736 effects=4249 blurs=0 points=0
+step=p-todo decorationDrops particles=13559 sprites=366796 joints=4736 effects=4249
+step=p-todo skillCreated particles=40660 sprites=1957 joints=68 effects=0
+[MOBA-PERF] step=p-todo pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=p-todo pass=Objects cpu=0.77 gpu=0.03 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Chars cpu=8.09 gpu=5.59 draws=1487 uploads=1383 rebuilt=180
+[MOBA-PERF] step=p-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Effects cpu=0.35 gpu=0.08 draws=119 uploads=191 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88 rebuilt=0
+[MOBA-PERF] step=p-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=UI cpu=0.85 gpu=0.99 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Sprites cpu=0.60 gpu=1.21 draws=424 uploads=424 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Particles cpu=2.07 gpu=1.58 draws=1151 uploads=1151 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Joints cpu=0.76 gpu=0.74 draws=12 uploads=12 rebuilt=1
+[MOBA-PERF] step=p-todo pass=Overlay cpu=0.78 gpu=0.00 draws=49 uploads=51 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=p-todo calls=16041 draws=3822 uploads=3791 programs=729 textures=3006 uniforms=3086 quadDraws=1901 quadVertices=114903
+step=g-todo n=60 tier=3 ms=35.80 fps=27.9 p95=38.60 max=39.65 frames=224 drawn=65 alive=186 drops chars=0 mounts=0 particles=113404 sprites=952832 joints=27279 effects=15235 blurs=0 points=0
+step=g-todo decorationDrops particles=113404 sprites=952832 joints=27279 effects=15235
+step=g-todo skillCreated particles=21134 sprites=1111 joints=16 effects=0
+[MOBA-PERF] step=g-todo pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-todo pass=Objects cpu=0.77 gpu=0.04 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Chars cpu=24.82 gpu=23.85 draws=4378 uploads=4120 rebuilt=540
+[MOBA-PERF] step=g-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Effects cpu=0.04 gpu=0.01 draws=4 uploads=4 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Other cpu=0.00 gpu=0.00 draws=215 uploads=221 rebuilt=0
+[MOBA-PERF] step=g-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MoveFx cpu=0.03 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Skinning cpu=0.13 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=UI cpu=0.78 gpu=0.86 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Present cpu=0.22 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Sprites cpu=0.65 gpu=1.01 draws=443 uploads=444 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Particles cpu=1.80 gpu=1.32 draws=989 uploads=989 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Joints cpu=0.65 gpu=0.33 draws=23 uploads=23 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Overlay cpu=0.79 gpu=0.00 draws=48 uploads=50 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MoveChars cpu=0.46 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-todo calls=32724 draws=6599 uploads=6342 programs=2123 textures=5080 uniforms=8058 quadDraws=1832 quadVertices=139147
+step=r-10 n=10 tier=3 ms=14.16 fps=70.6 p95=15.40 max=16.38 frames=565 drawn=15 alive=136 drops chars=0 mounts=0 particles=168 sprites=25396 joints=3954 effects=3330 blurs=0 points=0
+step=r-10 decorationDrops particles=168 sprites=25396 joints=1229 effects=3330
+step=r-10 skillCreated particles=56157 sprites=17765 joints=6480 effects=3022
+step=r-25 n=25 tier=3 ms=21.64 fps=46.2 p95=23.52 max=24.58 frames=370 drawn=30 alive=151 drops chars=0 mounts=0 particles=60675 sprites=495555 joints=26881 effects=9560 blurs=0 points=0
+step=r-25 decorationDrops particles=26521 sprites=495555 joints=7317 effects=9560
+step=r-25 skillCreated particles=17148 sprites=33525 joints=6433 effects=5231
+step=r-50 n=50 tier=3 ms=33.63 fps=29.7 p95=36.40 max=37.37 frames=238 drawn=55 alive=176 drops chars=0 mounts=0 particles=113060 sprites=824137 joints=61846 effects=14605 blurs=0 points=0
+step=r-50 decorationDrops particles=84223 sprites=824137 joints=22141 effects=13777
+step=r-50 skillCreated particles=16263 sprites=18573 joints=12537 effects=5807
+step=base-final n=0 tier=3 ms=5.22 fps=191.5 p95=5.52 max=6.81 frames=1532 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base-final decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=base-final skillCreated particles=141183 sprites=6126 joints=28 effects=0
+done
+# bench_final A/B: SortParticleDraws=1
+start bench_final.txt steps=7
+step=base n=0 tier=3 ms=5.89 fps=169.7 p95=6.34 max=7.81 frames=1358 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=base skillCreated particles=125166 sprites=6787 joints=40 effects=0
+[MOBA-PERF] step=base pass=Terrain cpu=0.34 gpu=0.12 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=base pass=Objects cpu=0.76 gpu=0.04 draws=258 uploads=240 rebuilt=0
+[MOBA-PERF] step=base pass=Chars cpu=0.23 gpu=0.03 draws=50 uploads=22 rebuilt=0
+[MOBA-PERF] step=base pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Effects cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Other cpu=0.00 gpu=0.00 draws=16 uploads=22 rebuilt=0
+[MOBA-PERF] step=base pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=MoveFx cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=MovePart cpu=0.32 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Skinning cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=UI cpu=0.67 gpu=0.62 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=base pass=Present cpu=0.21 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Sprites cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Particles cpu=0.26 gpu=0.10 draws=39 uploads=39 rebuilt=0
+[MOBA-PERF] step=base pass=Joints cpu=0.16 gpu=0.19 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=base pass=Overlay cpu=0.66 gpu=0.00 draws=41 uploads=43 rebuilt=0
+[MOBA-PERF] step=base pass=MoveChars cpu=0.19 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=base calls=2410 draws=644 uploads=619 programs=46 textures=357 uniforms=605 quadDraws=318 quadVertices=40831
+step=p-todo n=20 tier=3 ms=17.08 fps=58.5 p95=18.67 max=19.46 frames=469 drawn=25 alive=146 drops chars=0 mounts=0 particles=13697 sprites=391511 joints=4930 effects=4688 blurs=0 points=0
+step=p-todo decorationDrops particles=13697 sprites=391511 joints=4930 effects=4688
+step=p-todo skillCreated particles=43659 sprites=1825 joints=84 effects=0
+[MOBA-PERF] step=p-todo pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=p-todo pass=Objects cpu=0.76 gpu=0.03 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Chars cpu=8.07 gpu=6.70 draws=1487 uploads=1383 rebuilt=180
+[MOBA-PERF] step=p-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Effects cpu=0.36 gpu=0.05 draws=120 uploads=187 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Other cpu=0.00 gpu=0.00 draws=83 uploads=88 rebuilt=0
+[MOBA-PERF] step=p-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MoveFx cpu=0.03 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MovePart cpu=0.27 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Skinning cpu=0.06 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=UI cpu=0.74 gpu=0.46 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Sprites cpu=0.59 gpu=1.42 draws=423 uploads=423 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Particles cpu=1.01 gpu=0.97 draws=343 uploads=343 rebuilt=0
+[MOBA-PERF] step=p-todo pass=Joints cpu=0.79 gpu=0.74 draws=12 uploads=13 rebuilt=1
+[MOBA-PERF] step=p-todo pass=Overlay cpu=0.77 gpu=0.00 draws=48 uploads=50 rebuilt=0
+[MOBA-PERF] step=p-todo pass=MoveChars cpu=0.31 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=p-todo calls=13607 draws=3014 uploads=2978 programs=729 textures=2190 uniforms=3086 quadDraws=1092 quadVertices=115850
+step=g-todo n=60 tier=3 ms=34.26 fps=29.2 p95=37.30 max=38.62 frames=234 drawn=65 alive=186 drops chars=0 mounts=0 particles=113659 sprites=992925 joints=27142 effects=16489 blurs=0 points=0
+step=g-todo decorationDrops particles=113659 sprites=992925 joints=27142 effects=16489
+step=g-todo skillCreated particles=21778 sprites=1167 joints=36 effects=0
+[MOBA-PERF] step=g-todo pass=Terrain cpu=0.32 gpu=0.13 draws=9 uploads=3 rebuilt=1
+[MOBA-PERF] step=g-todo pass=Objects cpu=0.77 gpu=0.04 draws=258 uploads=239 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Chars cpu=24.71 gpu=23.42 draws=4378 uploads=4119 rebuilt=540
+[MOBA-PERF] step=g-todo pass=Items cpu=0.01 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Effects cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Other cpu=0.00 gpu=0.00 draws=216 uploads=222 rebuilt=0
+[MOBA-PERF] step=g-todo pass=CharWait cpu=0.00 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MoveFx cpu=0.02 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MovePart cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Skinning cpu=0.13 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=UI cpu=0.73 gpu=0.33 draws=231 uploads=249 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Present cpu=0.23 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Sprites cpu=0.64 gpu=0.87 draws=442 uploads=442 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Particles cpu=0.48 gpu=0.83 draws=28 uploads=28 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Joints cpu=0.62 gpu=0.37 draws=15 uploads=15 rebuilt=0
+[MOBA-PERF] step=g-todo pass=Overlay cpu=0.77 gpu=0.00 draws=48 uploads=50 rebuilt=0
+[MOBA-PERF] step=g-todo pass=MoveChars cpu=0.46 gpu=0.00 draws=0 uploads=0 rebuilt=0
+[MOBA-GL] step=g-todo calls=29795 draws=5625 uploads=5368 programs=2120 textures=4104 uniforms=8058 quadDraws=861 quadVertices=137169
+step=r-10 n=10 tier=3 ms=14.37 fps=69.6 p95=15.79 max=19.04 frames=557 drawn=15 alive=136 drops chars=0 mounts=0 particles=73 sprites=25536 joints=3709 effects=3344 blurs=0 points=0
+step=r-10 decorationDrops particles=73 sprites=25536 joints=1214 effects=3344
+step=r-10 skillCreated particles=55228 sprites=17994 joints=6131 effects=3053
+step=r-25 n=25 tier=3 ms=20.66 fps=48.4 p95=22.76 max=25.47 frames=388 drawn=30 alive=151 drops chars=0 mounts=0 particles=58275 sprites=520309 joints=26724 effects=8541 blurs=0 points=0
+step=r-25 decorationDrops particles=27072 sprites=520309 joints=7132 effects=8541
+step=r-25 skillCreated particles=21007 sprites=35592 joints=6304 effects=4490
+step=r-50 n=50 tier=3 ms=32.91 fps=30.4 p95=35.65 max=37.39 frames=244 drawn=55 alive=176 drops chars=0 mounts=0 particles=115734 sprites=847193 joints=61354 effects=14946 blurs=0 points=0
+step=r-50 decorationDrops particles=84306 sprites=847193 joints=22240 effects=13703
+step=r-50 skillCreated particles=16858 sprites=22027 joints=11134 effects=6020
+step=base-final n=0 tier=3 ms=5.35 fps=186.9 p95=5.83 max=7.69 frames=1496 drawn=5 alive=126 drops chars=0 mounts=0 particles=0 sprites=0 joints=0 effects=0 blurs=0 points=0
+step=base-final decorationDrops particles=0 sprites=0 joints=0 effects=0
+step=base-final skillCreated particles=137912 sprites=6785 joints=80 effects=0
+done

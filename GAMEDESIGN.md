@@ -4474,3 +4474,22 @@ Con skills (T3): 10 = 72 FPS, 25 = 45, 50 = 30, 100 = 17. Con equipo T3 las list
 **Herramienta:** el contador ahora incluye lo que no cabe al crear (antes salía 0). Interruptores nuevos: `sincasco sinpecho sinpantalon singuantes sinbotas sinexc nivel<0..15> mascota<1..3>`. `$copias` y `$bench` quedan en el cliente (solo locales).
 
 **Por decidir (nada programado):** (1) mostrar el +15 de los demás como +13 (o una opción «efectos reducidos»); (2) reservar sitio para las skills en las listas de efectos, o ampliarlas (cuesta FPS). **Pendientes después:** prueba del salto entre dos arenas, eventos de servidor, servidor Release y publicar el cliente (el usuario dijo «todavía no»). F10 cerrado.
+
+### PERFIL DETALLADO DEL RENDIMIENTO (2026-12-08, noche). LEER ESTO PARA CONTINUAR (sigue a la subsección anterior)
+
+**Programado y probado (mu-main `moba-camera`):**
+- **Sitio para las skills:** el adorno de los demás y las mascotas llenan como máximo el 60 % de cada lista (sprites 85 %) (`Render/Effects/EffectBudget`). Efectos de skill que logran crearse con 25 campeones T3 lanzando (60 %, sin → con reserva): partículas 604 → 17.481, joints 313 → 5.333, effects 741 → 5.442; con 50: partículas 0 → 25.183, joints 128 → 12.029. Con 25 o más todavía se pierden skills: arreglarlo del todo pide listas más grandes.
+- **«Efectos reducidos»:** casilla en Opciones (`[UI] ReducedEffects`, apagada): el equipo de los demás se ve como +13 como máximo. Conserva brillo y alas. Verificado: la casilla se guarda tras reiniciar y el recorte con copias; no probado con jugadores reales por red.
+- **Medidor:** `$bench` admite `perfil sin15modelos sin15luces sinaura sinpasadas sinfxmascota reducidos sinreserva`. Planes `bench_profundo/causa/final.txt`; datos en `tools/bot-pruebas/resultados_perfil_20261208.txt`.
+
+**Dónde está el límite:** con 60 campeones T3 la GTX 960 trabaja al 25-27 % y un núcleo del procesador al 100 %. Es el procesador: un campeón T3 son ~72 llamadas de dibujo (desnudo ~12).
+
+**Costo con 20 campeones T3 (cuadro 17,9 ms; sin equipo 7,4; se solapan; ruido ~0,5 ms):** modelos +15 3,2 ms; luces +15 1,0; **bajar de +15 a +13: 4,2**; **brillo de +0 a +13: 0,35**; excelente 0,4; aura de set 0,2; dibujo de partículas 2,5; sombras 2,2; armas 1,7; mascotas 1,0 (sus efectos ~0,5); alas ~0. El brillo NO es lo pesado.
+
+**Causa del +15:** 9 modelos extra por campeón (casco 1; pecho, pantalón, guantes y botas 2), 3 pasadas cada uno; la tercera usa `RENDER_CHROME4` (`ZzzObject.cpp`, rama `MODEL_15GRADE_ARMOR_OBJ_*`), que no tiene versión en la tarjeta: 9 mallas por campeón se reconstruyen en el procesador cada cuadro (`rebuilt=` en `[MOBA-PERF]`).
+
+**Con 60 campeones T3:** completo 29 FPS; reducidos 44; sin sombras 36; sin mascota 31; **modo multitud** (reducidos + sin sombras, mascota, excelente ni aura) **64 FPS**; sin equipo 97.
+
+**Partículas agrupadas por textura** (`[Render] SortParticleDraws=1`, ya existe, apagado): llamadas con 60 campeones 989 → 28; cuadro −1,2 a −1,5 ms. NO se activó.
+
+**Propuestas de raíz, por decidir (nada programado):** (1) modo multitud automático según cuántos haya en pantalla (tú y los más cercanos completos); (2) `CHROME4` en la tarjeta, para que el +15 cueste menos sin cambiar de aspecto (ganancia sin medir); (3) activar `SortParticleDraws`; (4) sombra simple para los demás. A largo plazo: agrupar piezas iguales en un solo dibujo. **Pendientes después:** salto entre dos arenas, eventos de servidor, servidor Release y publicar el cliente (el usuario dijo «todavía no»). F10 cerrado.
