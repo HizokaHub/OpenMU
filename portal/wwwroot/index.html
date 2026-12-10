@@ -19,6 +19,7 @@
       <p class="tagline" id="tagline">Cuando cae la noche, empieza la guerra.</p>
       <div class="actions">
         <a class="btn primary" href="/registro.html">Crear cuenta</a>
+        <a class="btn primary" id="downloadHero" href="/download" hidden>Descargar</a>
         <a class="btn ghost" href="/jugar.html">Cómo jugar</a>
       </div>
       <div class="status-pill" data-status><span class="dot"></span><span>Comprobando servidor…</span></div>
@@ -144,6 +145,7 @@
 <script>
 (async () => {
   await Site.mount({ id: 'home' });
+  if (Site.config.downloadAvailable) document.getElementById('downloadHero').hidden = false;
   document.getElementById('title').textContent = Site.config.name;
   if (Site.config.subtitle) document.getElementById('subtitle').textContent = Site.config.subtitle;
   if (Site.config.tagline) document.getElementById('tagline').textContent = Site.config.tagline;

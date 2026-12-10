@@ -53,6 +53,7 @@ const Site = {
     nav.innerHTML = '<div class="wrap"><a class="brand" href="/' + qs + '">' + this.esc(this.config.name) + '</a>'
       + '<button class="burger" aria-label="Menú">☰</button><ul>'
       + links.map(l => '<li><a href="' + l[0] + qs + '" class="' + (page && page.id === l[2] ? 'active' : '') + '">' + l[1] + '</a></li>').join('')
+      + (this.config.downloadAvailable ? '<li><a href="/download">Descargar</a></li>' : '')
       + '<li><a class="cta" href="/registro.html' + qs + '">Crear cuenta</a></li></ul></div>';
     document.body.prepend(nav);
     nav.querySelector('.burger').onclick = () => nav.querySelector('ul').classList.toggle('open');
