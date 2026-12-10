@@ -23,7 +23,7 @@ param(
     [string]$Notas = '',
     [switch]$ExigirActualizacion,
     [long]$MinimoBuild = 0,
-    [string]$ServidorDir = (Join-Path $PSScriptRoot '..\src\Startup\bin\Debug'),
+    [string]$ServidorDir = (Join-Path $PSScriptRoot '..\src\Startup\bin\Release'),
     [string]$GuardarEstadoEn = '',
     [switch]$Limpiar,
     [switch]$SinPreparar

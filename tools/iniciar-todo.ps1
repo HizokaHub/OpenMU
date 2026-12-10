@@ -38,7 +38,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$serverExe = Join-Path $root 'src\Startup\bin\Debug\MUnique.OpenMU.Startup.exe'
+$serverExe = Join-Path $root 'src\Startup\bin\Release\MUnique.OpenMU.Startup.exe'
 $portalDir = Join-Path $root 'portal'
 $portalExe = Join-Path $portalDir 'bin\Debug\net10.0\MuMobaPortal.exe'
 $logDir = Join-Path $root 'logs'
@@ -79,7 +79,7 @@ function Rotar-Log([string]$nombre) {
 
 # Los logs del servidor rotan solos a los 4 MB pero nunca se borran: se eliminan los de mas de 30 dias (se dejan siempre los 10 mas recientes).
 function Limpiar-LogsAntiguos {
-    $carpeta = Join-Path $root 'src\Startup\bin\Debug\logs'
+    $carpeta = Join-Path $root 'src\Startup\bin\Release\logs'
     if (-not (Test-Path $carpeta)) { return }
     $viejos = Get-ChildItem $carpeta -Filter 'log*.txt' | Sort-Object LastWriteTime -Descending | Select-Object -Skip 10 |
         Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-30) }
