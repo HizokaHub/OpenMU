@@ -145,6 +145,36 @@ public static class MobaVision
         }
     }
 
+    /// <summary>Gets the standing wards of a team on a map with the share of their life left (0-100), for the minimap and the 3D marks of the client.</summary>
+    /// <param name="team">The team.</param>
+    /// <param name="map">The map.</param>
+    /// <returns>The ward positions and the percentage of their <see cref="WardSeconds"/> left.</returns>
+    public static IReadOnlyList<(Point Position, byte Percent)> WardMarksOf(MobaTeam team, GameMap map)
+    {
+        lock (WardLock)
+        {
+            var now = DateTime.UtcNow;
+            Wards.RemoveAll(w => w.ExpiresUtc <= now);
+            return Wards.Where(w => w.Team == team && ReferenceEquals(w.Map, map))
+                .Select(w => (w.Position, (byte)Math.Clamp((int)Math.Ceiling((w.ExpiresUtc - now).TotalSeconds * 100.0 / WardSeconds), 1, 100)))
+                .ToList();
+        }
+    }
+
+    /// <summary>Gets what the HUD slots 10 and 11 show: the wards the champion has standing and the seconds left of the sweeper cooldown.</summary>
+    /// <param name="champion">The champion.</param>
+    /// <returns>The standing wards of the champion and the sweeper seconds left (0 = ready).</returns>
+    public static (int Wards, int SweepSeconds) StatusOf(Player champion)
+    {
+        lock (WardLock)
+        {
+            var now = DateTime.UtcNow;
+            var own = Wards.Count(w => w.ExpiresUtc > now && ReferenceEquals(w.Owner, champion));
+            var sweep = SweepReadyAt.TryGetValue(champion, out var ready) && ready > now ? (int)Math.Ceiling((ready - now).TotalSeconds) : 0;
+            return (own, sweep);
+        }
+    }
+
     /// <summary>Whether a standing ward of the champion's team is within <paramref name="radius"/> tiles of it.</summary>
     /// <param name="champion">The champion.</param>
     /// <param name="radius">The radius in tiles.</param>

@@ -117,9 +117,10 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
                 entries.Add(((byte)(MobaMinimapKind.Inhibitor | MobaMinimapKind.InhibitorDownBit), (byte)inhibitorTeam, position.X, position.Y, (byte)Math.Min(secondsLeft / 2, 255)));
             }
 
-            foreach (var ward in MobaVision.WardsOf(team, map))
+            // The HP byte of a ward is the share of its life left (1-100): the client fades the 3D mark with it.
+            foreach (var (ward, percent) in MobaVision.WardMarksOf(team, map))
             {
-                entries.Add((MobaMinimapKind.Ward, (byte)team, (byte)ward.X, (byte)ward.Y, 100));
+                entries.Add((MobaMinimapKind.Ward, (byte)team, (byte)ward.X, (byte)ward.Y, percent));
             }
 
             if (entries.Count > MaxEntries)
@@ -158,7 +159,35 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
             await SendExtraPetsAsync(connection, player, players, map).ConfigureAwait(false);
             await SendWalkSpeedsAsync(connection, player, players, map).ConfigureAwait(false);
             await SendGoldenAsync(connection, map).ConfigureAwait(false);
+            await SendVisionStatusAsync(connection, player).ConfigureAwait(false);
         }
+    }
+
+    /// <summary>
+    /// What the HUD slots 10 (ward) and 11 (sweeper) show: <c>C1 08 D5 41 wards maxWards sweepSecsLo sweepSecsHi</c>
+    /// (the wards the champion has standing, the most it may have and the seconds left of the sweeper cooldown, 0 = ready).
+    /// </summary>
+    private static async ValueTask SendVisionStatusAsync(IConnection connection, Player player)
+    {
+        if (!player.IsMobaClone)
+        {
+            return;
+        }
+
+        var (wards, sweepSeconds) = MobaVision.StatusOf(player);
+        await connection.SendAsync(() =>
+        {
+            var span = connection.Output.GetSpan(8)[..8];
+            span[0] = 0xC1;
+            span[1] = 8;
+            span[2] = PacketCode;
+            span[3] = 0x41;
+            span[4] = (byte)wards;
+            span[5] = MobaVision.MaxWardsPerChampion;
+            span[6] = (byte)(sweepSeconds & 0xFF);
+            span[7] = (byte)((sweepSeconds >> 8) & 0xFF);
+            return 8;
+        }).ConfigureAwait(false);
     }
 
     /// <summary>
