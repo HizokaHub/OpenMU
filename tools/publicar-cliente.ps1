@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Publica una version del cliente de Eclipse Arena para el actualizador: manifiesto de hashes, copias por hash y version minima.
+    Publica una version del cliente de MU MOBA para el actualizador: manifiesto de hashes, copias por hash y version minima.
 
 .DESCRIPTION
     Ejecutar con Windows PowerShell (powershell.exe), no con pwsh.

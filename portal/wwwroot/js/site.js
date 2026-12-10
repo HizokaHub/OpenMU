@@ -39,7 +39,7 @@ const Site = {
 
   async mount(page) {
     const params = new URLSearchParams(location.search);
-    try { this.config = await this.api('/config'); } catch (e) { this.config = { name: 'Eclipse Arena', subtitle: 'MU MOBA · ONLINE', notice: '', theme: 'eclipse', tagline: '', registrationEnabled: true }; }
+    try { this.config = await this.api('/config'); } catch (e) { this.config = { name: 'MU MOBA', subtitle: 'SERVIDOR PRIVADO · ONLINE', notice: '', theme: 'eclipse', tagline: '', registrationEnabled: true }; }
     const theme = params.get('theme') || this.config.theme || 'gold';
     document.documentElement.dataset.theme = theme;
     document.title = (page && page.title ? page.title + ' · ' : '') + this.config.name;

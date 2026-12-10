@@ -1,6 +1,6 @@
-# Portal web — Eclipse Arena (MU MOBA · ONLINE)
+# Portal web — MU MOBA (ONLINE)
 
-Sitio del servidor privado de MU Online «Eclipse Arena»: portada, registro de cuentas, ranking, perfil de jugador, estado del servidor y noticias.
+Sitio del servidor privado de MU Online «MU MOBA»: portada, registro de cuentas, ranking, perfil de jugador, estado del servidor y noticias.
 
 ## Arrancar
 

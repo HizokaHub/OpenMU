@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Compila el instalador de Eclipse Arena (portal\downloads\EclipseArena-Setup.exe) con Inno Setup 6.
+    Compila el instalador de MU MOBA (portal\downloads\MuMoba-Setup.exe) con Inno Setup 6.
 
 .DESCRIPTION
     Genera un config.ini limpio (sin credenciales guardadas, con la IP del servidor), localiza las DLL de
@@ -57,5 +57,5 @@ New-Item -ItemType Directory -Force $outDir | Out-Null
     "/DServerIP=$ServerIP" "/DNetworkId=$NetworkId" "/DAppVersion=$Version" (Join-Path $here 'installer\EclipseArena.iss')
 if ($LASTEXITCODE -ne 0) { throw "ISCC fallo con codigo $LASTEXITCODE" }
 
-$exe = Join-Path $outDir 'EclipseArena-Setup.exe'
+$exe = Join-Path $outDir 'MuMoba-Setup.exe'
 "Listo: $exe ($([math]::Round((Get-Item $exe).Length / 1MB)) MB)"

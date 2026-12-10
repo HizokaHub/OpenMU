@@ -1,4 +1,4 @@
-; Instalador de Eclipse Arena (MU MOBA · ONLINE).
+; Instalador de MU MOBA (ONLINE).
 ; Se compila con tools\build-installer.ps1, que pasa las rutas y la IP por /D.
 ;   Instala el cliente, las DLL de Visual C++ que necesita, ZeroTier (se descarga al instalar, con
 ;   comprobacion de hash y firma), une el PC a la red del servidor y ofrece abrir el juego.
@@ -36,14 +36,14 @@
 
 [Setup]
 AppId={{6D3F8B1E-4C52-4B7A-9E0A-EC11B5E5A2A1}
-AppName=Eclipse Arena
+AppName=MU MOBA
 AppVersion={#AppVersion}
-AppPublisher=Eclipse Arena (servidor privado de MU Online hecho por fans)
-DefaultDirName={autopf}\Eclipse Arena
-DefaultGroupName=Eclipse Arena
+AppPublisher=MU MOBA (servidor privado de MU Online hecho por fans)
+DefaultDirName={autopf}\MU MOBA
+DefaultGroupName=MU MOBA
 DisableProgramGroupPage=yes
 OutputDir={#OutDir}
-OutputBaseFilename=EclipseArena-Setup
+OutputBaseFilename=MuMoba-Setup
 PrivilegesRequired=admin
 ArchitecturesInstallIn64BitMode=x64compatible
 ArchitecturesAllowed=x64compatible
@@ -75,12 +75,12 @@ Source: "{#CrtDir}\msvcp140.dll"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 ; el acceso directo abre el actualizador, que baja lo nuevo (si hay) y despues lanza Main.exe
-Name: "{group}\Eclipse Arena"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "{#Launcher}"; IconFilename: "{app}\Main.exe"; WorkingDir: "{app}"
-Name: "{group}\Desinstalar Eclipse Arena"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\Eclipse Arena"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "{#Launcher}"; IconFilename: "{app}\Main.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{group}\MU MOBA"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "{#Launcher}"; IconFilename: "{app}\Main.exe"; WorkingDir: "{app}"
+Name: "{group}\Desinstalar MU MOBA"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\MU MOBA"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "{#Launcher}"; IconFilename: "{app}\Main.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "{#Launcher}"; WorkingDir: "{app}"; Description: "Abrir Eclipse Arena ahora"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "{#Launcher}"; WorkingDir: "{app}"; Description: "Abrir MU MOBA ahora"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [UninstallDelete]
 ; los archivos que baja el actualizador no estan en el registro del instalador
@@ -230,13 +230,13 @@ begin
   if CurPageID = wpFinished then
   begin
     if ZeroTierOk then
-      Text := 'Eclipse Arena quedo instalado y tu PC ya esta conectado a la red del servidor.' + #13#10 + #13#10 +
+      Text := 'MU MOBA quedo instalado y tu PC ya esta conectado a la red del servidor.' + #13#10 + #13#10 +
         'Pasos para jugar:' + #13#10 +
         '  1. Crea tu cuenta en http://{#ServerIP}:8080' + #13#10 +
-        '  2. Abre Eclipse Arena desde el acceso directo (el lanzador actualiza el juego solo).' + #13#10 + #13#10 +
+        '  2. Abre MU MOBA desde el acceso directo (el lanzador actualiza el juego solo).' + #13#10 + #13#10 +
         'El servidor funciona cuando el PC del administrador esta encendido. Si no conecta, pregunta si esta en linea.'
     else
-      Text := 'Eclipse Arena quedo instalado, pero falta un paso con la red:' + #13#10 + #13#10 + ZeroTierMessage;
+      Text := 'MU MOBA quedo instalado, pero falta un paso con la red:' + #13#10 + #13#10 + ZeroTierMessage;
     WizardForm.FinishedLabel.Caption := Text;
     WizardForm.FinishedLabel.AutoSize := True;
   end;

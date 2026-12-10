@@ -311,7 +311,7 @@ internal sealed record RegisterRequest(string? Login, string? Password, string? 
 
 internal sealed partial class PortalOptions
 {
-    public string Name { get; set; } = "Eclipse Arena";
+    public string Name { get; set; } = "MU MOBA";
 
     public string Subtitle { get; set; } = "MU MOBA · ONLINE";
 
@@ -331,7 +331,7 @@ internal sealed partial class PortalOptions
 
     public int RegistrationsPerHourPerIp { get; set; } = 3;
 
-    public string DownloadFile { get; set; } = "downloads/EclipseArena-Setup.exe";
+    public string DownloadFile { get; set; } = "downloads/MuMoba-Setup.exe";
 
     public string NewsFile { get; set; } = "news.json";
 }

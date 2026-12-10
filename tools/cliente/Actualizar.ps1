@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Actualizador de Eclipse Arena: baja solo los archivos que cambiaron y abre el juego.
+    Actualizador de MU MOBA: baja solo los archivos que cambiaron y abre el juego.
 
 .DESCRIPTION
     1. Lee http://<ServerIP>:8080/updates/version.json (la ServerIP sale de config.ini) y, si hay una version nueva, el
@@ -62,7 +62,7 @@ $script:omitir = $false
 function Iniciar-Ventana {
     if ($SinVentana) { return }
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = 'Eclipse Arena'
+    $form.Text = 'MU MOBA'
     $form.ClientSize = New-Object System.Drawing.Size(520, 250)
     $form.StartPosition = 'CenterScreen'
     $form.FormBorderStyle = 'FixedDialog'
@@ -71,7 +71,7 @@ function Iniciar-Ventana {
     $form.ForeColor = [System.Drawing.Color]::FromArgb(235, 230, 255)
 
     $titulo = New-Object System.Windows.Forms.Label
-    $titulo.Text = 'ECLIPSE ARENA'
+    $titulo.Text = 'MU MOBA'
     $titulo.Font = New-Object System.Drawing.Font('Bahnschrift', 18, [System.Drawing.FontStyle]::Bold)
     $titulo.Location = New-Object System.Drawing.Point(18, 12)
     $titulo.Size = New-Object System.Drawing.Size(480, 36)
@@ -144,7 +144,7 @@ function Aviso([string]$texto) {
         Write-Host $texto
         return
     }
-    [void][System.Windows.Forms.MessageBox]::Show($texto, 'Eclipse Arena')
+    [void][System.Windows.Forms.MessageBox]::Show($texto, 'MU MOBA')
 }
 
 # ------------------------------------------------------------------ utilidades
@@ -431,7 +431,7 @@ try {
 
     $borrados = Borrar-Obsoletos $archivos $instalado
     if ($problemas.Count -gt 0) {
-        Aviso ("No se pudieron actualizar {0} archivo(s) (por ejemplo {1}). Cierra el juego si esta abierto y abre Eclipse Arena otra vez." -f $problemas.Count, $problemas[0])
+        Aviso ("No se pudieron actualizar {0} archivo(s) (por ejemplo {1}). Cierra el juego si esta abierto y abre MU MOBA otra vez." -f $problemas.Count, $problemas[0])
     }
     else {
         Guardar-Estado $buildNuevo $archivos
