@@ -43,6 +43,12 @@ public sealed class MobaLaneCreepIntelligence : BasicMonsterIntelligence
     /// <summary>A marching creep which gets no closer to its waypoint for this long is stuck: it is freed (see <see cref="BreakFreeAsync"/>).</summary>
     private static readonly TimeSpan StuckBreakAfter = TimeSpan.FromSeconds(7);
 
+    /// <summary>
+    /// Shorter wait when the creep stands right beside a turret / nexus footprint: in the 5v5 game of 2026-12-11 every wave lost 7 s
+    /// at the bot-lane turrets (157,38) and (157,217) (114 of 622 blocks, 70 different creeps) before the path finder freed it.
+    /// </summary>
+    private static readonly TimeSpan StuckBreakNearStructure = TimeSpan.FromSeconds(2.5);
+
     private const int RefeedWhenStepsLeft = 1;
 
     /// <summary>If the creep has wanted to move but couldn't claim a step for this long, it takes a free neighbour (not further from where it is going) to break a jam.</summary>
@@ -672,7 +678,7 @@ public sealed class MobaLaneCreepIntelligence : BasicMonsterIntelligence
             this._bestWaypointDistance = distanceToWaypoint;
             this._lastProgressUtc = progressNow;
         }
-        else if (progressNow - this._lastProgressUtc >= StuckBreakAfter && !this.Monster.IsWalking)
+        else if (progressNow - this._lastProgressUtc >= (this.IsNearStructure(pos) ? StuckBreakNearStructure : StuckBreakAfter) && !this.Monster.IsWalking)
         {
             await this.BreakFreeAsync(pos).ConfigureAwait(false);
             return;

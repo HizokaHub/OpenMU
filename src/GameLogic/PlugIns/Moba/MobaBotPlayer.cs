@@ -1089,9 +1089,13 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         }
 
         // Sweeper: an enemy ward within its radius.
-        if (MobaVision.EnemyWardNear(this, MobaVision.SweepRadius) && !MobaVision.TrySweep(this).Contains("ready in", StringComparison.Ordinal))
+        if (MobaVision.EnemyWardNear(this, MobaVision.SweepRadius))
         {
-            this.Logger.LogInformation("[MOBA-BOT-UTIL] \"{Name}\" used the sweeper.", this.Name);
+            var sweepResult = MobaVision.TrySweep(this);
+            if (!sweepResult.Contains("ready in", StringComparison.Ordinal))
+            {
+                this.Logger.LogInformation("[MOBA-BOT-UTIL] \"{Name}\" used the sweeper: {Result}", this.Name, sweepResult);
+            }
         }
 
         // Ward: on the lane, out of a fight, with no ward of the team around and nothing better to spend the gold on.
