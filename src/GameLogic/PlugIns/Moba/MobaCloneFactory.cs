@@ -160,6 +160,7 @@ public static class MobaCloneFactory
         // class skill list. Deterministic, independent of the real character. The "pick
         // 4-6 skills" flow replaces the skill list later.
         MobaLoadouts.Apply(context, player.GameContext.Configuration, clone, characterClass, loadout);
+        GiveStarterPotions(context, player.GameContext.Configuration, clone);
 
         player.Logger.LogInformation(
             "[MOBA] Clone '{Name}' (class {Class}) loadout: hands=[{Hands}], skills=[{Skills}], points={Points}",
@@ -235,5 +236,31 @@ public static class MobaCloneFactory
         }
 
         character.Attributes.Add(context.CreateNew<StatAttribute>(definition, value));
+    }
+
+    /// <summary>Potions every champion starts the match with (the first backpack slot).</summary>
+    public const byte StarterPotionCount = 5;
+
+    /// <summary>The potion of the starter pack: a Small Healing Potion.</summary>
+    public const short StarterPotionNumber = 1;
+
+    /// <summary>Puts the starter potions in the first backpack slot, at the level the first tier of the shop sells them.</summary>
+    /// <param name="context">The persistence context the clone was created with.</param>
+    /// <param name="config">The game configuration.</param>
+    /// <param name="clone">The clone character.</param>
+    private static void GiveStarterPotions(Persistence.IContext context, GameConfiguration config, Character clone)
+    {
+        if (clone.Inventory is not { } inventory
+            || config.Items.FirstOrDefault(d => d.Group == 14 && d.Number == StarterPotionNumber) is not { } definition)
+        {
+            return;
+        }
+
+        var item = context.CreateNew<Item>();
+        item.Definition = definition;
+        item.Level = MobaShopCatalog.PotionLevelOf(MobaShopTier.T1);
+        item.Durability = StarterPotionCount;
+        item.ItemSlot = (byte)InventoryConstants.EquippableSlotsCount;
+        inventory.Items.Add(item);
     }
 }
