@@ -4582,3 +4582,4 @@ Cambios pedidos por el usuario (valen para ambos presets salvo que se diga):
 - **Barredor del bot:** SÍ se usó 15 veces en la partida (el aviso del 5v5 decía lo contrario); lo que faltaba era registrar el resultado. Ahora el log dice `used the sweeper: <resultado>`. Falta verlo con un ward enemigo real.
 - **Duración 37 min:** recomendación pendiente de decidir; no tocar hasta tener partidas con personas.
 - Servidor Release recompilado y reiniciado (puerto 44406, portal 8080).
+- **Verificación (12:15-12:24, `/mobafight 6`, 9 min):** 0 errores, 58 wards; el barredor destruyó 1 ward enemigo las 6 veces que se usó (`Sweeper destroyed 1 ward(s)`) → barredor del bot **verificado**. Atascos junto a torres: ahora duran 3 s (28 de 45 avisos) en vez de 7-12 s; siguen apareciendo en (157,38) y (157,217) (causa de raíz del desvío sin corregir). Pendiente de decidir: si vale la pena corregir el desvío o si 3 s es aceptable.
