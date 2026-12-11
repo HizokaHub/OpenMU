@@ -20,8 +20,13 @@ public static class MobaLorenciaLock
     /// <summary>The maps that stay reachable from Lorencia: Dungeon (1) and Noria (3).</summary>
     private static readonly short[] OpenMapNumbers = { 1, 3 };
 
-    /// <summary>Gets or sets a value indicating whether the exits of Lorencia are closed. Set to <see langword="false"/> to reopen them.</summary>
-    public static bool Enabled { get; set; } = true;
+    /// <summary>
+    /// Gets or sets a value indicating whether the exits of Lorencia are closed. Set to <see langword="false"/> to reopen them.
+    /// 2026-12-10 (night): the user asked to revert every closure (Devias, warp list, Julia/Loren Market, quest maps, mini-games) until he sends the photos
+    /// of the entrances he really wants closed; the MU is still being configured. Set it back to <see langword="true"/> (and adjust
+    /// <see cref="OpenMapNumbers"/>) when those are defined.
+    /// </summary>
+    public static bool Enabled { get; set; } = false;
 
     /// <summary>Gets whether the exit of the player towards the target map is closed.</summary>
     /// <param name="player">The player.</param>
