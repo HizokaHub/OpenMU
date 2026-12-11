@@ -20,11 +20,8 @@ public static class MobaVision
     /// <summary>Wards (and sweeper uses) a champion gets each time it leaves the base: no gold and no cooldown, only this limit (2026-12-11, requested by the user).</summary>
     public const int ChargesPerTrip = 5;
 
-    /// <summary>Distance, in tiles, from its team's shop within which a champion counts as being in the base (its charges are refilled).</summary>
-    public const int BaseRadius = 14;
-
-    /// <summary>Seconds a ward lasts.</summary>
-    public const int WardSeconds = 150;
+    /// <summary>Seconds a ward lasts (60 since 2026-12-11, requested by the user; it was 150).</summary>
+    public const int WardSeconds = 60;
 
     /// <summary>Wards one champion can have standing at once (the oldest is replaced).</summary>
     public const int MaxWardsPerChampion = ChargesPerTrip;
@@ -187,22 +184,11 @@ public static class MobaVision
         }
     }
 
-    /// <summary>Whether the champion stands in its team's base (within <see cref="BaseRadius"/> tiles of its shop).</summary>
+    /// <summary>Whether the champion stands in the green zone next to its blacksmith (the healing zone of its base, <see cref="MobaBaseAura"/>): the only place where the charges are refilled.</summary>
     /// <param name="champion">The champion.</param>
     /// <returns><c>true</c> if it does.</returns>
     public static bool IsInBase(Player champion)
-    {
-        var team = MobaTeams.GetTeam(champion);
-        if (team == MobaTeam.None)
-        {
-            return false;
-        }
-
-        var shop = MobaLayout.ShopOf(team);
-        var dx = champion.Position.X - shop.X;
-        var dy = champion.Position.Y - shop.Y;
-        return (dx * dx) + (dy * dy) <= BaseRadius * BaseRadius;
-    }
+        => MobaBaseAura.Contains(MobaTeams.GetTeam(champion), champion.Position.X, champion.Position.Y);
 
     /// <summary>Whether a standing ward of the champion's team is within <paramref name="radius"/> tiles of it.</summary>
     /// <param name="champion">The champion.</param>
@@ -233,7 +219,7 @@ public static class MobaVision
             var left = WardChargesLeft.GetValueOrDefault(champion, ChargesPerTrip);
             if (!free && left <= 0)
             {
-                return "[MOBA] No wards left: go back to your base to get 5 more.";
+                return "[MOBA] No wards left: step into the green zone next to your blacksmith to get 5 more.";
             }
 
             if (!free)
@@ -269,7 +255,7 @@ public static class MobaVision
             var left = SweepChargesLeft.GetValueOrDefault(champion, ChargesPerTrip);
             if (left <= 0)
             {
-                return "[MOBA] No sweeper uses left: go back to your base to get 5 more.";
+                return "[MOBA] No sweeper uses left: step into the green zone next to your blacksmith to get 5 more.";
             }
 
             SweepChargesLeft[champion] = --left;

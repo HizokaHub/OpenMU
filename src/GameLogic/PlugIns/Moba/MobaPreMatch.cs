@@ -63,6 +63,42 @@ public static class MobaPreMatch
     /// <returns>The centre.</returns>
     public static Point BaseCenterOf(MobaTeam team) => MobaLayout.NearestWalkable(MobaLayout.ShopOf(team).X, MobaLayout.ShopOf(team).Y);
 
+    /// <summary>Radius, in tiles, of the five-pointed star on which the champions of a team wait (inside the 4.75 tiles of the green zone).</summary>
+    public const double StarRadius = 3.4;
+
+    /// <summary>The order in which the points of the star are given: the one that faces the enemy first, then its two neighbours, then the back ones.</summary>
+    private static readonly int[] StarOrder = [0, 1, 4, 2, 3];
+
+    /// <summary>
+    /// Gets where a champion of a team stands while the countdown runs: the points of a five-pointed star around the blacksmith, so nobody
+    /// stands on him or on another champion. The first five champions take the points, a sixth one stands inside the star behind the blacksmith.
+    /// </summary>
+    /// <param name="team">The team.</param>
+    /// <param name="index">The champion's number inside its team (0 based).</param>
+    /// <returns>A walkable tile.</returns>
+    public static Point StarSlot(MobaTeam team, int index)
+    {
+        var shop = MobaLayout.ShopOf(team);
+        var facing = team == MobaTeam.Red ? -1.0 : 1.0;   // blue is in the north and faces +Y, red the other way
+        double angle;
+        double radius;
+        if (index < StarOrder.Length)
+        {
+            angle = StarOrder[index] * (2 * Math.PI / 5);
+            radius = StarRadius;
+        }
+        else
+        {
+            angle = Math.PI;
+            radius = 1.8;
+        }
+
+        // Angle 0 points to the enemy (dy = facing).
+        var dx = Math.Sin(angle) * radius;
+        var dy = Math.Cos(angle) * radius * facing;
+        return MobaLayout.NearestWalkable(shop.X + dx, shop.Y + dy);
+    }
+
     /// <summary>
     /// Starts the countdown of an arena and puts the barrier up around both bases.
     /// </summary>

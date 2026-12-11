@@ -58,11 +58,12 @@ public static class MobaMatchLauncher
             foreach (var (team, entries) in new[] { (MobaTeam.Blue, proposal.Blue), (MobaTeam.Red, proposal.Red) })
             {
                 var fillers = 0;
+                var slot = 0;
                 foreach (var member in entries.SelectMany(e => e.Members))
                 {
                     if (online.TryGetValue(member.AccountId, out var player))
                     {
-                        await ArmAsync(player, team, arena).ConfigureAwait(false);
+                        await ArmAsync(player, team, arena, slot++).ConfigureAwait(false);
                         sendOff.Add(player);
                     }
                     else
@@ -95,7 +96,7 @@ public static class MobaMatchLauncher
     }
 
     /// <summary>Makes the clone of a player and registers it for the match, on the team and arena given.</summary>
-    private static async ValueTask ArmAsync(Player player, MobaTeam team, GameMap arena)
+    private static async ValueTask ArmAsync(Player player, MobaTeam team, GameMap arena, int slot)
     {
         var real = player.SelectedCharacter!;
         var loadout = MobaLoadoutStore.SelectedFor(real.Name, real.CharacterClass?.Number ?? 0);
@@ -104,7 +105,7 @@ public static class MobaMatchLauncher
         // The clone is created through this session's persistence context: detach it and suppress this session's save.
         MobaCloneFactory.DetachClone(player, clone);
         player.SuppressPersistence = true;
-        var spot = MobaLayout.NearestWalkable(MobaLayout.ShopOf(team).X, MobaLayout.ShopOf(team).Y);
+        var spot = MobaPreMatch.StarSlot(team, slot);   // a point of the star around the blacksmith, not on him or on another champion
         clone.PositionX = (byte)spot.X;
         clone.PositionY = (byte)spot.Y;
 
