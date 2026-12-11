@@ -241,10 +241,10 @@ public static class MobaCloneFactory
     /// <summary>Potions every champion starts the match with (the first backpack slot).</summary>
     public const byte StarterPotionCount = 5;
 
-    /// <summary>The potion of the starter pack: a Small Healing Potion.</summary>
-    public const short StarterPotionNumber = 1;
+    /// <summary>The potion of the starter pack: the Large Complex Potion (the only potion the shop sells).</summary>
+    public const short StarterPotionNumber = 40;
 
-    /// <summary>Puts the starter potions in the first backpack slot, at the level the first tier of the shop sells them.</summary>
+    /// <summary>Puts the starter potions in the first backpack slot, at the level the shop sells them.</summary>
     /// <param name="context">The persistence context the clone was created with.</param>
     /// <param name="config">The game configuration.</param>
     /// <param name="clone">The clone character.</param>
@@ -258,7 +258,7 @@ public static class MobaCloneFactory
 
         var item = context.CreateNew<Item>();
         item.Definition = definition;
-        item.Level = MobaShopCatalog.PotionLevelOf(MobaShopTier.T1);
+        item.Level = MobaShopCatalog.PotionLevelOf(MobaShopTier.T3);
         item.Durability = StarterPotionCount;
         item.ItemSlot = (byte)InventoryConstants.EquippableSlotsCount;
         inventory.Items.Add(item);

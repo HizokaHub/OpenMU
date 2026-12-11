@@ -325,21 +325,10 @@ public static class MobaShopCatalog
         void Potion(short number, MobaShopTier tier)
             => Consumable(number, tier, PotionLevelOf(tier));
 
-        // Recovery potions are sold one by one, in any quantity (the price list is per PotionPackSize units), at a fixed level per tier (+7 / +8 / +9: more recovery, faster).
-        Potion(1, MobaShopTier.T1);   // Small Healing Potion
-        Potion(4, MobaShopTier.T1);   // Small Mana Potion
-        Potion(35, MobaShopTier.T1);  // Small Shield Potion
-        Consumable(8, MobaShopTier.T1, quantity: 3);    // Antidote
-        Potion(2, MobaShopTier.T2);   // Medium Healing Potion
-        Potion(5, MobaShopTier.T2);   // Medium Mana Potion
-        Potion(39, MobaShopTier.T2);  // Medium Complex Potion
-        Consumable(9, MobaShopTier.T2, quantity: 3);    // Ale (attack speed buff)
-        Consumable(10, MobaShopTier.T2, quantity: 1);   // Town Portal Scroll: teleport to an allied minion (MobaTeleport)
-        Potion(3, MobaShopTier.T3);   // Large Healing Potion
-        Potion(6, MobaShopTier.T3);   // Large Mana Potion
+        // The consumables page sells only two things: the Large Complex Potion (heals life, mana and shield; sold one by one, in any quantity, at +9)
+        // and the Ale (attack speed buff). Everything else was removed on purpose (2026-12-11).
         Potion(40, MobaShopTier.T3);  // Large Complex Potion
-        Consumable(7, MobaShopTier.T3, level: 0, quantity: 3); // Potion of Bless (damage buff)
-        Consumable(7, MobaShopTier.T3, level: 1, quantity: 3); // Potion of Soul (attack speed buff)
+        Consumable(9, MobaShopTier.T2, quantity: 3);    // Ale (attack speed buff)
 
         return entries;
     }
