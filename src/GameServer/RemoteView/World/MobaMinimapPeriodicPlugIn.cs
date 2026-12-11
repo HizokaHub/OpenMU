@@ -165,7 +165,8 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
 
     /// <summary>
     /// What the HUD slots 10 (ward) and 11 (sweeper) show: <c>C1 08 D5 41 wards maxWards sweepSecsLo sweepSecsHi</c>
-    /// (the wards the champion has standing, the most it may have and the seconds left of the sweeper cooldown, 0 = ready).
+    /// (the wards the champion has standing, the most it may have and the seconds left of the sweeper cooldown, 0 = ready; old clients), and
+    /// <c>C1 08 D5 42 wardCharges sweepCharges maxCharges 0</c> (the charges left of each, refilled in the base; the sweeper has no cooldown now).
     /// </summary>
     private static async ValueTask SendVisionStatusAsync(IConnection connection, Player player)
     {
@@ -186,6 +187,21 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
             span[5] = MobaVision.MaxWardsPerChampion;
             span[6] = (byte)(sweepSeconds & 0xFF);
             span[7] = (byte)((sweepSeconds >> 8) & 0xFF);
+            return 8;
+        }).ConfigureAwait(false);
+
+        var (wardCharges, sweepCharges) = MobaVision.ChargesOf(player);
+        await connection.SendAsync(() =>
+        {
+            var span = connection.Output.GetSpan(8)[..8];
+            span[0] = 0xC1;
+            span[1] = 8;
+            span[2] = PacketCode;
+            span[3] = 0x42;
+            span[4] = (byte)wardCharges;
+            span[5] = (byte)sweepCharges;
+            span[6] = MobaVision.ChargesPerTrip;
+            span[7] = 0;
             return 8;
         }).ConfigureAwait(false);
     }

@@ -11,11 +11,11 @@ using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands.Arguments;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
-/// <summary>Chat command '/sweep' of the MOBA vision system (see <see cref="MobaVision"/>): Sweep enemy wards around you (90 s cooldown).</summary>
+/// <summary>Chat command '/sweep' of the MOBA vision system (see <see cref="MobaVision"/>): Sweep enemy wards around you (5 per trip out of the base).</summary>
 [Guid("A9D4E2B7-1C38-4F5A-B6E0-7C2F8D1A3E95")]
 [PlugIn]
-[Display(Name = "MOBA: /sweep command", Description = "Command '/sweep' - Sweep enemy wards around you (90 s cooldown).")]
-[ChatCommandHelp(Command, "Sweep enemy wards around you (90 s cooldown).", typeof(EmptyChatCommandArgs))]
+[Display(Name = "MOBA: /sweep command", Description = "Command '/sweep' - Sweep enemy wards around you (5 per trip out of the base).")]
+[ChatCommandHelp(Command, "Sweep enemy wards around you (5 per trip out of the base).", typeof(EmptyChatCommandArgs))]
 public class MobaVisionSweepChatCommandPlugIn : ChatCommandPlugInBase<EmptyChatCommandArgs>
 {
     private const string Command = "/sweep";

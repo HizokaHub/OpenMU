@@ -1101,7 +1101,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         // Ward: on the lane, out of a fight, with no ward of the team around and nothing better to spend the gold on.
         if (this._state == BotState.Lane && !c.InCombat && c.EnemyChampsNear.Count == 0 && c.Now >= this._nextWardUtc
             && !MobaBotEconomy.IsAtShop(this) && !MobaBotEconomy.WantsShopTrip(this)
-            && this.Money >= MobaVision.WardCost && !MobaVision.OwnWardNear(this, MobaVision.WardRadius + 2))
+            && MobaVision.ChargesOf(this).Ward > 0 && !MobaVision.OwnWardNear(this, MobaVision.WardRadius + 2))
         {
             this._nextWardUtc = c.Now + TimeSpan.FromSeconds(45);
             this.Logger.LogInformation("[MOBA-BOT-UTIL] \"{Name}\" {Result}", this.Name, MobaVision.TryPlaceWard(this));

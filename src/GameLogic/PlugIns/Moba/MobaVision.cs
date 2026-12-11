@@ -12,19 +12,22 @@ using MUnique.OpenMU.Pathfinding;
 /// allied champion or creep within <see cref="UnitRadius"/> tiles, an allied structure within
 /// <see cref="StructureRadius"/> or an allied ward within <see cref="WardRadius"/>. Wards are placed by the
 /// champion (<see cref="TryPlaceWard"/>), last <see cref="WardSeconds"/> s, at most <see cref="MaxWardsPerChampion"/>
-/// per champion, and the sweeper (<see cref="TrySweep"/>) destroys the enemy wards around the champion.
+/// per champion, and the sweeper (<see cref="TrySweep"/>) destroys the enemy wards around the champion. Both use charges: <see cref="ChargesPerTrip"/> of each every time the champion leaves its base (no gold, no cooldown).
 /// Creeps and turrets always see what is in their own range, so they need no rule.
 /// </summary>
 public static class MobaVision
 {
-    /// <summary>Gold a ward costs.</summary>
-    public const int WardCost = 75;
+    /// <summary>Wards (and sweeper uses) a champion gets each time it leaves the base: no gold and no cooldown, only this limit (2026-12-11, requested by the user).</summary>
+    public const int ChargesPerTrip = 5;
+
+    /// <summary>Distance, in tiles, from its team's shop within which a champion counts as being in the base (its charges are refilled).</summary>
+    public const int BaseRadius = 14;
 
     /// <summary>Seconds a ward lasts.</summary>
     public const int WardSeconds = 150;
 
     /// <summary>Wards one champion can have standing at once (the oldest is replaced).</summary>
-    public const int MaxWardsPerChampion = 3;
+    public const int MaxWardsPerChampion = ChargesPerTrip;
 
     /// <summary>Vision radius of champions, in tiles.</summary>
     public const int UnitRadius = 14;
@@ -47,14 +50,13 @@ public static class MobaVision
     /// <summary>Radius in which the sweeper destroys enemy wards, in tiles.</summary>
     public const int SweepRadius = 6;
 
-    /// <summary>Cooldown of the sweeper in seconds.</summary>
-    public const int SweepCooldownSeconds = 90;
-
     private static readonly object WardLock = new();
 
     private static readonly List<Ward> Wards = new();
 
-    private static readonly Dictionary<Player, DateTime> SweepReadyAt = new();
+    private static readonly Dictionary<Player, int> WardChargesLeft = new();
+
+    private static readonly Dictionary<Player, int> SweepChargesLeft = new();
 
     /// <summary>Gets the number of standing wards (expired ones are dropped first).</summary>
     public static int WardCount
@@ -161,7 +163,7 @@ public static class MobaVision
         }
     }
 
-    /// <summary>Gets what the HUD slots 10 and 11 show: the wards the champion has standing and the seconds left of the sweeper cooldown.</summary>
+    /// <summary>Gets what the HUD slots 10 and 11 show: the wards the champion has standing and the sweeper seconds left (always 0: the sweeper has no cooldown now; kept for the clients which still read it).</summary>
     /// <param name="champion">The champion.</param>
     /// <returns>The standing wards of the champion and the sweeper seconds left (0 = ready).</returns>
     public static (int Wards, int SweepSeconds) StatusOf(Player champion)
@@ -169,10 +171,37 @@ public static class MobaVision
         lock (WardLock)
         {
             var now = DateTime.UtcNow;
-            var own = Wards.Count(w => w.ExpiresUtc > now && ReferenceEquals(w.Owner, champion));
-            var sweep = SweepReadyAt.TryGetValue(champion, out var ready) && ready > now ? (int)Math.Ceiling((ready - now).TotalSeconds) : 0;
-            return (own, sweep);
+            return (Wards.Count(w => w.ExpiresUtc > now && ReferenceEquals(w.Owner, champion)), 0);
         }
+    }
+
+    /// <summary>Gets the charges the champion has left (refilled while it is in its base).</summary>
+    /// <param name="champion">The champion.</param>
+    /// <returns>The ward charges and the sweeper charges left.</returns>
+    public static (int Ward, int Sweep) ChargesOf(Player champion)
+    {
+        lock (WardLock)
+        {
+            RefillIfInBase(champion);
+            return (WardChargesLeft.GetValueOrDefault(champion, ChargesPerTrip), SweepChargesLeft.GetValueOrDefault(champion, ChargesPerTrip));
+        }
+    }
+
+    /// <summary>Whether the champion stands in its team's base (within <see cref="BaseRadius"/> tiles of its shop).</summary>
+    /// <param name="champion">The champion.</param>
+    /// <returns><c>true</c> if it does.</returns>
+    public static bool IsInBase(Player champion)
+    {
+        var team = MobaTeams.GetTeam(champion);
+        if (team == MobaTeam.None)
+        {
+            return false;
+        }
+
+        var shop = MobaLayout.ShopOf(team);
+        var dx = champion.Position.X - shop.X;
+        var dy = champion.Position.Y - shop.Y;
+        return (dx * dx) + (dy * dy) <= BaseRadius * BaseRadius;
     }
 
     /// <summary>Whether a standing ward of the champion's team is within <paramref name="radius"/> tiles of it.</summary>
@@ -187,8 +216,9 @@ public static class MobaVision
     /// <returns><c>true</c> if one is.</returns>
     public static bool EnemyWardNear(Player champion, int radius) => WardNear(champion, radius, ownTeam: false);
 
-    /// <summary>Places a ward of the champion at its position, paying <see cref="WardCost"/> gold.</summary>
+    /// <summary>Places a ward of the champion at its position, using one of its <see cref="ChargesPerTrip"/> charges (no gold, no cooldown).</summary>
     /// <param name="champion">The champion.</param>
+    /// <param name="free">Whether the ward is a gift (a golden gem): it does not use a charge.</param>
     /// <returns>A message for the champion (success or why not).</returns>
     public static string TryPlaceWard(Player champion, bool free = false)
     {
@@ -197,18 +227,20 @@ public static class MobaVision
             return "[MOBA] You need to be in a match.";
         }
 
-        if (!free && champion.Money < WardCost)
-        {
-            return $"[MOBA] A ward costs {WardCost} gold.";
-        }
-
-        if (!free)
-        {
-            champion.Money -= WardCost;
-        }
-
         lock (WardLock)
         {
+            RefillIfInBase(champion);
+            var left = WardChargesLeft.GetValueOrDefault(champion, ChargesPerTrip);
+            if (!free && left <= 0)
+            {
+                return "[MOBA] No wards left: go back to your base to get 5 more.";
+            }
+
+            if (!free)
+            {
+                WardChargesLeft[champion] = --left;
+            }
+
             Wards.RemoveAll(w => w.ExpiresUtc <= DateTime.UtcNow);
             var own = Wards.Where(w => ReferenceEquals(w.Owner, champion)).OrderBy(w => w.ExpiresUtc).ToList();
             if (own.Count >= MaxWardsPerChampion)
@@ -217,12 +249,11 @@ public static class MobaVision
             }
 
             Wards.Add(new Ward(champion, MobaTeams.GetTeam(champion), map, champion.Position, DateTime.UtcNow.AddSeconds(WardSeconds)));
+            return $"[MOBA] Ward placed ({WardSeconds} s, radius {WardRadius}); {left} left.";
         }
-
-        return $"[MOBA] Ward placed ({WardSeconds} s, radius {WardRadius}).";
     }
 
-    /// <summary>Destroys the enemy wards around the champion (sweeper), with a cooldown.</summary>
+    /// <summary>Destroys the enemy wards around the champion (sweeper): it uses one of its <see cref="ChargesPerTrip"/> charges (no gold, no cooldown).</summary>
     /// <param name="champion">The champion.</param>
     /// <returns>A message for the champion.</returns>
     public static string TrySweep(Player champion)
@@ -234,16 +265,28 @@ public static class MobaVision
 
         lock (WardLock)
         {
-            if (SweepReadyAt.TryGetValue(champion, out var ready) && ready > DateTime.UtcNow)
+            RefillIfInBase(champion);
+            var left = SweepChargesLeft.GetValueOrDefault(champion, ChargesPerTrip);
+            if (left <= 0)
             {
-                return $"[MOBA] Sweeper ready in {(int)(ready - DateTime.UtcNow).TotalSeconds} s.";
+                return "[MOBA] No sweeper uses left: go back to your base to get 5 more.";
             }
 
-            SweepReadyAt[champion] = DateTime.UtcNow.AddSeconds(SweepCooldownSeconds);
+            SweepChargesLeft[champion] = --left;
             var team = MobaTeams.GetTeam(champion);
             var removed = Wards.RemoveAll(w => w.ExpiresUtc > DateTime.UtcNow && w.Team != team && ReferenceEquals(w.Map, map)
                                                && w.Position.EuclideanDistanceTo(champion.Position) <= SweepRadius);
-            return removed > 0 ? $"[MOBA] Sweeper destroyed {removed} ward(s)." : "[MOBA] No enemy wards nearby.";
+            return removed > 0 ? $"[MOBA] Sweeper destroyed {removed} ward(s); {left} left." : $"[MOBA] No enemy wards nearby; {left} left.";
+        }
+    }
+
+    /// <summary>Refills both charges while the champion is in its base, so each trip out of the base starts with <see cref="ChargesPerTrip"/>. Call with the lock taken.</summary>
+    private static void RefillIfInBase(Player champion)
+    {
+        if (IsInBase(champion))
+        {
+            WardChargesLeft[champion] = ChargesPerTrip;
+            SweepChargesLeft[champion] = ChargesPerTrip;
         }
     }
 
@@ -268,7 +311,8 @@ public static class MobaVision
         lock (WardLock)
         {
             Wards.Clear();
-            SweepReadyAt.Clear();
+            WardChargesLeft.Clear();
+            SweepChargesLeft.Clear();
         }
     }
 

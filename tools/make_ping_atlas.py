@@ -4,6 +4,7 @@ Layout (the client has the same table in World/Moba/MobaPing.cpp):
   8 x 4 cells of 64x64, index = row * 8 + col (image row 0 is the top of every cell, like the other MOBA atlases):
      0..9   the ten pings (kind 1..10): generic, caution, retreat, push, on my way, all-in, assist me, need vision, enemy missing, enemy vision.
             Each is a dark violet disc with a coloured ring and a white glyph (the style of Eclipse Arena).
+     15     the sweeper icon of the HUD (orange ring, white broom)
      10     thin white ring (ripple)              11  soft white glow          12  edge arrow (white, points up)
      13     white filled disc (tint it dark for the buttons of the wheel)     14  thick white ring (border of a button)
   one 128x128 region at x 384, y 128 (cells 22, 23, 30, 31): the damage wedge, a red-white arc that points up (the client rotates it).
@@ -167,17 +168,35 @@ def glyph_enemyvision(d, k):
     glyph_eye(d, k, slash=True)
 
 
+def glyph_sweeper(d, k):
+    """Broom (the sweeper of the HUD): a long handle from the top right and a fan of bristles at the bottom left."""
+    s = SS
+    d.line([C + 22 * s, C - 24 * s, C - 4 * s, C + 4 * s], fill=GLYPH_COLOUR, width=int(4.5 * s))
+    fan = rot([(C - 8 * s, C + 2 * s), (C + 4 * s, C + 10 * s), (C - 4 * s, C + 26 * s), (C - 22 * s, C + 22 * s)], 0)
+    d.polygon(fan, fill=GLYPH_COLOUR)
+    for i in range(1, 4):
+        t = i / 4.0
+        x0, y0 = C - 8 * s + (C - 22 * s - (C - 8 * s)) * t, C + 2 * s + (C + 22 * s - (C + 2 * s)) * t
+        x1, y1 = C + 4 * s + (C - 4 * s - (C + 4 * s)) * t, C + 10 * s + (C + 26 * s - (C + 10 * s)) * t
+        d.line([x0, y0, x1, y1], fill=BASE, width=int(1.2 * s))
+
+
 GLYPHS = [glyph_generic, glyph_caution, glyph_retreat, glyph_push, glyph_onmyway, glyph_allin, glyph_assist,
           glyph_needvision, glyph_missing, glyph_enemyvision]
+SWEEPER_CELL = 15   # the sweeper icon of the HUD (not a ping): same style, orange ring
+GLYPHS_BY_CELL = {SWEEPER_CELL: glyph_sweeper}
+
+
+SWEEPER_COLOUR = (255, 165, 60)
 
 
 def ping_cell(kind_index):
-    colour = KIND_COLOURS[kind_index]
+    colour = SWEEPER_COLOUR if kind_index == SWEEPER_CELL else KIND_COLOURS[kind_index]
     img, d = canvas()
     d.ellipse([C - 30.5 * SS, C - 30.5 * SS, C + 30.5 * SS, C + 30.5 * SS], fill=BASE + (255,))
     d.ellipse([C - 30.5 * SS, C - 30.5 * SS, C + 30.5 * SS, C + 30.5 * SS], outline=colour + (255,), width=int(3.2 * SS))
     glyph = Image.new('RGBA', (BIG, BIG), (0, 0, 0, 0))
-    GLYPHS[kind_index](ImageDraw.Draw(glyph), kind_index)
+    (GLYPHS_BY_CELL.get(kind_index) or GLYPHS[kind_index])(ImageDraw.Draw(glyph), kind_index)
     img.alpha_composite(glyph)
     return shrink(img, CELL)
 
@@ -239,6 +258,7 @@ def build():
 
     for k in range(10):
         put(k, ping_cell(k))
+    put(SWEEPER_CELL, ping_cell(SWEEPER_CELL))
     put(10, ring_cell(30.5, 28.5))
     put(11, glow_cell())
     put(12, arrow_cell())
