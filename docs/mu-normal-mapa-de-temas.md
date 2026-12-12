@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; **toca presentar el 5 (Hell Maine)**. Salas y entrada en §30. Leer §18 a §32: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; **el 5 (Hell Maine, §33) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §33: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -944,4 +944,13 @@ Hoy (datos de inicialización): nivel 90, 34.000 de vida, ataca a 5 casillas, 1 
 | Premio propio (1 por sala, sorteo por daño, §25) | Talismán: +10 puntos de éxito en una combinación, se gasta, se puede tradear; máximo 1 por combinación y tope 90 % | Talismán de +25 puntos, no se puede tradear | Buff para todos los de la sala: +5 puntos de éxito por 1 h, con icono | A |
 
 **Decidido por el usuario:** el talismán da **+15 puntos** de éxito (no +10), con **tope de 95 %** (no 90 %); se gasta, se puede tradear, uno por combinación. Ejemplos: +10 pasa de 60 a 75 % (con suerte, de 85 a 95 %); +15 pasa de 50 a 65 % (con suerte, de 75 a 90 %). La pelea, A.
+
+## 33. Jefe 5: Hell Maine (propuesta, sin aprobar)
+
+Hoy: nivel 98, 50.000 de vida, ataca a 5 casillas, 3 en Aida, reaparece a los 150 s, sin mecánica. Las frutas ya existen (`FruitConsumeHandlerPlugIn.cs`): 1 a 3 puntos (70/25/5 %), pueden fallar, piden quitarse el equipo y a nivel 400 el tope es 127 puntos (DL 115, MG 100). Con stats de 65.500, esos puntos casi no se notan. Salas de §30; zen, EXP y joyas, los comunes.
+
+| Punto | A | B | C | Recomendada |
+|---|---|---|---|---|
+| Mecánica | Embiste al más lejano, marcando antes la línea | Arrastra al más lejano hacia él y explota alrededor | Se vuelve más rápido mientras más dura la pelea | A |
+| Premio propio | Fruta del jefe: +200 puntos al stat que se elija, no falla, no pide quitarse el equipo, se puede tradear; tope 10.000 puntos por personaje; 1 por sala, sorteo por daño | La fruta de hoy, varias de una vez | Buff para todos los de la sala: +5 % a todos los stats por 1 h, con icono | A |
 
