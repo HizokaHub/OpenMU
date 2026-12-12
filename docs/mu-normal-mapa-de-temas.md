@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; el 8 (Dragón Rojo, §36) también aprobado; el 9 (Erohim, §37) también aprobado; **el 10 (Kundun, §38) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §38: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; el 8 (Dragón Rojo, §36) también aprobado; el 9 (Erohim, §37) también aprobado; **los 10 jefes quedaron aprobados; sigue la tabla de vida, daño y defensa de los monstruos**. Salas y entrada en §30. Leer §18 a §38: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -18,7 +18,6 @@
 
 Pendientes, en orden:
 
-1. Jefe 10.
 2. Tema 2, resto: **tabla de vida, daño y defensa de los monstruos por nivel** con las metas de la §23 (todavía no calculada), que también fija los máximos de daño y vida de las fórmulas; zonas élite.
 3. Temas 3 en adelante (§3). Para el 10: calendario de jefes (uno cada 30 min) con Chaos Castle, Blood Castle y Devil Square. Para el 12: AFK desde el reset ~10.
 4. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
@@ -1005,7 +1004,7 @@ Hoy (`LandOfTrials.cs`): nivel 128, 3.000.000 de vida, ataca a 6 casillas, 1 en 
 | Mecánica | 4 protectores fijos en las esquinas; cada uno vivo le quita 20 % del daño que recibe; reviven a los 40 s | Los protectores lo curan | Escudo total: solo cae si los 4 mueren con menos de 10 s de diferencia | A |
 | Premio propio | Bendición de gremio para el gremio con más daño: +15 % de EXP y drop por 2 h a sus miembros conectados, con icono; sin gremio la recibe el grupo; no se acumula, renueva el tiempo | +10 % de EXP y drop por 1 h solo para los de la sala que sean del gremio ganador | +25 % de EXP y drop por 30 min para el gremio | A |
 
-## 38. Jefe 10: Kundun (propuesta, sin aprobar)
+## 38. Jefe 10: Kundun (aprobado el 2026-12-12: A en la pelea y A en la bendición)
 
 Hoy no existe el Kundun jefe en los datos del servidor, solo «Illusion of Kundun» 1 a 7 en Kalima (la 7: nivel 140, 140.000 de vida, reaparece a las 3 h). Jefe de PvP: salas de §30 y reparto de §36.
 
