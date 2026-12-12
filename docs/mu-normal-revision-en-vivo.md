@@ -1,9 +1,9 @@
 # MU normal: revisión con jugadores reales
 
 > **Pedido del usuario (2026-12-12):** cuando todo esté definido, hecho y público, revisar en detalle cómo se comporta cada cosa mientras juegan: qué eventos usan o no, quejas repetidas (zen u otras), opiniones del chat. Claude arma la estructura. Sin gastar datos de Claude mientras se recoge.
-> **Estado: propuesta, nada programado.** Método pendiente de aprobar.
+> **Estado: método A aprobado (2026-12-12), nada programado.**
 
-## Método propuesto
+## Método (aprobado: A)
 
 1. **El servidor anota solo** los datos en una base local (sin IA, sin costo).
 2. **Un programa local arma el reporte** (diario y semanal): números, alertas y quejas del chat agrupadas por tema y repetición.
