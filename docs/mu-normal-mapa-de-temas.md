@@ -1013,9 +1013,9 @@ Hoy no existe el Kundun jefe en los datos del servidor, solo «Illusion of Kundu
 | Mecánica (≈5 min) | 4 fases de 25 % con lo ya aprendido: anillos de hielo; fuego y ráfagas; protectores y ayudantes; embiste y renace una vez | En cada aparición, 3 mecánicas al azar de los otros jefes | Marca a jugadores que deben alejarse del grupo o explotan, más ayudantes | A |
 | Bendición del servidor (EXP y drop para todos, anuncia a los ganadores) | La primera sala que lo mata da +20 % por 1 h; cada otra sala que lo mate suma 10 min, máximo 2 h | Solo la primera sala: +20 % por 1 h | Cada sala que lo mate suma +5 % (máximo 30 %) por 1 h | A |
 
-## 39. Tema 2: tabla de vida, daño y defensa de los monstruos (propuesta, sin aprobar)
+## 39. Tema 2: tabla de vida, daño y defensa de los monstruos (daño B decidido el 2026-12-12)
 
-**Decisión pendiente, la escala** (personaje con todo lleno; golpe sin habilidad ni excelente):
+**Escala B, tomada como base** (no se objetó) (personaje con todo lleno; golpe sin habilidad ni excelente):
 
 | Escala | Golpe lleno | Vida llena | La tabla se multiplica por |
 |---|---:|---:|---:|
@@ -1027,12 +1027,12 @@ Tabla en escala B (sin reset; los mapas son de ejemplo, el reparto por mapa es d
 
 | Zona | Nivel | Tu golpe | Tu vida | Vida del monstruo | Defensa del monstruo | Te quita por golpe | Morir a él / aguantar entre 8 |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Lorencia | 10 | 250 | 1.100 | 700 | 5 % | 10 | 3 s / 30 s |
-| Devias, Dungeon | 50 | 670 | 2.800 | 1.900 | 10 % | 26 | 3 s / 30 s |
-| Lost Tower, Atlans | 100 | 1.000 | 4.200 | 2.900 | 15 % | 40 | 3 s / 30 s |
-| Tarkan | 200 | 1.600 | 6.400 | 4.500 | 20 % | 60 | 3 s / 30 s |
-| Icarus, Aida | 300 | 2.000 | 8.200 | 10.000 | 25 % | 105 | 5 s / 22 s |
-| Raklion | 400 | 2.400 | 9.800 | 19.000 | 30 % | 185 | 8 s / 15 s |
+| Lorencia | 10 | 250 | 1.100 | 700 | 5 % | 26 | 3 s / 12 s |
+| Devias, Dungeon | 50 | 670 | 2.800 | 1.900 | 10 % | 65 | 3 s / 12 s |
+| Lost Tower, Atlans | 100 | 1.000 | 4.200 | 2.900 | 15 % | 100 | 3 s / 12 s |
+| Tarkan | 200 | 1.600 | 6.400 | 4.500 | 20 % | 150 | 3 s / 12 s |
+| Icarus, Aida | 300 | 2.000 | 8.200 | 10.000 | 25 % | 260 | 5 s / 9 s |
+| Raklion | 400 | 2.400 | 9.800 | 19.000 | 30 % | 460 | 8 s / 6 s |
 
 Cómo se calculó: golpe = stats + equipo, con `stats = 12.500 × f(principal) × (1 + f(segundo))` (§21-§22; 5 puntos por nivel, 60 % al principal) y el equipo del mismo valor; vida = 4 × golpe + 100; vida del monstruo = golpe × golpes por segundo (1 a 1,4) × tiempo × (1 − defensa); daño recibido = vida / golpes que dan 8 monstruos (uno cada 1,8 s, aciertan 80 %) en el tiempo de aguante. «Te quita» es después de tu defensa.
 
@@ -1047,4 +1047,16 @@ Supuestos sin medir: el equipo aporta la mitad (tema 6 sin diseñar) y los golpe
 | A (la tabla de arriba) | ×1 | 1 % (2 % en Raklion) | mueres en 30 s (15 s) | no mueres |
 | **B (recomendada)** | ×2,5 | 2,5 % (5 %) | 12 s (6 s) | aguantas, gastando casi 1 poción por segundo (en Raklion mueres en ≈15 s: hay que juntar 4 o 5) |
 | C | ×5 | 5 % (10 %) | 6 s (3 s) | mueres en 15 s (≈4 s en Raklion) |
+
+**Decidido: daño B (×2,5)**, ya puesto en la tabla. Los tiempos de aguante son sin poción. Reemplaza el «30 s» de §23.
+
+## 40. Tema 2: zonas élite (propuesta, sin aprobar)
+
+Hoy no existen. §23 planteó zonas desde 30, 70 y 110 resets. Fuerza respecto de Raklion (vida y daño del monstruo), para que se cace en ≈5 s: 30 resets ×6, 70 resets ×14, 110 resets ×20.
+
+| Opción | Dónde están | Quién entra | Premio frente a Raklion |
+|---|---|---|---|
+| **A (recomendada)** | Un sector marcado dentro de 3 mapas altos | Solo con 30, 70 o 110 resets; PK libre | EXP y drop +30 %, +60 % y +100 % |
+| B | Copias aparte, como las salas de jefe | Por resets, sin amontonarse | Igual que A |
+| C | Un sector en 3 mapas altos | Cualquiera, a su riesgo | Igual que A |
 
