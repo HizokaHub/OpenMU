@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (falta elegir cuánto cura). Después: DL, Summoner y RF, y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Después: DL, Summoner y RF, y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -208,7 +208,8 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: regla R1**: pegar con una sola habilidad es la base (100 %); hacer bien la mecánica de la clase da cerca de +25 % de daño por segundo (§12).
 - **2026-12-12: Arma encantada = E1** (+10 % a +20 % del daño del tipo del arma, con el elemento elegido). Duel Master cerrado.
 - **2026-12-12: auto-pota como en el MOBA**: una tecla la enciende y bebe sola hasta que se vuelve a pulsar (§12).
-- Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets; las opciones de auto-pota (§12).
+- **2026-12-12: pociones** (§12): que sirvan en PvP y que encender o apagar la auto-pota tenga sentido (cuestan zen); caen en montones chicos y seguidos, y además hay que comprarlas. Se usa P1; los números se ajustan al probar.
+- Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
 
@@ -421,11 +422,25 @@ Hoy solo existe en el MOBA (`MobaBarSlots.cpp`): bebe cada 700 ms si la barra es
 
 Según los valores por defecto del código (no revisé la BD), la poción grande de vida cura **30 % de la vida máxima + 1 % por nivel de la poción**, con 0,5 s de espera. Con auto-pota eso es cerca de 40 % de vida por segundo: casi imposible morir, y el Heal de la Elf deja de importar. En el MOBA pasó y se bajó a ~5 % por segundo.
 
-| Opción (sin decidir) | Cómo queda |
+| Opción | Cómo queda |
 |---|---|
-| **P1 (recomendada)** | 1 poción por segundo; la grande cura 10 % contra monstruos y 5 % entre jugadores |
+| **P1 (elegida, números de partida)** | 1 poción por segundo; la grande cura 10 % contra monstruos y 5 % entre jugadores |
 | P2 | Igual que el MOBA: ~5 % por segundo en todo |
 | P3 | Sin cambios; los monstruos tendrían que matar de golpe |
+
+### Economía de las pociones (pedido del usuario, 2026-12-12)
+
+Deben servir en PvP, costar algo (que dé para apagar la auto-pota y ahorrar), caer gratis en poca cantidad y con buena frecuencia, y aun así obligar a comprar a veces. Ni regaladas ni tan caras que nadie las compre.
+
+| Punto | Propuesta (se ajusta al probar) |
+|---|---|
+| Curación por segundo | Grande: 10 % contra monstruos, 5 % entre jugadores (en un duelo de 20 s, beber equivale a tener el doble de vida) |
+| Cuándo bebe | Con la vida bajo 70 % (elegible: 50 / 70 / 90). En el MOBA es 90 % |
+| Drop | Montones de 5; cubre cerca de 2/3 de lo que se gasta farmeando |
+| Precio | 100 grandes = lo que se junta en unos 5 minutos de farmeo |
+| Pila | Subir el máximo (hoy 3 en `Potions.cs`) y revisar el cliente |
+
+Hoy: precio base de la grande 1.500 de zen por unidad (`ItemPriceCalculator.cs:130`). El zen por hora se define en el tema 8, así que el precio final sale de ahí.
 
 ## 13. Aviso: con stats acumulados los estilos desaparecen
 
