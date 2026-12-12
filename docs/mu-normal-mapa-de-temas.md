@@ -17,7 +17,7 @@ Pendientes, en orden:
 1. **Fórmulas de stats** (**cerradas**: A en los cinco puntos de la §21 y tabla por clase de la §22 aprobada): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
-4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; **se ven uno a uno** (§26 y §27); falta aprobar las salas de jefe por rango (§28).
+4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; **se ven uno a uno** (§26 y §27); salas de jefe por rango aprobadas; va el jefe 2, Balrog (§29, sin aprobar).
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -873,11 +873,23 @@ El límite del 70 % de avance y las mascotas en A (§27) no se objetaron.
 
 Que quien ya subió pueda seguir cazando el jefe con premio acorde: que cada uno vea el jefe de su realidad (nivel y reset), sin romper el PvP por rango.
 
-### Propuesta (sin aprobar)
+### Aprobado el 2026-12-12: A, con los 6 rangos
 
 - **A, recomendada: salas por rango.** Copias de la zona del jefe; al entrar se asigna la sala según el personaje, sin elegir. Es el mecanismo de los eventos (`MiniGameMapKey`: mapa, nivel, dueño).
 - B: un mismo lugar y cada uno ve solo lo de su rango (mucho más difícil: visibilidad, áreas).
 - C: un solo jefe que se ajusta a quienes le pegan (el fuerte le quita el premio al débil).
 
 Rangos de partida (configurables): nivel 30-200 sin reset; 201-400 sin reset; 1-5 resets; 6-20; 21-60; 61 o más. Cada sala ajusta la fuerza del jefe y el premio (zen = 3 veces 10 min de caza de ese rango). Un premio por cuenta por aparición (el Baúl es por cuenta). Los 10 jefes sirven para todos los rangos y se turnan: uno cada 30 min, cada jefe vuelve cada 5 h.
+
+## 29. Jefe 2: Balrog (propuesta, sin aprobar)
+
+Jefe 1 (Reina de Hielo) queda como en §27, con las salas de la §28 en lugar del límite de nivel.
+
+Hoy el Balrog es nivel 66, 9.000 de vida, hay 2 en Lost Tower y reaparecen a los 150 s. El jefe es una versión nueva, para jugar solo en cada sala, ≈3 min. Zen (3 veces 10 min de caza) y EXP (30 min) salen solos según el rango.
+
+1. **Joyas por sala (vale para todos los jefes), bote total:** A) salas 1-2: 1; 3-4: 2; 5-6: 3 (recomendada); B) siempre 1, de mejor tipo en las salas altas; C) 1 cada 3 participantes.
+2. **Mecánica:** A) fuego que queda en el suelo y va quitando espacio (recomendada); B) llama ayudantes que explotan; C) cada cuarto de vida pega más rápido.
+3. **Premio propio:** A) 1 entrada comodín, Blood Castle o Devil Square a elegir, que sirve para el nivel que se tenga al usarla, más daño +10 % 30 min (recomendada); B) 1 entrada de cada evento; C) 1 entrada comodín más EXP +50 % en ese evento.
+
+Hoy las entradas son ítems con nivel fijo: la comodín hay que programarla.
 
