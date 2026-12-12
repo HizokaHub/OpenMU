@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo) y el 2 (Balrog); **el 3 (Hydra, §31) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §31: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); **el 4 (Zaikan, §32) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §32: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -18,7 +18,7 @@
 
 Pendientes, en orden:
 
-1. Jefes 3 a 10.
+1. Jefes 4 a 10.
 2. Tema 2, resto: **tabla de vida, daño y defensa de los monstruos por nivel** con las metas de la §23 (todavía no calculada), que también fija los máximos de daño y vida de las fórmulas; zonas élite.
 3. Temas 3 en adelante (§3). Para el 10: calendario de jefes (uno cada 30 min) con Chaos Castle, Blood Castle y Devil Square. Para el 12: AFK desde el reset ~10.
 4. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
@@ -921,7 +921,7 @@ Desarrolla el «A» de la §28. Leído en el código (`MiniGames/`), sin probar 
 
 Descartadas: `/jefe`, NPC, portal en el mapa, ventana emergente sola, grieta, sello del jefe y furia del mapa.
 
-## 31. Jefe 3: Hydra (propuesta, sin aprobar)
+## 31. Jefe 3: Hydra (aprobado el 2026-12-12: A en la pelea y A en el buff)
 
 Hoy (datos de inicialización): nivel 74, 19.000 de vida, ataca a 4 casillas, 4 en Atlans, reaparece a los 150 s, sin mecánica. El jefe es una versión nueva en la copia de Atlans (salas de §30). Zen, EXP y joyas, los comunes.
 
@@ -932,4 +932,14 @@ Hoy (datos de inicialización): nivel 74, 19.000 de vida, ataca a 4 casillas, 4 
 | Mecánica | Ráfagas en línea recta marcadas en el suelo antes; más líneas al bajar la vida | Llama serpientes que la curan si llegan a ella | Ola que barre la zona y deja un solo lugar seguro | A |
 | Buff (recibir menos daño) | 10 %, 30 min, contra monstruos y jugadores | 20 %, 30 min, solo contra monstruos | 5 %, 2 h, contra monstruos y jugadores | A |
 
-Reglas propuestas para los buffs de jefe: lo reciben todos los de la sala con al menos 2 % del daño (§25); se suma aparte del tope de 60 % de defensa (§22); no se pierde al morir; el tiempo corre solo conectado; repetirlo renueva el tiempo, no se acumula. Hoy los buffs no se guardan al desconectarse (`Player.cs`, ~1395): hay que programarlo.
+Reglas para los buffs de jefe (presentadas, sin objeción): lo reciben todos los de la sala con al menos 2 % del daño (§25); se suma aparte del tope de 60 % de defensa (§22); no se pierde al morir; el tiempo corre solo conectado; repetirlo renueva el tiempo, no se acumula. Hoy los buffs no se guardan al desconectarse (`Player.cs`, ~1395): hay que programarlo.
+
+## 32. Jefe 4: Zaikan (propuesta, sin aprobar)
+
+Hoy (datos de inicialización): nivel 90, 34.000 de vida, ataca a 5 casillas, 1 en Tarkan, reaparece a los 150 s, sin mecánica. No existe ningún talismán (`ChaosMixes.cs` lo anota). Subir de +9 a +15 en la Chaos Machine: 60 % en +10 y +11, 55 % en +12 y +13, 50 % en +14 y +15; +25 con suerte; si falla, el objeto desaparece. Salas de §30; zen, EXP y joyas, los comunes.
+
+| Punto | A | B | C | Recomendada |
+|---|---|---|---|---|
+| Mecánica | Llama ayudantes a 75, 50 y 25 % de vida; mientras vivan, recibe la mitad de daño | Llama ayudantes que explotan al acercarse | Marca a un jugador y los ayudantes lo persiguen | A |
+| Premio propio (1 por sala, sorteo por daño, §25) | Talismán: +10 puntos de éxito en una combinación, se gasta, se puede tradear; máximo 1 por combinación y tope 90 % | Talismán de +25 puntos, no se puede tradear | Buff para todos los de la sala: +5 puntos de éxito por 1 h, con icono | A |
+
