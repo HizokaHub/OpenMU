@@ -913,10 +913,10 @@ Desarrolla el «A» de la §28. Leído en el código (`MiniGames/`), sin probar 
 
 **La copia es el mapa completo** (todo Lost Tower), sin monstruos y con el jefe; se aparece junto a él. Propuesta sin aprobar: cerrar el paso para dejar solo la zona del jefe (el terreno se puede bloquear, como en Blood Castle y Castle Siege; no aparecen muros dibujados).
 
-**Punto 2, cómo se entra (sin decidir).** Al usuario no le convencieron `/jefe`, NPC ni portal en el mapa; se ofrecieron estas 5 (común: al terminar se vuelve donde se estaba, por programar):
+**Punto 2, cómo se entra: decidido por el usuario (2026-12-12), la 2, inscripción con contador en un banner.**
 
-1. Ventana de invitación: aparece sola al nacer el jefe; «Entrar» con un clic. Cliente nuevo.
-2. Inscripción con contador: ícono con cuenta regresiva de 5 min, al llegar a cero entran todos juntos y el servidor reparte las salas parejas; los atrasados entran mientras el jefe viva (recomendada, con la ventana de 1). Cliente nuevo.
-3. Grieta: se abre un portal en ciudades y spots de caza; se entra caminando.
-4. Sello del jefe: se consigue cazando en el mapa del jefe y es la entrada.
-5. Furia del mapa: las muertes de monstruos de todos llenan una barra; al llenarse nace el jefe e invita a quienes aportaron (cambia el horario fijo de la §28).
+- El banner va a la derecha, de la mitad de la pantalla hacia arriba, con el mismo estilo que las misiones del MOBA. Ese estilo aún no está programado: `GAMEDESIGN.md` solo define «recuadro transparente tipo banner arriba a la derecha». Se hace una sola pieza para los dos; si coinciden, se apilan.
+- Estados (propuesto): cuenta regresiva de 5 min con «Anotarme»; «Anotado»; al llegar a cero entran los anotados, el mismo banner sirve de confirmación; mientras el jefe viva, «Entrar».
+- Al terminar se vuelve donde se estaba (por programar).
+
+Descartadas: `/jefe`, NPC, portal en el mapa, ventana emergente sola, grieta, sello del jefe y furia del mapa.
