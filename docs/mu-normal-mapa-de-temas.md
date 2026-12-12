@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Siguiente: elegir Lord Emperor (§14). Después: Summoner y RF, y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Lord Emperor cerrado (§14). Después: Summoner y RF, y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -209,6 +209,8 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: Arma encantada = E1** (+10 % a +20 % del daño del tipo del arma, con el elemento elegido). Duel Master cerrado.
 - **2026-12-12: auto-pota como en el MOBA**: una tecla la enciende y bebe sola hasta que se vuelve a pulsar (§12).
 - **2026-12-12: pociones** (§12): que sirvan en PvP y que encender o apagar la auto-pota tenga sentido (cuestan zen); caen en montones chicos y seguidos, y además hay que comprarlas. Se usa P1; los números se ajustan al probar.
+- **2026-12-12: Lord Emperor 3.0 = versión C (dos estilos)**: Guerrero (Fuerza + Mando) o Criador (Mando + Vitalidad). Sin mecánica de habilidades nueva.
+- **2026-12-12: Increase Critical Damage = CR1** (+10 % a +20 % de daño crítico, curva de Mando y Energía, de grupo). Lord Emperor cerrado.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -446,7 +448,7 @@ Hoy: precio base de la grande 1.500 de zen por unidad (`ItemPriceCalculator.cs:1
 
 Si los stats se conservan entre resets, los 4 llegan a 65.500 (DM en el reset ~94; clases de 5 puntos en el ~132) y todos los personajes quedan iguales. Propuesta (sin decidir): **tope total de 131.000 puntos** (dos stats llenos). Calza con los estilos del MG: principal + apoyo (65.500 + 65.500) o parejo (32.750 en los cuatro). Se decide junto con «stats acumulados» (tema 3).
 
-## 14. Lord Emperor 3.0 (Dark Lord): sin decidir
+## 14. Lord Emperor 3.0 (Dark Lord): cerrado (versión C, CR1)
 
 Hoy (`ClassDarkLord.cs` y código de habilidades), con 65.500 puntos en el stat; 7 puntos por nivel:
 
@@ -468,15 +470,19 @@ Hoy (`ClassDarkLord.cs` y código de habilidades), con 65.500 puntos en el stat;
 | Versión | Idea | Requiere |
 |---|---|---|
 | A. Señor clásico | Mismos roles con la curva `f` y topes; sin mecánica nueva | Fórmulas en servidor y cliente |
-| **B. Orden de asalto (recomendada)** | A + los golpes llenan una barra de mando; llena, una tecla ordena al cuervo (y al caballo) un golpe conjunto | Además, barra, tecla y efecto |
-| C. Dos estilos | Guerrero (Fuerza + Mando) o Criador (Mando + Vitalidad: las mascotas pegan más y él aguanta) | Además, sistema de estilos |
+| B. Orden de asalto | A + los golpes llenan una barra de mando; llena, una tecla ordena al cuervo (y al caballo) un golpe conjunto | Además, barra, tecla y efecto |
+| **C. Dos estilos (elegida)** | Guerrero (Fuerza + Mando) o Criador (Mando + Vitalidad: las mascotas pegan más y él aguanta) | Además, sistema de estilos |
 
 ### Increase Critical Damage
 
 | Opción | Cómo queda |
 |---|---|
-| **CR1 (recomendada)** | +10 % a +20 % de daño crítico, con la curva de Mando y Energía; de grupo |
+| **CR1 (elegida)** | +10 % a +20 % de daño crítico, con la curva de Mando y Energía; de grupo |
 | CR2 | +5 % a +10 % de probabilidad de crítico; de grupo |
 | CR3 | Como hoy (valor fijo), con la curva y un tope |
 
 En cualquiera: el multiplicador ×35 de la Energía hay que bajarlo, o la Energía pesa más que el Mando.
+
+Al calibrar el Criador: casi no lleva Fuerza, así que su daño tiene que venir sobre todo del cuervo y del caballo.
+
+**Por decidir:** las clases o estilos sin mecánica propia (DL, DM Fuerza y Magia) no tienen el +25 % de R1. Propuesta: calibrarlos en un punto medio, cerca de 112 % (BM o GM: 100 % pegando fijo, 125 % haciéndolo bien).
