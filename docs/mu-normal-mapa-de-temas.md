@@ -8,7 +8,7 @@
 
 ## 0. Empezar aquí (para una conversación nueva)
 
-**Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
+**Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
 **Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). Siguiente: elegir la versión del Grand Master (§9). Después: las otras clases (Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
 
@@ -219,6 +219,20 @@ Regla para los tres remates: como el combo puede repetirse cada ~2 s (estimació
 | **R1. Quiebre de armadura (elegida)** | Los enemigos del área quedan con −15 % de defensa por 4 s | Sirve en grupo y contra jefes | Se parece en parte a Death Stab |
 | R2. Herida sangrante | Daño repartido en 4 s | Distinto de los otros dos remates | Se desperdicia en mobs que mueren rápido |
 | R3. Onda sísmica | Sin efecto extra: más daño y más área | Simple y fácil de equilibrar | Se parece a Twisting |
+
+### Buff de vida del BM (Swell Life), sin decidir
+
+Pedido del usuario (2026-12-12): que aumente la vida «del doble hacia arriba, ojalá 60 %». Falta precisar la lectura.
+
+Hoy (código y BD, verificado): `12 % + 1 % por cada 20 de Energía + 1 % por cada 100 de Vitalidad + 1 % por compañero cercano`, tope **+200 %** (vida ×3). Es de grupo. El tope se alcanza con ~3.760 de Energía. El árbol maestro puede sumar algo más (no revisado). Duración 60 s + Energía/180, máx. 180 s.
+
+| Opción | Cómo queda |
+|---|---|
+| V1. Fijo | +60 % siempre; los stats ya no lo mejoran |
+| V2. De 60 % a 100 % (recomendada) | Parte en +60 % y sube con la curva de Energía y Vitalidad hasta el doble |
+| V3. Propio y de grupo | El BM hasta el doble; los compañeros +60 % |
+
+Balance: la vida de los monstruos y su daño (tema 2) se calibran contando el buff; el robo de vida de Twisting lleva tope para no sumar con esto.
 
 ## 9. Siguiente paso: Grand Master 3.0 (Dark Wizard), sin decidir
 
