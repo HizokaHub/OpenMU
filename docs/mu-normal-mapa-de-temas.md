@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 = versión B, combo B3 sin aturdimiento. Siguiente: elegir el efecto del remate con Rageful Blow (§8). Después: las otras clases (DW, Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). Siguiente: elegir la versión del Grand Master (§9). Después: las otras clases (Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -195,9 +195,10 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 
 - **2026-12-12: Blade Master 3.0 = versión B (maestro del combo).** Parte de la curva `f(pts) = (pts/65.500)^0,6` (la curva queda aceptada como base salvo que se diga lo contrario).
 - **2026-12-12: combo del BM = B3 (3 pasos, el remate elegido cambia el efecto), sin aturdimiento.** Motivo: con un combo cada 1-2 s el rival pasaría aturdido todo el tiempo.
+- **2026-12-12: remate con Rageful Blow = quiebre de armadura** (−15 % de defensa en el área por 4 s, no se acumula). Los números son de partida.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
-## 8. Siguiente paso: el efecto del remate con Rageful Blow
+## 8. Combo del BM (cerrado)
 
 Hoy (`VersionSeasonSix/SkillsInitializer.cs:574-601`): 1º Slash/Cyclone/Lunge/Falling Slash/Uppercut; 2º Twisting Slash/Rageful Blow/Death Stab/Strike of Destruction; 3º (remate) Twisting/Rageful/Death Stab. Ventana de 3 s. El bono es plano.
 
@@ -205,16 +206,39 @@ Hoy (`VersionSeasonSix/SkillsInitializer.cs:574-601`): 1º Slash/Cyclone/Lunge/F
 |---|---|
 | B1 | Los 3 pasos de siempre con daño creciente; los hitos mejoran el remate |
 | B2 | El combo crece de 3 a 4 y 5 golpes según los hitos |
-| **B3 (elegida)** | 3 pasos; el remate elegido cambia el efecto (Twisting: área y robo de vida; Rageful: por definir; Death Stab: ignora defensa a un objetivo) y los hitos lo potencian |
+| **B3 (elegida)** | 3 pasos; el remate elegido cambia el efecto (Twisting: área y robo de vida; Rageful: quiebre de armadura; Death Stab: ignora defensa a un objetivo) y los hitos lo potencian |
 
 Hitos propuestos: 16.000, 32.000 y 65.500 en cada stat (Fuerza: potencia del remate; Agilidad: ventana y velocidad; Vitalidad: robo de vida y aguante; Energía: área y duración).
 
-### Remate con Rageful Blow (sin aturdir), sin decidir
+### Remate con Rageful Blow (sin aturdir): elegido R1
 
 Regla para los tres remates: como el combo puede repetirse cada ~2 s (estimación; no medido en el MU normal), los efectos **no se acumulan**, solo renuevan su duración, y el robo de vida lleva un tope por golpe.
 
 | Opción | Efecto | A favor | En contra |
 |---|---|---|---|
-| R1. Quiebre de armadura (recomendada) | Los enemigos del área quedan con −15 % de defensa por 4 s | Sirve en grupo y contra jefes | Se parece en parte a Death Stab |
+| **R1. Quiebre de armadura (elegida)** | Los enemigos del área quedan con −15 % de defensa por 4 s | Sirve en grupo y contra jefes | Se parece en parte a Death Stab |
 | R2. Herida sangrante | Daño repartido en 4 s | Distinto de los otros dos remates | Se desperdicia en mobs que mueren rápido |
 | R3. Onda sísmica | Sin efecto extra: más daño y más área | Simple y fácil de equilibrar | Se parece a Twisting |
+
+## 9. Siguiente paso: Grand Master 3.0 (Dark Wizard), sin decidir
+
+Hoy (`ClassDarkWizard.cs`, `SoulBarrierEffectInitializer`), con 65.500 puntos en el stat:
+
+| Stat | Qué da hoy | Problema |
+|---|---|---|
+| Energía | Daño mágico Ene/9 a Ene/4 (≈ 7.300 a 16.400), maná 2×Ene, escudo, barrera (+1 % cada 200) | El multiplicador de habilidad es fijo (1) |
+| Agilidad | Defensa Agi/4, velocidad de ataque Agi/20 y mágica Agi/10, barrera (+1 % cada 50) | Velocidad mágica llena con 2.000, de ataque con 4.000 |
+| Vitalidad | Vida 2×Vit, escudo | Lineal |
+| Fuerza | Daño físico, escudo, AG, Nova (+Fue/2) | Casi no sirve fuera de Nova |
+
+Barrera del alma: `10 % + Agi/50 % + Ene/200 %`, tope 70 %. El tope se alcanza solo con 3.000 de Agilidad; lo que se suba después no la mejora.
+
+No hay combo del mago en el juego (solo el Blade Knight tiene definición).
+
+| Versión | Idea | Requiere |
+|---|---|---|
+| A. Artillero clásico | Mismos roles con la curva `f`: daño = báculo + curva de Ene; Fuerza potencia el área y Nova; la barrera llega al 70 % solo con stats llenos | Fórmulas en servidor y cliente |
+| B. Cadena elemental (recomendada) | A + tres hechizos de elementos distintos seguidos potencian el tercero (fuego: quemadura; hielo: quiebre de resistencia; rayo: salta a más enemigos). Sin aturdir ni frenar | Además, definición de combo y efectos; revisar el cliente |
+| C. Mago de batalla | A + la barrera y el maná pasan a ser el centro: parte del daño sale del maná máximo y el maná se gasta al recibir golpes | Fórmulas y ajuste de la barrera |
+
+En las tres: la Fuerza debe servir y la barrera no debe llenarse temprano.
