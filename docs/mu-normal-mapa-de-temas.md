@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). GM cerrado (§9) y High Elf cerrada (§10). Siguiente: elegir la versión del Duel Master (§11). Después: las otras clases (DL, Summoner, RF) y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y la forma del Duel Master (3 estilos, §11; faltan sus números). Reglas nuevas: sin espera entre habilidades y auto-pota (§12, con decisiones pendientes). Después: DL, Summoner y RF, y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -203,7 +203,10 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: High Elf 3.0 = versión B (marca de la cazadora)**: hasta 5 marcas que una habilidad consume para rematar; en la Elf de apoyo curan al grupo. Sin control.
 - **2026-12-12: Greater Damage y Greater Defense = de +10 % a +20 %**, con la curva de Energía.
 - **2026-12-12: Heal = de 8 % a 15 % de la vida máxima del objetivo** (curva de Energía), una vez cada 2 s por objetivo. High Elf cerrada.
-- Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
+- **2026-12-12: Duel Master 3.0 = 3 estilos** (pedido del usuario): Fuerza (principal + uno de apoyo), Magia (Energía + uno de apoyo) y Mixto (subiendo parejo). Fuerza y Magia usan **Arma encantada** (según el arma equipada) con buff de elemento; el Mixto usa **Filo arcano** al alternar habilidades (§11).
+- **2026-12-12: no se agregan esperas (CD) a las habilidades** en el MU normal; el balance supone que lo más común es pegar con una sola (§12).
+- **2026-12-12: auto-pota como en el MOBA**: una tecla la enciende y bebe sola hasta que se vuelve a pulsar (§12).
+- Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets; las opciones de §12.
 
 ## 8. Combo del BM (cerrado)
 
@@ -343,7 +346,7 @@ Hoy: `5 + Ene/5` de vida por uso (13.105 con 65.500), sin porcentaje.
 
 Una cura porcentual sin espera haría casi inmortal al objetivo.
 
-## 11. Siguiente paso: Duel Master 3.0 (Magic Gladiator), sin decidir
+## 11. Duel Master 3.0 (Magic Gladiator): elegidos 3 estilos, faltan los números
 
 Hoy (`ClassMagicGladiator.cs`): 7 puntos por nivel, multiplicador de habilidad fijo (2), sin combo y sin buffs propios.
 
@@ -361,3 +364,55 @@ Con Fuerza y Energía llenas, el daño físico máximo llega a ≈ 24.500, más 
 | A. Híbrido clásico | Espada (Fuerza) o magia (Energía), con la curva `f` y topes | Fórmulas en servidor y cliente |
 | B. Filo arcano (recomendada) | A + alternar golpe de espada y hechizo suma cargas (hasta 3); con 3, el siguiente ataque sale potenciado. Sin control | Además, lógica de cargas y efecto visual |
 | C. Arma encantada | A + un buff propio que impregna el arma con un elemento (fuego, hielo o rayo) a elección | Además, un buff nuevo |
+
+### Elegido (2026-12-12)
+
+| Estilo | Stats | Mecánica propia |
+|---|---|---|
+| Fuerza | Fuerza principal + uno de apoyo (Agilidad o Vitalidad) | Arma encantada + elemento |
+| Magia | Energía principal + uno de apoyo (Agilidad o Vitalidad) | Arma encantada + elemento |
+| Mixto | Subiendo parejo | Filo arcano: al alternar habilidades |
+
+Interpretación por confirmar: el arma manda el tipo de daño que sube (espada = físico, báculo = mágico) y el elemento se elige en el buff; en el Mixto, alternar significa golpe de espada y hechizo.
+
+Habilidades que se usarían pegando fijo, según el daño base del código (sin medir usos por segundo): Flame Strike (140) para Fuerza; Gigantic Storm (110) para Magia.
+
+### Arma encantada: opciones (sin decidir)
+
+| Opción | Cómo queda |
+|---|---|
+| E1 (recomendada) | +10 % a +20 % del daño del tipo del arma, con la curva del stat principal; fuego quema, hielo quiebra resistencia, rayo salta a más enemigos (los mismos elementos del GM) |
+| E2 | +5 % a +10 % de daño y efecto de elemento más fuerte |
+| E3 | Sin daño extra: solo el efecto del elemento |
+
+Pendiente para Filo arcano (tema 6): con espada los hechizos quedan débiles por no llevar báculo; hay que hacer que el arma del Mixto sirva para los dos.
+
+## 12. Reglas de combate del MU normal (2026-12-12)
+
+### Sin espera entre habilidades: se pegará con una sola
+
+Sin CD, la gente usa la habilidad con más daño por segundo. Afecta a lo ya cerrado que pide usar varias: combo del BM, cadena elemental del GM, marcas de la Elf y Filo arcano. Opciones (sin decidir):
+
+| Opción | Cómo queda |
+|---|---|
+| **R1 (recomendada)** | Pegar fijo es la base (100 %). Hacer bien el combo, la cadena, las marcas o el filo da cerca de +25 % más de daño por segundo. Además, las habilidades principales de cada clase rinden parecido y se distinguen por área, alcance o elemento |
+| R2 | Las mecánicas saltan solas al pegar fijo (p. ej. cada 4.º golpe sale potenciado) |
+| R3 | Repetir la misma habilidad le baja el daño de a poco |
+
+El +25 % es un punto de partida sin probar.
+
+### Auto-pota
+
+Hoy solo existe en el MOBA (`MobaBarSlots.cpp`): bebe cada 700 ms si la barra está bajo el 90 %. En el MU normal hay que activarla en el cliente.
+
+Según los valores por defecto del código (no revisé la BD), la poción grande de vida cura **30 % de la vida máxima + 1 % por nivel de la poción**, con 0,5 s de espera. Con auto-pota eso es cerca de 40 % de vida por segundo: casi imposible morir, y el Heal de la Elf deja de importar. En el MOBA pasó y se bajó a ~5 % por segundo.
+
+| Opción (sin decidir) | Cómo queda |
+|---|---|
+| **P1 (recomendada)** | 1 poción por segundo; la grande cura 10 % contra monstruos y 5 % entre jugadores |
+| P2 | Igual que el MOBA: ~5 % por segundo en todo |
+| P3 | Sin cambios; los monstruos tendrían que matar de golpe |
+
+## 13. Aviso: con stats acumulados los estilos desaparecen
+
+Si los stats se conservan entre resets, los 4 llegan a 65.500 (DM en el reset ~94; clases de 5 puntos en el ~132) y todos los personajes quedan iguales. Propuesta (sin decidir): **tope total de 131.000 puntos** (dos stats llenos). Calza con los estilos del MG: principal + apoyo (65.500 + 65.500) o parejo (32.750 en los cuatro). Se decide junto con «stats acumulados» (tema 3).
