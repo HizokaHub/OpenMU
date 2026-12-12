@@ -169,3 +169,22 @@ Hoy (BM): daño base `Fuerza/6..4`; multiplicador de habilidad `2 + Energía/100
 | C. Tres posturas | El stat dominante define el estilo (Fuerza: golpe; Agilidad: combo; Vitalidad/Energía: resistencia y apoyo) | Además, sistema de posturas |
 
 Los números son puntos de partida sin probar; el daño depende de la vida de los monstruos (tema 2).
+
+---
+
+## 7. Decisiones tomadas
+
+- **2026-12-12: Blade Master 3.0 = versión B (maestro del combo).** Parte de la curva `f(pts) = (pts/65.500)^0,6` (la curva queda aceptada como base salvo que se diga lo contrario).
+- Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
+
+## 8. Siguiente paso: el combo del BM
+
+Hoy (`VersionSeasonSix/SkillsInitializer.cs:574-601`): 1º Slash/Cyclone/Lunge/Falling Slash/Uppercut; 2º Twisting Slash/Rageful Blow/Death Stab/Strike of Destruction; 3º (remate) Twisting/Rageful/Death Stab. Ventana de 3 s. El bono es plano.
+
+| Opción | Idea |
+|---|---|
+| B1 | Los 3 pasos de siempre con daño creciente; los hitos mejoran el remate |
+| B2 | El combo crece de 3 a 4 y 5 golpes según los hitos |
+| B3 (recomendada) | 3 pasos; el remate elegido cambia el efecto (Twisting: área y robo de vida; Rageful: aturde; Death Stab: ignora defensa a un objetivo) y los hitos lo potencian |
+
+Hitos propuestos: 16.000, 32.000 y 65.500 en cada stat (Fuerza: potencia del remate; Agilidad: ventana y velocidad; Vitalidad: robo de vida y aguante; Energía: área y duración).
