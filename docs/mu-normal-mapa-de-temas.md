@@ -10,14 +10,19 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12):** tema 1 casi cerrado. Las 7 clases y lo general están decididos (tabla abajo y §18); el paso a 32 bits (§19) y la velocidad de ataque (§20) ya están aplicados. Leer §18 a §20: mandan sobre §13 y §17.
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo) y el 2 (Balrog); **toca presentar el 3 (Hydra)**. Leer §18 a §29: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+
+**Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
+
+**Orden y premio propio (§24-§25):** 1 Reina de Hielo ✔ · 2 Balrog ✔ · 3 Hydra (mapa del tesoro; ráfagas en línea) · 4 Zaikan (talismán Chaos Machine) · 5 Hell Maine (frutas de stats) · 6 Fénix Oscuro (fragmentos de alas) · 7 Selupan (amuleto protector) · 8 Dragón Rojo (título y aura 3 días) · 9 Erohim (bendición de gremio) · 10 Kundun (bendición de servidor).
 
 Pendientes, en orden:
 
-1. **Fórmulas de stats** (**cerradas**: A en los cinco puntos de la §21 y tabla por clase de la §22 aprobada): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
-2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
-3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
-4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; **se ven uno a uno** (§26 y §27); salas de jefe por rango aprobadas; va el jefe 2, Balrog (§29, sin aprobar).
+1. Jefes 3 a 10.
+2. Tema 2, resto: **tabla de vida, daño y defensa de los monstruos por nivel** con las metas de la §23 (todavía no calculada), que también fija los máximos de daño y vida de las fórmulas; zonas élite.
+3. Temas 3 en adelante (§3). Para el 10: calendario de jefes (uno cada 30 min) con Chaos Castle, Blood Castle y Devil Square. Para el 12: AFK desde el reset ~10.
+4. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
+5. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -881,7 +886,7 @@ Que quien ya subió pueda seguir cazando el jefe con premio acorde: que cada uno
 
 Rangos de partida (configurables): nivel 30-200 sin reset; 201-400 sin reset; 1-5 resets; 6-20; 21-60; 61 o más. Cada sala ajusta la fuerza del jefe y el premio (zen = 3 veces 10 min de caza de ese rango). Un premio por cuenta por aparición (el Baúl es por cuenta). Los 10 jefes sirven para todos los rangos y se turnan: uno cada 30 min, cada jefe vuelve cada 5 h.
 
-## 29. Jefe 2: Balrog (propuesta, sin aprobar)
+## 29. Jefe 2: Balrog (aprobado el 2026-12-12: A en los tres puntos)
 
 Jefe 1 (Reina de Hielo) queda como en §27, con las salas de la §28 en lugar del límite de nivel.
 
