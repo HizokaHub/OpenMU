@@ -629,3 +629,22 @@ Reemplaza lo propuesto en §13 y §17 donde difiera.
 - `/set` (GM) admite valores sobre 65.535.
 - Probado en juego con un Dark Knight: Fuerza 70.000 y 100.000 puntos se ven bien y sumar un punto da 70.001. No se probaron subir de nivel, resetear ni los sets antiguos con stats altos.
 - No hay todavía tope por stat (`MaximumValue` vacío): se fija junto con las fórmulas.
+
+## 20. Velocidad de ataque (decidida por el usuario el 2026-12-12, sin aplicar)
+
+Reemplaza la nota de velocidad de §18. El personaje nuevo parte en 1.
+
+| Tramo de Agilidad | Velocidad por Agilidad |
+|---|---|
+| Hasta 3.000 | Sube pareja de 1 a 124 |
+| De 3.000 a 65.500 | `100 + 60 × (Agilidad / 65.500)^0,3` (124 a 160) |
+
+| Agilidad | base | 1.000 | 2.000 | 3.000 | 16.000 | 33.000 | 65.500 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nueva | 1 | 41 | 83 | 124 | 139 | 149 | 160 |
+| Hoy (Agilidad / 15, DK) | 1 | 66 | 133 | 200 | 200 | 200 | 200 |
+
+- Armas, ítems y buffs suman **hasta 40** para llegar a 200 (se ajusta en el tema de ítems).
+- Bajo 3.000 de Agilidad queda más lento que hoy; revisar al probar.
+- Propuesto y sin confirmar: la misma tabla para todas las clases (y para la velocidad mágica).
+- El MOBA usa su propia velocidad y no cambia.
