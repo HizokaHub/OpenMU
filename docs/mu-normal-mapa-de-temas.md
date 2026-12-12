@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; **el 8 (Dragón Rojo, §36) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §36: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; **del 8 (Dragón Rojo, §36) está aprobado el premio y falta aprobar la pelea con su ciclo de vuelo**. Salas y entrada en §30. Leer §18 a §36: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -984,4 +984,13 @@ Hoy (`RedDragonInvasionPlugIn`, `InvasionConfigurationDefaults.cs`): invasión c
 |---|---|---|---|---|
 | Mecánica | Cada 20 % de vida vuela a otro punto de la sala (se marca en el minimapa) y hay que perseguirlo | Vuela lanzando fuego en línea; solo se le puede pegar cuando aterriza | Llama dragones chicos que hay que matar para que vuelva a recibir daño | A |
 | Premio propio | Título «Cazadragones» y aura roja 3 días, solo aspecto, para el grupo que hizo más daño | Título y aura 3 días solo para el primero en daño, más +10 % de zen | Buff para todos los de la sala: +20 % de zen por 1 h, con icono | A |
+
+**Decidido: premio B** (título y aura 3 días solo para el primero en daño, más +10 % de zen; se tomó que el zen dura los mismos 3 días, por confirmar).
+
+**Pelea: el usuario quiere B + C, si la animación de volar y tirar fuego convence.** Leído en el cliente (`mu-main`), sin ver en juego:
+- El modelo `MODEL_DRAGON_` (`Monster32.bmd`) tiene animación de vuelo (`MONSTER01_DIE + 1`); es la de los dragones que sobrevuelan en la invasión dorada, también en la arena MOBA, con fuego en la boca (`GOBoid.cpp`, ~1428 y ~1579).
+- El ataque del Dragón Rojo ya lanza 3 bolas de fuego en abanico y lluvia de fuego alrededor (`ZzzCharacter.cpp`, ~2000).
+- Falta: que el jefe (con posición real del servidor) despegue, vuele y aterrice cuando el servidor lo diga, y marcar en el suelo dónde cae el fuego. Cambio de cliente y servidor.
+
+**Ciclo de vuelo propuesto:** despega al perder cada 20 % de vida (4 vuelos); en el aire no se le puede pegar, tira fuego y llama dragones chicos (Budge Dragon); baja al morir todos los chicos o a los 20 s, en otro punto de la sala. Alternativas: A) ritmo fijo, 30 s en tierra y 15 s en el aire; C) 20 s y 20 s.
 
