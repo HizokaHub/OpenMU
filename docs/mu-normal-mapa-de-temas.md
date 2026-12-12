@@ -16,6 +16,8 @@
 2. Confirmar el **paso del cliente a 32 bits** (§5).
 3. Preguntas de §4 que alimentan el tema 2: tiempo objetivo para matar un mob, un jefe y a un jugador; peso de los ítems frente a los stats; tope de velocidad.
 
+Las opciones de los tres puntos ya se presentaron (§17); falta que el usuario elija.
+
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
 | Blade Master | Maestro del combo (§6, §8) | Swell Life +60–100 % de vida | 100 % fijo / 125 % con combo |
@@ -581,3 +583,26 @@ Hoy (`ClassRageFighter.cs`, `SkillsInitializer.cs` y efectos), 7 puntos por nive
 | F3 | Como hoy (valores fijos), con la curva y topes más altos |
 
 En cualquiera: los multiplicadores ×66 hay que bajarlos.
+
+## 17. Tema 1: lo general (opciones presentadas el 2026-12-12, sin decidir)
+
+### Datos verificados en el código (sin medir en juego)
+
+- Reset desactivado; configurado con `ResetStats = true`, 1.500 puntos × nº de reset y reemplazo de los puntos sin gastar.
+- No hay tope por stat (`MaximumValue` vacío) ni código para un tope total (`IncreaseStatsAction.cs` solo recorta por stat).
+- Con tope total de 131.000 y 5 puntos por nivel, los puntos se completan en el **reset 66** (7 puntos: reset 47). Quedan más de 900 resets sin puntos (afecta al tema 3).
+- Cliente en 16 bits: stats, bonos, puntos sin repartir, daño y defensa de la ventana. El servidor manda stats y puntos en 16 bits en `CharacterInformationExtended` (puntos también en `CharacterLevelUpdateExtended`); `BaseStatsExtended` ya usa 32. Cerca de 180 usos en 19 archivos del cliente.
+- Con tope 65.500 por stat, lo que de verdad se puede pasar de 65.535 es: puntos sin repartir y stat + bonos.
+- DK con todo en 65.500: daño base 10.900-16.400, multiplicador ×67,5, ≈ 900.000 por golpe (Dark Iron Knight: 265.000 de vida, 860 de defensa; Selupan: 4.800.000). Con Fuerza y Agilidad (sin Energía): ≈ 26.000 por golpe.
+- El arma más fuerte aporta cientos (Bone Blade +15 ≈ 190-200): 1-2 % del daño base.
+- La defensa final es la mitad de la base (`DefenseFinal = 0,5 × DefenseBase`): el DK lleno tiene ≈ 10.900, no los 21.800 de la §2.
+
+### Opciones
+
+| Tema | A | B | C |
+|---|---|---|---|
+| 1. Stats entre resets | **Acumulan, tope 131.000 (65.500 por stat), con redistribución pagando zen (recomendada)** | Los puntos de nivel se pierden al resetear; cada reset deja 131 permanentes (131.000 en el reset 1.000) | Acumulan sin tope total (todos terminan iguales) |
+| 2. Cliente | **Todo a 32 bits (recomendada)** | Solo puntos sin repartir y stat + bonos | Seguir en 16 bits, tope 65.000 y bonos limitados |
+| 3a. Tiempo de muerte (mob / jefe en grupo de 5 / jugador) | 1 s / 2 min / 5 s | **2-3 s / 5 min / 10-15 s (recomendada)** | 5 s / 10 min / 25 s |
+| 3b. Peso ítems vs stats | Stats 70 / ítems 30 | **50 / 50 (recomendada)** | Stats 30 / ítems 70 |
+| 3c. Velocidad | **Tope 200: Agilidad hasta 120, ítems y buffs el resto (recomendada)** | Subir a 300 si las animaciones aguantan | Tope 150 |
