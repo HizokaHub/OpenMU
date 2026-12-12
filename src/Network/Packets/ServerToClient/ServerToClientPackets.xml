@@ -6260,7 +6260,7 @@
       <Code>F3</Code>
       <SubCode>05</SubCode>
       <Name>CharacterLevelUpdateExtended</Name>
-      <Length>32</Length>
+      <Length>34</Length>
       <Direction>ServerToClient</Direction>
       <SentWhen>After a character leveled up.</SentWhen>
       <CausedReaction>Updates the level (and other related stats) in the game client and shows an effect.</CausedReaction>
@@ -6272,46 +6272,46 @@
         </Field>
         <Field>
           <Index>6</Index>
-          <Type>ShortLittleEndian</Type>
+          <Type>IntegerLittleEndian</Type>
           <Name>LevelUpPoints</Name>
         </Field>
         <Field>
-          <Index>8</Index>
+          <Index>10</Index>
           <Type>IntegerLittleEndian</Type>
           <Name>MaximumHealth</Name>
         </Field>
         <Field>
-          <Index>12</Index>
+          <Index>14</Index>
           <Type>IntegerLittleEndian</Type>
           <Name>MaximumMana</Name>
         </Field>
         <Field>
-          <Index>16</Index>
+          <Index>18</Index>
           <Type>IntegerLittleEndian</Type>
           <Name>MaximumShield</Name>
         </Field>
         <Field>
-          <Index>20</Index>
+          <Index>22</Index>
           <Type>IntegerLittleEndian</Type>
           <Name>MaximumAbility</Name>
         </Field>
         <Field>
-          <Index>24</Index>
+          <Index>26</Index>
           <Type>ShortLittleEndian</Type>
           <Name>FruitPoints</Name>
         </Field>
         <Field>
-          <Index>26</Index>
+          <Index>28</Index>
           <Type>ShortLittleEndian</Type>
           <Name>MaximumFruitPoints</Name>
         </Field>
         <Field>
-          <Index>28</Index>
+          <Index>30</Index>
           <Type>ShortLittleEndian</Type>
           <Name>NegativeFruitPoints</Name>
         </Field>
         <Field>
-          <Index>30</Index>
+          <Index>32</Index>
           <Type>ShortLittleEndian</Type>
           <Name>MaximumNegativeFruitPoints</Name>
         </Field>
@@ -6322,7 +6322,7 @@
       <Code>F3</Code>
       <SubCode>03</SubCode>
       <Name>CharacterInformationExtended</Name>
-      <Length>92</Length>
+      <Length>104</Length>
       <Direction>ServerToClient</Direction>
       <SentWhen>After the character was selected by the player and entered the game.</SentWhen>
       <CausedReaction>The characters enters the game world.</CausedReaction>
@@ -6354,134 +6354,134 @@
         </Field>
         <Field>
           <Index>24</Index>
-          <Type>ShortLittleEndian</Type>
+          <Type>IntegerLittleEndian</Type>
           <Name>LevelUpPoints</Name>
         </Field>
         <Field>
-          <Index>26</Index>
-          <Type>ShortLittleEndian</Type>
+          <Index>28</Index>
+          <Type>IntegerLittleEndian</Type>
           <Name>Strength</Name>
         </Field>
         <Field>
-          <Index>28</Index>
-          <Type>ShortLittleEndian</Type>
-          <Name>Agility</Name>
-        </Field>
-        <Field>
-          <Index>30</Index>
-          <Type>ShortLittleEndian</Type>
-          <Name>Vitality</Name>
-        </Field>
-        <Field>
           <Index>32</Index>
-          <Type>ShortLittleEndian</Type>
-          <Name>Energy</Name>
-        </Field>
-        <Field>
-          <Index>34</Index>
-          <Type>ShortLittleEndian</Type>
-          <Name>Leadership</Name>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Agility</Name>
         </Field>
         <Field>
           <Index>36</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>CurrentHealth</Name>
+          <Name>Vitality</Name>
         </Field>
         <Field>
           <Index>40</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>MaximumHealth</Name>
+          <Name>Energy</Name>
         </Field>
         <Field>
           <Index>44</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>CurrentMana</Name>
+          <Name>Leadership</Name>
         </Field>
         <Field>
           <Index>48</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>MaximumMana</Name>
+          <Name>CurrentHealth</Name>
         </Field>
         <Field>
           <Index>52</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>CurrentShield</Name>
+          <Name>MaximumHealth</Name>
         </Field>
         <Field>
           <Index>56</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>MaximumShield</Name>
+          <Name>CurrentMana</Name>
         </Field>
         <Field>
           <Index>60</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>CurrentAbility</Name>
+          <Name>MaximumMana</Name>
         </Field>
         <Field>
           <Index>64</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>MaximumAbility</Name>
+          <Name>CurrentShield</Name>
         </Field>
         <Field>
           <Index>68</Index>
           <Type>IntegerLittleEndian</Type>
-          <Name>Money</Name>
+          <Name>MaximumShield</Name>
         </Field>
         <Field>
           <Index>72</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>CurrentAbility</Name>
+        </Field>
+        <Field>
+          <Index>76</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>MaximumAbility</Name>
+        </Field>
+        <Field>
+          <Index>80</Index>
+          <Type>IntegerLittleEndian</Type>
+          <Name>Money</Name>
+        </Field>
+        <Field>
+          <Index>84</Index>
           <Type>Enum</Type>
           <TypeName>CharacterHeroState</TypeName>
           <Name>HeroState</Name>
         </Field>
         <Field>
-          <Index>73</Index>
+          <Index>85</Index>
           <Type>Enum</Type>
           <TypeName>CharacterStatus</TypeName>
           <Name>Status</Name>
         </Field>
         <Field>
-          <Index>74</Index>
+          <Index>86</Index>
           <Type>ShortLittleEndian</Type>
           <Name>UsedFruitPoints</Name>
         </Field>
         <Field>
-          <Index>76</Index>
+          <Index>88</Index>
           <Type>ShortLittleEndian</Type>
           <Name>MaxFruitPoints</Name>
         </Field>
         <Field>
-          <Index>78</Index>
+          <Index>90</Index>
           <Type>ShortLittleEndian</Type>
           <Name>UsedNegativeFruitPoints</Name>
         </Field>
         <Field>
-          <Index>80</Index>
+          <Index>92</Index>
           <Type>ShortLittleEndian</Type>
           <Name>MaxNegativeFruitPoints</Name>
         </Field>
         <Field>
-          <Index>82</Index>
+          <Index>94</Index>
           <Type>ShortLittleEndian</Type>
           <Name>AttackSpeed</Name>
         </Field>
         <Field>
-          <Index>84</Index>
+          <Index>96</Index>
           <Type>ShortLittleEndian</Type>
           <Name>MagicSpeed</Name>
         </Field>
         <Field>
-          <Index>86</Index>
+          <Index>98</Index>
           <Type>ShortLittleEndian</Type>
           <Name>MaximumAttackSpeed</Name>
         </Field>
         <Field>
-          <Index>88</Index>
+          <Index>100</Index>
           <Type>Byte</Type>
           <Name>InventoryExtensions</Name>
         </Field>
         <!-- 1 spare byte here -->
         <Field>
-          <Index>90</Index>
+          <Index>102</Index>
           <Type>ShortLittleEndian</Type>
           <Name>Resets</Name>
         </Field>

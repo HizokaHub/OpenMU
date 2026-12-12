@@ -16,7 +16,7 @@
 2. Confirmar el **paso del cliente a 32 bits** (§5).
 3. Preguntas de §4 que alimentan el tema 2: tiempo objetivo para matar un mob, un jefe y a un jugador; peso de los ítems frente a los stats; tope de velocidad.
 
-Las opciones de los tres puntos ya se presentaron (§17); falta que el usuario elija.
+**Decidido (§18).** El paso a 32 bits está hecho (§19). Siguen las fórmulas de stats (cada punto debe sumar y la velocidad de ataque) y después el tema 2.
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -234,7 +234,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: maldiciones y buffs de la Summoner = M1** (Weakness e Innovation −10 % a −20 %; Berserker +20 % a +30 % con −10 % de vida; Reflection 10 % a 20 %; Sleep máx. 3 s en PvP, 15 s sin repetir en el mismo rival). Summoner cerrada.
 - **2026-12-12: Fist Master 3.0 = versión C (dos estilos)**: Puño (Fuerza + Vitalidad) o Dragón (Fuerza + Energía), a ~112 %.
 - **2026-12-12: buffs del Rage Fighter = F1** (vida máxima +10 % a +20 %, se suma al del BM; bloqueo +10 % a +20 %; Ignore Defense 5 % a 10 %). Todas las clases cerradas.
-- Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
+- Confirmado (2026-12-12, §18): paso a 32 bits; stats acumulados entre resets; sin tope total de 131.000.
 
 ## 8. Combo del BM (cerrado)
 
@@ -606,3 +606,26 @@ En cualquiera: los multiplicadores ×66 hay que bajarlos.
 | 3a. Tiempo de muerte (mob / jefe en grupo de 5 / jugador) | 1 s / 2 min / 5 s | **2-3 s / 5 min / 10-15 s (recomendada)** | 5 s / 10 min / 25 s |
 | 3b. Peso ítems vs stats | Stats 70 / ítems 30 | **50 / 50 (recomendada)** | Stats 30 / ítems 70 |
 | 3c. Velocidad | **Tope 200: Agilidad hasta 120, ítems y buffs el resto (recomendada)** | Subir a 300 si las animaciones aguantan | Tope 150 |
+
+## 18. Tema 1: lo general (decidido por el usuario el 2026-12-12)
+
+Reemplaza lo propuesto en §13 y §17 donde difiera.
+
+- **Cliente y servidor a 32 bits.** Los stats deben poder pasar el máximo actual.
+- **No hay tope total de 131.000.** Un personaje está full cuando **todos** sus stats llegan a 65.000 o más. Todo stat cuenta y sirve.
+- **Cada punto debe añadir algo real**, en cualquier stat (fuerza, agilidad, vitalidad, energía, mando) y en cualquier clase, hasta el último.
+- **Hay reset y los puntos se conservan.**
+- **Mobs:** cada vez más fáciles de matar al avanzar en resets (no necesitan un tiempo objetivo fijo).
+- **Jefes:** la opción media (~5 min en grupo de 5).
+- **Otro jugador:** 12-18 s (puede ser 10-20 s en algunos niveles o resets).
+- **Peso ítems / stats: 50 / 50.** En el MU normal se venderán **sets full y VIP** para acelerar EXP y drop (tenerlo presente en el tema 6 y en PvP).
+- **Velocidad de ataque:** el usuario delega el diseño. Condiciones: sirve en todos los niveles, escala con los stats hasta el último punto, sin fallos visuales y **nunca más lenta que hoy** (lenta se ve mal la habilidad y la animación). Se diseña con las fórmulas: un piso alto de base, la Agilidad sube con la curva hasta el último punto, ítems y buffs en un cupo aparte para que la suma no pase el tope; probar las animaciones habilidad por habilidad.
+
+## 19. Paso a 32 bits: hecho el 2026-12-12
+
+- Stats, puntos sin repartir, daño y defensa van en 32 bits en el cliente (`mu-main`, rama `moba-camera`) y en los paquetes `CharacterInformationExtended` (104 bytes) y `CharacterLevelUpdateExtended` (34 bytes).
+- **Cliente y servidor cambian juntos:** un cliente anterior a este cambio no lee bien al personaje.
+- `tools/gen_wire_sizes.py` (cliente) guarda el tamaño propio del paquete, porque el paquete NuGet sigue con 92 bytes.
+- `/set` (GM) admite valores sobre 65.535.
+- Probado en juego con un Dark Knight: Fuerza 70.000 y 100.000 puntos se ven bien y sumar un punto da 70.001. No se probaron subir de nivel, resetear ni los sets antiguos con stats altos.
+- No hay todavía tope por stat (`MaximumValue` vacío): se fija junto con las fórmulas.

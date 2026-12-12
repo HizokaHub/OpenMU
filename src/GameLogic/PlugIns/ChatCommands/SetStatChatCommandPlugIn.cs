@@ -81,7 +81,7 @@ public class SetStatChatCommandPlugIn : ChatCommandPlugInBase<SetStatChatCommand
         /// <summary>
         /// Gets or sets the amount to set.
         /// </summary>
-        public ushort Amount { get; set; }
+        public uint Amount { get; set; }
 
         /// <summary>
         /// Gets or sets the character name to set stat for.

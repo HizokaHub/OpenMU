@@ -16974,7 +16974,7 @@ public readonly struct CharacterLevelUpdateExtended
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 32;
+    public static int Length => 34;
 
     /// <summary>
     /// Gets the header of this packet.
@@ -16993,10 +16993,10 @@ public readonly struct CharacterLevelUpdateExtended
     /// <summary>
     /// Gets or sets the level up points.
     /// </summary>
-    public ushort LevelUpPoints
+    public uint LevelUpPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[6..]);
-        set => WriteUInt16LittleEndian(this._data.Span[6..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[6..]);
+        set => WriteUInt32LittleEndian(this._data.Span[6..], value);
     }
 
     /// <summary>
@@ -17004,8 +17004,8 @@ public readonly struct CharacterLevelUpdateExtended
     /// </summary>
     public uint MaximumHealth
     {
-        get => ReadUInt32LittleEndian(this._data.Span[8..]);
-        set => WriteUInt32LittleEndian(this._data.Span[8..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[10..]);
+        set => WriteUInt32LittleEndian(this._data.Span[10..], value);
     }
 
     /// <summary>
@@ -17013,8 +17013,8 @@ public readonly struct CharacterLevelUpdateExtended
     /// </summary>
     public uint MaximumMana
     {
-        get => ReadUInt32LittleEndian(this._data.Span[12..]);
-        set => WriteUInt32LittleEndian(this._data.Span[12..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[14..]);
+        set => WriteUInt32LittleEndian(this._data.Span[14..], value);
     }
 
     /// <summary>
@@ -17022,8 +17022,8 @@ public readonly struct CharacterLevelUpdateExtended
     /// </summary>
     public uint MaximumShield
     {
-        get => ReadUInt32LittleEndian(this._data.Span[16..]);
-        set => WriteUInt32LittleEndian(this._data.Span[16..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[18..]);
+        set => WriteUInt32LittleEndian(this._data.Span[18..], value);
     }
 
     /// <summary>
@@ -17031,8 +17031,8 @@ public readonly struct CharacterLevelUpdateExtended
     /// </summary>
     public uint MaximumAbility
     {
-        get => ReadUInt32LittleEndian(this._data.Span[20..]);
-        set => WriteUInt32LittleEndian(this._data.Span[20..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[22..]);
+        set => WriteUInt32LittleEndian(this._data.Span[22..], value);
     }
 
     /// <summary>
@@ -17040,8 +17040,8 @@ public readonly struct CharacterLevelUpdateExtended
     /// </summary>
     public ushort FruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[24..]);
-        set => WriteUInt16LittleEndian(this._data.Span[24..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[26..]);
+        set => WriteUInt16LittleEndian(this._data.Span[26..], value);
     }
 
     /// <summary>
@@ -17049,8 +17049,8 @@ public readonly struct CharacterLevelUpdateExtended
     /// </summary>
     public ushort MaximumFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[26..]);
-        set => WriteUInt16LittleEndian(this._data.Span[26..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[28..]);
+        set => WriteUInt16LittleEndian(this._data.Span[28..], value);
     }
 
     /// <summary>
@@ -17058,8 +17058,8 @@ public readonly struct CharacterLevelUpdateExtended
     /// </summary>
     public ushort NegativeFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[28..]);
-        set => WriteUInt16LittleEndian(this._data.Span[28..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[30..]);
+        set => WriteUInt16LittleEndian(this._data.Span[30..], value);
     }
 
     /// <summary>
@@ -17067,8 +17067,8 @@ public readonly struct CharacterLevelUpdateExtended
     /// </summary>
     public ushort MaximumNegativeFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[30..]);
-        set => WriteUInt16LittleEndian(this._data.Span[30..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[32..]);
+        set => WriteUInt16LittleEndian(this._data.Span[32..], value);
     }
 
     /// <summary>
@@ -17141,7 +17141,7 @@ public readonly struct CharacterInformationExtended
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 92;
+    public static int Length => 104;
 
     /// <summary>
     /// Gets the header of this packet.
@@ -17196,55 +17196,55 @@ public readonly struct CharacterInformationExtended
     /// <summary>
     /// Gets or sets the level up points.
     /// </summary>
-    public ushort LevelUpPoints
+    public uint LevelUpPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[24..]);
-        set => WriteUInt16LittleEndian(this._data.Span[24..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[24..]);
+        set => WriteUInt32LittleEndian(this._data.Span[24..], value);
     }
 
     /// <summary>
     /// Gets or sets the strength.
     /// </summary>
-    public ushort Strength
+    public uint Strength
     {
-        get => ReadUInt16LittleEndian(this._data.Span[26..]);
-        set => WriteUInt16LittleEndian(this._data.Span[26..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[28..]);
+        set => WriteUInt32LittleEndian(this._data.Span[28..], value);
     }
 
     /// <summary>
     /// Gets or sets the agility.
     /// </summary>
-    public ushort Agility
+    public uint Agility
     {
-        get => ReadUInt16LittleEndian(this._data.Span[28..]);
-        set => WriteUInt16LittleEndian(this._data.Span[28..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[32..]);
+        set => WriteUInt32LittleEndian(this._data.Span[32..], value);
     }
 
     /// <summary>
     /// Gets or sets the vitality.
     /// </summary>
-    public ushort Vitality
+    public uint Vitality
     {
-        get => ReadUInt16LittleEndian(this._data.Span[30..]);
-        set => WriteUInt16LittleEndian(this._data.Span[30..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[36..]);
+        set => WriteUInt32LittleEndian(this._data.Span[36..], value);
     }
 
     /// <summary>
     /// Gets or sets the energy.
     /// </summary>
-    public ushort Energy
+    public uint Energy
     {
-        get => ReadUInt16LittleEndian(this._data.Span[32..]);
-        set => WriteUInt16LittleEndian(this._data.Span[32..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[40..]);
+        set => WriteUInt32LittleEndian(this._data.Span[40..], value);
     }
 
     /// <summary>
     /// Gets or sets the leadership.
     /// </summary>
-    public ushort Leadership
+    public uint Leadership
     {
-        get => ReadUInt16LittleEndian(this._data.Span[34..]);
-        set => WriteUInt16LittleEndian(this._data.Span[34..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[44..]);
+        set => WriteUInt32LittleEndian(this._data.Span[44..], value);
     }
 
     /// <summary>
@@ -17252,8 +17252,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint CurrentHealth
     {
-        get => ReadUInt32LittleEndian(this._data.Span[36..]);
-        set => WriteUInt32LittleEndian(this._data.Span[36..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[48..]);
+        set => WriteUInt32LittleEndian(this._data.Span[48..], value);
     }
 
     /// <summary>
@@ -17261,8 +17261,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint MaximumHealth
     {
-        get => ReadUInt32LittleEndian(this._data.Span[40..]);
-        set => WriteUInt32LittleEndian(this._data.Span[40..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[52..]);
+        set => WriteUInt32LittleEndian(this._data.Span[52..], value);
     }
 
     /// <summary>
@@ -17270,8 +17270,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint CurrentMana
     {
-        get => ReadUInt32LittleEndian(this._data.Span[44..]);
-        set => WriteUInt32LittleEndian(this._data.Span[44..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[56..]);
+        set => WriteUInt32LittleEndian(this._data.Span[56..], value);
     }
 
     /// <summary>
@@ -17279,8 +17279,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint MaximumMana
     {
-        get => ReadUInt32LittleEndian(this._data.Span[48..]);
-        set => WriteUInt32LittleEndian(this._data.Span[48..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[60..]);
+        set => WriteUInt32LittleEndian(this._data.Span[60..], value);
     }
 
     /// <summary>
@@ -17288,8 +17288,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint CurrentShield
     {
-        get => ReadUInt32LittleEndian(this._data.Span[52..]);
-        set => WriteUInt32LittleEndian(this._data.Span[52..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[64..]);
+        set => WriteUInt32LittleEndian(this._data.Span[64..], value);
     }
 
     /// <summary>
@@ -17297,8 +17297,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint MaximumShield
     {
-        get => ReadUInt32LittleEndian(this._data.Span[56..]);
-        set => WriteUInt32LittleEndian(this._data.Span[56..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[68..]);
+        set => WriteUInt32LittleEndian(this._data.Span[68..], value);
     }
 
     /// <summary>
@@ -17306,8 +17306,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint CurrentAbility
     {
-        get => ReadUInt32LittleEndian(this._data.Span[60..]);
-        set => WriteUInt32LittleEndian(this._data.Span[60..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[72..]);
+        set => WriteUInt32LittleEndian(this._data.Span[72..], value);
     }
 
     /// <summary>
@@ -17315,8 +17315,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint MaximumAbility
     {
-        get => ReadUInt32LittleEndian(this._data.Span[64..]);
-        set => WriteUInt32LittleEndian(this._data.Span[64..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[76..]);
+        set => WriteUInt32LittleEndian(this._data.Span[76..], value);
     }
 
     /// <summary>
@@ -17324,8 +17324,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public uint Money
     {
-        get => ReadUInt32LittleEndian(this._data.Span[68..]);
-        set => WriteUInt32LittleEndian(this._data.Span[68..], value);
+        get => ReadUInt32LittleEndian(this._data.Span[80..]);
+        set => WriteUInt32LittleEndian(this._data.Span[80..], value);
     }
 
     /// <summary>
@@ -17333,8 +17333,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public CharacterHeroState HeroState
     {
-        get => (CharacterHeroState)this._data.Span[72];
-        set => this._data.Span[72] = (byte)value;
+        get => (CharacterHeroState)this._data.Span[84];
+        set => this._data.Span[84] = (byte)value;
     }
 
     /// <summary>
@@ -17342,8 +17342,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public CharacterStatus Status
     {
-        get => (CharacterStatus)this._data.Span[73];
-        set => this._data.Span[73] = (byte)value;
+        get => (CharacterStatus)this._data.Span[85];
+        set => this._data.Span[85] = (byte)value;
     }
 
     /// <summary>
@@ -17351,8 +17351,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public ushort UsedFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[74..]);
-        set => WriteUInt16LittleEndian(this._data.Span[74..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[86..]);
+        set => WriteUInt16LittleEndian(this._data.Span[86..], value);
     }
 
     /// <summary>
@@ -17360,8 +17360,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public ushort MaxFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[76..]);
-        set => WriteUInt16LittleEndian(this._data.Span[76..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[88..]);
+        set => WriteUInt16LittleEndian(this._data.Span[88..], value);
     }
 
     /// <summary>
@@ -17369,8 +17369,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public ushort UsedNegativeFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[78..]);
-        set => WriteUInt16LittleEndian(this._data.Span[78..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[90..]);
+        set => WriteUInt16LittleEndian(this._data.Span[90..], value);
     }
 
     /// <summary>
@@ -17378,8 +17378,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public ushort MaxNegativeFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data.Span[80..]);
-        set => WriteUInt16LittleEndian(this._data.Span[80..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[92..]);
+        set => WriteUInt16LittleEndian(this._data.Span[92..], value);
     }
 
     /// <summary>
@@ -17387,8 +17387,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public ushort AttackSpeed
     {
-        get => ReadUInt16LittleEndian(this._data.Span[82..]);
-        set => WriteUInt16LittleEndian(this._data.Span[82..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[94..]);
+        set => WriteUInt16LittleEndian(this._data.Span[94..], value);
     }
 
     /// <summary>
@@ -17396,8 +17396,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public ushort MagicSpeed
     {
-        get => ReadUInt16LittleEndian(this._data.Span[84..]);
-        set => WriteUInt16LittleEndian(this._data.Span[84..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[96..]);
+        set => WriteUInt16LittleEndian(this._data.Span[96..], value);
     }
 
     /// <summary>
@@ -17405,8 +17405,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public ushort MaximumAttackSpeed
     {
-        get => ReadUInt16LittleEndian(this._data.Span[86..]);
-        set => WriteUInt16LittleEndian(this._data.Span[86..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[98..]);
+        set => WriteUInt16LittleEndian(this._data.Span[98..], value);
     }
 
     /// <summary>
@@ -17414,8 +17414,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public byte InventoryExtensions
     {
-        get => this._data.Span[88];
-        set => this._data.Span[88] = value;
+        get => this._data.Span[100];
+        set => this._data.Span[100] = value;
     }
 
     /// <summary>
@@ -17423,8 +17423,8 @@ public readonly struct CharacterInformationExtended
     /// </summary>
     public ushort Resets
     {
-        get => ReadUInt16LittleEndian(this._data.Span[90..]);
-        set => WriteUInt16LittleEndian(this._data.Span[90..], value);
+        get => ReadUInt16LittleEndian(this._data.Span[102..]);
+        set => WriteUInt16LittleEndian(this._data.Span[102..], value);
     }
 
     /// <summary>

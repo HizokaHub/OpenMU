@@ -16122,7 +16122,7 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 32;
+    public static int Length => 34;
 
     /// <summary>
     /// Gets the header of this packet.
@@ -16141,10 +16141,10 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// <summary>
     /// Gets or sets the level up points.
     /// </summary>
-    public ushort LevelUpPoints
+    public uint LevelUpPoints
     {
-        get => ReadUInt16LittleEndian(this._data[6..]);
-        set => WriteUInt16LittleEndian(this._data[6..], value);
+        get => ReadUInt32LittleEndian(this._data[6..]);
+        set => WriteUInt32LittleEndian(this._data[6..], value);
     }
 
     /// <summary>
@@ -16152,8 +16152,8 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// </summary>
     public uint MaximumHealth
     {
-        get => ReadUInt32LittleEndian(this._data[8..]);
-        set => WriteUInt32LittleEndian(this._data[8..], value);
+        get => ReadUInt32LittleEndian(this._data[10..]);
+        set => WriteUInt32LittleEndian(this._data[10..], value);
     }
 
     /// <summary>
@@ -16161,8 +16161,8 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// </summary>
     public uint MaximumMana
     {
-        get => ReadUInt32LittleEndian(this._data[12..]);
-        set => WriteUInt32LittleEndian(this._data[12..], value);
+        get => ReadUInt32LittleEndian(this._data[14..]);
+        set => WriteUInt32LittleEndian(this._data[14..], value);
     }
 
     /// <summary>
@@ -16170,8 +16170,8 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// </summary>
     public uint MaximumShield
     {
-        get => ReadUInt32LittleEndian(this._data[16..]);
-        set => WriteUInt32LittleEndian(this._data[16..], value);
+        get => ReadUInt32LittleEndian(this._data[18..]);
+        set => WriteUInt32LittleEndian(this._data[18..], value);
     }
 
     /// <summary>
@@ -16179,8 +16179,8 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// </summary>
     public uint MaximumAbility
     {
-        get => ReadUInt32LittleEndian(this._data[20..]);
-        set => WriteUInt32LittleEndian(this._data[20..], value);
+        get => ReadUInt32LittleEndian(this._data[22..]);
+        set => WriteUInt32LittleEndian(this._data[22..], value);
     }
 
     /// <summary>
@@ -16188,8 +16188,8 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// </summary>
     public ushort FruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data[24..]);
-        set => WriteUInt16LittleEndian(this._data[24..], value);
+        get => ReadUInt16LittleEndian(this._data[26..]);
+        set => WriteUInt16LittleEndian(this._data[26..], value);
     }
 
     /// <summary>
@@ -16197,8 +16197,8 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// </summary>
     public ushort MaximumFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data[26..]);
-        set => WriteUInt16LittleEndian(this._data[26..], value);
+        get => ReadUInt16LittleEndian(this._data[28..]);
+        set => WriteUInt16LittleEndian(this._data[28..], value);
     }
 
     /// <summary>
@@ -16206,8 +16206,8 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// </summary>
     public ushort NegativeFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data[28..]);
-        set => WriteUInt16LittleEndian(this._data[28..], value);
+        get => ReadUInt16LittleEndian(this._data[30..]);
+        set => WriteUInt16LittleEndian(this._data[30..], value);
     }
 
     /// <summary>
@@ -16215,8 +16215,8 @@ public readonly ref struct CharacterLevelUpdateExtendedRef
     /// </summary>
     public ushort MaximumNegativeFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data[30..]);
-        set => WriteUInt16LittleEndian(this._data[30..], value);
+        get => ReadUInt16LittleEndian(this._data[32..]);
+        set => WriteUInt16LittleEndian(this._data[32..], value);
     }
 
     /// <summary>
@@ -16289,7 +16289,7 @@ public readonly ref struct CharacterInformationExtendedRef
     /// <summary>
     /// Gets the initial length of this data packet. When the size is dynamic, this value may be bigger than actually needed.
     /// </summary>
-    public static int Length => 92;
+    public static int Length => 104;
 
     /// <summary>
     /// Gets the header of this packet.
@@ -16344,55 +16344,55 @@ public readonly ref struct CharacterInformationExtendedRef
     /// <summary>
     /// Gets or sets the level up points.
     /// </summary>
-    public ushort LevelUpPoints
+    public uint LevelUpPoints
     {
-        get => ReadUInt16LittleEndian(this._data[24..]);
-        set => WriteUInt16LittleEndian(this._data[24..], value);
+        get => ReadUInt32LittleEndian(this._data[24..]);
+        set => WriteUInt32LittleEndian(this._data[24..], value);
     }
 
     /// <summary>
     /// Gets or sets the strength.
     /// </summary>
-    public ushort Strength
+    public uint Strength
     {
-        get => ReadUInt16LittleEndian(this._data[26..]);
-        set => WriteUInt16LittleEndian(this._data[26..], value);
+        get => ReadUInt32LittleEndian(this._data[28..]);
+        set => WriteUInt32LittleEndian(this._data[28..], value);
     }
 
     /// <summary>
     /// Gets or sets the agility.
     /// </summary>
-    public ushort Agility
+    public uint Agility
     {
-        get => ReadUInt16LittleEndian(this._data[28..]);
-        set => WriteUInt16LittleEndian(this._data[28..], value);
+        get => ReadUInt32LittleEndian(this._data[32..]);
+        set => WriteUInt32LittleEndian(this._data[32..], value);
     }
 
     /// <summary>
     /// Gets or sets the vitality.
     /// </summary>
-    public ushort Vitality
+    public uint Vitality
     {
-        get => ReadUInt16LittleEndian(this._data[30..]);
-        set => WriteUInt16LittleEndian(this._data[30..], value);
+        get => ReadUInt32LittleEndian(this._data[36..]);
+        set => WriteUInt32LittleEndian(this._data[36..], value);
     }
 
     /// <summary>
     /// Gets or sets the energy.
     /// </summary>
-    public ushort Energy
+    public uint Energy
     {
-        get => ReadUInt16LittleEndian(this._data[32..]);
-        set => WriteUInt16LittleEndian(this._data[32..], value);
+        get => ReadUInt32LittleEndian(this._data[40..]);
+        set => WriteUInt32LittleEndian(this._data[40..], value);
     }
 
     /// <summary>
     /// Gets or sets the leadership.
     /// </summary>
-    public ushort Leadership
+    public uint Leadership
     {
-        get => ReadUInt16LittleEndian(this._data[34..]);
-        set => WriteUInt16LittleEndian(this._data[34..], value);
+        get => ReadUInt32LittleEndian(this._data[44..]);
+        set => WriteUInt32LittleEndian(this._data[44..], value);
     }
 
     /// <summary>
@@ -16400,8 +16400,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint CurrentHealth
     {
-        get => ReadUInt32LittleEndian(this._data[36..]);
-        set => WriteUInt32LittleEndian(this._data[36..], value);
+        get => ReadUInt32LittleEndian(this._data[48..]);
+        set => WriteUInt32LittleEndian(this._data[48..], value);
     }
 
     /// <summary>
@@ -16409,8 +16409,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint MaximumHealth
     {
-        get => ReadUInt32LittleEndian(this._data[40..]);
-        set => WriteUInt32LittleEndian(this._data[40..], value);
+        get => ReadUInt32LittleEndian(this._data[52..]);
+        set => WriteUInt32LittleEndian(this._data[52..], value);
     }
 
     /// <summary>
@@ -16418,8 +16418,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint CurrentMana
     {
-        get => ReadUInt32LittleEndian(this._data[44..]);
-        set => WriteUInt32LittleEndian(this._data[44..], value);
+        get => ReadUInt32LittleEndian(this._data[56..]);
+        set => WriteUInt32LittleEndian(this._data[56..], value);
     }
 
     /// <summary>
@@ -16427,8 +16427,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint MaximumMana
     {
-        get => ReadUInt32LittleEndian(this._data[48..]);
-        set => WriteUInt32LittleEndian(this._data[48..], value);
+        get => ReadUInt32LittleEndian(this._data[60..]);
+        set => WriteUInt32LittleEndian(this._data[60..], value);
     }
 
     /// <summary>
@@ -16436,8 +16436,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint CurrentShield
     {
-        get => ReadUInt32LittleEndian(this._data[52..]);
-        set => WriteUInt32LittleEndian(this._data[52..], value);
+        get => ReadUInt32LittleEndian(this._data[64..]);
+        set => WriteUInt32LittleEndian(this._data[64..], value);
     }
 
     /// <summary>
@@ -16445,8 +16445,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint MaximumShield
     {
-        get => ReadUInt32LittleEndian(this._data[56..]);
-        set => WriteUInt32LittleEndian(this._data[56..], value);
+        get => ReadUInt32LittleEndian(this._data[68..]);
+        set => WriteUInt32LittleEndian(this._data[68..], value);
     }
 
     /// <summary>
@@ -16454,8 +16454,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint CurrentAbility
     {
-        get => ReadUInt32LittleEndian(this._data[60..]);
-        set => WriteUInt32LittleEndian(this._data[60..], value);
+        get => ReadUInt32LittleEndian(this._data[72..]);
+        set => WriteUInt32LittleEndian(this._data[72..], value);
     }
 
     /// <summary>
@@ -16463,8 +16463,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint MaximumAbility
     {
-        get => ReadUInt32LittleEndian(this._data[64..]);
-        set => WriteUInt32LittleEndian(this._data[64..], value);
+        get => ReadUInt32LittleEndian(this._data[76..]);
+        set => WriteUInt32LittleEndian(this._data[76..], value);
     }
 
     /// <summary>
@@ -16472,8 +16472,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public uint Money
     {
-        get => ReadUInt32LittleEndian(this._data[68..]);
-        set => WriteUInt32LittleEndian(this._data[68..], value);
+        get => ReadUInt32LittleEndian(this._data[80..]);
+        set => WriteUInt32LittleEndian(this._data[80..], value);
     }
 
     /// <summary>
@@ -16481,8 +16481,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public CharacterHeroState HeroState
     {
-        get => (CharacterHeroState)this._data[72];
-        set => this._data[72] = (byte)value;
+        get => (CharacterHeroState)this._data[84];
+        set => this._data[84] = (byte)value;
     }
 
     /// <summary>
@@ -16490,8 +16490,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public CharacterStatus Status
     {
-        get => (CharacterStatus)this._data[73];
-        set => this._data[73] = (byte)value;
+        get => (CharacterStatus)this._data[85];
+        set => this._data[85] = (byte)value;
     }
 
     /// <summary>
@@ -16499,8 +16499,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public ushort UsedFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data[74..]);
-        set => WriteUInt16LittleEndian(this._data[74..], value);
+        get => ReadUInt16LittleEndian(this._data[86..]);
+        set => WriteUInt16LittleEndian(this._data[86..], value);
     }
 
     /// <summary>
@@ -16508,8 +16508,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public ushort MaxFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data[76..]);
-        set => WriteUInt16LittleEndian(this._data[76..], value);
+        get => ReadUInt16LittleEndian(this._data[88..]);
+        set => WriteUInt16LittleEndian(this._data[88..], value);
     }
 
     /// <summary>
@@ -16517,8 +16517,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public ushort UsedNegativeFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data[78..]);
-        set => WriteUInt16LittleEndian(this._data[78..], value);
+        get => ReadUInt16LittleEndian(this._data[90..]);
+        set => WriteUInt16LittleEndian(this._data[90..], value);
     }
 
     /// <summary>
@@ -16526,8 +16526,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public ushort MaxNegativeFruitPoints
     {
-        get => ReadUInt16LittleEndian(this._data[80..]);
-        set => WriteUInt16LittleEndian(this._data[80..], value);
+        get => ReadUInt16LittleEndian(this._data[92..]);
+        set => WriteUInt16LittleEndian(this._data[92..], value);
     }
 
     /// <summary>
@@ -16535,8 +16535,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public ushort AttackSpeed
     {
-        get => ReadUInt16LittleEndian(this._data[82..]);
-        set => WriteUInt16LittleEndian(this._data[82..], value);
+        get => ReadUInt16LittleEndian(this._data[94..]);
+        set => WriteUInt16LittleEndian(this._data[94..], value);
     }
 
     /// <summary>
@@ -16544,8 +16544,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public ushort MagicSpeed
     {
-        get => ReadUInt16LittleEndian(this._data[84..]);
-        set => WriteUInt16LittleEndian(this._data[84..], value);
+        get => ReadUInt16LittleEndian(this._data[96..]);
+        set => WriteUInt16LittleEndian(this._data[96..], value);
     }
 
     /// <summary>
@@ -16553,8 +16553,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public ushort MaximumAttackSpeed
     {
-        get => ReadUInt16LittleEndian(this._data[86..]);
-        set => WriteUInt16LittleEndian(this._data[86..], value);
+        get => ReadUInt16LittleEndian(this._data[98..]);
+        set => WriteUInt16LittleEndian(this._data[98..], value);
     }
 
     /// <summary>
@@ -16562,8 +16562,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public byte InventoryExtensions
     {
-        get => this._data[88];
-        set => this._data[88] = value;
+        get => this._data[100];
+        set => this._data[100] = value;
     }
 
     /// <summary>
@@ -16571,8 +16571,8 @@ public readonly ref struct CharacterInformationExtendedRef
     /// </summary>
     public ushort Resets
     {
-        get => ReadUInt16LittleEndian(this._data[90..]);
-        set => WriteUInt16LittleEndian(this._data[90..], value);
+        get => ReadUInt16LittleEndian(this._data[102..]);
+        set => WriteUInt16LittleEndian(this._data[102..], value);
     }
 
     /// <summary>

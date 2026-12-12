@@ -13,7 +13,7 @@ The characters enters the game world.
 | Index | Length | Data Type | Value | Description |
 |-------|--------|-----------|-------|-------------|
 | 0 | 1 |   Byte   | 0xC3  | [Packet type](PacketTypes.md) |
-| 1 | 1 |    Byte   |   92   | Packet header - length of the packet |
+| 1 | 1 |    Byte   |   104   | Packet header - length of the packet |
 | 2 | 1 |    Byte   | 0xF3  | Packet header - packet type identifier |
 | 3 | 1 |    Byte   | 0x03  | Packet header - sub packet type identifier |
 | 4 | 1 | Byte |  | X |
@@ -21,32 +21,32 @@ The characters enters the game world.
 | 6 | 2 | ShortLittleEndian |  | MapId |
 | 8 | 8 | LongBigEndian |  | CurrentExperience |
 | 16 | 8 | LongBigEndian |  | ExperienceForNextLevel |
-| 24 | 2 | ShortLittleEndian |  | LevelUpPoints |
-| 26 | 2 | ShortLittleEndian |  | Strength |
-| 28 | 2 | ShortLittleEndian |  | Agility |
-| 30 | 2 | ShortLittleEndian |  | Vitality |
-| 32 | 2 | ShortLittleEndian |  | Energy |
-| 34 | 2 | ShortLittleEndian |  | Leadership |
-| 36 | 4 | IntegerLittleEndian |  | CurrentHealth |
-| 40 | 4 | IntegerLittleEndian |  | MaximumHealth |
-| 44 | 4 | IntegerLittleEndian |  | CurrentMana |
-| 48 | 4 | IntegerLittleEndian |  | MaximumMana |
-| 52 | 4 | IntegerLittleEndian |  | CurrentShield |
-| 56 | 4 | IntegerLittleEndian |  | MaximumShield |
-| 60 | 4 | IntegerLittleEndian |  | CurrentAbility |
-| 64 | 4 | IntegerLittleEndian |  | MaximumAbility |
-| 68 | 4 | IntegerLittleEndian |  | Money |
-| 72 | 1 | CharacterHeroState |  | HeroState |
-| 73 | 1 | CharacterStatus |  | Status |
-| 74 | 2 | ShortLittleEndian |  | UsedFruitPoints |
-| 76 | 2 | ShortLittleEndian |  | MaxFruitPoints |
-| 78 | 2 | ShortLittleEndian |  | UsedNegativeFruitPoints |
-| 80 | 2 | ShortLittleEndian |  | MaxNegativeFruitPoints |
-| 82 | 2 | ShortLittleEndian |  | AttackSpeed |
-| 84 | 2 | ShortLittleEndian |  | MagicSpeed |
-| 86 | 2 | ShortLittleEndian |  | MaximumAttackSpeed |
-| 88 | 1 | Byte |  | InventoryExtensions |
-| 90 | 2 | ShortLittleEndian |  | Resets |
+| 24 | 4 | IntegerLittleEndian |  | LevelUpPoints |
+| 28 | 4 | IntegerLittleEndian |  | Strength |
+| 32 | 4 | IntegerLittleEndian |  | Agility |
+| 36 | 4 | IntegerLittleEndian |  | Vitality |
+| 40 | 4 | IntegerLittleEndian |  | Energy |
+| 44 | 4 | IntegerLittleEndian |  | Leadership |
+| 48 | 4 | IntegerLittleEndian |  | CurrentHealth |
+| 52 | 4 | IntegerLittleEndian |  | MaximumHealth |
+| 56 | 4 | IntegerLittleEndian |  | CurrentMana |
+| 60 | 4 | IntegerLittleEndian |  | MaximumMana |
+| 64 | 4 | IntegerLittleEndian |  | CurrentShield |
+| 68 | 4 | IntegerLittleEndian |  | MaximumShield |
+| 72 | 4 | IntegerLittleEndian |  | CurrentAbility |
+| 76 | 4 | IntegerLittleEndian |  | MaximumAbility |
+| 80 | 4 | IntegerLittleEndian |  | Money |
+| 84 | 1 | CharacterHeroState |  | HeroState |
+| 85 | 1 | CharacterStatus |  | Status |
+| 86 | 2 | ShortLittleEndian |  | UsedFruitPoints |
+| 88 | 2 | ShortLittleEndian |  | MaxFruitPoints |
+| 90 | 2 | ShortLittleEndian |  | UsedNegativeFruitPoints |
+| 92 | 2 | ShortLittleEndian |  | MaxNegativeFruitPoints |
+| 94 | 2 | ShortLittleEndian |  | AttackSpeed |
+| 96 | 2 | ShortLittleEndian |  | MagicSpeed |
+| 98 | 2 | ShortLittleEndian |  | MaximumAttackSpeed |
+| 100 | 1 | Byte |  | InventoryExtensions |
+| 102 | 2 | ShortLittleEndian |  | Resets |
 
 ### CharacterHeroState Enum
 
