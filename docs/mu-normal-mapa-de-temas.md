@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Después: DL, Summoner y RF, y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Siguiente: elegir Lord Emperor (§14). Después: Summoner y RF, y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -445,3 +445,38 @@ Hoy: precio base de la grande 1.500 de zen por unidad (`ItemPriceCalculator.cs:1
 ## 13. Aviso: con stats acumulados los estilos desaparecen
 
 Si los stats se conservan entre resets, los 4 llegan a 65.500 (DM en el reset ~94; clases de 5 puntos en el ~132) y todos los personajes quedan iguales. Propuesta (sin decidir): **tope total de 131.000 puntos** (dos stats llenos). Calza con los estilos del MG: principal + apoyo (65.500 + 65.500) o parejo (32.750 en los cuatro). Se decide junto con «stats acumulados» (tema 3).
+
+## 14. Lord Emperor 3.0 (Dark Lord): sin decidir
+
+Hoy (`ClassDarkLord.cs` y código de habilidades), con 65.500 puntos en el stat; 7 puntos por nivel:
+
+| Stat | Qué da hoy |
+|---|---|
+| Fuerza | Daño físico Fue/7 a Fue/5 (≈ 9.400 a 13.100) |
+| Energía | Daño físico Ene/14 a Ene/10 (≈ 4.700 a 6.600), maná y **multiplicador de habilidad 2 + Ene/2000 (≈ ×35)** |
+| Agilidad | Defensa Agi/7, velocidad Agi/10 (llena con 2.000) |
+| Vitalidad | Vida 2×Vit |
+| Mando | Daño del Dark Raven Mando/8 a Mando/4 (≈ 8.200 a 16.400) + 15 por nivel del cuervo; Fenrir, gremio |
+
+- **Dark Horse:** reduce el daño recibido 15 % + 0,5 % por nivel del caballo; habilidad Earthshake.
+- **Increase Critical Damage** (de grupo): +Ene/30 + Mando/25 de daño crítico (≈ +4.800), 60 s + Ene/10 s, máx. 180 s.
+- **Summon:** trae al grupo.
+- El cuervo tiene órdenes de ataque; el DL no tiene una mecánica de habilidades como el combo del BM.
+
+### Versión (R1 pide una mecánica que dé cerca de +25 %)
+
+| Versión | Idea | Requiere |
+|---|---|---|
+| A. Señor clásico | Mismos roles con la curva `f` y topes; sin mecánica nueva | Fórmulas en servidor y cliente |
+| **B. Orden de asalto (recomendada)** | A + los golpes llenan una barra de mando; llena, una tecla ordena al cuervo (y al caballo) un golpe conjunto | Además, barra, tecla y efecto |
+| C. Dos estilos | Guerrero (Fuerza + Mando) o Criador (Mando + Vitalidad: las mascotas pegan más y él aguanta) | Además, sistema de estilos |
+
+### Increase Critical Damage
+
+| Opción | Cómo queda |
+|---|---|
+| **CR1 (recomendada)** | +10 % a +20 % de daño crítico, con la curva de Mando y Energía; de grupo |
+| CR2 | +5 % a +10 % de probabilidad de crítico; de grupo |
+| CR3 | Como hoy (valor fijo), con la curva y un tope |
+
+En cualquiera: el multiplicador ×35 de la Energía hay que bajarlo, o la Energía pesa más que el Mando.
