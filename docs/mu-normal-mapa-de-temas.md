@@ -1040,3 +1040,11 @@ Control de resets (nivel 400, monstruo de Raklion, mismo equipo): 8 s sin reset;
 
 Supuestos sin medir: el equipo aporta la mitad (tema 6 sin diseñar) y los golpes por segundo. Hoy, para comparar: Spider nivel 2 con 30 de vida, Yeti 30 con 900, Iron Wheel 80 con 17.000, Dark Iron Knight 148 con 265.000. La vida de los jefes sale de la sala (≈3 min de golpes de su rango por persona), no de esta tabla.
 
+**Objeción del usuario: los monstruos quitan muy poco.** Además, con la auto-pota de §12 (10 % de vida por segundo) no se moriría nunca: 8 monstruos en 30 s son 3,3 % por segundo, y en 15 s, 6,7 %. Opciones (reemplazan el «30 s» de §23 si se elige otra):
+
+| Opción | Daño | Un golpe quita | 8 encima sin poción | 8 encima con auto-pota |
+|---|---|---|---|---|
+| A (la tabla de arriba) | ×1 | 1 % (2 % en Raklion) | mueres en 30 s (15 s) | no mueres |
+| **B (recomendada)** | ×2,5 | 2,5 % (5 %) | 12 s (6 s) | aguantas, gastando casi 1 poción por segundo (en Raklion mueres en ≈15 s: hay que juntar 4 o 5) |
+| C | ×5 | 5 % (10 %) | 6 s (3 s) | mueres en 15 s (≈4 s en Raklion) |
+
