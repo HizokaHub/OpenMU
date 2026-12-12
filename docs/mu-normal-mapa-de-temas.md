@@ -1,0 +1,115 @@
+# MU normal: mapa de temas, prioridades y dependencias
+
+> **Estado: borrador de diseño. Nada de esto está implementado.** Fecha: 2026-12-12.
+> Objetivo: que todo calce (progresión, mapas, drops, items, joyas, zen, mercado), definiendo **un tema a la vez** en el orden correcto.
+> Documentos relacionados: [diseno-progresion-resets.md](diseno-progresion-resets.md) (resets, EXP, estado del código).
+
+---
+
+## 1. Por qué hay un tope de stats (32.000 / 65.000) en los servidores de MU
+
+Verificado en este proyecto (cliente `mu-main` y servidor `openmu-aram`):
+
+| Límite | Dónde está | Qué pasa si se supera |
+|---|---|---|
+| **Stats base de 16 bits** (máx. 65.535) | Cliente: `CHARACTER_ATTRIBUTE` en `src/source/Core/Globals/_struct.h` (`WORD Strength/Dexterity/Vitality/Energy/Charisma`). Servidor: `CharacterInformation` y `CharacterInformationExtended` envían `Strength/Agility/Vitality/Energy` como `ShortLittleEndian` (`ServerToClientPackets.xml`, ~6152 y ~6330) | El valor "da la vuelta" (65.536 se ve como 0). Es el origen de "se bugea" |
+| **Bonos aparte, también de 16 bits** | Cliente: `AddStrength/AddDexterity/AddVitality/AddEnergy/AddCharisma` (`WORD`) | La suma base + bonos de ítems, sets, buffs o frutas puede pasar de 65.535 aunque la base no. Por eso muchos servidores ponen **65.000**: deja margen para los bonos |
+| **Valores con signo de 16 bits** (máx. 32.767) | Código antiguo del cliente y paquetes con `short` | Algunos servidores prefieren **32.000** por esto. En este cliente los stats son `WORD` sin signo, así que 32.767 no sería un límite duro aquí (no lo probé en juego) |
+| **Daño y defensa de 16 bits en la ventana del personaje** | Cliente: `AttackDamageMin/Max`, `MagicDamage`, `Defense`, `AttackSpeed` son `WORD` | La ventana mostraría mal un daño > 65.535 |
+| **Daño por golpe de 16 bits** | Paquete `ObjectHit`, campo `HealthDamage` (`ShortBigEndian`, línea ~2361). Existe un `ObjectHitExtended` (línea ~2405) | Un golpe > 65.535 se corta, salvo que el cliente use el paquete extendido (**no verifiqué que lo use**) |
+| Vida, maná, escudo | Cliente: `DWORD` (32 bits) | No es problema |
+| Fórmulas lineales pensadas para stats de miles | Servidor: `AttributeCombinations` por clase (p. ej. `ClassDarkKnight.cs:60-78`) | Con 65.500 puntos el daño, la velocidad y la defensa se disparan (ver §2) |
+| **Velocidad de ataque** | Servidor: `AttackSpeed = Agilidad / 15` (`ClassDarkKnight.cs:60`); cliente: `MaxAttackSpeed` | La animación del cliente tiene un tope; pasada cierta velocidad los puntos de Agilidad ya no hacen nada |
+
+**Resumen:** no es una sola causa. Un tope es seguro cuando base + bonos < 65.535 y los resultados (daño, defensa) también caben en 16 bits. Quien pone 32.000 o 65.000 está dejando margen.
+
+### Lo que implica querer ver 65.500
+
+- 65.500 deja **solo 35 puntos** de margen para bonos de ítems/sets/buffs (65.535 − 65.500). Con bonos, la suma puede dar la vuelta.
+- Opciones (a decidir):
+  1. **Tope de base 65.000** y que 65.500 sea el máximo "visible" con bonos (el servidor recorta el total a 65.535 antes de enviarlo).
+  2. Mantener 65.500 en base y **limitar los bonos** de stats de ítems y sets a ≤ 35.
+  3. **Cambiar el cliente** (lo controlamos nosotros) a 32 bits para stats, bonos, daño y defensa. Es lo más seguro pero es el cambio más grande.
+- El tope en sí se aplica con `AttributeDefinition.MaximumValue` (hoy vacío) y ya lo respeta `IncreaseStatsAction.cs:44`. Es un valor de configuración.
+
+---
+
+## 2. Cómo mueven hoy los stats al resto (Dark Knight, referencia)
+
+Las fórmulas son **lineales** (`ClassDarkKnight.cs`, aprox. líneas 54-78; el resto de clases tiene sus propias versiones):
+
+| Efecto | Fórmula actual | Con 65.500 puntos |
+|---|---|---:|
+| Daño físico mínimo base | Fuerza ÷ 6 | ≈ 10.900 |
+| Daño físico máximo base | Fuerza ÷ 4 | ≈ 16.400 |
+| Vida máxima | 3 × Vitalidad + 2 × nivel | ≈ 197.000 |
+| Velocidad de ataque | Agilidad ÷ 15 | ≈ 4.370 (muy sobre el tope útil) |
+| Defensa base | Agilidad ÷ 3 | ≈ 21.800 |
+| Índice de defensa PvM | Agilidad ÷ 3 | ≈ 21.800 |
+| Maná máxima | Energía + nivel ÷ 2 | ≈ 65.700 |
+| Multiplicador de habilidades | 0,001 × Energía | ≈ +65,5 (sin verificar cómo se aplica) |
+| Bono de combo | 0,5 × (Fuerza + Agilidad + Energía) | ≈ 98.000 |
+
+Comparación con los monstruos de la BD (HP / daño):
+
+| Mob | Nivel | HP | Daño |
+|---|---:|---:|---:|
+| Worm | 20 | 600 | 75-80 |
+| Death Gorgon | 64 | 6.000 | 200-210 |
+| Beam Knight | 84 | 25.000 | 375-425 |
+| Bloody Witch Queen | 120 | 85.700 | 835-870 |
+| Shadow Master | 137 | 242.000 | 1.743-2.092 |
+| Dark Iron Knight | 148 | 265.000 | 2.217-2.601 |
+
+Un DK con 65.500 de Fuerza haría ~11.000-16.000 de daño base **antes** de armas y habilidades, contra un mob de 265.000 de vida: lo mataría en pocos golpes, y el arma (que aporta cientos de daño) pesaría muy poco frente a los stats. Por eso **si todo debe servir, hay que reescalar o las fórmulas o los monstruos y los ítems juntos**, no solo poner el tope.
+
+---
+
+## 3. Mapa de temas ordenado por prioridad y dependencias
+
+Se resuelven **en este orden**; un tema solo se cierra cuando los anteriores de los que depende están decididos.
+
+| # | Tema | Depende de | Qué se decide aquí | Lo desbloquea |
+|---:|---|---|---|---|
+| **1** | **Escala de poder del personaje** (stats → daño, vida, defensa, velocidad; tope 65.500; límites del cliente) | — (es la base) | Curva de cada efecto por punto; tope visible; qué se hace con el límite de 16 bits; reparto de puntos por clase | 2, 3, 6 |
+| **2** | **Escala de monstruos** (vida, daño y defensa por nivel hasta 400; qué hay sobre el nivel 148) | 1 | Tiempo objetivo para matar un mob según el personaje; mobs nuevos o "élite" | 4, 5, 6 |
+| **3** | **Reglas de reset y puntos** (si los stats acumulan, Opción A/B, nivel tras reset, costo) | 1 | Si los stats se conservan entre resets; cuándo se llena cada stat | 11, 12 |
+| **4** | **Curva de EXP y tiempos** (horas al nivel 400, multiplicador por banda de nivel y por nº de reset) | 2 y la medición de muertes por minuto | Tabla de curvas | 5, 6, 8 |
+| **5** | **Mapas, acceso y spots** (nivel de entrada por mapa; spots pequeños/medianos/grandes; respawn; cantidad de mobs) | 2, 4 y población esperada | Escalera de mapas y densidad | 6, 10 |
+| **6** | **Ítems y drops** (sets por tier y mapa, calidad +1…+9, excelentes, contador de mala suerte) | 1 (peso de ítems vs stats), 4, 5 | Tabla de drops | 7, 8, 9 |
+| **7** | **Joyas y Chaos Machine** (+10…+15, rol de cada joya, tasas) | 6 | Recetas y costos | 8, 9 |
+| **8** | **Zen** (fuentes y sumideros; desacoplar el zen de la EXP) | 4, 5, 6, 7 | Zen por hora por tramo y precios | 9, 10 |
+| **9** | **Mercado y comercio** (mercado global, comisión, ítems intercambiables, entradas de evento vendidas hechas) | 6, 7, 8 | Diseño del mercado | — |
+| **10** | **Eventos** (Blood Castle, Devil Square, Chaos Castle, Illusion Temple: niveles de entrada, premios, entradas) | 4, 5, 6, 8 | Premios por evento | — |
+| **11** | **Fin de juego** (Grand Reset, recompensas después del reset donde se llenan los stats) | 3, 6 | Qué se gana después del reset 132 / 657 | — |
+| **12** | **Anti-AFK y límites diarios** (cambio de mapa forzado, EXP reducida en AFK, tope de resets por día) | 3, 4 | Reglas y castigo | — |
+| **13** | **Operación** (medir con bots, evitar duplicación de ítems, respaldos, activar el plug-in de reset) | todos | Plan de pruebas | — |
+
+Dependencias en una línea:
+
+```
+1 Poder del personaje ─┬─> 2 Monstruos ─┬─> 4 EXP/tiempos ─┬─> 5 Mapas/spots ──┬─> 6 Ítems/drops ─┬─> 7 Joyas/Chaos ─┬─> 8 Zen ─> 9 Mercado
+                       │                │                  │                   │                  │                   │
+                       │                └──────────────────┘                   │                  └───────────────────┴─> 10 Eventos
+                       └─> 3 Reset/puntos ──────────────────────────────────────┴─> 11 Fin de juego ; 12 Anti-AFK ; 13 Operación
+```
+
+**Por qué este orden:** los números de los temas 2-10 (vida de monstruos, EXP, drops, zen) solo tienen sentido cuando se sabe cuánto poder tiene el personaje (tema 1). Si se parte por los drops, habría que rehacerlos cuando cambien los stats.
+
+---
+
+## 4. Tema 1 (el siguiente): lo que falta definir
+
+Decisiones del usuario (2026-12-12): los puntos por nivel se quedan en los **legítimos 5 y 7**; los 65.500 deben **verse** en pantalla; **cada punto, del 1 al 65.500, debe servir en todos los stats**, y los efectos deben crecer **proporcionalmente** a los puntos repartidos sobre los 400 niveles, para dar buena jugabilidad.
+
+Preguntas abiertas para afinarlo:
+
+1. **¿Los stats se conservan entre resets?** Con 5 puntos por nivel (1.995 por reset) y acumulando, los 4 stats se llenan en el **reset 132**; los ~870 resets restantes no darían stats (Opción de §2 de diseno-progresion-resets.md). Si los stats vuelven a la base en cada reset, un personaje nunca pasa de ~1.995 puntos y los 65.500 no se alcanzan.
+2. **¿Qué significa "repartido en los 400 niveles"?** Dos lecturas: (a) el efecto de cada punto es el mismo en todo el rango 1-65.500 (lineal); (b) el poder del personaje sube en una curva elegida mientras sube de nivel. Hay que decidir cuál.
+3. **Poder objetivo:** cuánto debe tardar un personaje con stats llenos en matar (a) un mob normal del mapa más alto, (b) un jefe, (c) a otro jugador. Estas tres cifras definen la curva de daño y de vida.
+4. **Peso de los ítems frente a los stats:** por ejemplo 60 % stats y 40 % ítems. Hoy los stats dominan por mucho (§2).
+5. **Cliente:** ¿aceptas cambiar el cliente a 32 bits (stats, bonos, daño, defensa y daño por golpe), o prefieres calibrar todo para que ningún valor pase de 65.535? Lo segundo es más fácil pero limita la curva.
+6. **Velocidad de ataque:** qué tope útil usar (el cliente ya trae `MaxAttackSpeed`), y qué hacen los puntos de Agilidad pasado ese tope.
+7. **PvP:** si el combate entre jugadores existe en el MU normal. Cambia cuánto se puede dejar subir el daño.
+8. **Stats principal y secundarios por clase:** lista de qué stat alimenta qué efecto en cada clase (hoy hay una tabla distinta por clase; DL y MG tienen sus propias reglas).
+9. **Mobs de nivel > 148:** ¿se escalan los existentes o se crean mobs nuevos? (Es el tema 2, pero condiciona el 1.)
