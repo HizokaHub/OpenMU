@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y la forma del Duel Master (3 estilos, §11; faltan sus números). Reglas nuevas: sin espera entre habilidades y auto-pota (§12, con decisiones pendientes). Después: DL, Summoner y RF, y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (falta elegir cuánto cura). Después: DL, Summoner y RF, y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -206,6 +206,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: Duel Master 3.0 = 3 estilos** (pedido del usuario): Fuerza (principal + uno de apoyo), Magia (Energía + uno de apoyo) y Mixto (subiendo parejo). Fuerza y Magia usan **Arma encantada** (según el arma equipada) con buff de elemento; el Mixto usa **Filo arcano** al alternar habilidades (§11).
 - **2026-12-12: no se agregan esperas (CD) a las habilidades** en el MU normal; el balance supone que lo más común es pegar con una sola (§12).
 - **2026-12-12: regla R1**: pegar con una sola habilidad es la base (100 %); hacer bien la mecánica de la clase da cerca de +25 % de daño por segundo (§12).
+- **2026-12-12: Arma encantada = E1** (+10 % a +20 % del daño del tipo del arma, con el elemento elegido). Duel Master cerrado.
 - **2026-12-12: auto-pota como en el MOBA**: una tecla la enciende y bebe sola hasta que se vuelve a pulsar (§12).
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets; las opciones de auto-pota (§12).
 
@@ -347,7 +348,7 @@ Hoy: `5 + Ene/5` de vida por uso (13.105 con 65.500), sin porcentaje.
 
 Una cura porcentual sin espera haría casi inmortal al objetivo.
 
-## 11. Duel Master 3.0 (Magic Gladiator): elegidos 3 estilos, faltan los números
+## 11. Duel Master 3.0 (Magic Gladiator): cerrado (3 estilos, arma encantada E1)
 
 Hoy (`ClassMagicGladiator.cs`): 7 puntos por nivel, multiplicador de habilidad fijo (2), sin combo y sin buffs propios.
 
@@ -374,15 +375,15 @@ Con Fuerza y Energía llenas, el daño físico máximo llega a ≈ 24.500, más 
 | Magia | Energía principal + uno de apoyo (Agilidad o Vitalidad) | Arma encantada + elemento |
 | Mixto | Subiendo parejo | Filo arcano: al alternar habilidades |
 
-Interpretación por confirmar: el arma manda el tipo de daño que sube (espada = físico, báculo = mágico) y el elemento se elige en el buff; en el Mixto, alternar significa golpe de espada y hechizo.
+Interpretación presentada al usuario, sin correcciones: el arma manda el tipo de daño que sube (espada = físico, báculo = mágico) y el elemento se elige en el buff; en el Mixto, alternar significa golpe de espada y hechizo.
 
 Habilidades que se usarían pegando fijo, según el daño base del código (sin medir usos por segundo): Flame Strike (140) para Fuerza; Gigantic Storm (110) para Magia.
 
-### Arma encantada: opciones (sin decidir)
+### Arma encantada: elegida E1
 
 | Opción | Cómo queda |
 |---|---|
-| E1 (recomendada) | +10 % a +20 % del daño del tipo del arma, con la curva del stat principal; fuego quema, hielo quiebra resistencia, rayo salta a más enemigos (los mismos elementos del GM) |
+| **E1 (elegida)** | +10 % a +20 % del daño del tipo del arma, con la curva del stat principal; fuego quema, hielo quiebra resistencia, rayo salta a más enemigos (los mismos elementos del GM) |
 | E2 | +5 % a +10 % de daño y efecto de elemento más fuerte |
 | E3 | Sin daño extra: solo el efecto del elemento |
 
