@@ -14,7 +14,7 @@
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
-**Orden y premio propio (§24-§25):** 1 Reina de Hielo ✔ · 2 Balrog ✔ · 3 Hydra (mapa del tesoro; ráfagas en línea) · 4 Zaikan (talismán Chaos Machine) · 5 Hell Maine (frutas de stats) · 6 Fénix Oscuro (fragmentos de alas) · 7 Selupan (amuleto protector) · 8 Dragón Rojo (título y aura 3 días) · 9 Erohim (bendición de gremio) · 10 Kundun (bendición de servidor).
+**Orden y premio propio (§24-§25):** 1 Reina de Hielo ✔ · 2 Balrog ✔ · 3 Hydra (buff de defensa, §31; ráfagas en línea) · 4 Zaikan (talismán Chaos Machine) · 5 Hell Maine (frutas de stats) · 6 Fénix Oscuro (fragmentos de alas) · 7 Selupan (amuleto protector) · 8 Dragón Rojo (título y aura 3 días) · 9 Erohim (bendición de gremio) · 10 Kundun (bendición de servidor).
 
 Pendientes, en orden:
 
@@ -925,8 +925,11 @@ Descartadas: `/jefe`, NPC, portal en el mapa, ventana emergente sola, grieta, se
 
 Hoy (datos de inicialización): nivel 74, 19.000 de vida, ataca a 4 casillas, 4 en Atlans, reaparece a los 150 s, sin mecánica. El jefe es una versión nueva en la copia de Atlans (salas de §30). Zen, EXP y joyas, los comunes.
 
+**Decidido por el usuario:** el premio propio es un **buff de defensa en % por un tiempo**; se descarta el mapa del tesoro (y con él los cofres).
+
 | Punto | A | B | C | Recomendada |
 |---|---|---|---|---|
 | Mecánica | Ráfagas en línea recta marcadas en el suelo antes; más líneas al bajar la vida | Llama serpientes que la curan si llegan a ella | Ola que barre la zona y deja un solo lugar seguro | A |
-| Mapa del tesoro (1 por sala, sorteo por daño, §25) | Abre una sala privada para el dueño y su grupo (hasta 5), se usa cuando quiera | Solo para el dueño | Marca un punto en un mapa normal; hay que ir a desenterrarlo, con PK | A |
-| Cofres | Fijo: zen de 30 min de caza y 1 joya | 5 cofres, se abren 2; en promedio vale lo mismo que A | Con guardianes: a más guardianes vencidos, mejor premio | B |
+| Buff (recibir menos daño) | 10 %, 30 min, contra monstruos y jugadores | 20 %, 30 min, solo contra monstruos | 5 %, 2 h, contra monstruos y jugadores | A |
+
+Reglas propuestas para los buffs de jefe: lo reciben todos los de la sala con al menos 2 % del daño (§25); se suma aparte del tope de 60 % de defensa (§22); no se pierde al morir; el tiempo corre solo conectado; repetirlo renueva el tiempo, no se acumula. Hoy los buffs no se guardan al desconectarse (`Player.cs`, ~1395): hay que programarlo.
