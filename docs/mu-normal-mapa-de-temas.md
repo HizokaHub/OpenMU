@@ -630,7 +630,7 @@ Reemplaza lo propuesto en §13 y §17 donde difiera.
 - Probado en juego con un Dark Knight: Fuerza 70.000 y 100.000 puntos se ven bien y sumar un punto da 70.001. No se probaron subir de nivel, resetear ni los sets antiguos con stats altos.
 - No hay todavía tope por stat (`MaximumValue` vacío): se fija junto con las fórmulas.
 
-## 20. Velocidad de ataque (decidida por el usuario el 2026-12-12, sin aplicar)
+## 20. Velocidad de ataque (decidida por el usuario y aplicada el 2026-12-12)
 
 Reemplaza la nota de velocidad de §18. El personaje nuevo parte en 1.
 
@@ -648,3 +648,5 @@ Reemplaza la nota de velocidad de §18. El personaje nuevo parte en 1.
 - Bajo 3.000 de Agilidad queda más lento que hoy; revisar al probar.
 - Propuesto y sin confirmar: la misma tabla para todas las clases (y para la velocidad mágica).
 - El MOBA usa su propia velocidad y no cambia.
+
+**Aplicada en el servidor** (`src/GameLogic/NormalAttackSpeed.cs`, pruebas en `NormalAttackSpeedTests.cs`): misma tabla para todas las clases, para la velocidad de ataque y la mágica; armas, ítems y buffs (`AttackSpeedAny`) suman hasta 40. Probado en juego con un Dark Knight y su arma (+20): 3.000 de Agilidad muestra 144 y 65.500 muestra 180. Falta que el usuario pruebe cómo se sienten las animaciones.

@@ -150,7 +150,8 @@ public class SpeedHackDetectPlugIn : IFeaturePlugIn, ISupportCustomConfiguration
             return;
         }
 
-        var attackSpeed = attributes[Stats.AttackSpeed];
+        // The same number the client of the player got, or the allowed interval would not match its animation.
+        var attackSpeed = player.IsMobaClone ? attributes[Stats.AttackSpeed] : NormalAttackSpeed.Of(attributes);
         var now = DateTime.UtcNow;
 
         var minIntervalMs = Math.Max(config.AttackSpeedMinIntervalMs, config.AttackSpeedBaseDelayMs - (attackSpeed * config.AttackSpeedScalingFactor));

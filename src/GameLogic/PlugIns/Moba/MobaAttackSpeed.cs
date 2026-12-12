@@ -69,7 +69,7 @@ public static class MobaAttackSpeed
         return (ushort)Math.Clamp(Math.Round(speed), 0, MaximumClientSpeed);
     }
 
-    /// <summary>The attack speed and the magic speed to send to a client about a player: the one speed of a MOBA champion, the native stats otherwise.</summary>
+    /// <summary>The attack speed and the magic speed to send to a client about a player: the one speed of a MOBA champion, the speed of the normal game (<see cref="NormalAttackSpeed"/>) otherwise.</summary>
     /// <param name="player">The player.</param>
     /// <returns>The two numbers.</returns>
     public static (ushort Attack, ushort Magic) SentFor(Player player)
@@ -80,6 +80,12 @@ public static class MobaAttackSpeed
             return (speed, speed);
         }
 
-        return player.Attributes is { } a ? ((ushort)a[Stats.AttackSpeed], (ushort)a[Stats.MagicSpeed]) : default;
+        if (player.Attributes is not { } attributes)
+        {
+            return default;
+        }
+
+        var normalSpeed = NormalAttackSpeed.Of(attributes);
+        return (normalSpeed, normalSpeed);
     }
 }
