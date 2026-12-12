@@ -151,3 +151,21 @@ Las tres suponen que los stats **se acumulan entre resets** (`ResetStats = false
 - Siguen en 16 bits: stats base y bonos, puntos sin repartir, daño/defensa de la ventana y velocidad (`CHARACTER_ATTRIBUTE` y los paquetes `CharacterInformationExtended` / `JoinMap` extendido).
 - Quita los límites de 65.535; **no** arregla el balance (curva, tope de velocidad 200, multiplicador de habilidad, monstruos).
 - Recomendación: hacerlo como tarea técnica aparte antes de calibrar las fórmulas. El cliente es el mismo del MOBA: probar ambos.
+
+---
+
+## 6. Tema 1: Blade Master 3.0 (propuestas, sin decidir)
+
+Acordado: el tope de velocidad (200) es un número configurable; el límite práctico es la animación del cliente y hay que probarlo por habilidad. La fórmula del DK se puede rediseñar manteniendo la identidad del BM.
+
+Hoy (BM): daño base `Fuerza/6..4`; multiplicador de habilidad `2 + Energía/1000`; combo suma `0,5 × (Fuerza + Agilidad + Energía)` plano (`AttackableExtensions.cs:353-358`); vida `3 × Vitalidad`.
+
+`f(pts) = (pts / 65.500)^0,6`
+
+| Versión | Idea | Requiere |
+|---|---|---|
+| A. Clásico equilibrado | Mismos roles con topes: daño = arma + 9.000×f(Fue); habilidad = 2 + 2×f(Ene); combo = golpe × (1,5 + f(Agi)) | Fórmulas en servidor y cliente |
+| B. Maestro del combo (recomendada) | El combo escala paso a paso; hitos de stats desbloquean efectos | Además, efectos y lógica de combo |
+| C. Tres posturas | El stat dominante define el estilo (Fuerza: golpe; Agilidad: combo; Vitalidad/Energía: resistencia y apoyo) | Además, sistema de posturas |
+
+Los números son puntos de partida sin probar; el daño depende de la vida de los monstruos (tema 2).
