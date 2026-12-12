@@ -17,7 +17,7 @@ Pendientes, en orden:
 1. **Fórmulas de stats** (**cerradas**: A en los cinco puntos de la §21 y tabla por clase de la §22 aprobada): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
-4. Tema 2 (monstruos): §23 decidido salvo el peligro; lista de jefes en la §24, por aprobar.
+4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; falta aprobar premios, reparto y Baúl (§25).
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -745,7 +745,7 @@ Tiempos objetivo para matar un monstruo (punto de partida):
 | Mapa medio, en su nivel | 3 s | 2 s | 1,5 s | <1 s |
 | Mapa alto, nivel 400 | 8 s | 6 s | 5 s | 2 s |
 
-**Falta decidir:** el punto 2 (peligro).
+**Peligro (punto 2): A**, decidido el 2026-12-12: quieto entre 8 monstruos sin poción se aguantan ≈30 s, y ≈15 s en mapas altos sin reset.
 
 ## 24. Tema 2: jefes (propuesta, sin aprobar)
 
@@ -771,4 +771,42 @@ Premio medido en minutos de caza del propio rango (así escala solo): solo 10 mi
 Orden de programación recomendado: Reina de Hielo (prueba del sistema), Fénix Oscuro, Dragón Rojo y después el resto.
 
 **Dudas abiertas:** premio PvP (A: grupo con más daño, y una parte chica a quien haga ≥10 %; B: último golpe; C: según daño) y PK junto al jefe (A: pelea libre sin castigo; B: reglas normales de PK; C: solo gremios en guerra).
+
+## 25. Tema 2: premios de jefes, reparto y Baúl (2026-12-12)
+
+### Decidido por el usuario
+
+- El premio se ve **jefe por jefe**; puede ser cualquier cosa (buffs, EXP x2 por tiempo, joyas, ítems, etc.). Debe dar ganas de esperar a ese jefe y convivir con los eventos (Blood Castle, Devil Square, etc.).
+- Reparto en jefes PvP: **mezcla** de grupo con más daño, último golpe y daño causado. Se puede ir solo, haya o no pelea, y el solitario tiene premio.
+- Los premios van a un **Baúl** que siempre tiene espacio; el jugador los adquiere al pasarlos al inventario.
+- Junto al jefe: **pelea libre sin castigo** (A).
+
+### Propuesta: un premio propio por jefe (sin aprobar)
+
+Todos dan además la base (EXP, zen, joyas o ítems según su rango).
+
+| Jefe | Premio propio |
+|---|---|
+| Reina de Hielo | Mascota por 1 día (Demonio o Espíritu guardián) |
+| Balrog | Entrada lista para Blood Castle o Devil Square |
+| Hydra | Mapa del tesoro: sala privada con cofres |
+| Zaikan | Talismán de la suerte (más éxito en la Chaos Machine) |
+| Hell Maine | Frutas de stats (puntos permanentes) |
+| Fénix Oscuro | Fragmentos de alas |
+| Selupan | Amuleto protector: el ítem no se rompe al fallar la mejora |
+| Dragón Rojo | Título y aura visibles por 3 días |
+| Erohim | Bendición de gremio: EXP y drop para todos sus miembros por 2 h |
+| Kundun | Bendición del servidor: +20 % EXP y drop para todos por 1 h, anunciando al ganador |
+
+### Propuesta: reparto del botín
+
+60 % según daño, 20 % extra al grupo con más daño, 10 % al último golpe y 10 % de participación en partes iguales. El daño se suma por grupo y se reparte por igual dentro del grupo (para que la Elf de apoyo reciba); un solitario es un grupo de uno. Mínimo 2 % del daño para cobrar. El premio propio, que no se divide, se sortea con más opción cuanto más daño.
+
+### Duda abierta: Baúl
+
+A) por personaje (recomendada: no se pasan premios entre personajes propios); B) por cuenta; C) joyas y zen por cuenta, el resto por personaje.
+
+### Referencia del código (sin probar en juego)
+
+PK normal: 1 h de marca por muerte; desde la primera etapa atacan los guardias, no se entra a eventos y se pierde más EXP al morir; no hay castigo en defensa propia, contra un PK ni entre gremios rivales (`Player.cs`, ~1455). Eventos por defecto: Chaos Castle cada 1 h, Blood Castle cada 2 h, Devil Square cada 4 h. No hay ventana de Baúl de premios: es nueva (servidor y cliente).
 
