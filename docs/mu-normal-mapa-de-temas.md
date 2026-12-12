@@ -17,7 +17,7 @@ Pendientes, en orden:
 1. **Fórmulas de stats** (**cerradas**: A en los cinco puntos de la §21 y tabla por clase de la §22 aprobada): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
-4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; **se ven uno a uno** (§26, empezando por la Reina de Hielo); falta cuánto zen roba el PK.
+4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; **se ven uno a uno** (§26 y §27); falta aprobar el límite del PK, sus protecciones y cómo suman las mascotas (§27).
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -837,4 +837,21 @@ Hoy «Ice Queen» es un monstruo común (nivel 52, 4.000 de vida, 75 en Devias, 
 | C, juntar | 200.000 | 1 Chaos | Zen x2 | Unicornio |
 
 Zen de referencia según el código: un monstruo de nivel ≈50 suelta ≈1.600 de zen la mitad de las veces, unos 100.000 en 10 min.
+
+## 27. Reglas de PK y jefe 1 (2026-12-12)
+
+### Decidido por el usuario
+
+- PK activo: **+2 % de EXP** e icono arriba, como el de los buffs. Todos los números deben ser configurables.
+- Zen que se lleva el que mata: **3 %** a un jugador normal; **6 %** a un PK; **10 %** si un PK mata a un PK (interpretación por confirmar).
+- El PK solo puede matar **hasta cierto punto más débil** que él; hacia arriba no hay tope.
+- Mascota de premio: **al azar entre todas**; todas las mascotas se podrán usar a la vez, como en el MOBA.
+- Zen de premio de un jefe: **3 veces** el farmeo promedio de 10 minutos.
+
+### Recomendado, sin aprobar
+
+- Medida de fuerza: avance = resets × 400 + nivel. Solo se puede atacar primero a quien tenga al menos **70 %** del avance propio (no depende de la clase).
+- Protecciones: (1) defensa propia contra un más débil que ataca; (2) para una víctima PK el porcentaje cuenta inventario **y** almacén; (3) el mismo atacante no vuelve a cobrar de la misma víctima en 30 min y hay 10 s de protección al revivir.
+- Mascotas: (A, recomendada) todas a la vez con bonos reducidos como en el MOBA (`MobaPets.cs`); (B) de cada bono solo el mejor; (C) sumadas completas (≈ +118 % de daño y −44 % de daño recibido).
+- Reina de Hielo: 300.000 de zen (estimado, falta medirlo), EXP de 30 min de caza, 1 Bless o Soul, EXP +50 % 30 min, 1 mascota con bono al azar por 1 día; solo la hieren personajes de nivel 30-80 sin reset.
 
