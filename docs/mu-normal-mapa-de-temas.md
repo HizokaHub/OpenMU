@@ -113,3 +113,34 @@ Preguntas abiertas para afinarlo:
 7. **PvP:** si el combate entre jugadores existe en el MU normal. Cambia cuánto se puede dejar subir el daño.
 8. **Stats principal y secundarios por clase:** lista de qué stat alimenta qué efecto en cada clase (hoy hay una tabla distinta por clase; DL y MG tienen sus propias reglas).
 9. **Mobs de nivel > 148:** ¿se escalan los existentes o se crean mobs nuevos? (Es el tema 2, pero condiciona el 1.)
+
+---
+
+## 5. Tema 1: escala de poder (opciones presentadas, sin decidir)
+
+### Hallazgos nuevos en el código
+
+- La velocidad de ataque y la mágica tienen tope de **200** en el servidor (`Attributes/Stats.cs`, `AttackSpeed`/`MagicSpeed`, `MaximumValue`). Con Agilidad/15 (DK, MG) se llena con ~3.000; DL con 2.000; RF con 1.800; Elf con 10.000. Armas, ítems y buffs suman aparte, así que el tope llega antes.
+- El multiplicador de habilidad del DK es `2 + 0,001 × Energía` (`ClassDarkKnight.cs:74` y `:110`; se aplica en `AttackableExtensions.cs` si la habilidad no trae multiplicador propio). Con 65.500 de Energía sería ×67,5.
+- El cliente **calcula por su cuenta** el daño de la ventana del personaje (`mu-main/src/source/Engine/Object/ZzzInfomation.cpp`, ~2560-2680). Cualquier cambio de fórmula hay que copiarlo ahí.
+- Un stat principal se llena (65.500) en el reset 33 con 5 puntos por nivel (24 con 7) si todo va a él.
+
+### Opciones
+
+| Opción | Cómo funciona | Código |
+|---|---|---|
+| A. Lineal recalibrada | Cada punto vale lo mismo; se cambian los divisores para que 65.500 llegue justo al objetivo | Solo configuración en el servidor + fórmulas del cliente |
+| B. Curva decreciente (recomendada) | `efecto = máximo × (puntos / 65.500)^0,6`: todos suman, los primeros valen más | Servidor y cliente |
+| C. Lineal + hitos | 60 % lineal y 40 % en bonos cada 5.000 puntos | Servidor y cliente |
+
+Ejemplo: velocidad de ataque aportada por Agilidad (máximo 120; el resto hasta 200 lo ponen arma, ítems y buffs):
+
+| Agilidad | A | B | C |
+|---:|---:|---:|---:|
+| 1.995 | 4 | 15 | 2 |
+| 5.000 | 9 | 26 | 9 |
+| 16.375 | 30 | 52 | 29 |
+| 32.750 | 60 | 79 | 58 |
+| 65.500 | 120 | 120 | 120 |
+
+Las tres suponen que los stats **se acumulan entre resets** (`ResetStats = false`) y que ítems y monstruos se reescalan (temas 2 y 6).
