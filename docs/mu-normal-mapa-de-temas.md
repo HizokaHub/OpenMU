@@ -911,4 +911,12 @@ Desarrolla el «A» de la §28. Leído en el código (`MiniGames/`), sin probar 
 
 **Punto 1, cuántos por sala (sin decidir):** A) cupo de 10, al llenarse se abre otra igual, la vida sube con cada persona y el grupo entra junto (recomendada); B) una sala por rango sin cupo, la vida sube con la gente, el bote se divide entre muchos; C) sala privada por persona o grupo, sin PvP.
 
-**Punto 2, cómo se entra (sin decidir):** A) aviso a todos y comando `/jefe` desde cualquier mapa, después botón (recomendada); B) NPC en las ciudades; C) portal en el mapa del jefe, hay que viajar hasta allí.
+**La copia es el mapa completo** (todo Lost Tower), sin monstruos y con el jefe; se aparece junto a él. Propuesta sin aprobar: cerrar el paso para dejar solo la zona del jefe (el terreno se puede bloquear, como en Blood Castle y Castle Siege; no aparecen muros dibujados).
+
+**Punto 2, cómo se entra (sin decidir).** Al usuario no le convencieron `/jefe`, NPC ni portal en el mapa; se ofrecieron estas 5 (común: al terminar se vuelve donde se estaba, por programar):
+
+1. Ventana de invitación: aparece sola al nacer el jefe; «Entrar» con un clic. Cliente nuevo.
+2. Inscripción con contador: ícono con cuenta regresiva de 5 min, al llegar a cero entran todos juntos y el servidor reparte las salas parejas; los atrasados entran mientras el jefe viva (recomendada, con la ventana de 1). Cliente nuevo.
+3. Grieta: se abre un portal en ciudades y spots de caza; se entra caminando.
+4. Sello del jefe: se consigue cazando en el mapa del jefe y es la entrada.
+5. Furia del mapa: las muertes de monstruos de todos llenan una barra; al llenarse nace el jefe e invita a quienes aportaron (cambia el horario fijo de la §28).
