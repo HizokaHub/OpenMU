@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 = versión B. Siguiente: elegir el combo (§8). Después: las otras clases (DW, Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 = versión B, combo B3 sin aturdimiento. Siguiente: elegir el efecto del remate con Rageful Blow (§8). Después: las otras clases (DW, Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -194,9 +194,10 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 ## 7. Decisiones tomadas
 
 - **2026-12-12: Blade Master 3.0 = versión B (maestro del combo).** Parte de la curva `f(pts) = (pts/65.500)^0,6` (la curva queda aceptada como base salvo que se diga lo contrario).
+- **2026-12-12: combo del BM = B3 (3 pasos, el remate elegido cambia el efecto), sin aturdimiento.** Motivo: con un combo cada 1-2 s el rival pasaría aturdido todo el tiempo.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
-## 8. Siguiente paso: el combo del BM
+## 8. Siguiente paso: el efecto del remate con Rageful Blow
 
 Hoy (`VersionSeasonSix/SkillsInitializer.cs:574-601`): 1º Slash/Cyclone/Lunge/Falling Slash/Uppercut; 2º Twisting Slash/Rageful Blow/Death Stab/Strike of Destruction; 3º (remate) Twisting/Rageful/Death Stab. Ventana de 3 s. El bono es plano.
 
@@ -204,6 +205,16 @@ Hoy (`VersionSeasonSix/SkillsInitializer.cs:574-601`): 1º Slash/Cyclone/Lunge/F
 |---|---|
 | B1 | Los 3 pasos de siempre con daño creciente; los hitos mejoran el remate |
 | B2 | El combo crece de 3 a 4 y 5 golpes según los hitos |
-| B3 (recomendada) | 3 pasos; el remate elegido cambia el efecto (Twisting: área y robo de vida; Rageful: aturde; Death Stab: ignora defensa a un objetivo) y los hitos lo potencian |
+| **B3 (elegida)** | 3 pasos; el remate elegido cambia el efecto (Twisting: área y robo de vida; Rageful: por definir; Death Stab: ignora defensa a un objetivo) y los hitos lo potencian |
 
 Hitos propuestos: 16.000, 32.000 y 65.500 en cada stat (Fuerza: potencia del remate; Agilidad: ventana y velocidad; Vitalidad: robo de vida y aguante; Energía: área y duración).
+
+### Remate con Rageful Blow (sin aturdir), sin decidir
+
+Regla para los tres remates: como el combo puede repetirse cada ~2 s (estimación; no medido en el MU normal), los efectos **no se acumulan**, solo renuevan su duración, y el robo de vida lleva un tope por golpe.
+
+| Opción | Efecto | A favor | En contra |
+|---|---|---|---|
+| R1. Quiebre de armadura (recomendada) | Los enemigos del área quedan con −15 % de defensa por 4 s | Sirve en grupo y contra jefes | Se parece en parte a Death Stab |
+| R2. Herida sangrante | Daño repartido en 4 s | Distinto de los otros dos remates | Se desperdicia en mobs que mueren rápido |
+| R3. Onda sísmica | Sin efecto extra: más daño y más área | Simple y fácil de equilibrar | Se parece a Twisting |
