@@ -205,8 +205,9 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: Heal = de 8 % a 15 % de la vida máxima del objetivo** (curva de Energía), una vez cada 2 s por objetivo. High Elf cerrada.
 - **2026-12-12: Duel Master 3.0 = 3 estilos** (pedido del usuario): Fuerza (principal + uno de apoyo), Magia (Energía + uno de apoyo) y Mixto (subiendo parejo). Fuerza y Magia usan **Arma encantada** (según el arma equipada) con buff de elemento; el Mixto usa **Filo arcano** al alternar habilidades (§11).
 - **2026-12-12: no se agregan esperas (CD) a las habilidades** en el MU normal; el balance supone que lo más común es pegar con una sola (§12).
+- **2026-12-12: regla R1**: pegar con una sola habilidad es la base (100 %); hacer bien la mecánica de la clase da cerca de +25 % de daño por segundo (§12).
 - **2026-12-12: auto-pota como en el MOBA**: una tecla la enciende y bebe sola hasta que se vuelve a pulsar (§12).
-- Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets; las opciones de §12.
+- Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets; las opciones de auto-pota (§12).
 
 ## 8. Combo del BM (cerrado)
 
@@ -391,15 +392,27 @@ Pendiente para Filo arcano (tema 6): con espada los hechizos quedan débiles por
 
 ### Sin espera entre habilidades: se pegará con una sola
 
-Sin CD, la gente usa la habilidad con más daño por segundo. Afecta a lo ya cerrado que pide usar varias: combo del BM, cadena elemental del GM, marcas de la Elf y Filo arcano. Opciones (sin decidir):
+Sin CD, la gente usa la habilidad con más daño por segundo. Afecta a lo ya cerrado que pide usar varias: combo del BM, cadena elemental del GM, marcas de la Elf y Filo arcano. **Elegida: R1.**
 
 | Opción | Cómo queda |
 |---|---|
-| **R1 (recomendada)** | Pegar fijo es la base (100 %). Hacer bien el combo, la cadena, las marcas o el filo da cerca de +25 % más de daño por segundo. Además, las habilidades principales de cada clase rinden parecido y se distinguen por área, alcance o elemento |
+| **R1 (elegida)** | Pegar fijo es la base (100 %). Hacer bien el combo, la cadena, las marcas o el filo da cerca de +25 % más de daño por segundo. Además, las habilidades principales de cada clase rinden parecido y se distinguen por área, alcance o elemento |
 | R2 | Las mecánicas saltan solas al pegar fijo (p. ej. cada 4.º golpe sale potenciado) |
 | R3 | Repetir la misma habilidad le baja el daño de a poco |
 
 El +25 % es un punto de partida sin probar.
+
+«Hacerlo bien», por clase:
+
+| Clase | Qué hay que hacer para el +25 % |
+|---|---|
+| BM | Completar el combo de 3 pasos dentro de su ventana |
+| GM | Encadenar 3 hechizos de elementos distintos |
+| High Elf | Juntar 5 marcas y consumirlas con el remate |
+| DM Mixto | Alternar golpe de espada y hechizo |
+| DM Fuerza / Magia | Nada: con el arma encantada activa, pegar fijo ya es su 100 % |
+
+Propuesta (sin confirmar): el DM Mixto alternando bien debe quedar parejo con los DM de Fuerza y Magia, no por encima.
 
 ### Auto-pota
 
