@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). GM cerrado (§9). High Elf = marca de la cazadora (§10). Buffs de daño y defensa cerrados. Siguiente: elegir Heal (§10). Después: las otras clases (MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). GM cerrado (§9) y High Elf cerrada (§10). Siguiente: elegir la versión del Duel Master (§11). Después: las otras clases (DL, Summoner, RF) y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -202,6 +202,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: Expansion of Wizardry = de +10 % a +20 % de daño mágico**, con la curva de Energía, solo para el mago. Grand Master cerrado.
 - **2026-12-12: High Elf 3.0 = versión B (marca de la cazadora)**: hasta 5 marcas que una habilidad consume para rematar; en la Elf de apoyo curan al grupo. Sin control.
 - **2026-12-12: Greater Damage y Greater Defense = de +10 % a +20 %**, con la curva de Energía.
+- **2026-12-12: Heal = de 8 % a 15 % de la vida máxima del objetivo** (curva de Energía), una vez cada 2 s por objetivo. High Elf cerrada.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -330,14 +331,33 @@ Se pueden dar a cualquier jugador. Con la curva de Energía:
 
 Con porcentaje, un personaje de nivel bajo recibe muy poco; hoy una Elf fuerte lo ayuda mucho con el valor fijo.
 
-### Heal, sin decidir
+### Heal: elegida H1
 
 Hoy: `5 + Ene/5` de vida por uso (13.105 con 65.500), sin porcentaje.
 
 | Opción | Cómo queda |
 |---|---|
-| H1. Porcentaje con espera (recomendada) | Cura de 8 % a 15 % de la vida máxima del objetivo (curva de Energía), una vez cada 2 s por objetivo |
+| **H1. Porcentaje con espera (elegida)** | Cura de 8 % a 15 % de la vida máxima del objetivo (curva de Energía), una vez cada 2 s por objetivo |
 | H2. Fija con tope | Como hoy, con la curva y un tope en vida |
 | H3. Curación en el tiempo | De 15 % a 30 % de la vida repartido en 5 s, sin acumularse |
 
 Una cura porcentual sin espera haría casi inmortal al objetivo.
+
+## 11. Siguiente paso: Duel Master 3.0 (Magic Gladiator), sin decidir
+
+Hoy (`ClassMagicGladiator.cs`): 7 puntos por nivel, multiplicador de habilidad fijo (2), sin combo y sin buffs propios.
+
+| Stat | Qué da hoy (con 65.500) |
+|---|---|
+| Fuerza | Daño físico Fue/6 a Fue/4 (≈ 10.900 a 16.400) |
+| Energía | Daño mágico Ene/9 a Ene/4 (≈ 7.300 a 16.400), **y además** daño físico Ene/12 a Ene/8 (≈ 5.500 a 8.200) |
+| Agilidad | Defensa Agi/5, velocidad de ataque Agi/15 (llena con 3.000) y mágica Agi/20 (4.000) |
+| Vitalidad | Vida 2×Vit |
+
+Con Fuerza y Energía llenas, el daño físico máximo llega a ≈ 24.500, más que el Blade Knight (≈ 16.400).
+
+| Versión | Idea | Requiere |
+|---|---|---|
+| A. Híbrido clásico | Espada (Fuerza) o magia (Energía), con la curva `f` y topes | Fórmulas en servidor y cliente |
+| B. Filo arcano (recomendada) | A + alternar golpe de espada y hechizo suma cargas (hasta 3); con 3, el siguiente ataque sale potenciado. Sin control | Además, lógica de cargas y efecto visual |
+| C. Arma encantada | A + un buff propio que impregna el arma con un elemento (fuego, hielo o rayo) a elección | Además, un buff nuevo |
