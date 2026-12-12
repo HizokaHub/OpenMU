@@ -6,6 +6,25 @@
 
 ---
 
+## 0. Empezar aquí (para una conversación nueva)
+
+**Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
+
+**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 = versión B. Siguiente: elegir el combo (§8). Después: las otras clases (DW, Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
+
+**Visión del usuario (resumen de sus mensajes):**
+- Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
+- Sets por tier como en el MOBA pero con escala más amplia; un set completo puede pedir 2 mapas; los mobs de distinto nivel de un mismo mapa sueltan cosas distintas; el ritmo del drop se ata al tiempo de subir de nivel (idea inicial: ~1 pieza cada 30 muertes, con opciones que aporten la mitad de un ítem full).
+- Ideas de calidad del drop (por precisar): «excelentes al 60 %, full D, de +1 a +9 como tope»; «normales al 100 % full D, de +1 a +9». Falta confirmar qué es «full D».
+- Joyas (Chaos, Bless, Soul, etc.) con un rol cada una; +10 a +15 en la Chaos Machine; que todo sirva, tenga valor y se pueda tradear.
+- Mercado global tipo NosTale (NosBazar), con nuestro modelo (plug-in de servidor y ventana propia).
+- Spots pequeños, medianos y grandes (5, 8, 12 mobs); zen valioso y necesario.
+- Entradas de eventos vendidas hechas (nadie quiere fabricarlas).
+- Población optimista: 100-200 jugadores, con más al inicio; el sistema debe poder ajustarse sobre la marcha sin afectar otras cosas.
+- Stats: puntos por nivel legítimos (5 y 7); 65.500 visibles; cada punto debe servir en todos los stats; efectos proporcionales en los 400 niveles. El tope de velocidad es ajustable.
+
+---
+
 ## 1. Por qué hay un tope de stats (32.000 / 65.000) en los servidores de MU
 
 Verificado en este proyecto (cliente `mu-main` y servidor `openmu-aram`):
