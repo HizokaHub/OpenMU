@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; **del 8 (Dragón Rojo, §36) está aprobado el premio y falta aprobar la pelea con su ciclo de vuelo**. Salas y entrada en §30. Leer §18 a §36: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; el 8 (Dragón Rojo, §36) también aprobado; **el 9 (Erohim, §37) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §37: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -18,7 +18,7 @@
 
 Pendientes, en orden:
 
-1. Jefes 8 a 10.
+1. Jefes 9 y 10.
 2. Tema 2, resto: **tabla de vida, daño y defensa de los monstruos por nivel** con las metas de la §23 (todavía no calculada), que también fija los máximos de daño y vida de las fórmulas; zonas élite.
 3. Temas 3 en adelante (§3). Para el 10: calendario de jefes (uno cada 30 min) con Chaos Castle, Blood Castle y Devil Square. Para el 12: AFK desde el reset ~10.
 4. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
@@ -976,7 +976,7 @@ Hoy (`RaklionBoss.cs`): nivel 145, 4.800.000 de vida, ataca a 10 casillas, en la
 | Mecánica (3 fases) | 1: charcos de veneno; 2: huevos que, si no se rompen a tiempo, sueltan arañas; 3: las dos a la vez | Veneno que se contagia entre jugadores juntos | Congela a jugadores y hay que golpear el hielo para liberarlos | A |
 | Premio: amuleto protector (1 por sala, sorteo por daño, se gasta, se puede tradear) | Si falla, el objeto queda igual; de +10 a +15; no se junta con el talismán | Si falla, baja 1 nivel; se puede juntar con el talismán | Si falla, queda igual, solo hasta +12 | A |
 
-## 36. Jefe 8: Dragón Rojo (propuesta, sin aprobar)
+## 36. Jefe 8: Dragón Rojo (aprobado el 2026-12-12: pelea B + C con el ciclo de vuelo, premio B)
 
 Hoy (`RedDragonInvasionPlugIn`, `InvasionConfigurationDefaults.cs`): invasión cada 6 h, dura 30 min, 5 dragones en Lorencia, Noria o Devias al azar; nivel 47, 15.000 de vida, sin mecánica. Es el primer jefe de PvP: salas de §30 (máx. 10), PK libre con la pérdida de zen de §28. Reparto del zen y las joyas en jefes PvP (propuesto en §25): 60 % por daño, 20 % al grupo con más daño, 10 % al último golpe, 10 % de participación.
 
@@ -993,4 +993,15 @@ Hoy (`RedDragonInvasionPlugIn`, `InvasionConfigurationDefaults.cs`): invasión c
 - Falta: que el jefe (con posición real del servidor) despegue, vuele y aterrice cuando el servidor lo diga, y marcar en el suelo dónde cae el fuego. Cambio de cliente y servidor.
 
 **Ciclo de vuelo propuesto:** despega al perder cada 20 % de vida (4 vuelos); en el aire no se le puede pegar, tira fuego y llama dragones chicos (Budge Dragon); baja al morir todos los chicos o a los 20 s, en otro punto de la sala. Alternativas: A) ritmo fijo, 30 s en tierra y 15 s en el aire; C) 20 s y 20 s.
+
+**Aprobado el 2026-12-12:** el ciclo de vuelo propuesto.
+
+## 37. Jefe 9: Erohim (propuesta, sin aprobar)
+
+Hoy (`LandOfTrials.cs`): nivel 128, 3.000.000 de vida, ataca a 6 casillas, 1 en Land of Trials, reaparece a las 12 h, sin mecánica. No existe ninguna bendición de gremio. Jefe de PvP: salas de §30 y reparto de §36.
+
+| Punto | A | B | C | Recomendada |
+|---|---|---|---|---|
+| Mecánica | 4 protectores fijos en las esquinas; cada uno vivo le quita 20 % del daño que recibe; reviven a los 40 s | Los protectores lo curan | Escudo total: solo cae si los 4 mueren con menos de 10 s de diferencia | A |
+| Premio propio | Bendición de gremio para el gremio con más daño: +15 % de EXP y drop por 2 h a sus miembros conectados, con icono; sin gremio la recibe el grupo; no se acumula, renueva el tiempo | +10 % de EXP y drop por 1 h solo para los de la sala que sean del gremio ganador | +25 % de EXP y drop por 30 min para el gremio | A |
 
