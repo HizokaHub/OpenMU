@@ -10,7 +10,23 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Lord Emperor cerrado (§14). Summoner cerrada (§15). Siguiente: elegir RF (§16). Después, y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder): **las 7 clases están cerradas** (tabla abajo). Falta cerrar lo general del tema 1 antes de pasar al tema 2 (monstruos):
+
+1. Confirmar **stats acumulados entre resets** y el **tope total de 131.000 puntos** (§13).
+2. Confirmar el **paso del cliente a 32 bits** (§5).
+3. Preguntas de §4 que alimentan el tema 2: tiempo objetivo para matar un mob, un jefe y a un jugador; peso de los ítems frente a los stats; tope de velocidad.
+
+| Clase | Versión | Buffs | Ritmo (R1) |
+|---|---|---|---|
+| Blade Master | Maestro del combo (§6, §8) | Swell Life +60–100 % de vida | 100 % fijo / 125 % con combo |
+| Grand Master | Cadena elemental (§9) | Barrera 35–50 %; Expansion +10–20 % | 100 / 125 |
+| High Elf | Marca de la cazadora (§10) | Daño y defensa +10–20 %; Heal 8–15 % cada 2 s | 100 / 125 |
+| Duel Master | 3 estilos: Fuerza, Magia, Mixto (§11) | Arma encantada +10–20 % | Fuerza y Magia 112; Mixto con Filo arcano |
+| Lord Emperor | Guerrero o Criador (§14) | Daño crítico +10–20 % | 112 |
+| Summoner | Maldición y castigo (§15) | M1 | 100 / 125 |
+| Fist Master | Puño o Dragón (§16) | F1 | 112 |
+
+Reglas de combate (§12): sin espera entre habilidades (R1); auto-pota; poción grande 10 % contra monstruos y 5 % entre jugadores, una por segundo.
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -214,6 +230,8 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: clases o estilos sin mecánica propia** (DL, DM Fuerza y Magia) se calibran en ~112 % (una clase con mecánica: 100 % pegando fijo, 125 % haciéndolo bien).
 - **2026-12-12: Summoner 3.0 = versión B (maldición y castigo)**: los enemigos con una maldición suya reciben +25 % de sus golpes.
 - **2026-12-12: maldiciones y buffs de la Summoner = M1** (Weakness e Innovation −10 % a −20 %; Berserker +20 % a +30 % con −10 % de vida; Reflection 10 % a 20 %; Sleep máx. 3 s en PvP, 15 s sin repetir en el mismo rival). Summoner cerrada.
+- **2026-12-12: Fist Master 3.0 = versión C (dos estilos)**: Puño (Fuerza + Vitalidad) o Dragón (Fuerza + Energía), a ~112 %.
+- **2026-12-12: buffs del Rage Fighter = F1** (vida máxima +10 % a +20 %, se suma al del BM; bloqueo +10 % a +20 %; Ignore Defense 5 % a 10 %). Todas las clases cerradas.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -529,7 +547,7 @@ Sin esperas, Sleep → golpe → Sleep puede dejar a un jugador sin actuar.
 | M2 | Maldiciones −20 % a −30 %; Sleep igual que M1 |
 | M3 | Como hoy y arreglar solo Sleep |
 
-## 16. Fist Master 3.0 (Rage Fighter): sin decidir
+## 16. Fist Master 3.0 (Rage Fighter): cerrado (versión C, F1)
 
 Hoy (`ClassRageFighter.cs`, `SkillsInitializer.cs` y efectos), 7 puntos por nivel, con 65.500 en el stat:
 
@@ -552,13 +570,13 @@ Hoy (`ClassRageFighter.cs`, `SkillsInitializer.cs` y efectos), 7 puntos por nive
 |---|---|---|
 | A. Clásica | Curva `f` y topes, sin mecánica; 112 % | Fórmulas en servidor y cliente |
 | B. Furia | A + los golpes cargan furia; llena, la siguiente habilidad sale potenciada (R1) | Además, barra y efecto |
-| **C. Dos estilos (recomendada)** | Puño (Fuerza + Vitalidad, resistente) o Dragón (Fuerza + Energía, área); 112 % | Además, ajustar multiplicadores |
+| **C. Dos estilos (elegida)** | Puño (Fuerza + Vitalidad, resistente) o Dragón (Fuerza + Energía, área); 112 % | Además, ajustar multiplicadores |
 
 ### Buffs
 
 | Opción | Cómo queda |
 |---|---|
-| **F1 (recomendada)** | Vida máxima +10 % a +20 % (grupo, se suma al del BM); índice de defensa +10 % a +20 % (grupo); Ignore Defense 5 % a 10 % |
+| **F1 (elegida)** | Vida máxima +10 % a +20 % (grupo, se suma al del BM); índice de defensa +10 % a +20 % (grupo); Ignore Defense 5 % a 10 % |
 | F2 | Vida +20 % a +30 %, sin sumarse con el del BM |
 | F3 | Como hoy (valores fijos), con la curva y topes más altos |
 
