@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; el 8 (Dragón Rojo, §36) también aprobado; el 9 (Erohim, §37) también aprobado; **los 10 jefes quedaron aprobados; sigue la tabla de vida, daño y defensa de los monstruos**. Salas y entrada en §30. Leer §18 a §38: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; el 8 (Dragón Rojo, §36) también aprobado; el 9 (Erohim, §37) también aprobado; **los 10 jefes quedaron aprobados; sigue la tabla de vida, daño y defensa de los monstruos**. Salas y entrada en §30. Leer §18 a §39 (la §39, tabla de monstruos, está presentada y sin decidir): las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1012,4 +1012,31 @@ Hoy no existe el Kundun jefe en los datos del servidor, solo «Illusion of Kundu
 |---|---|---|---|---|
 | Mecánica (≈5 min) | 4 fases de 25 % con lo ya aprendido: anillos de hielo; fuego y ráfagas; protectores y ayudantes; embiste y renace una vez | En cada aparición, 3 mecánicas al azar de los otros jefes | Marca a jugadores que deben alejarse del grupo o explotan, más ayudantes | A |
 | Bendición del servidor (EXP y drop para todos, anuncia a los ganadores) | La primera sala que lo mata da +20 % por 1 h; cada otra sala que lo mate suma 10 min, máximo 2 h | Solo la primera sala: +20 % por 1 h | Cada sala que lo mate suma +5 % (máximo 30 %) por 1 h | A |
+
+## 39. Tema 2: tabla de vida, daño y defensa de los monstruos (propuesta, sin aprobar)
+
+**Decisión pendiente, la escala** (personaje con todo lleno; golpe sin habilidad ni excelente):
+
+| Escala | Golpe lleno | Vida llena | La tabla se multiplica por |
+|---|---:|---:|---:|
+| A | 10.000 | 40.000 | 0,2 |
+| **B (recomendada)** | 50.000 | 200.000 | 1 |
+| C | 200.000 | 800.000 | 4 |
+
+Tabla en escala B (sin reset; los mapas son de ejemplo, el reparto por mapa es del tema 4):
+
+| Zona | Nivel | Tu golpe | Tu vida | Vida del monstruo | Defensa del monstruo | Te quita por golpe | Morir a él / aguantar entre 8 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Lorencia | 10 | 250 | 1.100 | 700 | 5 % | 10 | 3 s / 30 s |
+| Devias, Dungeon | 50 | 670 | 2.800 | 1.900 | 10 % | 26 | 3 s / 30 s |
+| Lost Tower, Atlans | 100 | 1.000 | 4.200 | 2.900 | 15 % | 40 | 3 s / 30 s |
+| Tarkan | 200 | 1.600 | 6.400 | 4.500 | 20 % | 60 | 3 s / 30 s |
+| Icarus, Aida | 300 | 2.000 | 8.200 | 10.000 | 25 % | 105 | 5 s / 22 s |
+| Raklion | 400 | 2.400 | 9.800 | 19.000 | 30 % | 185 | 8 s / 15 s |
+
+Cómo se calculó: golpe = stats + equipo, con `stats = 12.500 × f(principal) × (1 + f(segundo))` (§21-§22; 5 puntos por nivel, 60 % al principal) y el equipo del mismo valor; vida = 4 × golpe + 100; vida del monstruo = golpe × golpes por segundo (1 a 1,4) × tiempo × (1 − defensa); daño recibido = vida / golpes que dan 8 monstruos (uno cada 1,8 s, aciertan 80 %) en el tiempo de aguante. «Te quita» es después de tu defensa.
+
+Control de resets (nivel 400, monstruo de Raklion, mismo equipo): 8 s sin reset; 6,2 s con 1; 5,2 s con 2; 2,6 s con 10 (≈2 s con mejor equipo). Coincide con las metas de §23.
+
+Supuestos sin medir: el equipo aporta la mitad (tema 6 sin diseñar) y los golpes por segundo. Hoy, para comparar: Spider nivel 2 con 30 de vida, Yeti 30 con 900, Iron Wheel 80 con 17.000, Dark Iron Knight 148 con 265.000. La vida de los jefes sale de la sala (≈3 min de golpes de su rango por persona), no de esta tabla.
 
