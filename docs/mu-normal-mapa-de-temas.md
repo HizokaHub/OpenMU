@@ -17,7 +17,7 @@ Pendientes, en orden:
 1. **Fórmulas de stats** (**cerradas**: A en los cinco puntos de la §21 y tabla por clase de la §22 aprobada): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
-4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; falta aprobar premios, reparto y Baúl (§25).
+4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; **se ven uno a uno** (§26, empezando por la Reina de Hielo); falta cuánto zen roba el PK.
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -802,11 +802,39 @@ Todos dan además la base (EXP, zen, joyas o ítems según su rango).
 
 60 % según daño, 20 % extra al grupo con más daño, 10 % al último golpe y 10 % de participación en partes iguales. El daño se suma por grupo y se reparte por igual dentro del grupo (para que la Elf de apoyo reciba); un solitario es un grupo de uno. Mínimo 2 % del daño para cobrar. El premio propio, que no se divide, se sortea con más opción cuanto más daño.
 
-### Duda abierta: Baúl
+### Baúl: decidido B, por cuenta (2026-12-12)
 
-A) por personaje (recomendada: no se pasan premios entre personajes propios); B) por cuenta; C) joyas y zen por cuenta, el resto por personaje.
+Las otras opciones eran por personaje o mixto. Reparto y premios: el usuario está de acuerdo, pero se revisa jefe por jefe (zen, joyas, buffs y premio propio).
 
 ### Referencia del código (sin probar en juego)
 
 PK normal: 1 h de marca por muerte; desde la primera etapa atacan los guardias, no se entra a eventos y se pierde más EXP al morir; no hay castigo en defensa propia, contra un PK ni entre gremios rivales (`Player.cs`, ~1455). Eventos por defecto: Chaos Castle cada 1 h, Blood Castle cada 2 h, Devil Square cada 4 h. No hay ventana de Baúl de premios: es nueva (servidor y cliente).
+
+## 26. PK libre y jefe 1 (2026-12-12)
+
+### Decidido: PK libre, la única consecuencia es el zen
+
+El PK roba zen al matar y pierde zen si lo matan. Puede entrar a eventos, usar /move e ir a cualquier parte. En eventos también se aplica el zen si lo mata otro jugador. Hay que quitar lo de hoy: guardias que atacan, bloqueo de eventos, pérdida extra de EXP y bloqueo de duelos.
+
+Falta cuánto zen: A) la víctima pierde 3 % del zen que lleva, 10 % si es PK; el del almacén está a salvo (recomendada); B) 5 % para todos; C) A más recompensa acumulada por la cabeza del PK.
+
+### Cosméticos en el MOBA
+
+Preguntó si el título y el aura se podrían cobrar en el MOBA. Recomendación: vender allí otros diseños (solo aspecto) y dejar el del jefe exclusivo. Ver la propuesta del 2026-11-01 en `GAMEDESIGN.md`.
+
+### Mascotas que existen (`VersionSeasonSix/Items/Pets.cs`)
+
+Ángel guardián (−20 % daño recibido, +50 vida), Diablillo (+30 % daño), Demon (+40 % daño, +10 velocidad), Espíritu guardián (−30 % daño recibido, +50 vida), Panda (+50 % EXP, +50 defensa), Unicornio (+50 % zen, +50 defensa), Skeleton (+20 % daño, +10 velocidad, +30 % EXP), Rudolf (sin bono). Monturas: Uniria, Dinorant, Fenrir; Dark Horse y Dark Raven (solo DL). La duración por tiempo no está revisada: habría que comprobarla o programarla.
+
+### Jefe 1: Reina de Hielo (propuesta, sin aprobar)
+
+Hoy «Ice Queen» es un monstruo común (nivel 52, 4.000 de vida, 75 en Devias, reaparece a los 50 s): el jefe es una versión nueva y única. Pelea ≈2 min, reaparece cada 30 min, anillos de hielo. Solo pueden herirlo y pelear en su zona los personajes de nivel 30-80 sin reset (excepción al PK libre, sin aprobar). EXP: 10 min de caza.
+
+| Versión | Zen | Joyas | Buff 30 min | Premio propio (1 día) |
+|---|---|---|---|---|
+| A, subir rápido (recomendada) | 100.000 | 1 Bless o Soul | EXP +50 % | Panda |
+| B, pelear | 100.000 | 1 Soul y 1 Chaos | Daño +10 % | Demon |
+| C, juntar | 200.000 | 1 Chaos | Zen x2 | Unicornio |
+
+Zen de referencia según el código: un monstruo de nivel ≈50 suelta ≈1.600 de zen la mitad de las veces, unos 100.000 en 10 min.
 
