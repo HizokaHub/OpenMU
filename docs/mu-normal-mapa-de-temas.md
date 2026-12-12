@@ -196,6 +196,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: Blade Master 3.0 = versión B (maestro del combo).** Parte de la curva `f(pts) = (pts/65.500)^0,6` (la curva queda aceptada como base salvo que se diga lo contrario).
 - **2026-12-12: combo del BM = B3 (3 pasos, el remate elegido cambia el efecto), sin aturdimiento.** Motivo: con un combo cada 1-2 s el rival pasaría aturdido todo el tiempo.
 - **2026-12-12: remate con Rageful Blow = quiebre de armadura** (−15 % de defensa en el área por 4 s, no se acumula). Los números son de partida.
+- **2026-12-12: buff de vida del BM (Swell Life) = de +60 % a +100 %**, subiendo con la curva de Energía y Vitalidad; sigue siendo de grupo.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -220,16 +221,16 @@ Regla para los tres remates: como el combo puede repetirse cada ~2 s (estimació
 | R2. Herida sangrante | Daño repartido en 4 s | Distinto de los otros dos remates | Se desperdicia en mobs que mueren rápido |
 | R3. Onda sísmica | Sin efecto extra: más daño y más área | Simple y fácil de equilibrar | Se parece a Twisting |
 
-### Buff de vida del BM (Swell Life), sin decidir
+### Buff de vida del BM (Swell Life): elegida V2
 
-Pedido del usuario (2026-12-12): que aumente la vida «del doble hacia arriba, ojalá 60 %». Falta precisar la lectura.
+Pedido del usuario (2026-12-12): que aumente la vida «del doble hacia arriba, ojalá 60 %». Decidido: de +60 % a +100 %.
 
 Hoy (código y BD, verificado): `12 % + 1 % por cada 20 de Energía + 1 % por cada 100 de Vitalidad + 1 % por compañero cercano`, tope **+200 %** (vida ×3). Es de grupo. El tope se alcanza con ~3.760 de Energía. El árbol maestro puede sumar algo más (no revisado). Duración 60 s + Energía/180, máx. 180 s.
 
 | Opción | Cómo queda |
 |---|---|
 | V1. Fijo | +60 % siempre; los stats ya no lo mejoran |
-| V2. De 60 % a 100 % (recomendada) | Parte en +60 % y sube con la curva de Energía y Vitalidad hasta el doble |
+| **V2. De 60 % a 100 % (elegida)** | Parte en +60 % y sube con la curva de Energía y Vitalidad hasta el doble |
 | V3. Propio y de grupo | El BM hasta el doble; los compañeros +60 % |
 
 Balance: la vida de los monstruos y su daño (tema 2) se calibran contando el buff; el robo de vida de Twisting lleva tope para no sumar con esto.
