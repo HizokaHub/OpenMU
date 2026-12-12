@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo) y el 2 (Balrog); **toca presentar el 3 (Hydra)**. Leer §18 a §29: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo) y el 2 (Balrog); **el 3 (Hydra, §31) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §31: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -899,7 +899,7 @@ Hoy el Balrog es nivel 66, 9.000 de vida, hay 2 en Lost Tower y reaparecen a los
 Hoy las entradas son ítems con nivel fijo: la comodín hay que programarla.
 
 
-## 30. Cómo funcionan las salas de jefe (explicado el 2026-12-12; dos puntos sin decidir)
+## 30. Cómo funcionan las salas de jefe (los dos puntos decididos el 2026-12-12)
 
 Desarrolla el «A» de la §28. Leído en el código (`MiniGames/`), sin probar en juego.
 
@@ -909,7 +909,7 @@ Desarrolla el «A» de la §28. Leído en el código (`MiniGames/`), sin probar 
 - Hay que programar: que la copia salga sin los monstruos normales, con el jefe, la entrada y la asignación por rango.
 - Propuesto: al morir se sale a la zona segura y se puede volver mientras el jefe viva, conservando el daño hecho.
 
-**Punto 1, cuántos por sala (sin decidir):** A) cupo de 10, al llenarse se abre otra igual, la vida sube con cada persona y el grupo entra junto (recomendada); B) una sala por rango sin cupo, la vida sube con la gente, el bote se divide entre muchos; C) sala privada por persona o grupo, sin PvP.
+**Punto 1, cuántos por sala: decidido A (2026-12-12), máximo 10.** Al llenarse se abre otra sala igual, con su jefe y su bote; la vida sube con cada persona (pelea ≈3 min) y el grupo entra junto. Vale para los jefes y reemplaza el «jugar solo en cada sala» de §29 y los modos solo/grupo de §24 en cuanto a número de jugadores.
 
 **La copia es el mapa completo** (todo Lost Tower), sin monstruos y con el jefe; se aparece junto a él. Propuesta sin aprobar: cerrar el paso para dejar solo la zona del jefe (el terreno se puede bloquear, como en Blood Castle y Castle Siege; no aparecen muros dibujados).
 
@@ -920,3 +920,13 @@ Desarrolla el «A» de la §28. Leído en el código (`MiniGames/`), sin probar 
 - Al terminar se vuelve donde se estaba (por programar).
 
 Descartadas: `/jefe`, NPC, portal en el mapa, ventana emergente sola, grieta, sello del jefe y furia del mapa.
+
+## 31. Jefe 3: Hydra (propuesta, sin aprobar)
+
+Hoy (datos de inicialización): nivel 74, 19.000 de vida, ataca a 4 casillas, 4 en Atlans, reaparece a los 150 s, sin mecánica. El jefe es una versión nueva en la copia de Atlans (salas de §30). Zen, EXP y joyas, los comunes.
+
+| Punto | A | B | C | Recomendada |
+|---|---|---|---|---|
+| Mecánica | Ráfagas en línea recta marcadas en el suelo antes; más líneas al bajar la vida | Llama serpientes que la curan si llegan a ella | Ola que barre la zona y deja un solo lugar seguro | A |
+| Mapa del tesoro (1 por sala, sorteo por daño, §25) | Abre una sala privada para el dueño y su grupo (hasta 5), se usa cuando quiera | Solo para el dueño | Marca un punto en un mapa normal; hay que ir a desenterrarlo, con PK | A |
+| Cofres | Fijo: zen de 30 min de caza y 1 joya | 5 cofres, se abren 2; en promedio vale lo mismo que A | Con guardianes: a más guardianes vencidos, mejor premio | B |
