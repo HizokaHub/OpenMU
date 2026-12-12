@@ -14,10 +14,10 @@
 
 Pendientes, en orden:
 
-1. **Fórmulas de stats** (diseño: A en los cinco puntos de la §21; falta aprobar la tabla por clase de la §22): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
+1. **Fórmulas de stats** (**cerradas**: A en los cinco puntos de la §21 y tabla por clase de la §22 aprobada): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
-4. Tema 2 (monstruos).
+4. Tema 2 (monstruos): opciones presentadas en la §23, **sin decidir**.
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -678,7 +678,7 @@ Puntos para llenar todo con ≈2.000 por reset (5 por nivel) o ≈2.800 (7): DK/
 
 Los valores absolutos (daño y vida máximos) se calibran con los monstruos (tema 2) y los ítems (tema 6): jefe ≈5 min en grupo de 5, duelo 12-18 s, ítems/stats 50/50.
 
-## 22. Tema 1: qué hace cada stat en cada clase (propuesta, sin aprobar)
+## 22. Tema 1: qué hace cada stat en cada clase (aprobada el 2026-12-12)
 
 Desarrolla la §21. Los números son de partida y se prueban.
 
@@ -707,5 +707,25 @@ Desarrolla la §21. Los números son de partida y se prueban.
 | Fist Master Puño | Fuerza | Vitalidad | La Energía sube los golpes de dragón |
 | Fist Master Dragón | Fuerza | Energía | La Vitalidad sube los golpes de puño |
 
-**Punto abierto, segundo stat de Grand Master y Dimension Master:** A) Agilidad (recomendada); B) Fuerza, que deja de ignorar defensa; C) la misma Energía.
+**Decidido:** el segundo stat de Grand Master y Dimension Master es la Agilidad (opción A); la Fuerza ignora defensa.
+
+## 23. Tema 2: monstruos (opciones presentadas el 2026-12-12, sin decidir)
+
+### Hoy (datos de inicialización del código, sin revisar la base de datos)
+
+- Los monstruos van del nivel 2 al **148** (Dark Iron Knight: 265.000 de vida, 860 de defensa). El personaje llega a 400 y Raklion pide nivel 280, Swamp 400.
+- Jefes: Selupan 4.800.000 de vida.
+- La defensa del monstruo se resta antes del multiplicador: un DK nivel 400 sin resets casi no dañaría a un Dark Iron Knight (cuenta, no probado).
+
+### Opciones
+
+| Punto | A (recomendada) | B | C |
+|---|---|---|---|
+| 1. Cuánto cuesta matar un mob (sin resets, en su mapa) | ≈3 s | 1-2 s | 6-8 s |
+| 2. Peligro (quieto en un spot de 8, sin poción) | Mueres en ≈30 s (≈1 poción cada 3 s) | ≈60 s | ≈15 s |
+| 3. Niveles 150 a 400 | La fuerza sale de una fórmula por tramo 1-400; cada mapa tiene su tramo, con los mismos modelos | Dejar lo de hoy hasta 148 y agregar versiones élite arriba | Ajustar monstruo por monstruo |
+| 4. Resets | Mismos monstruos para todos (cada reset los hace más fáciles) + zonas élite desde 30, 70 y 110 resets | Sin zonas élite | Los monstruos suben con tus resets |
+| 5. Jefes (≈5 min, grupo de 5) | 3 rangos de jefes: 0, 40 y 100 resets | Un solo rango, para personajes llenos | La vida del jefe se ajusta a quienes pegan |
+
+El número de nivel del monstruo (EXP y drop) se decide en los temas 4 y 6. Con los puntos elegidos se calcula la tabla de vida, daño y defensa.
 
