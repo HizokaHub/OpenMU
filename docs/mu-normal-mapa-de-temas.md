@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Lord Emperor cerrado (§14). Después: Summoner y RF, y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Lord Emperor cerrado (§14). Siguiente: elegir Summoner (§15). Después: RF, y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -211,6 +211,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: pociones** (§12): que sirvan en PvP y que encender o apagar la auto-pota tenga sentido (cuestan zen); caen en montones chicos y seguidos, y además hay que comprarlas. Se usa P1; los números se ajustan al probar.
 - **2026-12-12: Lord Emperor 3.0 = versión C (dos estilos)**: Guerrero (Fuerza + Mando) o Criador (Mando + Vitalidad). Sin mecánica de habilidades nueva.
 - **2026-12-12: Increase Critical Damage = CR1** (+10 % a +20 % de daño crítico, curva de Mando y Energía, de grupo). Lord Emperor cerrado.
+- **2026-12-12: clases o estilos sin mecánica propia** (DL, DM Fuerza y Magia) se calibran en ~112 % (una clase con mecánica: 100 % pegando fijo, 125 % haciéndolo bien).
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -485,4 +486,43 @@ En cualquiera: el multiplicador ×35 de la Energía hay que bajarlo, o la Energ�
 
 Al calibrar el Criador: casi no lleva Fuerza, así que su daño tiene que venir sobre todo del cuervo y del caballo.
 
-**Por decidir:** las clases o estilos sin mecánica propia (DL, DM Fuerza y Magia) no tienen el +25 % de R1. Propuesta: calibrarlos en un punto medio, cerca de 112 % (BM o GM: 100 % pegando fijo, 125 % haciéndolo bien).
+**Decidido:** las clases o estilos sin mecánica propia (DL, DM Fuerza y Magia) se calibran en un punto medio, cerca de 112 % (BM o GM: 100 % pegando fijo, 125 % haciéndolo bien).
+
+## 15. Dimension Master 3.0 (Summoner): sin decidir
+
+Hoy (`ClassSummoner.cs` y efectos en `Initialization/Skills`), 5 puntos por nivel:
+
+| Stat | Qué da hoy (con 65.500) |
+|---|---|
+| Energía | Daño mágico y de maldición Ene/9 a Ene/4 (≈ 7.300 a 16.400), maná; fuerza de buffs y maldiciones |
+| Agilidad | Defensa Agi/3, velocidad Agi/20 |
+| Vitalidad | Vida 2×Vit |
+| Fuerza | Daño físico (con Agilidad); casi no sirve a una maga |
+
+Buffs y maldiciones (todas llegan a su tope con ~4.000 de Energía o menos):
+
+| Habilidad | Hoy, con Energía alta (PvP / PvM) |
+|---|---|
+| Sleep | Duerme hasta 10 / 20 s, probabilidad sobre 100 %; se despierta al recibir un golpe |
+| Weakness | Daño físico −46 % / −73 % |
+| Innovation | Defensa −48 % / −64 % |
+| Damage Reflection | Devuelve 60 % del daño |
+| Berserker (propio) | Hasta el doble de daño de sus stats, −10 % de vida y defensa |
+
+Sin esperas, Sleep → golpe → Sleep puede dejar a un jugador sin actuar.
+
+### Versión
+
+| Versión | Idea | Requiere |
+|---|---|---|
+| A. Clásica | Curva `f` y topes, sin mecánica; se calibra en 112 % | Fórmulas en servidor y cliente |
+| **B. Maldición y castigo (recomendada)** | Los enemigos con una maldición suya reciben +25 % de sus golpes (R1: maldecir y después pegar fijo) | Además, la condición de daño |
+| C. Dos estilos | Tormenta (Energía + Agilidad, daño) o Bruja (Energía + Vitalidad, maldiciones más fuertes y aguante) | Además, sistema de estilos |
+
+### Buffs y maldiciones
+
+| Opción | Cómo queda |
+|---|---|
+| **M1 (recomendada)** | Weakness e Innovation −10 % a −20 %; Berserker +20 % a +30 % de daño con −10 % de vida; Reflection 10 % a 20 %; Sleep máx. 3 s en PvP y 15 s sin poder volver a dormir al mismo |
+| M2 | Maldiciones −20 % a −30 %; Sleep igual que M1 |
+| M3 | Como hoy y arreglar solo Sleep |
