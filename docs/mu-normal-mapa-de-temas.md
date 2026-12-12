@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Lord Emperor cerrado (§14). Siguiente: elegir Summoner (§15). Después: RF, y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). Cerrados: BM (§8), GM (§9), High Elf (§10) y Duel Master (3 estilos, §11). Reglas de combate (§12): sin espera entre habilidades (R1) y auto-pota (P1 y economía de pociones). Lord Emperor cerrado (§14). Summoner cerrada (§15). Siguiente: elegir RF (§16). Después, y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -212,6 +212,8 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: Lord Emperor 3.0 = versión C (dos estilos)**: Guerrero (Fuerza + Mando) o Criador (Mando + Vitalidad). Sin mecánica de habilidades nueva.
 - **2026-12-12: Increase Critical Damage = CR1** (+10 % a +20 % de daño crítico, curva de Mando y Energía, de grupo). Lord Emperor cerrado.
 - **2026-12-12: clases o estilos sin mecánica propia** (DL, DM Fuerza y Magia) se calibran en ~112 % (una clase con mecánica: 100 % pegando fijo, 125 % haciéndolo bien).
+- **2026-12-12: Summoner 3.0 = versión B (maldición y castigo)**: los enemigos con una maldición suya reciben +25 % de sus golpes.
+- **2026-12-12: maldiciones y buffs de la Summoner = M1** (Weakness e Innovation −10 % a −20 %; Berserker +20 % a +30 % con −10 % de vida; Reflection 10 % a 20 %; Sleep máx. 3 s en PvP, 15 s sin repetir en el mismo rival). Summoner cerrada.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -488,7 +490,7 @@ Al calibrar el Criador: casi no lleva Fuerza, así que su daño tiene que venir 
 
 **Decidido:** las clases o estilos sin mecánica propia (DL, DM Fuerza y Magia) se calibran en un punto medio, cerca de 112 % (BM o GM: 100 % pegando fijo, 125 % haciéndolo bien).
 
-## 15. Dimension Master 3.0 (Summoner): sin decidir
+## 15. Dimension Master 3.0 (Summoner): cerrado (versión B, M1)
 
 Hoy (`ClassSummoner.cs` y efectos en `Initialization/Skills`), 5 puntos por nivel:
 
@@ -516,13 +518,48 @@ Sin esperas, Sleep → golpe → Sleep puede dejar a un jugador sin actuar.
 | Versión | Idea | Requiere |
 |---|---|---|
 | A. Clásica | Curva `f` y topes, sin mecánica; se calibra en 112 % | Fórmulas en servidor y cliente |
-| **B. Maldición y castigo (recomendada)** | Los enemigos con una maldición suya reciben +25 % de sus golpes (R1: maldecir y después pegar fijo) | Además, la condición de daño |
+| **B. Maldición y castigo (elegida)** | Los enemigos con una maldición suya reciben +25 % de sus golpes (R1: maldecir y después pegar fijo) | Además, la condición de daño |
 | C. Dos estilos | Tormenta (Energía + Agilidad, daño) o Bruja (Energía + Vitalidad, maldiciones más fuertes y aguante) | Además, sistema de estilos |
 
 ### Buffs y maldiciones
 
 | Opción | Cómo queda |
 |---|---|
-| **M1 (recomendada)** | Weakness e Innovation −10 % a −20 %; Berserker +20 % a +30 % de daño con −10 % de vida; Reflection 10 % a 20 %; Sleep máx. 3 s en PvP y 15 s sin poder volver a dormir al mismo |
+| **M1 (elegida)** | Weakness e Innovation −10 % a −20 %; Berserker +20 % a +30 % de daño con −10 % de vida; Reflection 10 % a 20 %; Sleep máx. 3 s en PvP y 15 s sin poder volver a dormir al mismo |
 | M2 | Maldiciones −20 % a −30 %; Sleep igual que M1 |
 | M3 | Como hoy y arreglar solo Sleep |
+
+## 16. Fist Master 3.0 (Rage Fighter): sin decidir
+
+Hoy (`ClassRageFighter.cs`, `SkillsInitializer.cs` y efectos), 7 puntos por nivel, con 65.500 en el stat:
+
+| Stat | Qué da hoy |
+|---|---|
+| Fuerza | Daño físico Fue/7 a Fue/5 (≈ 9.400 a 13.100) |
+| Vitalidad | Vida 2×Vit, daño Vit/15 a Vit/12, y multiplica los golpes de puño (Killing Blow, Beast Uppercut, Chain Drive, Charge, Phoenix Shot) ≈ ×66 |
+| Energía | Multiplica las habilidades de dragón (Dragon Roar, Dragon Slasher) ≈ ×66 |
+| Agilidad | Defensa Agi/8, velocidad Agi/9 (llena con 1.800), algo de Dark Side |
+
+| Buff | Hoy |
+|---|---|
+| Increase Health (grupo) | +Vitalidad hasta +200 (≈ 400 de vida): no se nota |
+| Increase Block (grupo) | Hasta +100 de índice de defensa: casi no se nota |
+| Ignore Defense (propio) | Hasta 10 % de probabilidad de ignorar la defensa |
+
+### Versión
+
+| Versión | Idea | Requiere |
+|---|---|---|
+| A. Clásica | Curva `f` y topes, sin mecánica; 112 % | Fórmulas en servidor y cliente |
+| B. Furia | A + los golpes cargan furia; llena, la siguiente habilidad sale potenciada (R1) | Además, barra y efecto |
+| **C. Dos estilos (recomendada)** | Puño (Fuerza + Vitalidad, resistente) o Dragón (Fuerza + Energía, área); 112 % | Además, ajustar multiplicadores |
+
+### Buffs
+
+| Opción | Cómo queda |
+|---|---|
+| **F1 (recomendada)** | Vida máxima +10 % a +20 % (grupo, se suma al del BM); índice de defensa +10 % a +20 % (grupo); Ignore Defense 5 % a 10 % |
+| F2 | Vida +20 % a +30 %, sin sumarse con el del BM |
+| F3 | Como hoy (valores fijos), con la curva y topes más altos |
+
+En cualquiera: los multiplicadores ×66 hay que bajarlos.
