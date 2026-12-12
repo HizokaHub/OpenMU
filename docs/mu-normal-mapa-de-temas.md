@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). Siguiente: elegir la versión del Grand Master (§9). Después: las otras clases (Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). Siguiente: elegir su Barrera del alma (§9). Después: las otras clases (Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -197,6 +197,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: combo del BM = B3 (3 pasos, el remate elegido cambia el efecto), sin aturdimiento.** Motivo: con un combo cada 1-2 s el rival pasaría aturdido todo el tiempo.
 - **2026-12-12: remate con Rageful Blow = quiebre de armadura** (−15 % de defensa en el área por 4 s, no se acumula). Los números son de partida.
 - **2026-12-12: buff de vida del BM (Swell Life) = de +60 % a +100 %**, subiendo con la curva de Energía y Vitalidad; sigue siendo de grupo.
+- **2026-12-12: Grand Master 3.0 = versión B (cadena elemental)**: tres hechizos de elementos distintos seguidos potencian el tercero, sin aturdir ni frenar.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -235,7 +236,7 @@ Hoy (código y BD, verificado): `12 % + 1 % por cada 20 de Energía + 1 % por ca
 
 Balance: la vida de los monstruos y su daño (tema 2) se calibran contando el buff; el robo de vida de Twisting lleva tope para no sumar con esto.
 
-## 9. Siguiente paso: Grand Master 3.0 (Dark Wizard), sin decidir
+## 9. Grand Master 3.0 (Dark Wizard): elegida la versión B
 
 Hoy (`ClassDarkWizard.cs`, `SoulBarrierEffectInitializer`), con 65.500 puntos en el stat:
 
@@ -253,7 +254,25 @@ No hay combo del mago en el juego (solo el Blade Knight tiene definición).
 | Versión | Idea | Requiere |
 |---|---|---|
 | A. Artillero clásico | Mismos roles con la curva `f`: daño = báculo + curva de Ene; Fuerza potencia el área y Nova; la barrera llega al 70 % solo con stats llenos | Fórmulas en servidor y cliente |
-| B. Cadena elemental (recomendada) | A + tres hechizos de elementos distintos seguidos potencian el tercero (fuego: quemadura; hielo: quiebre de resistencia; rayo: salta a más enemigos). Sin aturdir ni frenar | Además, definición de combo y efectos; revisar el cliente |
+| **B. Cadena elemental (elegida)** | A + tres hechizos de elementos distintos seguidos potencian el tercero (fuego: quemadura; hielo: quiebre de resistencia; rayo: salta a más enemigos). Sin aturdir ni frenar | Además, definición de combo y efectos; revisar el cliente |
 | C. Mago de batalla | A + la barrera y el maná pasan a ser el centro: parte del daño sale del maná máximo y el maná se gasta al recibir golpes | Fórmulas y ajuste de la barrera |
 
 En las tres: la Fuerza debe servir y la barrera no debe llenarse temprano.
+
+### Barrera del alma, sin decidir
+
+Hoy (código y BD, verificado): reduce el daño `10 % + 1 % por cada 50 de Agilidad + 1 % por cada 200 de Energía`, tope 70 %. Cada golpe recibido gasta 2 % del maná máximo. Se puede dar a un compañero.
+
+| Reducción | Equivale a tener de vida |
+|---:|---:|
+| 35 % | ×1,54 |
+| 50 % | ×2,0 |
+| 70 % | ×3,3 |
+
+| Opción | Cómo queda |
+|---|---|
+| S1. Pareja con el BM (recomendada) | De 35 % a 50 %, con la curva de Energía y Agilidad |
+| S2. Más fuerte | De 30 % a 70 %; el tope solo con stats llenos |
+| S3. Propia y de grupo | El mago hasta 60 %; el compañero 40 % |
+
+Se multiplica con el buff de vida del BM. Falta revisar también Expansion of Wizardry (buff propio del mago).
