@@ -17,7 +17,7 @@ Pendientes, en orden:
 1. **Fórmulas de stats** (**cerradas**: A en los cinco puntos de la §21 y tabla por clase de la §22 aprobada): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
-4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; **se ven uno a uno** (§26 y §27); falta aprobar el límite del PK, sus protecciones y cómo suman las mascotas (§27).
+4. Tema 2 (monstruos): §23 decidido; jefes en §24 y §25; **se ven uno a uno** (§26 y §27); falta aprobar las salas de jefe por rango (§28).
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -854,4 +854,30 @@ Zen de referencia según el código: un monstruo de nivel ≈50 suelta ≈1.600 
 - Protecciones: (1) defensa propia contra un más débil que ataca; (2) para una víctima PK el porcentaje cuenta inventario **y** almacén; (3) el mismo atacante no vuelve a cobrar de la misma víctima en 30 min y hay 10 s de protección al revivir.
 - Mascotas: (A, recomendada) todas a la vez con bonos reducidos como en el MOBA (`MobaPets.cs`); (B) de cada bono solo el mejor; (C) sumadas completas (≈ +118 % de daño y −44 % de daño recibido).
 - Reina de Hielo: 300.000 de zen (estimado, falta medirlo), EXP de 30 min de caza, 1 Bless o Soul, EXP +50 % 30 min, 1 mascota con bono al azar por 1 día; solo la hieren personajes de nivel 30-80 sin reset.
+
+## 28. Zen escondido y salas de jefe por rango (2026-12-12)
+
+### Decidido por el usuario: zen guardado
+
+El PK también pierde del almacén y del Baúl, a la mitad (se tomó «almacén o baúl» como los dos, por confirmar):
+
+| Caso | Inventario | Almacén y Baúl |
+|---|---|---|
+| Muere un jugador normal | 3 % | nada |
+| Un jugador normal mata a un PK | 6 % | 3 % |
+| Un PK mata a un PK | 10 % | 5 % |
+
+El límite del 70 % de avance y las mascotas en A (§27) no se objetaron.
+
+### Pedido del usuario
+
+Que quien ya subió pueda seguir cazando el jefe con premio acorde: que cada uno vea el jefe de su realidad (nivel y reset), sin romper el PvP por rango.
+
+### Propuesta (sin aprobar)
+
+- **A, recomendada: salas por rango.** Copias de la zona del jefe; al entrar se asigna la sala según el personaje, sin elegir. Es el mecanismo de los eventos (`MiniGameMapKey`: mapa, nivel, dueño).
+- B: un mismo lugar y cada uno ve solo lo de su rango (mucho más difícil: visibilidad, áreas).
+- C: un solo jefe que se ajusta a quienes le pegan (el fuerte le quita el premio al débil).
+
+Rangos de partida (configurables): nivel 30-200 sin reset; 201-400 sin reset; 1-5 resets; 6-20; 21-60; 61 o más. Cada sala ajusta la fuerza del jefe y el premio (zen = 3 veces 10 min de caza de ese rango). Un premio por cuenta por aparición (el Baúl es por cuenta). Los 10 jefes sirven para todos los rangos y se turnan: uno cada 30 min, cada jefe vuelve cada 5 h.
 
