@@ -17,7 +17,7 @@ Pendientes, en orden:
 1. **Fórmulas de stats** (**cerradas**: A en los cinco puntos de la §21 y tabla por clase de la §22 aprobada): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
-4. Tema 2 (monstruos): opciones presentadas en la §23, **sin decidir**.
+4. Tema 2 (monstruos): §23 decidido salvo el peligro; lista de jefes en la §24, por aprobar.
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
@@ -709,7 +709,7 @@ Desarrolla la §21. Los números son de partida y se prueban.
 
 **Decidido:** el segundo stat de Grand Master y Dimension Master es la Agilidad (opción A); la Fuerza ignora defensa.
 
-## 23. Tema 2: monstruos (opciones presentadas el 2026-12-12, sin decidir)
+## 23. Tema 2: monstruos (opciones presentadas el 2026-12-12; decisiones al final)
 
 ### Hoy (datos de inicialización del código, sin revisar la base de datos)
 
@@ -728,4 +728,47 @@ Desarrolla la §21. Los números son de partida y se prueban.
 | 5. Jefes (≈5 min, grupo de 5) | 3 rangos de jefes: 0, 40 y 100 resets | Un solo rango, para personajes llenos | La vida del jefe se ajusta a quienes pegan |
 
 El número de nivel del monstruo (EXP y drop) se decide en los temas 4 y 6. Con los puntos elegidos se calcula la tabla de vida, daño y defensa.
+
+### Decidido por el usuario (2026-12-12)
+
+- **Ritmo:** lento pero posible en niveles bajos; cada nivel y cada reset facilita los monstruos anteriores; desde el reset ~10 cazar es fácil y la mayoría deja al personaje AFK.
+- **Niveles 150-400:** no importa que no haya monstruos de más nivel; valen las dos vías (ponerles nivel o solo cambiar stats). **Se toma la segunda** (recomendación): el número de nivel decide los objetos que caen (ventana de 12 niveles, `DefaultDropGenerator.cs`; hay objetos hasta ≈147) y la EXP.
+- **Mapas altos:** con el nivel se puede entrar, pero sin reset matar no es fácil.
+- **Zonas élite** para caza avanzada: hay que configurarlas. El AFK se ve en el tema 12 (ya hay código en `GameLogic/MuHelper` y `GameLogic/Offline`, sin probar).
+- **Jefes:** se programan uno a uno; solo, grupo de 3 o 5 y cacería con PvP entre varios grupos; atractivos para su nivel, con buena EXP, zen e ítems según el jefe y el momento.
+
+Tiempos objetivo para matar un monstruo (punto de partida):
+
+| Monstruo | Sin reset | 1 reset | 2 resets | 10 resets |
+|---|---|---|---|---|
+| Lorencia, personaje de nivel bajo | 3 s | 1 s | <1 s | un golpe |
+| Mapa medio, en su nivel | 3 s | 2 s | 1,5 s | <1 s |
+| Mapa alto, nivel 400 | 8 s | 6 s | 5 s | 2 s |
+
+**Falta decidir:** el punto 2 (peligro).
+
+## 24. Tema 2: jefes (propuesta, sin aprobar)
+
+Hoy no hay mecánicas de jefe: son monstruos grandes con la inteligencia básica. El MOBA tiene habilidades de jungla (`PlugIns/Moba/MobaJungleSkills.cs`) que pueden servir de base.
+
+| # | Jefe (mapa) | Modo | Para | Mecánica |
+|---|---|---|---|---|
+| 1 | Reina de Hielo (Devias) | Solo | Nivel 30-80 | Anillos de hielo que hay que esquivar |
+| 2 | Balrog (Lost Tower) | Solo | Nivel 80-200 | Zonas de fuego en el suelo |
+| 3 | Hydra (Atlans) | Solo | Nivel 200-350 | Ráfagas en línea |
+| 4 | Zaikan (Tarkan) | Grupo de 3 | Nivel 350 a 1 reset | Llama ayudantes |
+| 5 | Hell Maine (Aida) | Grupo de 3 | 2-10 resets | Embiste al más lejano |
+| 6 | Fénix Oscuro (Icarus) | Grupo de 5 | 10-40 resets | Bombardea zonas; 2 fases |
+| 7 | Selupan (Raklion) | Grupo de 5 | 40+ resets | Veneno y huevos; 3 fases |
+| 8 | Dragón Rojo (invasión en Lorencia/Noria/Devias) | PvP | 1-10 resets | Cambia de lugar |
+| 9 | Erohim (Land of Trials) | PvP | 30-70 resets | Protectores que se reactivan |
+| 10 | Kundun (Kalima) | PvP | 100+ resets | Todo lo anterior, por fases |
+
+Duración: solo 2-3 min, grupo de 3 ≈4 min, grupo de 5 ≈5 min, PvP 5-8 min. Reaparición: solo cada 30 min, grupo cada 1-2 h, PvP a horas fijas con aviso.
+
+Premio medido en minutos de caza del propio rango (así escala solo): solo 10 min de EXP y zen + 1 ítem del tramo; grupo de 3: 20 min + opción de excelente; grupo de 5: 30 min + joyas; PvP: 60 min al grupo ganador + ítem raro.
+
+Orden de programación recomendado: Reina de Hielo (prueba del sistema), Fénix Oscuro, Dragón Rojo y después el resto.
+
+**Dudas abiertas:** premio PvP (A: grupo con más daño, y una parte chica a quien haga ≥10 %; B: último golpe; C: según daño) y PK junto al jefe (A: pelea libre sin castigo; B: reglas normales de PK; C: solo gremios en guerra).
 
