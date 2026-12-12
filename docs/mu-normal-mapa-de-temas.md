@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; **el 6 (Fénix Oscuro, §34) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §34: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; **falta confirmar el porcentaje de la Pluma de Loch (§34) y sigue el 7 (Selupan)**. Salas y entrada en §30. Leer §18 a §34: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -18,7 +18,7 @@
 
 Pendientes, en orden:
 
-1. Jefes 6 a 10.
+1. Jefes 7 a 10.
 2. Tema 2, resto: **tabla de vida, daño y defensa de los monstruos por nivel** con las metas de la §23 (todavía no calculada), que también fija los máximos de daño y vida de las fórmulas; zonas élite.
 3. Temas 3 en adelante (§3). Para el 10: calendario de jefes (uno cada 30 min) con Chaos Castle, Blood Castle y Devil Square. Para el 12: AFK desde el reset ~10.
 4. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
@@ -954,7 +954,7 @@ Hoy: nivel 98, 50.000 de vida, ataca a 5 casillas, 3 en Aida, reaparece a los 15
 | Mecánica | Embiste al más lejano, marcando antes la línea | Arrastra al más lejano hacia él y explota alrededor | Se vuelve más rápido mientras más dura la pelea | A |
 | Premio propio | Fruta del jefe: +200 puntos al stat que se elija, no falla, no pide quitarse el equipo, se puede tradear; tope 10.000 puntos por personaje; 1 por sala, sorteo por daño | La fruta de hoy, varias de una vez | Buff para todos los de la sala: +5 % a todos los stats por 1 h, con icono | A |
 
-## 34. Jefe 6: Fénix Oscuro (propuesta, sin aprobar)
+## 34. Jefe 6: Fénix Oscuro (aprobado el 2026-12-12: B en la pelea y B en el premio)
 
 Hoy («Dark Phoenix», `Icarus.cs`): nivel 108, 95.000 de vida, ataca a 6 casillas, 1 en Icarus, reaparece a los 15 s, sin mecánica; existe aparte «Dark Phoenix Shield» (nivel 106, 73.000). La Pluma de Loch y la Cresta caen en Icarus con 0,1 % por monstruo de nivel 82 o más; las alas nivel 2 piden ala nivel 1, Chaos y pluma (máximo 90 %, si falla se pierde todo); las de nivel 3 piden la Pluma de Cóndor. Salas de §30; zen, EXP y joyas, los comunes. Común a las opciones: fase 1, bombardea zonas marcadas en el suelo.
 
@@ -962,4 +962,8 @@ Hoy («Dark Phoenix», `Icarus.cs`): nivel 108, 95.000 de vida, ataca a 6 casill
 |---|---|---|---|---|
 | Fase 2 (a media vida o al morir) | Aparece el Escudo del Fénix y hay que romperlo primero | Al morir renace una vez con la mitad de vida y bombardea el doble | Plumas de fuego persiguen a los jugadores | B |
 | Premio propio | Fragmento de ala para todos los de la sala (≥2 % del daño), se puede tradear; 5 = Pluma de Loch o Cresta, 15 = Pluma de Cóndor | 1 Pluma de Loch por sala, sorteo por daño | Buff para todos: +10 % de vida máxima por 1 h, con icono | A |
+
+**Decidido:** renace una vez con la mitad de vida y bombardea el doble; premio, 1 Pluma de Loch por sala, sorteada según el daño. Como cada jefe vuelve cada 5 h (§28), el Fénix sale ≈5 veces al día.
+
+**Pedido del usuario, por confirmar:** subir la caída de la pluma de 0,1 % a **6 %**. A ≈3 s por monstruo (1.200 por hora): 0,1 % = 1 pluma cada 50 min; 0,5 % = cada 10 min; 1 % = cada 5 min; 6 % = cada 50 s (72 por hora). Con 6 % la pluma casi no tendría valor de venta y el premio del jefe tampoco. Recomendado: 0,5 %.
 
