@@ -649,4 +649,4 @@ Reemplaza la nota de velocidad de §18. El personaje nuevo parte en 1.
 - Propuesto y sin confirmar: la misma tabla para todas las clases (y para la velocidad mágica).
 - El MOBA usa su propia velocidad y no cambia.
 
-**Aplicada en el servidor** (`src/GameLogic/NormalAttackSpeed.cs`, pruebas en `NormalAttackSpeedTests.cs`): misma tabla para todas las clases, para la velocidad de ataque y la mágica; armas, ítems y buffs (`AttackSpeedAny`) suman hasta 40. Probado en juego con un Dark Knight y su arma (+20): 3.000 de Agilidad muestra 144 y 65.500 muestra 180. Falta que el usuario pruebe cómo se sienten las animaciones.
+**Aplicada en el servidor** (`src/GameLogic/NormalAttackSpeed.cs`, pruebas en `NormalAttackSpeedTests.cs`): misma tabla para todas las clases, para la velocidad de ataque y la mágica; armas, ítems y buffs (`AttackSpeedAny`) suman hasta 40. Probado en juego con un Dark Knight y su arma (+20): 3.000 de Agilidad muestra 144 y 65.500 muestra 180. El usuario decidió dejarla así (2026-12-12).
