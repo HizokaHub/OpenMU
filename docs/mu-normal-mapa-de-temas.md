@@ -898,3 +898,17 @@ Hoy el Balrog es nivel 66, 9.000 de vida, hay 2 en Lost Tower y reaparecen a los
 
 Hoy las entradas son ítems con nivel fijo: la comodín hay que programarla.
 
+
+## 30. Cómo funcionan las salas de jefe (explicado el 2026-12-12; dos puntos sin decidir)
+
+Desarrolla el «A» de la §28. Leído en el código (`MiniGames/`), sin probar en juego.
+
+- La sala es una **copia del mapa**, el mismo mecanismo de Devil Square y Blood Castle. El cliente carga el mismo mapa: se ve igual.
+- El mapa normal **no cambia**: quien está cazando sigue igual y los 2 Balrog comunes siguen. El jefe solo nace dentro de la copia.
+- La copia se crea cuando entra el primero de ese rango; si nadie entra, no existe. Los jugadores de distintas salas no se ven.
+- Hay que programar: que la copia salga sin los monstruos normales, con el jefe, la entrada y la asignación por rango.
+- Propuesto: al morir se sale a la zona segura y se puede volver mientras el jefe viva, conservando el daño hecho.
+
+**Punto 1, cuántos por sala (sin decidir):** A) cupo de 10, al llenarse se abre otra igual, la vida sube con cada persona y el grupo entra junto (recomendada); B) una sala por rango sin cupo, la vida sube con la gente, el bote se divide entre muchos; C) sala privada por persona o grupo, sin PvP.
+
+**Punto 2, cómo se entra (sin decidir):** A) aviso a todos y comando `/jefe` desde cualquier mapa, después botón (recomendada); B) NPC en las ciudades; C) portal en el mapa del jefe, hay que viajar hasta allí.
