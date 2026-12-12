@@ -1,0 +1,36 @@
+# MU normal: revisión con jugadores reales
+
+> **Pedido del usuario (2026-12-12):** cuando todo esté definido, hecho y público, revisar en detalle cómo se comporta cada cosa mientras juegan: qué eventos usan o no, quejas repetidas (zen u otras), opiniones del chat. Claude arma la estructura. Sin gastar datos de Claude mientras se recoge.
+> **Estado: propuesta, nada programado.** Método pendiente de aprobar.
+
+## Método propuesto
+
+1. **El servidor anota solo** los datos en una base local (sin IA, sin costo).
+2. **Un programa local arma el reporte** (diario y semanal): números, alertas y quejas del chat agrupadas por tema y repetición.
+3. **Alertas inmediatas locales** (sin IA) para lo urgente: posible duplicación de ítems, zen disparado, caídas, errores.
+4. **Claude lee el reporte semanal** cuando el usuario lo pide, investiga la causa en el código y los datos, y da 3 recomendaciones. Antes de la apertura y la primera semana, revisión diaria.
+
+Condición: el registro debe estar listo y probado **antes de abrir**; lo que no se anota desde el primer día no se puede recuperar.
+
+Chat: no leer susurros (chat privado), reemplazar nombres en los reportes, avisar en los términos que el chat público puede revisarse para mejorar el juego. Revisar la ley chilena de datos personales antes de abrir. Sumar un comando `/sugerencia` para que las opiniones no se pierdan en el chat.
+
+Hoy el servidor solo cuenta datos técnicos (jugadores, mapas, eventos creados, grupos, intercambios, conexiones); no guarda zen, jefes ni chat.
+
+## Qué medir y cuándo preocuparse
+
+Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partida.
+
+| Tema | Qué se anota | Alerta si |
+|---|---|---|
+| Progresión (§23, §41) | Tiempo por nivel y por reset; dónde se quedan; en qué nivel o reset dejan de jugar | Un tramo tarda el doble de lo previsto o muchos se van ahí |
+| Monstruos (§39) | Segundos por muerte, muertes del jugador y pociones usadas por zona | Fuera de ±30 % de la tabla; una zona que nadie usa |
+| Zonas élite (§40) | Cuántos cazan en cada una, PK, premio real | Vacías, o siempre los mismos |
+| Clases y stats (§7-§22) | Reparto de clases y builds, daño real | Una clase bajo 5 % o sobre 30 %; un stat que nadie sube |
+| Jefes (§26-§38) | Inscritos, salas, victorias y derrotas, duración, quién gana, premios usados | Pocos inscritos; duración fuera de 2-5 min (Kundun 5); siempre fracasan o ganan los mismos |
+| Eventos (BC, DS, CC) | Entradas, participantes, completados | Uso menor a la mitad del mes anterior |
+| PvP y PK (§27-§28) | Muertes, zen quitado, víctimas repetidas | Un jugador persigue siempre al mismo |
+| Zen y economía | Zen creado y gastado por día, precios, joyas e ítems creados | El zen total sube sin parar; quejas de falta de zen; ítems repetidos |
+| Ítems, mejoras y drops | Intentos y éxitos en la Chaos Machine, caídas de plumas y joyas | Se aleja de las probabilidades definidas |
+| Comunidad | Quejas y pedidos repetidos, `/sugerencia` | El mismo tema de 5 jugadores distintos en una semana |
+| Permanencia | Jugadores por día, duración de sesión, quiénes no vuelven | Caída de más de 20 % en una semana |
+| Fallos | Errores, desconexiones, retrasos | Cualquier repetición |

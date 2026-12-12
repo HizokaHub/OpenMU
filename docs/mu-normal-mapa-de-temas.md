@@ -3,6 +3,7 @@
 > **Estado: borrador de diseño. Nada de esto está implementado.** Fecha: 2026-12-12.
 > Objetivo: que todo calce (progresión, mapas, drops, items, joyas, zen, mercado), definiendo **un tema a la vez** en el orden correcto.
 > Documentos relacionados: [diseno-progresion-resets.md](diseno-progresion-resets.md) (resets, EXP, estado del código).
+> **Al abrir al público:** revisar todo con datos reales según [mu-normal-revision-en-vivo.md](mu-normal-revision-en-vivo.md) (pedido del usuario; cada tema que se cierre agrega sus medidas ahí).
 
 ---
 
