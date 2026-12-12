@@ -619,7 +619,7 @@ Reemplaza lo propuesto en §13 y §17 donde difiera.
 - **Jefes:** la opción media (~5 min en grupo de 5).
 - **Otro jugador:** 12-18 s (puede ser 10-20 s en algunos niveles o resets).
 - **Peso ítems / stats: 50 / 50.** En el MU normal se venderán **sets full y VIP** para acelerar EXP y drop (tenerlo presente en el tema 6 y en PvP).
-- **Velocidad de ataque:** el usuario delega el diseño. Condiciones: sirve en todos los niveles, escala con los stats hasta el último punto, sin fallos visuales y **nunca más lenta que hoy** (lenta se ve mal la habilidad y la animación). Se diseña con las fórmulas: un piso alto de base, la Agilidad sube con la curva hasta el último punto, ítems y buffs en un cupo aparte para que la suma no pase el tope; probar las animaciones habilidad por habilidad.
+- **Velocidad de ataque:** el usuario delega el diseño. Condiciones: sirve en todos los niveles, escala con los stats hasta el último punto, sin fallos visuales, **sin bajar el tope de 200** y sin que se vea lenta (lenta se ve mal la habilidad y la animación). Consecuencia: para que los puntos cuenten hasta el último, un personaje con pocos miles de Agilidad ya no llegará a 200 como hoy. Se diseña con las fórmulas: un piso alto de base, la Agilidad sube con la curva hasta el último punto, ítems y buffs en un cupo aparte para que la suma no pase el tope; probar las animaciones habilidad por habilidad.
 
 ## 19. Paso a 32 bits: hecho el 2026-12-12
 
