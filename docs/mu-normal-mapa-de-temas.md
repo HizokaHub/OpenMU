@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; el 8 (Dragón Rojo, §36) también aprobado; el 9 (Erohim, §37) también aprobado; **los 10 jefes quedaron aprobados; sigue la tabla de vida, daño y defensa de los monstruos**. Salas y entrada en §30. Leer §18 a §39 (la §39, tabla de monstruos, está presentada y sin decidir): las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Toca el tema 3.** Leer §18 a §40: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -18,7 +18,7 @@
 
 Pendientes, en orden:
 
-2. Tema 2, resto: **tabla de vida, daño y defensa de los monstruos por nivel** con las metas de la §23 (todavía no calculada), que también fija los máximos de daño y vida de las fórmulas; zonas élite.
+2. Medir en juego la tabla de §39 cuando se aplique (golpes por segundo y aporte del equipo).
 3. Temas 3 en adelante (§3). Para el 10: calendario de jefes (uno cada 30 min) con Chaos Castle, Blood Castle y Devil Square. Para el 12: AFK desde el reset ~10.
 4. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 5. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
@@ -1050,7 +1050,7 @@ Supuestos sin medir: el equipo aporta la mitad (tema 6 sin diseñar) y los golpe
 
 **Decidido: daño B (×2,5)**, ya puesto en la tabla. Los tiempos de aguante son sin poción. Reemplaza el «30 s» de §23.
 
-## 40. Tema 2: zonas élite (propuesta, sin aprobar)
+## 40. Tema 2: zonas élite (aprobado el 2026-12-12: A)
 
 Hoy no existen. §23 planteó zonas desde 30, 70 y 110 resets. Fuerza respecto de Raklion (vida y daño del monstruo), para que se cace en ≈5 s: 30 resets ×6, 70 resets ×14, 110 resets ×20.
 
