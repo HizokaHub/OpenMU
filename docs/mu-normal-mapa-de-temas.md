@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). Barrera del alma cerrada. Siguiente: elegir Expansion of Wizardry (§9). Después: las otras clases (Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). GM cerrado (§9). Siguiente: elegir la versión de la Elf (§10). Después: las otras clases (MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -199,6 +199,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: buff de vida del BM (Swell Life) = de +60 % a +100 %**, subiendo con la curva de Energía y Vitalidad; sigue siendo de grupo.
 - **2026-12-12: Grand Master 3.0 = versión B (cadena elemental)**: tres hechizos de elementos distintos seguidos potencian el tercero, sin aturdir ni frenar.
 - **2026-12-12: Barrera del alma = de 35 % a 50 %** de reducción, subiendo con la curva de Energía y Agilidad.
+- **2026-12-12: Expansion of Wizardry = de +10 % a +20 % de daño mágico**, con la curva de Energía, solo para el mago. Grand Master cerrado.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -278,12 +279,39 @@ Hoy (código y BD, verificado): reduce el daño `10 % + 1 % por cada 50 de Agili
 
 Se multiplica con el buff de vida del BM. 
 
-### Expansion of Wizardry, sin decidir
+### Expansion of Wizardry: elegida E1
 
 Hoy (código): buff propio de 30 min que suma `+1 de daño mágico mínimo por cada 45 de Energía`, tope +100 (se llena con 4.500). El árbol maestro agrega daño máximo y probabilidad de crítico. Frente a un daño base de miles, +100 no se nota.
 
 | Opción | Cómo queda |
 |---|---|
-| E1. Porcentaje (recomendada) | De +10 % a +20 % de daño mágico, con la curva de Energía; solo para el mago |
+| **E1. Porcentaje (elegida)** | De +10 % a +20 % de daño mágico, con la curva de Energía; solo para el mago |
 | E2. Fijo | +15 % de daño mágico siempre |
 | E3. De grupo | De +8 % a +15 % para todos los que usan magia en el grupo |
+
+## 10. Siguiente paso: High Elf 3.0, sin decidir
+
+Hoy (`ClassFairyElf.cs` y BD, verificado), con 65.500 puntos en el stat:
+
+| Stat | Qué da hoy |
+|---|---|
+| Agilidad | Daño de arco Agi/7 a Agi/4 (≈ 9.400 a 16.400), defensa, velocidad Agi/50 (llena con 10.000) |
+| Fuerza | Daño de arco Fue/14 a Fue/8 (la mitad que Agilidad); cuerpo a cuerpo con Fue+Agi |
+| Vitalidad | Vida 2×Vit |
+| Energía | Maná y la fuerza de los buffs; no aporta daño al arco |
+
+Buffs y curación (planos, sin tope; se detallan al elegir la versión):
+
+| Habilidad | Fórmula | Con 65.500 de Energía |
+|---|---|---:|
+| Greater Damage | 3 + Ene/7 de daño | +9.360 |
+| Greater Defense | 2 + Ene/8 de defensa | +8.190 |
+| Heal | 5 + Ene/5 de vida | 13.105 por uso |
+
+| Versión | Idea | Requiere |
+|---|---|---|
+| A. Clásica | Arquera o apoyo, como hoy, con la curva `f` y topes | Fórmulas en servidor y cliente |
+| B. Marca de la cazadora (recomendada) | A + los golpes marcan al objetivo (hasta 5 marcas) y una habilidad las consume para rematar; para la Elf de apoyo, las marcas curan al grupo. Sin control | Además, lógica de marcas y efecto visual |
+| C. Dos posturas | Arco (daño) o bendición (apoyo), cambiables, cada una con sus bonos | Además, sistema de posturas |
+
+En las tres: la Energía debe aportar algo a la arquera y la Agilidad algo a la de apoyo.
