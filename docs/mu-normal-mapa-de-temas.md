@@ -10,13 +10,14 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder): **las 7 clases están cerradas** (tabla abajo). Falta cerrar lo general del tema 1 antes de pasar al tema 2 (monstruos):
+**Dónde vamos (2026-12-12):** tema 1 casi cerrado. Las 7 clases y lo general están decididos (tabla abajo y §18); el paso a 32 bits (§19) y la velocidad de ataque (§20) ya están aplicados. Leer §18 a §20: mandan sobre §13 y §17.
 
-1. Confirmar **stats acumulados entre resets** y el **tope total de 131.000 puntos** (§13).
-2. Confirmar el **paso del cliente a 32 bits** (§5).
-3. Preguntas de §4 que alimentan el tema 2: tiempo objetivo para matar un mob, un jefe y a un jugador; peso de los ítems frente a los stats; tope de velocidad.
+Pendientes, en orden:
 
-**Decidido (§18).** El paso a 32 bits está hecho (§19). Siguen las fórmulas de stats (cada punto debe sumar y la velocidad de ataque) y después el tema 2.
+1. **Fórmulas de stats** (diseño): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
+2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
+3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
+4. Tema 2 (monstruos).
 
 | Clase | Versión | Buffs | Ritmo (R1) |
 |---|---|---|---|
