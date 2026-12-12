@@ -16,7 +16,7 @@ Verificado en este proyecto (cliente `mu-main` y servidor `openmu-aram`):
 | **Bonos aparte, también de 16 bits** | Cliente: `AddStrength/AddDexterity/AddVitality/AddEnergy/AddCharisma` (`WORD`) | La suma base + bonos de ítems, sets, buffs o frutas puede pasar de 65.535 aunque la base no. Por eso muchos servidores ponen **65.000**: deja margen para los bonos |
 | **Valores con signo de 16 bits** (máx. 32.767) | Código antiguo del cliente y paquetes con `short` | Algunos servidores prefieren **32.000** por esto. En este cliente los stats son `WORD` sin signo, así que 32.767 no sería un límite duro aquí (no lo probé en juego) |
 | **Daño y defensa de 16 bits en la ventana del personaje** | Cliente: `AttackDamageMin/Max`, `MagicDamage`, `Defense`, `AttackSpeed` son `WORD` | La ventana mostraría mal un daño > 65.535 |
-| **Daño por golpe de 16 bits** | Paquete `ObjectHit`, campo `HealthDamage` (`ShortBigEndian`, línea ~2361). Existe un `ObjectHitExtended` (línea ~2405) | Un golpe > 65.535 se corta, salvo que el cliente use el paquete extendido (**no verifiqué que lo use**) |
+| **Daño por golpe de 16 bits** | Paquete `ObjectHit`, campo `HealthDamage` (`ShortBigEndian`, línea ~2361). Existe un `ObjectHitExtended` (línea ~2405) | Verificado después: el cliente ya recibe el extendido con 32 bits (`PRECEIVE_ATTACK_EXTENDED`, `ReceiveAttackDamageExtended` en `WSclient.cpp:3478`) |
 | Vida, maná, escudo | Cliente: `DWORD` (32 bits) | No es problema |
 | Fórmulas lineales pensadas para stats de miles | Servidor: `AttributeCombinations` por clase (p. ej. `ClassDarkKnight.cs:60-78`) | Con 65.500 puntos el daño, la velocidad y la defensa se disparan (ver §2) |
 | **Velocidad de ataque** | Servidor: `AttackSpeed = Agilidad / 15` (`ClassDarkKnight.cs:60`); cliente: `MaxAttackSpeed` | La animación del cliente tiene un tope; pasada cierta velocidad los puntos de Agilidad ya no hacen nada |
@@ -144,3 +144,10 @@ Ejemplo: velocidad de ataque aportada por Agilidad (máximo 120; el resto hasta 
 | 65.500 | 120 | 120 | 120 |
 
 Las tres suponen que los stats **se acumulan entre resets** (`ResetStats = false`) y que ítems y monstruos se reescalan (temas 2 y 6).
+
+### Pasar el cliente a 32 bits (evaluado, sin decidir)
+
+- Ya en 32 bits: vida, maná, escudo y daño por golpe (paquetes extendidos).
+- Siguen en 16 bits: stats base y bonos, puntos sin repartir, daño/defensa de la ventana y velocidad (`CHARACTER_ATTRIBUTE` y los paquetes `CharacterInformationExtended` / `JoinMap` extendido).
+- Quita los límites de 65.535; **no** arregla el balance (curva, tope de velocidad 200, multiplicador de habilidad, monstruos).
+- Recomendación: hacerlo como tarea técnica aparte antes de calibrar las fórmulas. El cliente es el mismo del MOBA: probar ambos.
