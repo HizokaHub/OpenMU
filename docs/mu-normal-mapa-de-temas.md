@@ -14,7 +14,7 @@
 
 Pendientes, en orden:
 
-1. **Fórmulas de stats** (diseño, opciones presentadas en la §21, **sin decidir**): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
+1. **Fórmulas de stats** (diseño: A en los cinco puntos de la §21; falta aprobar la tabla por clase de la §22): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
 4. Tema 2 (monstruos).
@@ -652,7 +652,7 @@ Reemplaza la nota de velocidad de §18. El personaje nuevo parte en 1.
 
 **Aplicada en el servidor** (`src/GameLogic/NormalAttackSpeed.cs`, pruebas en `NormalAttackSpeedTests.cs`): misma tabla para todas las clases, para la velocidad de ataque y la mágica; armas, ítems y buffs (`AttackSpeedAny`) suman hasta 40. Probado en juego con un Dark Knight y su arma (+20): 3.000 de Agilidad muestra 144 y 65.500 muestra 180. El usuario decidió dejarla así (2026-12-12).
 
-## 21. Tema 1: fórmulas de stats (opciones presentadas el 2026-12-12, sin decidir)
+## 21. Tema 1: fórmulas de stats (decidido el 2026-12-12: la opción A en los cinco puntos)
 
 Base ya aceptada (§7): `f(pts) = (pts / 65.500)^0,6`. Con 2.000 puntos da 12 % del máximo, con 16.000 el 43 %, con 33.000 el 66 %. Los últimos puntos suman poco (≈0,001 % del máximo cada uno), pero nunca cero.
 
@@ -677,3 +677,35 @@ Base ya aceptada (§7): `f(pts) = (pts / 65.500)^0,6`. Con 2.000 puntos da 12 % 
 Puntos para llenar todo con ≈2.000 por reset (5 por nivel) o ≈2.800 (7): DK/DW/Elf/Summoner ≈131 resets, MG/RF ≈94, DL (5 stats) ≈117.
 
 Los valores absolutos (daño y vida máximos) se calibran con los monstruos (tema 2) y los ítems (tema 6): jefe ≈5 min en grupo de 5, duelo 12-18 s, ítems/stats 50/50.
+
+## 22. Tema 1: qué hace cada stat en cada clase (propuesta, sin aprobar)
+
+Desarrolla la §21. Los números son de partida y se prueban.
+
+**Igual para todas las clases:**
+
+| Stat | Qué da |
+|---|---|
+| Agilidad | Velocidad (§20), defensa (hasta 30 %; los ítems ponen otro 30 %), esquivar (hasta 30 %), acertar (85 % a 100 %) |
+| Vitalidad | Vida |
+| Energía | Maná y la fuerza de los buffs ya elegidos |
+
+**Daño:** `daño del stat principal × f(principal) × (1 + f(segundo))`, más el arma (50/50 con los stats, tema 6).
+
+| Clase o estilo | Principal | Segundo (hasta ×2) | Además |
+|---|---|---|---|
+| Blade Master | Fuerza | Energía | La Agilidad sube el combo |
+| Grand Master | Energía | Agilidad | La Fuerza ignora hasta 25 % de la defensa |
+| High Elf arquera | Agilidad | Fuerza | La Energía sube buffs y cura |
+| High Elf de apoyo | Energía (buffs y cura) | Agilidad | La Fuerza suma daño de flecha |
+| Duel Master Fuerza | Fuerza | Agilidad | La Energía sube el arma encantada |
+| Duel Master Magia | Energía | Agilidad | La Fuerza sube el daño físico y el arma encantada |
+| Duel Master Mixto | Fuerza y Energía, a medias | Agilidad | Filo arcano |
+| Lord Emperor Guerrero | Fuerza | Mando | La Energía sube el daño crítico |
+| Lord Emperor Criador | Mando (mascotas) | Vitalidad | La Fuerza sube el golpe propio |
+| Dimension Master | Energía | Agilidad | La Fuerza ignora hasta 25 % de la defensa |
+| Fist Master Puño | Fuerza | Vitalidad | La Energía sube los golpes de dragón |
+| Fist Master Dragón | Fuerza | Energía | La Vitalidad sube los golpes de puño |
+
+**Punto abierto, segundo stat de Grand Master y Dimension Master:** A) Agilidad (recomendada); B) Fuerza, que deja de ignorar defensa; C) la misma Energía.
+
