@@ -925,7 +925,7 @@ Descartadas: `/jefe`, NPC, portal en el mapa, ventana emergente sola, grieta, se
 
 Hoy (datos de inicialización): nivel 74, 19.000 de vida, ataca a 4 casillas, 4 en Atlans, reaparece a los 150 s, sin mecánica. El jefe es una versión nueva en la copia de Atlans (salas de §30). Zen, EXP y joyas, los comunes.
 
-**Decidido por el usuario:** el premio propio es un **buff de defensa en % por un tiempo**; se descarta el mapa del tesoro (y con él los cofres).
+**Decidido por el usuario:** el premio propio es un **buff de defensa en % por un tiempo**; se descarta el mapa del tesoro (y con él los cofres). El buff tiene un **icono propio arriba, donde van los buffs** (pedido del usuario; es cambio de cliente; dibujo propuesto: escudo con tres cabezas de hydra, con el tiempo restante).
 
 | Punto | A | B | C | Recomendada |
 |---|---|---|---|---|
