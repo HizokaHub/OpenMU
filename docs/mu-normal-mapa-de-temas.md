@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). GM cerrado (§9). Siguiente: elegir la versión de la Elf (§10). Después: las otras clases (MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). GM cerrado (§9). High Elf = marca de la cazadora (§10). Siguiente: elegir sus buffs de daño y defensa, después Heal (§10). Después: las otras clases (MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -200,6 +200,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: Grand Master 3.0 = versión B (cadena elemental)**: tres hechizos de elementos distintos seguidos potencian el tercero, sin aturdir ni frenar.
 - **2026-12-12: Barrera del alma = de 35 % a 50 %** de reducción, subiendo con la curva de Energía y Agilidad.
 - **2026-12-12: Expansion of Wizardry = de +10 % a +20 % de daño mágico**, con la curva de Energía, solo para el mago. Grand Master cerrado.
+- **2026-12-12: High Elf 3.0 = versión B (marca de la cazadora)**: hasta 5 marcas que una habilidad consume para rematar; en la Elf de apoyo curan al grupo. Sin control.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -289,7 +290,7 @@ Hoy (código): buff propio de 30 min que suma `+1 de daño mágico mínimo por c
 | E2. Fijo | +15 % de daño mágico siempre |
 | E3. De grupo | De +8 % a +15 % para todos los que usan magia en el grupo |
 
-## 10. Siguiente paso: High Elf 3.0, sin decidir
+## 10. High Elf 3.0: elegida la versión B
 
 Hoy (`ClassFairyElf.cs` y BD, verificado), con 65.500 puntos en el stat:
 
@@ -311,7 +312,19 @@ Buffs y curación (planos, sin tope; se detallan al elegir la versión):
 | Versión | Idea | Requiere |
 |---|---|---|
 | A. Clásica | Arquera o apoyo, como hoy, con la curva `f` y topes | Fórmulas en servidor y cliente |
-| B. Marca de la cazadora (recomendada) | A + los golpes marcan al objetivo (hasta 5 marcas) y una habilidad las consume para rematar; para la Elf de apoyo, las marcas curan al grupo. Sin control | Además, lógica de marcas y efecto visual |
+| **B. Marca de la cazadora (elegida)** | A + los golpes marcan al objetivo (hasta 5 marcas) y una habilidad las consume para rematar; para la Elf de apoyo, las marcas curan al grupo. Sin control | Además, lógica de marcas y efecto visual |
 | C. Dos posturas | Arco (daño) o bendición (apoyo), cambiables, cada una con sus bonos | Además, sistema de posturas |
 
 En las tres: la Energía debe aportar algo a la arquera y la Agilidad algo a la de apoyo.
+
+### Greater Damage y Greater Defense, sin decidir
+
+Se pueden dar a cualquier jugador. Con la curva de Energía:
+
+| Opción | Cómo queda |
+|---|---|
+| G1. Porcentaje (recomendada) | Daño y defensa de +10 % a +20 % |
+| G2. Porcentaje fuerte | Daño y defensa de +15 % a +30 % |
+| G3. Mixto | Una parte fija (ayuda a personajes nuevos) más +5 % a +10 % |
+
+Con porcentaje, un personaje de nivel bajo recibe muy poco; hoy una Elf fuerte lo ayuda mucho con el valor fijo.
