@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). Siguiente: elegir su Barrera del alma (§9). Después: las otras clases (Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
+**Dónde vamos:** Tema 1 (escala de poder). BM 3.0 cerrado (versión B, combo B3, §8). GM 3.0 = cadena elemental (§9). Barrera del alma cerrada. Siguiente: elegir Expansion of Wizardry (§9). Después: las otras clases (Elf, MG, DL, Summoner, RF) y luego el tema 2 (monstruos).
 
 **Visión del usuario (resumen de sus mensajes):**
 - Que todo calce y esté conectado: al subir de nivel se accede a más mapas y se va armando el equipo; el esfuerzo debe ser agradable, no pesado ni injusto.
@@ -198,6 +198,7 @@ Los números son puntos de partida sin probar; el daño depende de la vida de lo
 - **2026-12-12: remate con Rageful Blow = quiebre de armadura** (−15 % de defensa en el área por 4 s, no se acumula). Los números son de partida.
 - **2026-12-12: buff de vida del BM (Swell Life) = de +60 % a +100 %**, subiendo con la curva de Energía y Vitalidad; sigue siendo de grupo.
 - **2026-12-12: Grand Master 3.0 = versión B (cadena elemental)**: tres hechizos de elementos distintos seguidos potencian el tercero, sin aturdir ni frenar.
+- **2026-12-12: Barrera del alma = de 35 % a 50 %** de reducción, subiendo con la curva de Energía y Agilidad.
 - Pendiente de confirmar: paso a 32 bits; stats acumulados entre resets.
 
 ## 8. Combo del BM (cerrado)
@@ -259,7 +260,7 @@ No hay combo del mago en el juego (solo el Blade Knight tiene definición).
 
 En las tres: la Fuerza debe servir y la barrera no debe llenarse temprano.
 
-### Barrera del alma, sin decidir
+### Barrera del alma: elegida S1
 
 Hoy (código y BD, verificado): reduce el daño `10 % + 1 % por cada 50 de Agilidad + 1 % por cada 200 de Energía`, tope 70 %. Cada golpe recibido gasta 2 % del maná máximo. Se puede dar a un compañero.
 
@@ -271,8 +272,18 @@ Hoy (código y BD, verificado): reduce el daño `10 % + 1 % por cada 50 de Agili
 
 | Opción | Cómo queda |
 |---|---|
-| S1. Pareja con el BM (recomendada) | De 35 % a 50 %, con la curva de Energía y Agilidad |
+| **S1. Pareja con el BM (elegida)** | De 35 % a 50 %, con la curva de Energía y Agilidad |
 | S2. Más fuerte | De 30 % a 70 %; el tope solo con stats llenos |
 | S3. Propia y de grupo | El mago hasta 60 %; el compañero 40 % |
 
-Se multiplica con el buff de vida del BM. Falta revisar también Expansion of Wizardry (buff propio del mago).
+Se multiplica con el buff de vida del BM. 
+
+### Expansion of Wizardry, sin decidir
+
+Hoy (código): buff propio de 30 min que suma `+1 de daño mágico mínimo por cada 45 de Energía`, tope +100 (se llena con 4.500). El árbol maestro agrega daño máximo y probabilidad de crítico. Frente a un daño base de miles, +100 no se nota.
+
+| Opción | Cómo queda |
+|---|---|
+| E1. Porcentaje (recomendada) | De +10 % a +20 % de daño mágico, con la curva de Energía; solo para el mago |
+| E2. Fijo | +15 % de daño mágico siempre |
+| E3. De grupo | De +8 % a +15 % para todos los que usan magia en el grupo |
