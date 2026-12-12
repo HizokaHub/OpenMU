@@ -10,7 +10,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; **el 7 (Selupan, §35) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §35: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
+**Dónde vamos (2026-12-12, noche):** tema 1 **cerrado** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20). En el tema 2 se están viendo los **jefes uno a uno**: aprobados el 1 (Reina de Hielo), el 2 (Balrog) y el 3 (Hydra, §31); el 4 (Zaikan, §32) también aprobado; el 5 (Hell Maine, §33) también aprobado; el 6 (Fénix Oscuro, §34) también aprobado; el 7 (Selupan, §35) también aprobado; **el 8 (Dragón Rojo, §36) está presentado y sin decidir**. Salas y entrada en §30. Leer §18 a §36: las posteriores mandan sobre las anteriores (la §28 reemplaza los rangos por nivel o reset de §24 y el límite de nivel de §27).
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -18,7 +18,7 @@
 
 Pendientes, en orden:
 
-1. Jefes 7 a 10.
+1. Jefes 8 a 10.
 2. Tema 2, resto: **tabla de vida, daño y defensa de los monstruos por nivel** con las metas de la §23 (todavía no calculada), que también fija los máximos de daño y vida de las fórmulas; zonas élite.
 3. Temas 3 en adelante (§3). Para el 10: calendario de jefes (uno cada 30 min) con Chaos Castle, Blood Castle y Devil Square. Para el 12: AFK desde el reset ~10.
 4. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
@@ -967,7 +967,7 @@ Hoy («Dark Phoenix», `Icarus.cs`): nivel 108, 95.000 de vida, ataca a 6 casill
 
 **Caída de la Pluma de Loch: decidido 0,5 %** (hoy 0,1 %), en Icarus, monstruos de nivel 82 o más; ≈1 pluma cada 10 min a 3 s por monstruo. Se descartó el 6 % (72 por hora). La Cresta de Monarca sigue en 0,1 % (no se pidió cambiarla). Sin aplicar en el juego.
 
-## 35. Jefe 7: Selupan (propuesta, sin aprobar)
+## 35. Jefe 7: Selupan (aprobado el 2026-12-12: A en la pelea y A en el amuleto)
 
 Hoy (`RaklionBoss.cs`): nivel 145, 4.800.000 de vida, ataca a 10 casillas, en la sala de Selupan de Raklion con huevos de araña alrededor. En el MOBA ya tiene habilidades programadas (`MobaJungleSkills.cs`: veneno, tormenta, congelar, invocar) que sirven de base. Hoy, si falla una subida de +10 a +15 en la Chaos Machine, el objeto desaparece. Salas de §30; zen, EXP y joyas, los comunes.
 
@@ -975,4 +975,13 @@ Hoy (`RaklionBoss.cs`): nivel 145, 4.800.000 de vida, ataca a 10 casillas, en la
 |---|---|---|---|---|
 | Mecánica (3 fases) | 1: charcos de veneno; 2: huevos que, si no se rompen a tiempo, sueltan arañas; 3: las dos a la vez | Veneno que se contagia entre jugadores juntos | Congela a jugadores y hay que golpear el hielo para liberarlos | A |
 | Premio: amuleto protector (1 por sala, sorteo por daño, se gasta, se puede tradear) | Si falla, el objeto queda igual; de +10 a +15; no se junta con el talismán | Si falla, baja 1 nivel; se puede juntar con el talismán | Si falla, queda igual, solo hasta +12 | A |
+
+## 36. Jefe 8: Dragón Rojo (propuesta, sin aprobar)
+
+Hoy (`RedDragonInvasionPlugIn`, `InvasionConfigurationDefaults.cs`): invasión cada 6 h, dura 30 min, 5 dragones en Lorencia, Noria o Devias al azar; nivel 47, 15.000 de vida, sin mecánica. Es el primer jefe de PvP: salas de §30 (máx. 10), PK libre con la pérdida de zen de §28. Reparto del zen y las joyas en jefes PvP (propuesto en §25): 60 % por daño, 20 % al grupo con más daño, 10 % al último golpe, 10 % de participación.
+
+| Punto | A | B | C | Recomendada |
+|---|---|---|---|---|
+| Mecánica | Cada 20 % de vida vuela a otro punto de la sala (se marca en el minimapa) y hay que perseguirlo | Vuela lanzando fuego en línea; solo se le puede pegar cuando aterriza | Llama dragones chicos que hay que matar para que vuelva a recibir daño | A |
+| Premio propio | Título «Cazadragones» y aura roja 3 días, solo aspecto, para el grupo que hizo más daño | Título y aura 3 días solo para el primero en daño, más +10 % de zen | Buff para todos los de la sala: +20 % de zen por 1 h, con icono | A |
 
