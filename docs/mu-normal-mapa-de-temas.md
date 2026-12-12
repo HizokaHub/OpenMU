@@ -14,7 +14,7 @@
 
 Pendientes, en orden:
 
-1. **Fórmulas de stats** (diseño): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
+1. **Fórmulas de stats** (diseño, opciones presentadas en la §21, **sin decidir**): cada punto suma algo real en cualquier stat y clase hasta 65.000 o más; puntos conservados entre resets, sin tope total; ítems y stats 50/50; jefe ~5 min en grupo de 5; duelo 12-18 s. Fijar junto con ellas el tope por stat.
 2. Sumar muchos puntos de golpe: el botón «+» suma de a uno y `/addagi` no hizo nada en la prueba (sin revisar por qué).
 3. El cliente de 32 bits no se ha publicado a los amigos y el servidor ya lo necesita (`tools/publicar-cliente.ps1 -ExigirActualizacion`; preguntar antes).
 4. Tema 2 (monstruos).
@@ -651,3 +651,29 @@ Reemplaza la nota de velocidad de §18. El personaje nuevo parte en 1.
 - El MOBA usa su propia velocidad y no cambia.
 
 **Aplicada en el servidor** (`src/GameLogic/NormalAttackSpeed.cs`, pruebas en `NormalAttackSpeedTests.cs`): misma tabla para todas las clases, para la velocidad de ataque y la mágica; armas, ítems y buffs (`AttackSpeedAny`) suman hasta 40. Probado en juego con un Dark Knight y su arma (+20): 3.000 de Agilidad muestra 144 y 65.500 muestra 180. El usuario decidió dejarla así (2026-12-12).
+
+## 21. Tema 1: fórmulas de stats (opciones presentadas el 2026-12-12, sin decidir)
+
+Base ya aceptada (§7): `f(pts) = (pts / 65.500)^0,6`. Con 2.000 puntos da 12 % del máximo, con 16.000 el 43 %, con 33.000 el 66 %. Los últimos puntos suman poco (≈0,001 % del máximo cada uno), pero nunca cero.
+
+### Lo que hoy deja de sumar (leído en el código, sin medir en juego)
+
+- **Defensa plana** (`AttackableExtensions.cs`, se resta al golpe): un DK con 16.000 de Agilidad recibe solo el daño mínimo (nivel del monstruo / 10) de un Dark Iron Knight (2.601).
+- **Esquivar:** con 7.400 de Agilidad ese mismo monstruo acierta el 3 % y además pega al 30 % (`Overrates`).
+- **Daño:** el multiplicador de la habilidad (Energía) multiplica al daño de la Fuerza: ≈900.000 por golpe con el DK lleno (§17).
+- **Buffs con tope bajo:** Barrera del alma al máximo (70 %) con 3.000 de Agilidad; Swell Life con ≈3.800 de Energía; Innovation y Weakness con ≈4.000. Lo ya elegido por clase («con la curva») lo corrige; duración y probabilidad deben seguir la misma regla.
+- **Stats casi muertos:** la Fuerza de las clases mágicas.
+
+### Opciones
+
+| Punto | A (recomendada) | B | C |
+|---|---|---|---|
+| 1. Daño | El stat principal pone el daño; el segundo lo sube hasta ×2; ambos con `f` | Todo se suma, sin multiplicar | Como hoy, con números más chicos |
+| 2. Defensa | Reduce un porcentaje según `f`, hasta un máximo (partida: 60 % con stats e ítems llenos) | `defensa / (defensa + K del nivel del atacante)` | Dejar la resta y subir el daño de los monstruos (tema 2) |
+| 3. Esquivar y acertar | Esquivar hasta 30 %; acertar de 85 % a 100 %; ambos con `f` | Sin esquiva por stats (solo ítems y buffs) | Como hoy, con monstruos reescalados |
+| 4. Stats poco útiles | Cada stat tiene un efecto propio en cada clase (p. ej. Fuerza en magos: ignorar parte de la defensa) | Los stats ajenos a la clase dan un poco de daño extra | Los stats ajenos dan vida y escudo |
+| 5. Tope por stat | 65.500 (coincide con la tabla de velocidad) | 65.000 | Sin tope: sobre 65.500 la curva sigue (la velocidad no) |
+
+Puntos para llenar todo con ≈2.000 por reset (5 por nivel) o ≈2.800 (7): DK/DW/Elf/Summoner ≈131 resets, MG/RF ≈94, DL (5 stats) ≈117.
+
+Los valores absolutos (daño y vida máximos) se calibran con los monstruos (tema 2) y los ítems (tema 6): jefe ≈5 min en grupo de 5, duelo 12-18 s, ítems/stats 50/50.
