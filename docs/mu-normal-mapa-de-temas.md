@@ -1707,3 +1707,8 @@ Común: entrada 200.000, salas por rango, ganar o perder paga el premio de event
 A (recomendada): grupo de 1 a 5 del mismo rango, cada grupo en su sala, la dificultad crece con la gente. B: sala abierta por rango hasta 10, sin armar grupo. C: sin camino ni meta, solo aguantar oleadas (menos trabajo).
 
 **DECIDIDO (2026-12-13): Doppelganger A**, y los monstruos tienen que dar pelea según el rango (vida y daño calibrados por sala, probando). Sigue Imperial Guardian.
+
+**Imperial Guardian (presentado, sin aprobar).**
+Hoy (código y base local, sin probar): no se puede jugar. 4 mapas (69-72) con 92 a 110 monstruos puestos, objetos (Gaion's Order, fragmentos de Secromicon) y en el cliente la ventana de entrada, el cronómetro y el resultado; falta la lógica en el servidor.
+MU original (de memoria general, por verificar): calabozo por etapas en grupo, con puertas que romper y jefes; el mapa cambia según el día.
+A (recomendada): incursión semanal; a cualquier hora, 1 vez por semana por cuenta (se gasta solo al terminarla), grupo de 1 a 5 del mismo rango, las 4 zonas seguidas; premio: 1 pieza ancient de la clase y EXP y zen de 3 resets. B: como el original, evento diario con el mapa según el día y el premio de eventos A. C: apagado por ahora, para no repartir a la gente en más eventos.
