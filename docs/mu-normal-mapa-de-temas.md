@@ -1421,3 +1421,9 @@ Efecto calculado, sin medir: máximo por hora de 6.000 / 9.600 / 14.400 (zonas d
 
 B: como hoy (por nivel del monstruo). C: todos los mapas sueltan cualquier set y los altos con mejor calidad. Siguiente punto: cada cuánto cae (la medida debe ser por hora o por reset, no por muerte); falta aclarar «full D».
 
+**Nexus MU (su sitio, 2026-12-13; el usuario tiene su cliente instalado, pero las probabilidades son del servidor):** EXP ×5.000, «Drop 60 %» sin explicar; no publica la probabilidad de excelente. Joyas propias: Kondar (deja el objeto full excelente, 6 opciones) y Luck, de su tienda de Goblin Points y algunos eventos y cajas. VIP Premium: +15 con 100 % de éxito.
+
+**Opciones hoy en nuestro servidor:** +0 a +15 con Bless, Soul y Chaos Machine; adicional hasta +16 con Jewel of Life (50 %, al fallar se pierde la opción); suerte solo al caer (25 %); excelente 0,01 % por muerte, casi siempre 1 opción (máximo 2; la segunda 0,1 %) y no se pueden agregar.
+**Usuario:** quiere que el excelente caiga más, sin caer full. **Propuesto (sin aprobar):** A (recomendada) excelente ≈4 veces más (0,04 %), cae con 1-2 opciones y siempre con suerte; nueva joya que agrega una opción excelente (hasta 6, con probabilidad de fallo sin romper el objeto), de jefes, eventos y jaulas, comerciable. B: caen a veces con 4-6 opciones, muy raro. C: Chaos Machine uniendo dos excelentes iguales.
+El punto 1 (sets por mapa) quedó sin respuesta.
+
