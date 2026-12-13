@@ -1224,3 +1224,21 @@ Máximo posible hoy con todo: gratis ≈×1.280, VIP ≈×1.520, Premium ≈×1.
 **Zen del reset (presentado, sin aprobar).** Hallazgo: el zen que cae es igual a la EXP ganada (`DefaultDropGenerator`: `gainedExperience + 7`, 50 % de las muertes), así que con ×500 cada reset dejaría ≈1.900 millones de zen (tope 2.147 millones) y el zen no valdría nada. **Hay que separarlo del multiplicador** (zen como con ×1): ≈3,8 millones por reset de jugador gratis. VIP y Premium necesitan +40 % / +80 % de zen, o juntarían menos por reset. Hoy el reset cobra 1 zen × número de reset y está apagado (`ResetStats = true` aún en la base).
 Costo por reset: **A (recomendada)** 2 millones fijos (≈la mitad de lo cazado); B por tramos 1 / 2 / 3 millones (1-50, 51-130, 131+); C crece con cada reset (30.000 × número), contrario a que sea cada vez más fácil.
 
+**DECIDIDO (2026-12-13), reemplaza el tope de 1 nivel cada 4 resets:** el master queda **bloqueado hasta ser full (reset 130)** y después es libre hasta 200, con EXP ×100 y en los spawns normales del juego (sin spots nuevos). Estimado: 11 a 61 h de caza.
+
+**Dónde se gana master** (monstruos de nivel 95 o más, nivel 400 y 3.ª clase; base local):
+
+| Mapa | Niveles que sirven | Monstruos | Entrada |
+|---|---|---|---|
+| Swamp of Calmness | 95-137 | 282 | 400 |
+| LaCleon (Raklion) | 102-148 | 120 | 280 |
+| Vulcanus (PvP) | 100-124 | 179 | 30 |
+| Karutan 1 y 2 | 99-120 | 256 | 170 |
+| Kanturu | 98-129 | 107 | 160 |
+| Aida | 98-120 | 98 | 150 |
+| Icarus | 96-108 | 25 | 170 |
+
+También Kalima, Crywolf, Land of Trials y los mapas de Balgass (acceso especial).
+
+**Queda abierto de nuevo:** sin el tope, los resets 131-1.000 no dan nada. Opciones: **A (recomendada)** hitos cada 100 resets (título, aura, rango de salas); B fichas por reset para una tienda; C solo ranking.
+
