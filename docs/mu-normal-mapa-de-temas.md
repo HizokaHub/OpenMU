@@ -1246,3 +1246,8 @@ También Kalima, Crywolf, Land of Trials y los mapas de Balgass (acceso especial
 
 Qué da cada hito (sin aprobar): **A (recomendada)** título y caja de joyas cada 50, aura nueva cada 100, rango de salas de jefes más duro en 300 y 600; B +0,5 % de poder permanente por hito (+9 % en total); C solo apariencia (título, aura, mascota).
 
+**20 ideas para los hitos (sin aprobar; F fácil, solo servidor; M medio; D difícil, cliente o arte).** Prestigio: 1 título (M), 2 aura (M), 3 brillo de arma o alas (D), 4 anuncio a todo el servidor (F), 5 salón de la fama (F), 6 estatua en Lorencia (M), 7 color de nombre (M). Comodidad: 8 página de baúl (F), 9 inventario extra (F), 10 vale para repartir stats (M), 11 vale para repartir master (M), 12 viajes gratis (F), 13 más horas de `/offlevel` (F, cuando exista el tope). Objetos: 14 caja de joyas (F), 15 talismán o amuleto (F, §32/§35), 16 plumas y materiales de alas (F), 17 entradas a eventos (F), 18 mascota o montura exclusiva sin bono de EXP (M), 19 anillo de transformación (M). Contenido: 20 sala de jefes para veteranos (D).
+
+**Calendario propuesto:** 150 título y joyas · 200 aura bronce · 250 baúl · 300 sala de jefes veterana · 350 talismán y entradas · 400 aura plata · 450 vales de stats y master · 500 mascota y anuncio · 550 plumas · 600 segunda sala veterana · 650 inventario · 700 título y anillo · 750 amuletos · 800 aura oro · 850 color de nombre · 900 brillo de arma · 950 caja grande de joyas · 1.000 estatua, título «Leyenda» y paso al grand reset.
+Reglas propuestas: objetos ligados a la cuenta y entregados una vez por cuenta; prestigio por personaje; sin poder permanente.
+
