@@ -1644,3 +1644,5 @@ Común a las tres opciones: bonos en porcentaje, pieza ancient con la base del e
 **Happy Hour (presentado, sin aprobar).**
 Hoy (`HappyHourPlugIn.cs` y base local, sin probar en juego): activo; 00:05, 06:05, 12:05 y 18:05 (hora del servidor), 1 hora, EXP ×1,5 normal y master; no toca zen, joyas ni objetos; aviso en inglés. Con ×500 queda ×750 (VIP ×1.050, Premium ×1.350).
 A (recomendada): 2 al día, 13:00 y 21:00, 1 hora, EXP ×1,5; nada más. B: como hoy. C: como A más joyas ×1,5 (quien juega 4 h/día y toma una juntaría el set +15 ≈2-3 semanas antes; calculado). Común: aviso en español y 5 minutos antes.
+
+**DECIDIDO (2026-12-13): Happy Hour A.** 2 al día, 13:00 y 21:00 (hora del servidor), 1 hora, EXP ×1,5 normal y master, sin tocar joyas, objetos ni zen; aviso en español y 5 minutos antes. A programar. Sigue Dragón Rojo.
