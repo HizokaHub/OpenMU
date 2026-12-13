@@ -1430,3 +1430,9 @@ El punto 1 (sets por mapa) quedó sin respuesta.
 **Detalle de porcentajes (presentado, sin aprobar).** Excelente 0,04 % por muerte (hoy 0,01 %): cada 1 h 15 a 2.000 muertes/h, cada 25 min a 6.000; en jaulas, la mitad. 10 % de los excelentes con 2 opciones (hoy 0,1 %). ≈40 objetos excelentes posibles por zona (25 a nivel 148): una pieza concreta ≈cada 50 h a 2.000/h; las 5 piezas del set ≈114 h sin comerciar. Joya de opción excelente 0,003 % (cada ≈17 h a 2.000/h, ≈5,5 h a 6.000) más jefes y eventos (≈1 cada 2-3 días, supuesto). Éxito por opción 2.ª a 6.ª: 70/60/50/40/30 %, sin romper: ≈11 joyas por pieza, ≈55 el set. Jugador a 4 h/día: set excelente de 6 opciones en ≈3 meses; a 16 h/día matando rápido, en semanas (ver tema 12).
 **Hallazgo:** `ExcellentItemDropLevelDelta=25` impide que caigan excelentes de objetos con nivel de caída >123 (Dragon Knight, Venom Mist, Sylphid Ray…). Propuesto ponerlo en 0.
 
+**DECIDIDO (2026-12-13):**
+- Excelentes: salen con **suerte 50 %** (se entiende que los objetos normales siguen en 25 %). Sin objeción, se toma por aprobado el resto: 0,04 %, 10 % con 2 opciones y quitar la exigencia de 25 niveles. Juntar las 5 piezas con suerte: ≈230 h sin comerciar.
+- **Joya de opción excelente: costosa; no cae de monstruos comunes**, se entrega como premio (eventos aún por configurar, tema 10). Reemplaza el 0,003 %.
+
+**Cuántas joyas entregar (presentado, sin aprobar):** set de 6 opciones ≈55 joyas. A (recomendada): ≈3 por semana a quien participa siempre → ≈4-5 meses; B ≈1 por semana → ≈1 año; C ≈5 por semana → ≈2,5 meses. Premio también de jefes. Comerciable.
+
