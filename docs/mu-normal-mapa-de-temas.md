@@ -1732,3 +1732,18 @@ A (recomendada): 2 veces al día, hasta 15 por sala de rango, difícil pero no i
 **Calendario (presentado, sin aprobar). Hora del servidor.**
 A (recomendada), bloque de 2 horas que se repite todo el día (H = hora par): H:00 jefe · H:15 Blood Castle · H:30 jefe · H:45 Chaos Castle · H+1:00 jefe · H+1:15 Devil Square · H+1:30 jefe · H+1:45 Illusion Temple. Horas fijas: Happy Hour 13:00 y 21:00; invasión dorada 00, 04, 08, 12, 16 y 20 h; Kanturu 14:00 y 22:00; White Wizard 15:00 y 23:00; Crywolf miércoles y domingo 20:00; Castle Siege sábado 20:00 (durante Crywolf y Castle Siege no hay jefes ni eventos). Doppelganger e Imperial Guardian: a cualquier hora.
 B: cada evento cada 1 hora. C: como A, con los eventos solo de 10:00 a 02:00 (de noche quedan jefes e invasiones).
+
+## 55. Crywolf, premios de eventos y simulación con bots (2026-12-13)
+
+**DECIDIDO (usuario): Crywolf.** El jefe y su ataque son proporcionales a los participantes. Las elfas se conectan al altar dejando un clon activado y siguen jugando el evento. Se gana ≈2 de cada 3 veces y la tercera también debe poder ganarse (nada de derrota forzada). Propuesto sin confirmar: el clon se puede atacar y, si cae, hay que reconectar el altar (el MOBA ya tiene clones que se pueden reutilizar).
+
+**PEDIDO (usuario): faltan premios.** Posibilidad de una joya de opción excelente y de piezas de set (partes, no el set completo), según el rango. Números de partida, a comparar en la simulación (por victoria, primeros 3 eventos del día; reemplaza el 10 % de joya extra de §51): poco = 8 % pieza excelente del rango y de la clase, 2 % joya; medio (recomendado) = 15 % y 5 % (máx. 2 joyas extra por semana); mucho = 30 % y 10 %. Eventos: Blood Castle, Devil Square, Illusion Temple, Doppelganger, Crywolf y Kanturu (Chaos Castle e Imperial Guardian ya dan ancient).
+
+**PEDIDO (usuario): simular todo antes de darlo por bueno**, con 100 y con 200 bots que se porten como jugadores normales, con personalidades (leveo, farmeo, rutas distintas, quedarse más en un mapa chico, comercio, eventos, etc.): joyas, mercado, zen, eventos, progresión. Que aprendan y se perfeccionen si se puede.
+
+**Lo que ya existe** (`src/GameLogic/Bots/`, ≈8.000 líneas, sin probar para esto): bots sin cliente que cazan según su nivel, suben, resetean, compran y venden al NPC, usan joyas, forman grupo, ponen buffs y alas; a Blood Castle, Devil Square y Chaos Castle solo entran detrás de un humano. No tienen mercado ni van solos a eventos o jefes, y juegan en tiempo real.
+
+**Cómo simular (presentado, sin aprobar).**
+A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugadores con personalidades y aprendizaje por prueba y resultado, meses de juego en minutos, con los números de este documento; 2) después de programar los eventos, bots en el servidor para probar el combate (Crywolf 2 de 3, jefes). B: todo con bots en el servidor (más fiel; hay que programar todo antes y 1 mes simulado = 1 mes real). C: bots manejados por un modelo de IA de pago (cuesta dinero real por decisión; no recomendado).
+
+**Pendiente:** calendario (§54/§55, A/B/C presentado sin respuesta); el simulador puede compararlos. El juego no se ha modificado.
