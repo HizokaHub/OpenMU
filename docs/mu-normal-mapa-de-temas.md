@@ -1469,3 +1469,9 @@ A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation
 
 **DECIDIDO (2026-12-13): alas B, como hoy** (en el 2.º nivel al fallar se pierde todo).
 
+**Alas de 3.º nivel hoy (`ChaosMixes.cs`, respuesta al usuario):** Pluma de Cóndor = etapa 1 (alas 2.º +9 con adicional + objeto ancient +7 con adicional + Chaos + Creation + 10 Soul empaquetadas; máx. 60 %, 200.000 de zen por punto de %). Etapa 2 = Pluma de Cóndor + excelente +9 con adicional + Chaos + Creation + 10 Soul + 10 Bless + Flame of Condor (0,1 % en Barracks of Balgass; falta revisar cómo se entra) → máx. 40 %.
+
+## 47. Tema 8: zen por venta a comerciantes (presentado, sin aprobar, 2026-12-13)
+
+Precio de venta hoy (`ItemPriceCalculator`): Bless 3.000.000, Soul 2.000.000, Chaos 270.000; objeto de nivel alto ≈100.000 (estimado). Con el 3 % (60 objetos/h a 2.000 muertes/h) vender todo da ≈6-8 millones por hora, más que los 5 millones por reset presupuestados. A (recomendada): comerciantes pagan la décima parte por objetos y joyas (servidor y cliente, que calcula el precio que muestra). B: mantener precios y quitar el zen que cae por reset. C: dejar como está.
+
