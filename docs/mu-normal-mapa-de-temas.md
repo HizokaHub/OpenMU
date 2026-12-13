@@ -1115,3 +1115,15 @@ En la C, los puntos master se ganan **cazando en nivel 400**; los resets solo su
 
 Paquete recomendado: 1 + 3 + 4, y 5 a medida que se desarrolla.
 
+**Metas fijadas por el usuario (2026-12-12; descartan el paquete anterior):** llegar a **130 resets en 1 mes jugando 16 h al día** (≈480 h) y el **set full +15 gratis en 3 meses como mínimo**. Sin afectar en lo posible lo ya definido.
+
+**Se logra sin cambiar nada de lo definido:** el tiempo por reset lo fija la EXP necesaria en cada reset (tema 4, aún sin diseñar), ajustable en vivo. El set full se calibra en los temas 6 y 7, contando talismán, amuleto, plumas y fragmentos de jefes.
+
+| Opción (130 resets ≈480 h) | 1.er reset | 50 | 130 |
+|---|---|---|---|
+| A: cada reset un poco más rápido | 5 h | 4 h | 2,4 h |
+| **B (recomendada):** bienvenida y luego como A | 1,5 h (resets 1-5) | 4,1 h | 2,4 h |
+| C: todos tardan lo mismo | 3,7 h | 3,7 h | 3,7 h |
+
+Con cualquiera: 130 resets en 30 días a 16 h (60 a 8 h; 20 en AFK continuo). Siguiendo de 2,4 h a 1 h, los 1.000 toman ≈4 meses a 16 h y 8 a 8 h. Sin medir en juego.
+
