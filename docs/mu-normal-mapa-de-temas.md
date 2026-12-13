@@ -1391,3 +1391,5 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 Efecto calculado, sin medir: máximo por hora de 6.000 / 9.600 / 14.400 (zonas de 5 / 8 / 12), ≈3 veces más que con 10 s. Con ≈3.000 monstruos por reset, un personaje que mate al instante haría un reset en ≈20 min en una zona de 8, y 130 resets en menos de una semana a 16 h (antes ≈11 días). También ≈3 veces más joyas, objetos y zen por hora.
 **Propuesto (sin aprobar):** mantener 3 s y bajar joyas y zen por monstruo para que el set +15 siga costando ≥3 meses.
 
+**DECIDIDO (2026-12-13): se compensan los 3 segundos** bajando joyas y zen por monstruo para que el set +15 siga costando ≥3 meses; cantidades en los temas 6 (objetos y drops), 7 (joyas) y 8 (zen). El zen por reset sigue siendo la referencia (≈5 millones).
+
