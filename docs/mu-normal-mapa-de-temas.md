@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Toca el tema 3 (resets, §41, presentado sin decidir).** Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 en curso (§41): falta qué dan los resets 131-1.000.** Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1061,7 +1061,7 @@ Hoy no existen. §23 planteó zonas desde 30, 70 y 110 resets. Fuerza respecto d
 | B | Copias aparte, como las salas de jefe | Por resets, sin amontonarse | Igual que A |
 | C | Un sector en 3 mapas altos | Cualquiera, a su riesgo | Igual que A |
 
-## 41. Tema 3: reglas de reset (propuesta, sin aprobar)
+## 41. Tema 3: reglas de reset (en curso)
 
 Ya decidido: 5 y 7 puntos por nivel; los puntos se conservan al resetear; tope 65.500 por stat, sin tope total. Con eso el personaje queda lleno en el reset ≈131 (clases de 5 puntos), ≈117 (DL) y ≈94 (MG, RF).
 Hoy (BD leída el 2026-12-11, `diseno-progresion-resets.md` §3): reset desactivado; vuelve a nivel 10; cuesta 1 zen × nº de reset; `ResetStats = true` (borra los stats: hay que cambiarlo).
@@ -1071,4 +1071,25 @@ La meta antigua (1.000 resets en ~6 meses, ~1.440 h) deja ~870 resets sin puntos
 |---|---|---|---|---|
 | 1. Hasta dónde llegan los resets | Tope cuando el personaje se llena; el primer reset tarda 1 h y el último ≈21 h (total ≈1.440 h, ~6 meses a 8 h) | 1.000 resets; desde el 132 dan otras cosas (tema 11) | Sin tope: desde el lleno solo suman ranking | A |
 | 2. Al resetear | Vuelve a nivel 1 y cuesta zen que sube con cada reset (cifras en el tema 8) | Vuelve a nivel 10 y es casi gratis (como hoy) | Vuelve a nivel 1 y es gratis | A |
+
+**Decidido por el usuario (2026-12-12; descarta las opciones de arriba):**
+- Cada reset se hace **más rápido** que el anterior (se descarta alargarlos).
+- El reset devuelve a **nivel 10** y conserva equipo, stats y todo el avance; solo se reinicia el nivel.
+- Cuesta zen: un descuento grande, que obligue a farmear sin ser un obstáculo. Quien solo sube para resetear alcanza igual y le sobra menos; los eventos dan bastante más.
+- **Premio de carrera:** primero en llegar a 130 resets con set full, y premios de consuelo de mejor a peor del 2.º al 5.º.
+- Máximo **1.000 resets** y después **grand reset** (máximo 1.000 según el usuario; la meta es que el servidor dure mucho). Hasta dónde llegar se resuelve en conjunto.
+
+**Cálculo (supuesto, sin medir):** minutos por reset 60 (1.º), 40 (10.º), 25 (50.º), 15 (130 en adelante). 130 resets ≈ 56 h; 1.000 ≈ 274 h (≈34 días a 8 h). Con 8 resets por día a velocidad completa: 1.000 en ≈4 meses. 1.000 grand resets de 1.000 resets = 342 años; 10 grand resets ≈ 3,4 años.
+
+**Propuestas sin aprobar:**
+- Zen del reset ≈60 % del que se recoge cazando en esa subida, fijado por tramos (no sobre lo que se lleva encima).
+- En la carrera no cuenta el set comprado (§18 prevé vender sets full y VIP).
+- Duración: 8 resets diarios a velocidad completa; sobre eso se puede seguir, más lento.
+- Grand reset: máximo 10.
+
+| Resets 131-1.000 | Qué dan |
+|---|---|
+| **A (recomendada)** | 1 punto del árbol master cada 4 resets (≈217; el juego ya trae el árbol, máximo 200 niveles master) y título y aura cada 100 |
+| B | Contenido nuevo cada 100: rango de salas y zonas élite, alas, monturas |
+| C | Cada reset da una ficha para una tienda (mascotas, alas, apariencia) |
 
