@@ -1455,3 +1455,7 @@ A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation
 
 **Punto 2, fallo en la Chaos Machine +10 a +15 (presentado, sin aprobar).** Hoy: éxito 60/60/55/55/50/50 % (+25 con suerte) y al fallar el objeto desaparece. Riesgo nuevo: una pieza excelente con opciones subidas cuesta ≈11 joyas raras. A (recomendada): normales como hoy; excelentes no desaparecen, vuelven a +9. B: como hoy. C: nada desaparece, todo vuelve a +9. Gasto de joyas y zen en la máquina: igual en los tres.
 
+**DECIDIDO (2026-12-13): si falla la Chaos Machine, el objeto excelente no se rompe y vuelve a +6** (se entiende que el normal sigue desapareciendo).
+
+**Corrección de cálculo (simulación de 200.000 piezas con suerte, de +0 a +15):** por pieza, si se rompe (hoy) 88 Bless, 66 Soul, 15 Chaos y 3,8 objetos; volviendo a +9: 56 / 50 / 15; volviendo a +6: 71 / 66 / 15 y 1 objeto. Lo dicho antes (270 Bless y 250 Soul el set) era corto: son ≈355 Bless y 330 Soul (excelente) o 440 y 330 (normal). Con 0,03 % el set +15 tarda ≈5 meses a 4 h/día sin eventos ni comercio. **Propuesto:** Bless y Soul a 0,04 % (≈3,7 meses).
+
