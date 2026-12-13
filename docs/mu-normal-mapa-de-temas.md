@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 en curso (§41): falta qué dan los resets 131-1.000.** Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). Sigue el tema 5, mapas y spots. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1301,4 +1301,22 @@ Tiempo estimado al reset 200 jugando sin parar: ≈10 días gratis, ≈6 con VIP
 
 **Grand reset (presentado, sin aprobar).** Hoy no existe en el código. 1.000 resets ≈880 h con ×500 (≈110 días a 8 h, 55 a 16 h), estimado. Propuestas: **A (recomendada)** al llegar a 1.000, cuesta 100 millones de zen, el contador vuelve a 0 y se conserva todo; da título y aura propios de cada grand reset y los hitos de 50 se repiten; máximo 10 (≈3 años a 8 h). B cada grand reset sube 1.000 el tope por stat (hasta +10.000). C solo ranking y título.
 Con 1.000 grand resets (lo pedido antes) serían unos 300 años: se propone máximo 10.
+
+## 42. Tema 3: resumen vigente de resets (2026-12-13)
+
+Reemplaza todo lo que §41 diga distinto.
+
+- **Reset:** en nivel 400 vuelve a nivel 10 y conserva equipo, stats y avance (cambiar `ResetStats` a falso). Máximo 1.000. Stats llenos cerca del reset 130.
+- **Costo en zen:** 1 millón (resets 1-50), 2 millones (51-130), 3 millones (131+).
+- **EXP:** fija ×500; VIP ×700; VIP Premium ×900. Master ×100.
+- **VIP de regalo:** 1 mes a los nuevos.
+- **MOBA:** se entra con nivel 400.
+- **Zen:** separado de la EXP, ≈5 millones por reset.
+- **Master:** bloqueado hasta el reset 130; después libre hasta 200, en los spawns normales; mejoras del árbol en porcentaje (≈+15 %).
+- **Hitos cada 50 resets (150-1.000):** joyas, zen y premio de jefe al azar; salas de jefes para veteranos en 300 y 600.
+- **Carrera al reset 200:** VIP normal 30, 25, 20, 15 y 7 días (1.º a 5.º).
+- **Tienda:** las 20 ideas son catálogo de venta; los sets vendidos no se tradean y son de la cuenta.
+- **Grand reset:** a los 1.000 resets, 100 millones de zen, conserva todo, contador a 0, los hitos se repiten; máximo 10; sin título ni aura.
+
+**Propuestas sin confirmar:** tope de bonos de EXP ×1.500; cantidades del paquete de hitos (§41); VIP y Premium con +40 % / +80 % de zen; MOBA «nivel 400 o al menos 1 reset»; que la penalización de EXP use solo el nivel normal, sin el master.
 
