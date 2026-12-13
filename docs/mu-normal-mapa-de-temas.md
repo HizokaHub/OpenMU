@@ -1451,3 +1451,7 @@ El punto 1 (sets por mapa) quedó sin respuesta.
 **Punto 1, cada cuánto caen las joyas (presentado, sin aprobar).** Hoy: grupo de joyas 0,1 % por muerte repartido entre 10 objetos (incluye Ale, Imp, Guardian Angel, Uniria, Town Portal) → ≈0,01 % cada joya.
 A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation 0,005 %, sin la basura; set +15 en ≈3-4 meses a 4 h/día (2.000 muertes/h). Se necesitan ≈270 Bless, 250 Soul y 60 Chaos para 5 piezas +15 (estimado). B: el doble (≈2 meses). C: como hoy (≈1 año).
 
+**DECIDIDO (2026-12-13): caída de joyas A** (Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation 0,005 %; sin la basura del grupo; en jaulas la mitad).
+
+**Punto 2, fallo en la Chaos Machine +10 a +15 (presentado, sin aprobar).** Hoy: éxito 60/60/55/55/50/50 % (+25 con suerte) y al fallar el objeto desaparece. Riesgo nuevo: una pieza excelente con opciones subidas cuesta ≈11 joyas raras. A (recomendada): normales como hoy; excelentes no desaparecen, vuelven a +9. B: como hoy. C: nada desaparece, todo vuelve a +9. Gasto de joyas y zen en la máquina: igual en los tres.
+
