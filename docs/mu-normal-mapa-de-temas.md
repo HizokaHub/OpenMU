@@ -1747,3 +1747,5 @@ B: cada evento cada 1 hora. C: como A, con los eventos solo de 10:00 a 02:00 (de
 A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugadores con personalidades y aprendizaje por prueba y resultado, meses de juego en minutos, con los números de este documento; 2) después de programar los eventos, bots en el servidor para probar el combate (Crywolf 2 de 3, jefes). B: todo con bots en el servidor (más fiel; hay que programar todo antes y 1 mes simulado = 1 mes real). C: bots manejados por un modelo de IA de pago (cuesta dinero real por decisión; no recomendado).
 
 **Pendiente:** calendario (§54/§55, A/B/C presentado sin respuesta); el simulador puede compararlos. El juego no se ha modificado.
+
+**DECIDIDO (2026-12-13): simulación A.** Especificación en [mu-normal-simulacion-spec.md](mu-normal-simulacion-spec.md). Corrección de una cifra dada al decidir el premio de eventos: «1 reset» son ≈50 min de caza para un veterano pero ≈2 h para uno nuevo, así que el «+23 %» vale solo para veteranos; el nuevo avanza bastante más. Lo mide el simulador.
