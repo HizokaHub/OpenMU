@@ -1373,3 +1373,9 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 
 **¿A qué jaula se parece un monstruo de Raklion? (calculado con §21-§23 y §39; calibración presentada, sin aprobar).** Con la tabla aprobada (§39), Raklion es para un personaje sin reset (19.000 de vida; los 68.000-265.000 citados antes son los valores de hoy en la base). Se parece a la jaula 1, algo más débil. Propuesta: cada jaula da a su tramo la misma pelea que Raklion a un sin reset (≈8 s por monstruo, con equipo básico igual); fuerza respecto de Raklion, tomando el reset medio del tramo: jaula 1 (1-5) ×1.7; jaula 2 (6-10) ×2.7; jaula 3 (11-20) ×3.9; jaula 4 (21-30) ×5.4; jaula 5 (31-40) ×6.9; jaula 6 (41-55) ×8.8; jaula 7 (56-70) ×10.2; jaula 8 (71-90) ×10.8; jaula 9 (91-110) ×11.0; jaula 10 (111-130) ×11.0.
 
+**DECIDIDO (2026-12-13):**
+- Jaulas calibradas así (fuerza frente a Raklion de la tabla anterior; las jaulas 7 a 10 se diferencian sobre todo subiendo el daño del monstruo).
+- **Quien tenga más resets que el rango de una jaula no puede entrar**, ni caminando ni con el teleport del Soul Master. Quien tenga menos solo recibe la advertencia (lo ya decidido).
+
+**Para programar el bloqueo:** abrir la puerta solo en el cliente de quien puede entrar (paquete 0x46 por jugador) y validar en el servidor caminata, teleport, /move e invocación del grupo (Lord Emperor). Incluido como parte del bloqueo (a probar): el veterano tampoco puede dañar desde fuera a monstruos ni jugadores de la jaula, y si al usar /reset dentro supera el rango, sale al pasillo. Con esto ya no hace falta dar menos EXP fuera del tramo para frenar a los veteranos (parte de la opción A anterior).
+
