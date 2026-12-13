@@ -1459,3 +1459,7 @@ A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation
 
 **Corrección de cálculo (simulación de 200.000 piezas con suerte, de +0 a +15):** por pieza, si se rompe (hoy) 88 Bless, 66 Soul, 15 Chaos y 3,8 objetos; volviendo a +9: 56 / 50 / 15; volviendo a +6: 71 / 66 / 15 y 1 objeto. Lo dicho antes (270 Bless y 250 Soul el set) era corto: son ≈355 Bless y 330 Soul (excelente) o 440 y 330 (normal). Con 0,03 % el set +15 tarda ≈5 meses a 4 h/día sin eventos ni comercio. **Propuesto:** Bless y Soul a 0,04 % (≈3,7 meses).
 
+**DECIDIDO (2026-12-13): Bless y Soul se quedan en 0,03 %** (a 16 h/día el set +15 excelente tomaría ≈5 semanas; a 4 h/día ≈5 meses).
+
+**Bless y Soul hoy (base local):** Bless 100 % hasta +6. Soul +6→+9: 50 % por nivel (75 % con suerte); al fallar en +6 baja a +5, en +7 o +8 baja a +0. De +6 a +9 de una vez: 12 % sin suerte, 42 % con suerte; gasto medio 14 Soul y ≈22 Bless sin suerte, 5,5 Soul y ≈5 Bless con suerte. (Presentado: dejarlo así.)
+
