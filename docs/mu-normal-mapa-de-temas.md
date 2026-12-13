@@ -1127,3 +1127,11 @@ Paquete recomendado: 1 + 3 + 4, y 5 a medida que se desarrolla.
 
 Con cualquiera: 130 resets en 30 días a 16 h (60 a 8 h; 20 en AFK continuo). Siguiendo de 2,4 h a 1 h, los 1.000 toman ≈4 meses a 16 h y 8 a 8 h. Sin medir en juego.
 
+**Elegido por el usuario:** opción A, con 2,5 h el primer reset y 1 h en el 130, más **EXP ×2 en el lanzamiento hasta el reset 5** (VIP acelera después). **Por confirmar:** con esas cifras 130 resets son ≈221 h = **14 días a 16 h** (28 a 8 h), la mitad de la meta de 1 mes.
+
+| Curva (con ×2 en los primeros 5) | Resets 1-5 | 6 | 50 | 130 | Días a 16 h |
+|---|---|---|---|---|---|
+| Tus cifras, base 2,5→1 h | 1,25 h | 2,4 h | 1,9 h | 1 h | 14 |
+| **Recomendada:** base 5→2,4 h | 2,5 h | 4,9 h | 4 h | 2,4 h | 29 |
+| Base 6,4→1 h | 3,2 h | 6,2 h | 4,3 h | 1 h | 29 |
+
