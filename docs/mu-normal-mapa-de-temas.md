@@ -1632,3 +1632,9 @@ A (recomendada): quien participa de verdad recibe Chaos (1 / 1 / 2 / 2 según ra
 **Siguiente, 4c:** fuerza de los bonos de set (hoy fijos: +10 fuerza, +20 defensa, +30 daño; con stats de miles casi no se notan).
 
 **DECIDIDO (2026-12-13): ancient B, de la clase del ganador, al azar y sin fichas.** Sale cualquier pieza de set ancient que la clase del ganador pueda usar (se entiende que el Rage Fighter recibe las de Leather, Scale, Brass y Plate). Sigue el 4c.
+
+**Punto 4c, fuerza de los bonos ancient (presentado, sin aprobar).**
+Hoy (`AncientSets.cs`, sin probar en juego): tres capas. (1) La pieza trae un extra de defensa o daño (unos pocos puntos). (2) Cada pieza suma +5 o +10 a un stat. (3) Bonos de set desde 2 piezas (con N piezas, los primeros N-1 bonos; completo, todos). Los bonos planos (stat, daño, defensa, vida) casi no se notan con stats de miles; los porcentajes (daño doble hasta 20 %, crítico hasta 20 %) sí, así que hay sets fuertes y sets inútiles. Además los sets son de escalones bajos y medios (Leather a Plate y Dragon en el Caballero), con defensa base muy inferior a Dragon Knight y compañía.
+**Error confirmado (código y base local):** el 6.º bono de Kantata es `ExcellentDamageChance` = 10 (1.000 %) en vez de 0,10: con el set completo todos los golpes salen excelentes. Corregir al programar.
+Común a las tres opciones: bonos en porcentaje, pieza ancient con la base del escalón más alto de la clase, los sets chicos dan su parte proporcional (se pueden combinar dos) y corregir Kantata. La opción fija cuánto vale un equipo ancient completo frente al mejor set excelente de la clase (+15, 6 opciones): A (recomendada) ≈+10 % de daño y aguante; B igual de fuerte, distinto estilo; C ≈+30 %.
+**Pendiente relacionado:** hoy un ancient que no es excelente se rompe si falla la Chaos Machine +10 a +15 (§46).
