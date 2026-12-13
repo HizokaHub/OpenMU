@@ -1265,3 +1265,6 @@ Reglas propuestas: objetos ligados a la cuenta y entregados una vez por cuenta; 
 
 Sorteo de cada premio de jefe: entrada comodín 25 %, mascota por 1 día 20 %, talismán 20 %, amuleto protector 15 %, fruta del jefe 15 %, Pluma de Loch 5 %. Quedan fuera las bendiciones y el título del Dragón Rojo (solo del jefe). Alternativas: el doble (B) o la mitad (C) de zen y joyas.
 
+**DECIDIDO (2026-12-13): costo del reset por tramos:** resets 1-50, 1 millón; 51-130, 2 millones; 131 en adelante, 3 millones.
+Máximo de zen en el inventario: 2.000 millones (límite del cliente, `NewUICustomMessageBox.cpp` ~4582; el servidor admite 2.147). Propuesta sin aprobar: con el zen separado de la EXP, que caigan ≈5 millones por reset (con 3,8 el tramo de 3 millones se llevaría el 80 %, sin contar pociones, helper ni reparaciones).
+
