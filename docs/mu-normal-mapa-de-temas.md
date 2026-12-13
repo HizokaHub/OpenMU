@@ -1617,3 +1617,7 @@ A (recomendada): quien participa de verdad recibe Chaos (1 / 1 / 2 / 2 según ra
 - C: por puesto: 1.º ancient 60 %, 2.º y 3.º 30 %, resto de participantes 3 % (hay que registrar el orden de muerte).
 
 **Siguiente, 4b:** qué ancient sale y cómo se junta un set (hoy al azar entre los 36 sets). Al programar: si la sala se cancela hay que devolver la entrada (hoy solo se devuelve el zen).
+
+**DECIDIDO (2026-12-13): Chaos Castle A sin el mínimo de 5.** Quien entra solo también puede ganar el ancient (el usuario: no es fácil porque los monstruos empujan). Se mantiene el resto de A: ancient 40/60/80/100 % por rango, 1/1/2/2 Bless o Soul, zen 500 mil a 1,2 millones, EXP ≈1/4 de reset, participación ≈1/20 con 6 puntos, máximo 1 premio de ganador al día por cuenta y sin joyas de los monstruos.
+
+**Hallazgo (código, sin probar en juego), punto presentado sin decidir:** el empujón ocurre solo cuando muere un monstruo (50 %, a 3 casillas o menos) y el suelo se achica solo con muertes. Un jugador solo que no mata nada y sobrevive los 10 minutos gana igual. Propuesto: A (recomendada) solo hay ganador si no queda ningún monstruo vivo; B el ganador debe haber matado al menos 30; C dejarlo como está.
