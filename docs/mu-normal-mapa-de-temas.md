@@ -1652,3 +1652,7 @@ Hoy (código y base local, sin probar en juego): activa; 02, 08, 14 y 20 h, 30 m
 A (recomendada): se apaga la invasión; queda solo el jefe 8. B: se mantiene como espectáculo, sin joyas. C: se mantiene con joyas pero como la invasión dorada (por rango, a quien hizo más daño, máximo 1 por cuenta).
 
 **DECIDIDO (2026-12-13): Dragón Rojo A.** Se apaga la invasión de 4 al día; queda solo el jefe 8 (§36). A programar. Sigue White Wizard.
+
+**White Wizard (presentado, sin aprobar).**
+Hoy (código y base local, sin probar en juego): activo; 12, 14, 16, 18, 20 y 22 h, 30 min; en Lorencia, Noria o Devias (uno al azar); 1 White Wizard (nivel 87, 26.000 de vida) que suelta siempre 1 Jewel of Bless, más 25 ogros (nivel 70-74) que sueltan con 80 % el Wizard's Ring (+10 % de daño, +10 de velocidad, se gasta, ligado, 1 por personaje). No reaparecen. Son 6 Bless al día para quien llegue primero.
+A (recomendada): 2 al día; la Bless se sortea entre los que pegaron de verdad, máximo 1 por cuenta al día; el anillo como hoy. B: apagarlo. C: como hoy (6 al día) sin la Bless, solo el anillo.
