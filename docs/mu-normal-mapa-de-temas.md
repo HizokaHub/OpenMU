@@ -1219,3 +1219,5 @@ Máximo posible hoy con todo: gratis ≈×1.280, VIP ≈×1.520, Premium ≈×1.
 **Qué da el nivel master (hoy, código y base local).** Requiere la 3.ª clase. Cada nivel: 1 punto de árbol y suma al nivel total (DK, 200 niveles: +400 vida, +100 maná, +1.000 de acierto). Árbol: 36 a 45 mejoras por clase, 720 a 880 puntos posibles (se llenan ≈10 mejoras con 200). Al máximo (20): vida o maná +766, defensa +451, daño de arma +44, espada de dos manos +71, habilidad (Twisting Slash) +53, SD y acierto +3.832.
 **Problema:** con la escala del §39 (golpe 50.000, vida 200.000) esas cifras son menos del 1 %. Opciones (sin aprobar): **A (recomendada)** pasarlas a porcentaje, árbol completo ≈+15 % de poder; B multiplicar los valores actuales (≈×20); C dejarlo como está (casi decorativo).
 
+**DECIDIDO (2026-12-13):** las mejoras del árbol master pasan a **porcentaje** (árbol completo ≈+15 % de poder; valores en el balance).
+
