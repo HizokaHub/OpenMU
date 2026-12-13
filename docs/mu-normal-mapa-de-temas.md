@@ -1135,3 +1135,13 @@ Con cualquiera: 130 resets en 30 días a 16 h (60 a 8 h; 20 en AFK continuo). Si
 | **Recomendada:** base 5→2,4 h | 2,5 h | 4,9 h | 4 h | 2,4 h | 29 |
 | Base 6,4→1 h | 3,2 h | 6,2 h | 4,3 h | 1 h | 29 |
 
+**Referencia: Nexus MU** (fast.nexus-mu.com, Chile, Season 21; leído en su web el 2026-12-12). No publica cuánto tarda un reset.
+- EXP ×5.000 (×10.000 la primera semana con VIP básico). Regala 5 resets y 2.000 puntos al crear la cuenta.
+- Reset en nivel 400 (380 VIP), 1.000.000 zen; conserva stats, inventario, skills y master; da 200 Goblin Points.
+- Premios de reset en 10, 25, 50, 75 y 100 (solo primer personaje de la cuenta).
+- Grand reset: 500 resets (350 VIP) y 50.000.000 zen; los 15 primeros dan 100 puntos extra cada uno.
+- Auto reset (VIP Premium Plus): 12 h seguidas, hasta 350 resets.
+- Ranking de reset: al menos los 29 primeros en 1.000. Master hasta 1.400, con resets de premio entre master 900 y 1.300.
+- Contenido largo: evoluciones de sets y armas (12 líneas), mascotas, aretes, alas S1-S5 y pentagramas.
+- Existe otro «NexusMU» (nexus-mu.net, ×10, sin reset) que no cargó por su certificado.
+
