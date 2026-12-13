@@ -1173,3 +1173,5 @@ MuDream (Europa, ×10, según búsqueda ≈3.000 conectados, sin antigüedad con
 
 La opción A equivale a una EXP fija de ≈×400 (×800 hasta el reset 5): 2,5 h al matar 1.500 por hora y 1 h cuando, ya fuerte, se matan 3.750. Sin aprobar.
 
+**¿Tres servidores (×100, ×500, ×1500)?** Se puede. En una sola instalación cada servidor tiene su experiencia (`GameServerDefinition.ExperienceRate`), pero comparten cuentas, personajes, economía y reglas: el personaje se subiría en el ×1500 y se usaría en el ×100. Para separarlos hay que hacer tres instalaciones (tres bases de datos), o programar que cada personaje quede amarrado a su servidor. 130 resets estimados (supuesto de la opción A): ×100 ≈880 h, ×500 ≈175 h, ×1500 ≈59 h (55, 11 y 4 días a 16 h). Riesgo principal: repartir pocos jugadores en tres mundos. Recomendado (sin aprobar): lanzar uno y abrir un segundo de otro ritmo cuando el primero tenga población.
+
