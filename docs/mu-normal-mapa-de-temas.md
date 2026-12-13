@@ -1286,3 +1286,7 @@ Caída por reset: A 5 millones (recomendada, ≈3,5 meses) · B 4 millones (≈5
 
 Alternativas: B solo apariencia (título, aura, mascota); C objetos con poder (alas u objeto +15), que agranda la ventaja de quien ya va primero.
 
+**DECIDIDO (2026-12-13), reemplaza la carrera anterior (se había entendido mal: el set full es el premio, no un requisito):** el primero en llegar a **130 resets** gana un **set full**; premios en **VIP normal** según el puesto: 30, 25, 20, 15 y 7 días (se interpretó 1.º a 5.º, con el 1.º recibiendo además el set; por confirmar).
+**Reset 200 (por confirmar):** «subiremos el set al primero en llegar a 200 rr». A) el primero en 200 recibe una subida de nivel del set (propuesta: set al 130 en +11 y al 200 en +13); B) el set pasa a entregarse en 200 en vez de 130.
+Tiempo estimado al 130 para quien juega sin parar: ≈8 días gratis, ≈4 con VIP Premium (×500 fija, AFK 24 h).
+
