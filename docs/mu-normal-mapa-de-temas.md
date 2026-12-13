@@ -1333,3 +1333,19 @@ Opciones: **A (recomendada)** zonas de 5, 8 y 12 monstruos en 5 mapas altos (Aid
 
 **Mapa intermedio (presentado, sin aprobar):** **A (recomendada) Tarkan** (monstruos 72-93, entrada 140, campo abierto), zonas de 5 y 8; B Atlans (43-74, entrada 70); C Lost Tower (47-66, entrada 50). Con ×500 se cruza rápido: de nivel 140 a 200 son ≈50 monstruos (calculado).
 
+**DECIDIDO (2026-12-13): zonas de caza fijas dadas por el usuario** (coordenadas verificadas como transitables). Se entiende que Lost Tower 3 y Dungeon 3 reemplazan a Tarkan como mapa intermedio.
+
+| Mapa | Punto | Monstruo | Cantidad |
+|---|---|---|---|
+| Lost Tower 3 | 101,170 | Cursed Wizard (nivel 54; «como SM con set Legendary») | 12 |
+| Dungeon 3 | todo el piso | los actuales: 66 (26 Poison Bull, 16 Thunder Lich, 14 Dark Knight, 8 Gorgon, 2 Elite Skeleton) | doble: 132 |
+| Lorencia | 133,183 · 187,119 · 146,74 · 78,112 | Skeleton Warrior · Budge Dragon · Bull Fighter · Hound | 8 c/u |
+| Noria | 148,108 · 152,76 | Chain Scorpion · Goblin | 8 c/u |
+| Elveland | 111,216 · 36,158 | Hideous Rabbit · Strange Rabbit | 8 c/u |
+
+Ojo: en 111,216 hoy aparece Strange Rabbit, no Hideous Rabbit (están en la otra mitad del mapa); se pondrá lo pedido.
+
+**Arena (mapa 6, hoy sin monstruos): pedido del usuario: zonas en las jaulas por tramos de reset 1-130 y luego «super spot».** El terreno tiene 11 recintos cerrados (10 jaulas de ≈10×10 y una doble de 297 casillas en x 42-52, y 69-98). No se entra caminando: hace falta teletransporte con control de reset (a programar; sin cambios de cliente si es comando).
+**Propuesta (sin aprobar), A recomendada:** 5 tramos de 26 resets con 2 jaulas cada uno y 8 monstruos (niveles ≈80, 95, 105, 115, 125); la jaula doble es el super spot de 131+ (16 monstruos, nivel ≈140). B: 10 tramos de 13 resets, una jaula cada uno. C: 4 tramos.
+Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50 le da ≈11 veces menos EXP que uno de nivel 100 (calculado).
+
