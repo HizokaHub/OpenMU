@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6, 7 y 8 casi cerrados (resumen y pendientes en §48). Sigue el tema 9, mercado. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Sigue el tema 10, eventos. **Todo lo que quedó sin confirmar está en §50.** Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1491,4 +1491,17 @@ Precio de venta hoy (`ItemPriceCalculator`): Bless 3.000.000, Soul 2.000.000, Ch
 **Punto 1, comisión del mercado global (presentado, sin aprobar).** Hoy solo hay intercambio directo y tienda personal con el vendedor conectado. Visión del usuario: mercado global tipo NosBazar. A (recomendada) 5 % de comisión al vender, publicación de 3 días, 10 por cuenta; B 2 %; C 10 %.
 
 **DECIDIDO (2026-12-13): mercado global con 5 % de comisión**, publicación de 3 días, máximo 10 por cuenta, pago en zen; los objetos que vendamos no se pueden publicar. A programar (servidor y ventana propia en el cliente). Con esto el tema 9 queda cerrado en lo principal; sigue el tema 10, eventos (ahí entran las joyas excelentes y las entradas vendidas hechas).
+
+## 50. Pendientes al 2026-12-13 (para continuar)
+
+**Sigue:** tema 10, eventos (dónde salen las ≈3 joyas excelentes por semana; entradas de evento vendidas hechas; Chaos Castle como fuente de ancient); después 11 endgame, 12 AFK (frenar a quien farmea 16 h) y 13 operación.
+
+**Presentado y sin confirmar:**
+- Sets por mapa: 5 escalones (§45, opción A). El usuario no respondió.
+- Monstruo de cada jaula (opción A, §43); cerrar la cancha de soccer durante un partido; que `/reset` deje donde estás.
+- Resets (§42): tope de bonos de EXP ×1.500; cantidades del paquete de hitos; MOBA «nivel 400 o al menos 1 reset»; que el master no reduzca la EXP normal.
+
+**Por aclarar o revisar:** qué es «full D»; contador de mala suerte; cómo se entra a Barracks of Balgass (Flame of Condor); premios y horarios de eventos.
+
+**Antes de publicar:** estructura de revisión en vivo (`mu-normal-revision-en-vivo.md`). Nada del juego se ha modificado todavía: todo es diseño.
 
