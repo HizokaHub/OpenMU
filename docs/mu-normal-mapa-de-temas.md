@@ -1545,3 +1545,16 @@ Sin lógica de evento (solo mapas o piezas sueltas): Illusion Temple, Kanturu, C
 Compromiso que sale del texto: en el punto 3 el premio tiene que crecer con el rango.
 
 **Invasión dorada (presentado, sin aprobar).** Corrige lo anterior: ≈70 excelentes al día en todo el servidor es ≈+20 % sobre lo que dan 100 jugadores cazando 4 h (calculado); el problema es que los acapara quien mata más rápido. A (recomendada): cada 4 h; cada tipo de monstruo dorado es de un rango (quien tiene más resets no le hace daño, como en las jaulas), el Golden Dragon para todos; la caja mejora con el rango (Box of Luck a Kundun +5), va a quien hizo más daño y máximo 3 por cuenta por invasión. B: abierta como hoy, máximo 3 por cuenta. C: como hoy con la mitad de cajas.
+
+**DECIDIDO (2026-12-13): invasión dorada, un mapa por rango.** Se entiende aprobada la opción A completa y la división 21-40 / 41-60: cada 4 h; quien tiene más resets que el rango no daña sus dorados (quien tiene menos sí puede intentarlo); la caja mejora con el rango, va a quien hizo más daño y máximo 3 por cuenta por invasión; Golden Dragon para todos; aviso personal a cada jugador con su mapa. Los mapas no se bloquean.
+
+| Rango | Mapa | Dorado |
+|---|---|---|
+| Sin reset, 30-200 | Lorencia | Golden Budge Dragon |
+| Sin reset, 201-400 | Noria | Golden Goblin |
+| 1-5 | Devias | Golden Soldier |
+| 6-20 | Lost Tower | Golden Titan |
+| 21-40 | Atlans | Golden Vepar |
+| 41-60 | Tarkan | Golden Lizard King |
+| 61-90 | Aida | Golden Wheel |
+| 91+ | Kanturu | Golden Tantallos |
