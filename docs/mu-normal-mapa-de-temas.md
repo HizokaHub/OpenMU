@@ -1719,3 +1719,5 @@ A (recomendada): incursión semanal; a cualquier hora, 1 vez por semana por cuen
 Hoy (código y base local, sin probar): no se puede jugar. El mapa tiene los 5 altares, la estatua del lobo y monstruos; el cliente tiene las pantallas completas (contrato de altar, jefe, ranking, bonus de Chaos Machine); falta toda la lógica en el servidor.
 MU original (de memoria general, por verificar): todo el servidor defiende la estatua; las elfas la protegen desde los altares; jefe Balgass; si se gana hay ventaja para todos y si se pierde, castigo.
 A (recomendada): 2 veces por semana, 30 min, todos juntos (sin salas); si se defiende, +5 puntos de éxito en la Chaos Machine para todo el servidor hasta el siguiente y los que pelearon reciben EXP y zen de 2 resets y 1 joya; si se pierde no hay castigo. B: como el original, con castigo al perder (monstruos más fuertes, menos joyas). C: apagado.
+
+**DECIDIDO (2026-12-13): Crywolf A**, difícil pero no imposible (propuesto: el jefe escala con los participantes; meta, que se gane ≈2 de cada 3 veces con buena asistencia). Sigue Kanturu.
