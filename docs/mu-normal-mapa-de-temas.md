@@ -1103,3 +1103,15 @@ La meta antigua (1.000 resets en ~6 meses, ~1.440 h) deja ~870 resets sin puntos
 
 El nivel master y sus puntos se conservan al resetear.
 
+**Decidido (2026-12-12):** master **opción C**; **sin freno diario** de resets (se descarta «8 al día»); ser full debe tomar **al menos 1 a 1,5 meses**, para que el usuario tenga tiempo de agregar contenido; el jugador gratis debe poder llegar al set full +15.
+En la C, los puntos master se ganan **cazando en nivel 400**; los resets solo suben el tope.
+
+**Recomendaciones sobre cuánto tarda (sin aprobar):**
+1. Resets que parten en 3 h y bajan a 1,5 h en el 130 (luego hasta 1 h): stats llenos en ≈290 h = 37 días a 8 h (18 a 16 h, 12 en AFK continuo); 1.000 resets ≈1.380 h.
+2. Subir el tope por stat a 100.000 (lleno en el reset ≈200). Dejarlo de reserva: subirlo después es fácil, bajarlo quita puntos.
+3. El set full +15 gratis como meta larga (2-3 meses; los ítems son la mitad del poder, §18). Es la que menos se salta con AFK.
+4. Master 200 (≈6 meses, con el tope atado a los resets).
+5. Capas nuevas por temporada (≈2 meses): carreras y ranking, jefes, alas, personajes nuevos, y un bono de cuenta por cada personaje lleno.
+
+Paquete recomendado: 1 + 3 + 4, y 5 a medida que se desarrolla.
+
