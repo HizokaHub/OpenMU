@@ -1592,6 +1592,10 @@ A (recomendada): quien participa de verdad recibe Chaos (1 / 1 / 2 / 2 según ra
 - Joyas excelentes: misiones semanales (5 eventos, 12 eventos, 3 jefes; +10 % extra al ganar).
 - Blood Castle: ganan todos los que participan y siguen vivos; joyas 1/1/2/2, zen 300-800 mil, EXP ≈1/4 de reset (1/10 al perder).
 
-**Pendiente:** responder Devil Square (§51, A recomendada); Chaos Castle y ancient; Happy Hour, Dragón Rojo, White Wizard y Castle Siege; los 5 eventos nuevos; calendario con los jefes. Revisar: premio «entrada comodín» (ahora vale poco); ventana del cliente por rangos; probar los eventos en juego; corregir el orden del puntaje de Devil Square al programar. Tope: eventos juntos ≤ ≈1,2 Bless y ≈1,2 Soul al día.
+- Devil Square: opción A (todos los que participan, extra a los 3 primeros; cantidades en §51).
+
+**Pendiente:** Chaos Castle y ancient (siguiente); Happy Hour, Dragón Rojo, White Wizard y Castle Siege; los 5 eventos nuevos; calendario con los jefes. Revisar: premio «entrada comodín» (ahora vale poco); ventana del cliente por rangos; probar los eventos en juego; corregir el orden del puntaje de Devil Square al programar. Tope: eventos juntos ≤ ≈1,2 Bless y ≈1,2 Soul al día.
 
 **Después del tema 10:** 11 endgame, 12 AFK, 13 operación. El juego no se ha modificado.
+
+**DECIDIDO (2026-12-13): Devil Square A con las cantidades propuestas.**
