@@ -1440,3 +1440,7 @@ El punto 1 (sets por mapa) quedó sin respuesta.
 
 **Siguiente punto (presentado, sin aprobar): cada cuánto caen los objetos normales.** Hoy 30 % por muerte (≈600/h a 2.000 muertes/h; hasta ≈2.900/h). A (recomendada) 3 % (≈1 por minuto; pieza concreta ≈cada 40 min); B 1 % (≈20/h, pieza ≈cada 2 h); C dejar 30 %. Riesgo de C: venderlos al NPC rompería el diseño del zen.
 
+**DECIDIDO (2026-12-13): objeto normal en el 3 % de las muertes** (hoy 30 %).
+
+**Siguiente punto (presentado, sin aprobar): calidad del objeto normal.** Hoy +0 a +3 según el monstruo, suerte 25 %, adicional 25 % hasta +12. A (recomendada) +0 a +4 (Bless y Soul siguen teniendo uso); B como hoy; C +1 a +9 (idea inicial del usuario, dejaría casi sin valor a Bless y Soul). Falta aclarar qué significa «full D».
+
