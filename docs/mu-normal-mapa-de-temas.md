@@ -1187,3 +1187,11 @@ La dinámica por resets hay que programarla (ya existe `IExperienceCalculationPl
 
 **¿Y ×500? (pregunta del usuario):** fija, 1.er reset ≈2 h, el 130 ≈50 min; 130 resets en ≈11 días a 16 h (22 a 8 h, 8 en AFK continuo). Como arranque dinámico (0-5 ×500, 6-20 ×300, 21-50 ×200, 51+ ×100): ≈41 días a 16 h, apenas 4 menos que con arranque ×300; la duración la define el último tramo.
 
+**Deseo del usuario (2026-12-12):** server ×500, que con aumentos (VIP, VIP Premium) llegue como a ×1.000; **VIP de regalo 1 mes** a los nuevos para retenerlos; **entrada al MOBA con nivel 400**.
+
+- ×500 fija es demasiado: stats llenos en 11 días a 8 h (6 con ×1.000).
+- Propuesta (sin aprobar): ×500 de arranque con escalones (500/300/200/100). Gratis ×1; VIP ×1,5 (arranque ×750); VIP Premium ×2 (arranque ×1.000); tope total ×2 sumando mascotas, anillo, happy hour y grupo. Regalo: VIP normal, no Premium.
+- Stats llenos a 8 h / 16 h: gratis 81/41 días, VIP 54/27, Premium 41/20. Con el mes de VIP regalado y luego sin VIP: 4 h diarias llega al reset 49 en el mes y llena en ≈148 días; 8 h, reset 74 y ≈67 días; 16 h llena en 28 días.
+- MOBA: pedir «nivel 400 o al menos 1 reset», porque al resetear se vuelve a nivel 10.
+- Hoy: solo existe la marca `IsVip` (usada por comandos), sin EXP ni vencimiento; hay bonos de mascotas, anillo y happy hour que se suman. No se encontró requisito de nivel para el MOBA.
+
