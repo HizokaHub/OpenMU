@@ -1436,3 +1436,7 @@ El punto 1 (sets por mapa) quedó sin respuesta.
 
 **Cuántas joyas entregar (presentado, sin aprobar):** set de 6 opciones ≈55 joyas. A (recomendada): ≈3 por semana a quien participa siempre → ≈4-5 meses; B ≈1 por semana → ≈1 año; C ≈5 por semana → ≈2,5 meses. Premio también de jefes. Comerciable.
 
+**DECIDIDO (2026-12-13): ≈3 joyas de opción excelente por semana** para quien participa siempre (p. ej. misión semanal de 5 y de 10 eventos, por cuenta, más jefes; ganar un evento puede dar una extra). Eventos y horarios: tema 10.
+
+**Siguiente punto (presentado, sin aprobar): cada cuánto caen los objetos normales.** Hoy 30 % por muerte (≈600/h a 2.000 muertes/h; hasta ≈2.900/h). A (recomendada) 3 % (≈1 por minuto; pieza concreta ≈cada 40 min); B 1 % (≈20/h, pieza ≈cada 2 h); C dejar 30 %. Riesgo de C: venderlos al NPC rompería el diseño del zen.
+
