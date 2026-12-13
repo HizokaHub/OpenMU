@@ -1726,3 +1726,9 @@ A (recomendada): 2 veces por semana, 30 min, todos juntos (sin salas); si se def
 Hoy (código y base local, sin probar): no se puede jugar. Mapas de Kanturu Relics y del evento (NPC Elphis y trampas, sin jefes); el cliente tiene las pantallas del evento (entrada, estado, cronómetro, resultado); falta la lógica en el servidor y los jefes.
 MU original (de memoria general, por verificar): incursión contra Maya y Nightmare en etapas; al ganar se abre por un rato la Torre de Refinería, una zona especial de caza.
 A (recomendada): 2 veces al día, hasta 15 por sala de rango, difícil pero no imposible; al ganar, 30 min en la Torre solo para quienes pelearon (+50 % de EXP y zen, joyas como normal). B: Maya y Nightmare como jefe 11 de la rotación, con las reglas de los jefes (menos trabajo). C: apagado.
+
+**DECIDIDO (2026-12-13): Kanturu A** (2 veces al día, hasta 15 por sala de rango; al ganar, 30 min en la Torre de Refinería con +50 % de EXP y zen). Con esto los eventos quedan definidos. Sigue el calendario.
+
+**Calendario (presentado, sin aprobar). Hora del servidor.**
+A (recomendada), bloque de 2 horas que se repite todo el día (H = hora par): H:00 jefe · H:15 Blood Castle · H:30 jefe · H:45 Chaos Castle · H+1:00 jefe · H+1:15 Devil Square · H+1:30 jefe · H+1:45 Illusion Temple. Horas fijas: Happy Hour 13:00 y 21:00; invasión dorada 00, 04, 08, 12, 16 y 20 h; Kanturu 14:00 y 22:00; White Wizard 15:00 y 23:00; Crywolf miércoles y domingo 20:00; Castle Siege sábado 20:00 (durante Crywolf y Castle Siege no hay jefes ni eventos). Doppelganger e Imperial Guardian: a cualquier hora.
+B: cada evento cada 1 hora. C: como A, con los eventos solo de 10:00 a 02:00 (de noche quedan jefes e invasiones).
