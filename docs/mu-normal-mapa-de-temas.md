@@ -1093,3 +1093,13 @@ La meta antigua (1.000 resets en ~6 meses, ~1.440 h) deja ~870 resets sin puntos
 | B | Contenido nuevo cada 100: rango de salas y zonas élite, alas, monturas |
 | C | Cada reset da una ficha para una tienda (mascotas, alas, apariencia) |
 
+**Aclaración (pregunta del usuario):** el árbol master se sube por nivel sobre el 400. Hoy (`PlayerExperience.cs`, ~147): las clases master en nivel 400 ganan EXP master con monstruos de nivel 95 o más; máximo 200 niveles, 1 punto por nivel. El reset es manual, así que se puede elegir quedarse en 400. La propuesta A de la tabla anterior cambiaba eso; opciones corregidas (sin aprobar):
+
+| Opción | Cómo se sube el master |
+|---|---|
+| A | Como hoy: en nivel 400, desde el primer reset |
+| B | Igual, pero se desbloquea al llegar a 130 resets |
+| **C (recomendada)** | Se desbloquea a los 130; se sube en nivel 400, y cada 4 resets sube en 1 el tope de nivel master (200 a los ≈930) |
+
+El nivel master y sus puntos se conservan al resetear.
+
