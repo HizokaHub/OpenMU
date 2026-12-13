@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Sigue el tema 10, eventos. **Todo lo que quedó sin confirmar está en §50.** Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Tema 10, eventos, en curso: **leer §51 (historial) y §52 (resumen vigente y pendientes, 2026-12-13)**. Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1579,3 +1579,19 @@ Cantidades propuestas (rangos 1-2 / 3-4 / 5-6 / 7-8): joyas 1 / 1 / 2 / 2 (Chaos
 **Premio de Devil Square (presentado, sin aprobar).**
 Hoy (código, sin probar): 10 por sala, 20 min de oleadas, puntos por muerte; premian 4 puestos con EXP fija y zen; sin joyas. **Error encontrado:** `DevilSquareContext.GameEndedAsync` ordena por puntaje ascendente (`OrderBy`), así que el premio de 1.º va a quien menos puntos hizo; corregir al programar (`OrderByDescending`, como Blood Castle).
 A (recomendada): quien participa de verdad recibe Chaos (1 / 1 / 2 / 2 según rango 1-2 / 3-4 / 5-6 / 7-8), zen 200.000 / 300.000 / 400.000 / 500.000 y EXP final ≈1/10 de un reset; además el 1.º suma 2 joyas Bless o Soul y 2.º-3.º suman 1, con EXP ≈1/4. El 1.º recibe el doble de zen. B: como hoy, solo 4 puestos, con joyas. C: meta de sala: si el grupo llega a un puntaje ganan todos, y el 1.º suma extra. Calculado: con 1 Devil Square al día un jugador medio suma ≈0,2 Bless y ≈0,2 Soul, dentro del tope de 1,2 junto a Blood Castle; quien gane siempre irá más rápido.
+
+## 52. Tema 10: resumen vigente y pendientes (2026-12-13, para continuar)
+
+**Decidido** (detalle en §51):
+- Orden: salas · entradas · premios y joyas excelentes · Chaos Castle y ancient · invasiones y Happy Hour · calendario. Se verifica cada evento y su premio.
+- Illusion Temple, Kanturu, Crywolf, Doppelganger e Imperial Guardian tienen que funcionar (orden propuesto sin confirmar: Illusion Temple, Doppelganger, Imperial Guardian, Crywolf, Kanturu).
+- EXP de eventos con ×500.
+- Salas por rango (8): sin reset 30-200 y 201-400; 1-5; 6-20; 21-40; 41-60; 61-90; 91+. Copias al llenarse. Se anuncia explicando el porqué (texto en §51).
+- Invasión dorada: cada 4 h, un mapa por rango (tabla en §51), caja mejor según rango, a quien más daño hizo, máximo 3 por cuenta.
+- Entradas: hechas, sin nivel, 200.000 de zen.
+- Joyas excelentes: misiones semanales (5 eventos, 12 eventos, 3 jefes; +10 % extra al ganar).
+- Blood Castle: ganan todos los que participan y siguen vivos; joyas 1/1/2/2, zen 300-800 mil, EXP ≈1/4 de reset (1/10 al perder).
+
+**Pendiente:** responder Devil Square (§51, A recomendada); Chaos Castle y ancient; Happy Hour, Dragón Rojo, White Wizard y Castle Siege; los 5 eventos nuevos; calendario con los jefes. Revisar: premio «entrada comodín» (ahora vale poco); ventana del cliente por rangos; probar los eventos en juego; corregir el orden del puntaje de Devil Square al programar. Tope: eventos juntos ≤ ≈1,2 Bless y ≈1,2 Soul al día.
+
+**Después del tema 10:** 11 endgame, 12 AFK, 13 operación. El juego no se ha modificado.
