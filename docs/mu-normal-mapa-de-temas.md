@@ -1145,3 +1145,19 @@ Con cualquiera: 130 resets en 30 días a 16 h (60 a 8 h; 20 en AFK continuo). Si
 - Contenido largo: evoluciones de sets y armas (12 líneas), mascotas, aretes, alas S1-S5 y pentagramas.
 - Existe otro «NexusMU» (nexus-mu.net, ×10, sin reset) que no cargó por su certificado.
 
+**El usuario se inclina por un servidor fast** (2026-12-12).
+
+**Mercado: servidores que declaran años de vida** (datos que declara cada sitio, sin verificar; muestra pequeña):
+
+| Servidor | Años | EXP | Ritmo | Conectados |
+|---|---|---|---|---|
+| Nexus MU (Chile) | 8 sin reinicios | ×5.000 | fast | 2.209 |
+| Mu Instinto (Venezuela) | desde 2018 | ×500 (master ×10); reset 350-400, grand reset a los 100 | fast | 65 |
+| Mendoza MU (Argentina) | «más de 11» (pie de página hasta 2024) | ×6 | slow | no lo muestra |
+| InfinityMU (Canadá, según listado) | «18» | ×9999 | fast | 98 |
+| MuAwaY (Brasil) | foro desde 2007 | no publicada en lo leído | - | no |
+
+MuDream (Europa, ×10, según búsqueda ≈3.000 conectados, sin antigüedad conocida) muestra que un slow también puede ser grande. No se ve una sola tendencia.
+
+**Propuestas de ritmo (sin aprobar):** A (recomendada ahora): cifras del usuario, 2,5 h → 1 h con ×2 hasta el reset 5, 130 en ≈14 días a 16 h (9 en AFK continuo); meta larga en set +15 (≥3 meses) y master. B: 5 h → 2,4 h, 29 días. C: tipo Nexus, ≈30 → 15 min, ≈3 días. El número de EXP que se anuncie sale de medir (tema 4).
+
