@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Tema 10, eventos, casi cerrado: **leer §51 (historial), §53-§55 (decisiones) y §56 (falta que el usuario elija el calendario A, B o C)**. Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Tema 10, eventos, **cerrado** (§51-§56; calendario A en §56). Sigue el tema 11, endgame; después 12 AFK y 13 operación. Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1763,3 +1763,5 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 **Propuesto:** las horas son de Chile. Hoy la base local no tiene zona horaria configurada y corre en UTC (13:00 del servidor = 10:00 en Chile en verano).
 
 **Al programar:** el calendario de Blood Castle, Devil Square y Chaos Castle es configuración (lista de horas). La cuenta regresiva del evento usa siempre UTC (`MiniGameStartBasePlugIn.cs:41`) y el inicio usa la zona configurada: corregir antes de poner zona horaria.
+
+**DECIDIDO (2026-12-13): calendario A** (bloque de 2 h: jefes en :00 y :30, eventos en :05 y :35), con las horas fijas y en hora de Chile. A programar. **Con esto el tema 10, eventos, queda cerrado.** Sigue el tema 11, endgame.
