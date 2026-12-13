@@ -1599,3 +1599,21 @@ A (recomendada): quien participa de verdad recibe Chaos (1 / 1 / 2 / 2 según ra
 **Después del tema 10:** 11 endgame, 12 AFK, 13 operación. El juego no se ha modificado.
 
 **DECIDIDO (2026-12-13): Devil Square A con las cantidades propuestas.**
+
+## 53. Tema 10: Chaos Castle y ancient (en curso, 2026-12-13)
+
+**Hoy (código, sin probar en juego).**
+- Cada hora, 7 salas, hasta 70 jugadores, **mínimo 1**. 5 min para entrar, 10 de juego. La arena se completa hasta 100 con monstruos; todos contra todos, sin grupo; sin Uniria, Dino, Fenrir ni anillos de transformación. El suelo se achica al quedar 40, 30 y 20; caer es morir; un monstruo al morir puede empujar.
+- Gana el último en pie (sin monstruos vivos) o, al acabar el tiempo, el superviviente con más puntos (monstruo 2, jugador 1). Quien muere no recibe nada.
+- Durante la partida los monstruos sueltan Bless y Soul al suelo: de 2 (sala 1) a 5 (sala 7) por partida.
+- Ganador: 1 joya al azar (90 %: Chaos, Bless, Soul, Creation o Life) y 1 ancient (salas 2-7: 20 % a 70 %).
+- Ancient: 36 sets, ≈110 objetos base distintos; sale uno al azar de todos, sin importar sala ni clase, +0. Es la única fuente de ancient en el código. Una pieza concreta sale 1 de cada ≈110-220 ancient (calculado). El ancient +7 con adicional también es material de las alas de 3.º (§46).
+
+**Problemas:** un jugador solo puede entrar, matar monstruos y ganar (con salas por rango y copias habrá salas casi vacías); las joyas del suelo, cada hora, rompen el tope de eventos (≈1,2 Bless y 1,2 Soul al día); el premio no crece con el rango salvo la probabilidad.
+
+**Punto 4a, quién gana y qué recibe (presentado, sin aprobar).**
+- A (recomendada): ancient y joyas solo con 5 o más jugadores en la sala (con menos se juega, pero solo EXP). Ganador: ancient con 40 / 60 / 80 / 100 % (rangos 1-2 / 3-4 / 5-6 / 7-8), 1 / 1 / 2 / 2 joyas Bless o Soul, zen 500 / 700 / 900 mil / 1,2 millones y EXP ≈1/4 de reset. Todo el que hizo al menos 6 puntos, aunque muera: EXP ≈1/20 de reset. Premio de ganador máximo 1 vez al día por cuenta. Los monstruos dejan de soltar joyas.
+- B: como hoy (solo el ganador, mismas probabilidades), con mínimo 5 jugadores y la mitad de joyas en el suelo.
+- C: por puesto: 1.º ancient 60 %, 2.º y 3.º 30 %, resto de participantes 3 % (hay que registrar el orden de muerte).
+
+**Siguiente, 4b:** qué ancient sale y cómo se junta un set (hoy al azar entre los 36 sets). Al programar: si la sala se cancela hay que devolver la entrada (hoy solo se devuelve el zen).
