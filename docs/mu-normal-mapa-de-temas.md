@@ -1749,3 +1749,17 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 **Pendiente:** calendario (§54/§55, A/B/C presentado sin respuesta); el simulador puede compararlos. El juego no se ha modificado.
 
 **DECIDIDO (2026-12-13): simulación A.** Especificación en [mu-normal-simulacion-spec.md](mu-normal-simulacion-spec.md). Corrección de una cifra dada al decidir el premio de eventos: «1 reset» son ≈50 min de caza para un veterano pero ≈2 h para uno nuevo, así que el «+23 %» vale solo para veteranos; el nuevo avanza bastante más. Lo mide el simulador.
+
+## 56. Calendario corregido (2026-12-13, presentado sin decidir; reemplaza las opciones de §54)
+
+**Falla de la opción A de §54:** con eventos en :15 y :45, se montan sobre el jefe siguiente. Duración máxima en el código (entrada + juego + salida): Blood Castle 1+20+1 = 22 min; Devil Square 1+20+3 = 24; Chaos Castle 5+10+1 = 16 (Illusion Temple, diseño: 15 de juego).
+
+**A (recomendada), bloque de 2 horas, todo el día (H = hora par):** H:00 jefe · H:05 Blood Castle · H:30 jefe · H:35 Chaos Castle · H+1:00 jefe · H+1:05 Devil Square · H+1:30 jefe · H+1:35 Illusion Temple. Cada evento 12 veces al día y ninguno se monta con un jefe (la pelea dura ≈3 min).
+**B:** cada evento cada 1 hora; no caben sin montarse (2 en :05 y 2 en :35): se elige uno y las salas quedan más vacías.
+**C:** como A, con los eventos solo de 10:00 a 02:00; de noche quedan jefes e invasiones.
+
+**Horas fijas (las tres):** Happy Hour 13:00 y 21:00; invasión dorada 00, 04, 08, 12, 16 y 20 h; Kanturu 14:05 y 22:05 en lugar del Blood Castle de esa hora (debe durar ≤25 min); White Wizard 15:00 y 23:00; Crywolf miércoles y domingo 20:00 (30 min); Castle Siege sábado 20:00 (1 h). Durante Crywolf y Castle Siege no hay jefes ni eventos. Doppelganger e Imperial Guardian, a cualquier hora.
+
+**Propuesto:** las horas son de Chile. Hoy la base local no tiene zona horaria configurada y corre en UTC (13:00 del servidor = 10:00 en Chile en verano).
+
+**Al programar:** el calendario de Blood Castle, Devil Square y Chaos Castle es configuración (lista de horas). La cuenta regresiva del evento usa siempre UTC (`MiniGameStartBasePlugIn.cs:41`) y el inicio usa la zona configurada: corregir antes de poner zona horaria.
