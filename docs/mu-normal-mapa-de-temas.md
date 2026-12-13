@@ -1379,3 +1379,7 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 
 **Para programar el bloqueo:** abrir la puerta solo en el cliente de quien puede entrar (paquete 0x46 por jugador) y validar en el servidor caminata, teleport, /move e invocación del grupo (Lord Emperor). Incluido como parte del bloqueo (a probar): el veterano tampoco puede dañar desde fuera a monstruos ni jugadores de la jaula, y si al usar /reset dentro supera el rango, sale al pasillo. Con esto ya no hace falta dar menos EXP fuera del tramo para frenar a los veteranos (parte de la opción A anterior).
 
+**DECIDIDO (2026-12-13):** en las jaulas, **25 % más de EXP que en Raklion y la mitad de objetos**; Raklion queda para el botín (drop normal). Sin penalización de EXP fuera del tramo (el veterano ya no puede entrar). A programar: la EXP puede salir del nivel del monstruo o de `ExpMultiplier` del mapa Arena; la mitad de objetos, por revisar.
+
+**Siguiente punto (presentado, sin decidir): dónde van las zonas de los 5 mapas altos.** A (recomendada): se proponen coordenadas desde el mapa (transitables, fuera de zona segura, donde hoy viven esos monstruos) y el usuario las corrige en el juego; B: las da el usuario, como las bajas; C: empezar solo con Raklion y Swamp, probar y seguir.
+
