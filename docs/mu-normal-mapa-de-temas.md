@@ -1699,3 +1699,9 @@ Aplica a Blood Castle, Devil Square e Illusion Temple (Chaos Castle ya da ancien
 A (recomendada): ganar = EXP y zen de 1 reset entero; perder = la mitad; joyas como hoy (jugando 3 al día, ≈+23 % de resets y zen). B: ganar 3 joyas y perder 1 (el set +15 excelente baja a ≈2,7 meses, bajo el mínimo de 3). C: fichas de evento (ganar 3, perder 1) canjeables por título, aura y otros premios a elección.
 
 **DECIDIDO (2026-12-13): premio de eventos A.** Blood Castle, Devil Square e Illusion Temple: los primeros 3 eventos del día pagan, al ganar, EXP y zen de 1 reset entero; al perder, la mitad; después, el premio anterior. Joyas sin cambios. Sigue Doppelganger.
+
+**Doppelganger (presentado, sin aprobar).**
+Hoy (código y base local, sin probar): no se puede jugar. 4 mapas sin monstruos y sin lógica en el servidor (solo el pedido de entrada del protocolo; faltan los mensajes del servidor). El cliente tiene ventana, marcador y resultado (`NewUIDoppelGanger*`).
+MU original (de memoria general, por verificar): defensa cooperativa; oleadas avanzan hacia una meta, se pierde si pasan 3, jefe al final, ≈10 min.
+Común: entrada 200.000, salas por rango, ganar o perder paga el premio de eventos A (cuenta entre los 3 del día), ganar da 1 joya (máximo 1 al día), misiones semanales.
+A (recomendada): grupo de 1 a 5 del mismo rango, cada grupo en su sala, la dificultad crece con la gente. B: sala abierta por rango hasta 10, sin armar grupo. C: sin camino ni meta, solo aguantar oleadas (menos trabajo).
