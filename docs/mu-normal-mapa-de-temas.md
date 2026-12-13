@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Tema 10, eventos, en curso: **leer §51 (historial), §52 (resumen y pendientes) y §53 (Chaos Castle: premio decidido; y ancient que sale decidido; sigue el punto 4c, sin presentar) (2026-12-13)**. Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Tema 10, eventos, en curso: **leer §51 (historial), §53 (decisiones) y §54 (resumen vigente y pendientes; sigue White Wizard, presentado sin decidir)**. Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1656,3 +1656,13 @@ A (recomendada): se apaga la invasión; queda solo el jefe 8. B: se mantiene com
 **White Wizard (presentado, sin aprobar).**
 Hoy (código y base local, sin probar en juego): activo; 12, 14, 16, 18, 20 y 22 h, 30 min; en Lorencia, Noria o Devias (uno al azar); 1 White Wizard (nivel 87, 26.000 de vida) que suelta siempre 1 Jewel of Bless, más 25 ogros (nivel 70-74) que sueltan con 80 % el Wizard's Ring (+10 % de daño, +10 de velocidad, se gasta, ligado, 1 por personaje). No reaparecen. Son 6 Bless al día para quien llegue primero.
 A (recomendada): 2 al día; la Bless se sortea entre los que pegaron de verdad, máximo 1 por cuenta al día; el anillo como hoy. B: apagarlo. C: como hoy (6 al día) sin la Bless, solo el anillo.
+
+## 54. Tema 10: resumen vigente y pendientes (2026-12-13, noche; reemplaza §52)
+
+**Decidido:** salas por rango, entradas, joyas excelentes, Blood Castle, Devil Square e invasión dorada (ver §52) · Chaos Castle A sin mínimo de jugadores y solo hay ganador si no queda ningún monstruo vivo; ancient de la clase del ganador, al azar, sin fichas (§53) · sets ancient A (≈+10 % sobre el mejor set excelente; corregir Kantata) · Happy Hour A (13:00 y 21:00, EXP ×1,5) · invasión Dragón Rojo A (se apaga; queda el jefe 8).
+
+**Sigue:** White Wizard (presentado en §53, el usuario no ha elegido A, B o C) → Castle Siege → los 5 eventos que hay que hacer funcionar (orden propuesto sin confirmar: Illusion Temple, Doppelganger, Imperial Guardian, Crywolf, Kanturu) → calendario de eventos y jefes.
+
+**Pendiente de revisar:** hoy un ancient no excelente se rompe si falla la Chaos Machine +10 a +15; la «entrada comodín» ahora vale poco; ventana del cliente por rangos; corregir el orden del puntaje de Devil Square; probar los eventos en juego. Tope: eventos juntos ≤ ≈1,2 Bless y ≈1,2 Soul al día.
+
+**Después del tema 10:** 11 endgame, 12 AFK, 13 operación. El juego no se ha modificado: todo es diseño.
