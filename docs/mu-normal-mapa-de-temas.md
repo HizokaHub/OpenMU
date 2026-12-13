@@ -1311,7 +1311,7 @@ Reemplaza todo lo que §41 diga distinto.
 - **EXP:** fija ×500; VIP ×700; VIP Premium ×900. Master ×100.
 - **VIP de regalo:** 1 mes a los nuevos.
 - **MOBA:** se entra con nivel 400.
-- **Zen:** separado de la EXP, ≈5 millones por reset. VIP +20 % y Premium +40 % de zen (≈4,3 y ≈3,9 millones por reset, porque matan menos).
+- **Zen:** separado de la EXP, ≈5 millones por reset. VIP +40 % y Premium +70 % de zen (≈5 y ≈4,7 millones por reset).
 - **Master:** bloqueado hasta el reset 130; después libre hasta 200, en los spawns normales; mejoras del árbol en porcentaje (≈+15 %).
 - **Hitos cada 50 resets (150-1.000):** joyas, zen y premio de jefe al azar; salas de jefes para veteranos en 300 y 600.
 - **Carrera al reset 200:** VIP normal 30, 25, 20, 15 y 7 días (1.º a 5.º).
@@ -1325,4 +1325,11 @@ Reemplaza todo lo que §41 diga distinto.
 **Punto 1, zonas de caza (presentado, sin aprobar).**
 Hoy (base local): en los mapas altos los monstruos están puestos de a uno y dispersos (Raklion 120, Aida 246, Swamp 282; ninguno tiene 5 o más juntos en 7×7). Los tiempos calculados suponen 1.500 muertes por hora, que así difícilmente se alcanzan (sin medir). El 94 % de la EXP de un reset está entre los niveles 280 y 400, y el 65 % entre 350 y 400.
 Opciones: **A (recomendada)** zonas de 5, 8 y 12 monstruos en 5 mapas altos (Aida, Kanturu, Karutan, Raklion, Swamp), unas 10-15 por mapa, el resto como hoy; B zonas en todos los mapas; C sin zonas, como el juego normal. Aclarar: para el master el usuario dijo «sin spot».
+
+**DECIDIDO (2026-12-13):**
+- Zen: VIP **+40 %**, Premium **+70 %**.
+- Zonas de caza: **A** (5 mapas altos), más **un mapa intermedio con 2 zonas**.
+- Master: queda como está (sin zonas propias; las de Raklion y Swamp sirven a cualquiera).
+
+**Mapa intermedio (presentado, sin aprobar):** **A (recomendada) Tarkan** (monstruos 72-93, entrada 140, campo abierto), zonas de 5 y 8; B Atlans (43-74, entrada 70); C Lost Tower (47-66, entrada 50). Con ×500 se cruza rápido: de nivel 140 a 200 son ≈50 monstruos (calculado).
 
