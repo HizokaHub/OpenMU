@@ -1242,3 +1242,7 @@ También Kalima, Crywolf, Land of Trials y los mapas de Balgass (acceso especial
 
 **Queda abierto de nuevo:** sin el tope, los resets 131-1.000 no dan nada. Opciones: **A (recomendada)** hitos cada 100 resets (título, aura, rango de salas); B fichas por reset para una tienda; C solo ranking.
 
+**DECIDIDO (2026-12-13): hitos cada 50 resets** (150 a 1.000, 18 hitos; con ×500, uno cada ≈5-6 días a 8 h, estimado).
+
+Qué da cada hito (sin aprobar): **A (recomendada)** título y caja de joyas cada 50, aura nueva cada 100, rango de salas de jefes más duro en 300 y 600; B +0,5 % de poder permanente por hito (+9 % en total); C solo apariencia (título, aura, mascota).
+
