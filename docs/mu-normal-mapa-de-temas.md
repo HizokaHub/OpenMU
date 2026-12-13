@@ -1640,3 +1640,7 @@ Común a las tres opciones: bonos en porcentaje, pieza ancient con la base del e
 **Pendiente relacionado:** hoy un ancient que no es excelente se rompe si falla la Chaos Machine +10 a +15 (§46).
 
 **DECIDIDO (2026-12-13): sets ancient A.** Un equipo ancient completo queda ≈+10 % en daño y aguante sobre el mejor set excelente de la clase (+15, 6 opciones). Bonos en porcentaje, pieza ancient con la base del escalón más alto de la clase, sets chicos con parte proporcional (se pueden combinar dos) y corregir Kantata (10 → 0,10). Los porcentajes de cada set se ajustan probando. Con esto Chaos Castle y ancient quedan cerrados, salvo la rotura en la Chaos Machine (pendiente). Sigue Happy Hour.
+
+**Happy Hour (presentado, sin aprobar).**
+Hoy (`HappyHourPlugIn.cs` y base local, sin probar en juego): activo; 00:05, 06:05, 12:05 y 18:05 (hora del servidor), 1 hora, EXP ×1,5 normal y master; no toca zen, joyas ni objetos; aviso en inglés. Con ×500 queda ×750 (VIP ×1.050, Premium ×1.350).
+A (recomendada): 2 al día, 13:00 y 21:00, 1 hora, EXP ×1,5; nada más. B: como hoy. C: como A más joyas ×1,5 (quien juega 4 h/día y toma una juntaría el set +15 ≈2-3 semanas antes; calculado). Común: aviso en español y 5 minutos antes.
