@@ -1621,3 +1621,12 @@ A (recomendada): quien participa de verdad recibe Chaos (1 / 1 / 2 / 2 según ra
 **DECIDIDO (2026-12-13): Chaos Castle A sin el mínimo de 5.** Quien entra solo también puede ganar el ancient (el usuario: no es fácil porque los monstruos empujan). Se mantiene el resto de A: ancient 40/60/80/100 % por rango, 1/1/2/2 Bless o Soul, zen 500 mil a 1,2 millones, EXP ≈1/4 de reset, participación ≈1/20 con 6 puntos, máximo 1 premio de ganador al día por cuenta y sin joyas de los monstruos.
 
 **Hallazgo (código, sin probar en juego), punto presentado sin decidir:** el empujón ocurre solo cuando muere un monstruo (50 %, a 3 casillas o menos) y el suelo se achica solo con muertes. Un jugador solo que no mata nada y sobrevive los 10 minutos gana igual. Propuesto: A (recomendada) solo hay ganador si no queda ningún monstruo vivo; B el ganador debe haber matado al menos 30; C dejarlo como está.
+
+**DECIDIDO (2026-12-13): A, solo hay ganador si no queda ningún monstruo vivo.** La participación se paga igual. Al programar: comprobar que ningún monstruo quede fuera de alcance al achicarse el suelo (hoy, si no logra moverlo, queda sobre el vacío y nadie podría ganar).
+
+**Punto 4b, qué ancient sale (presentado, sin aprobar).** Sets por clase en el código: Caballero 12, Elfa 10, Mago 8, Gladiador, Lord e Invocadora 2 propios cada uno (comparten algunos), Rage Fighter ninguno propio (usa Leather, Scale, Brass y Plate).
+- A (recomendada): cae una pieza al azar que la clase del ganador pueda usar, y cada victoria da 1 ficha (aunque no salga ancient); con 10 fichas se elige la pieza exacta. Un set de 5 piezas: máximo ≈50 victorias (calculado).
+- B: de la clase del ganador, al azar, sin fichas. Caballero: 5 piezas concretas ≈114 ancient (calculado con ≈50 piezas), ≈4 a 10 meses a 1 victoria por día según rango.
+- C: como hoy (cualquier clase) y se completa comerciando.
+
+**Siguiente, 4c:** fuerza de los bonos de set (hoy fijos: +10 fuerza, +20 defensa, +30 daño; con stats de miles casi no se notan).
