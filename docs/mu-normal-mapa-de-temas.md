@@ -1161,3 +1161,15 @@ MuDream (Europa, ×10, según búsqueda ≈3.000 conectados, sin antigüedad con
 
 **Propuestas de ritmo (sin aprobar):** A (recomendada ahora): cifras del usuario, 2,5 h → 1 h con ×2 hasta el reset 5, 130 en ≈14 días a 16 h (9 en AFK continuo); meta larga en set +15 (≥3 meses) y master. B: 5 h → 2,4 h, 29 días. C: tipo Nexus, ≈30 → 15 min, ≈3 días. El número de EXP que se anuncie sale de medir (tema 4).
 
+**Qué significa la EXP en nuestro juego** (cálculo con la tabla y la fórmula del código; supuesto: 1.500 monstruos de nivel 100 por hora, sin medir). De 10 a 400 hacen falta 3.822 millones de EXP, dos tercios entre el 350 y el 400. Un golpe puede dar muchos niveles (`PreventExperienceOverflow = false`).
+
+| EXP | 10 → 400 | Desde nivel 10, un monstruo deja en |
+|---|---|---|
+| ×1 (hoy) | ≈920 h | 11 |
+| ×100 | 9 h | 38 |
+| ×500 | 1 h 50 min | 66 |
+| ×1.000 | 55 min | 84 |
+| ×5.000 | 11 min | 144 |
+
+La opción A equivale a una EXP fija de ≈×400 (×800 hasta el reset 5): 2,5 h al matar 1.500 por hora y 1 h cuando, ya fuerte, se matan 3.750. Sin aprobar.
+
