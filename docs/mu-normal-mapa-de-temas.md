@@ -1369,3 +1369,5 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 
 **Monstruo de cada jaula (presentado, sin aprobar).** A (recomendada), por tramo: Lizard King, Tantallos, Iron Wheel, Death Rider, Alpha Crust, Death Beam Knight, Phantom Knight, Genocider, Dark Phoenix, Dark Mammoth; super spot: Dark Iron Knight y Dark Coolutin. B clásicos: Hound, Elite Yeti, Hell Spider, Gorgon, Ice Queen, Death Cow, Death Knight, Death Gorgon, Balrog, Hydra. C los elige el usuario. Mismo aspecto y nombre; más fuertes solo dentro de la jaula.
 
+**Jaulas frente a Raklion (pregunta del usuario; presentado, sin aprobar).** Raklion hoy: vida 68.000-265.000, daño 1.300-2.600, defensa 800-1.440, igual para todos. **A (recomendada):** jaulas para subir de nivel (≈25 % más EXP que Raklion, solo si tus resets están en el tramo; fuera de él, la mitad) y con la mitad de objetos; Raklion para botín (drop normal). B: misma EXP y drop, solo cambia la dificultad. C: las jaulas dan más de todo (Raklion quedaría vacío). Condicionar la EXP al tramo evita que un veterano acampe en una jaula baja sin tener que bloquear la entrada.
+
