@@ -1185,3 +1185,5 @@ La opción A equivale a una EXP fija de ≈×400 (×800 hasta el reset 5): 2,5 h
 
 La dinámica por resets hay que programarla (ya existe `IExperienceCalculationPlugIn`). AFK: el juego ya trae MU Helper y `/offlevel`. Recomendado: ambos gratis, `/offlevel` con tope de 12 h por activación y sin auto reset al lanzar. Referencia: Nexus da helper y off level gratis y vende el auto reset (12 h, hasta 350).
 
+**¿Y ×500? (pregunta del usuario):** fija, 1.er reset ≈2 h, el 130 ≈50 min; 130 resets en ≈11 días a 16 h (22 a 8 h, 7 en AFK continuo). Como arranque dinámico (0-5 ×500, 6-20 ×300, 21-50 ×200, 51+ ×100): ≈41 días a 16 h, apenas 4 menos que con arranque ×300; la duración la define el último tramo.
+
