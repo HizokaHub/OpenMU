@@ -1705,3 +1705,5 @@ Hoy (código y base local, sin probar): no se puede jugar. 4 mapas sin monstruos
 MU original (de memoria general, por verificar): defensa cooperativa; oleadas avanzan hacia una meta, se pierde si pasan 3, jefe al final, ≈10 min.
 Común: entrada 200.000, salas por rango, ganar o perder paga el premio de eventos A (cuenta entre los 3 del día), ganar da 1 joya (máximo 1 al día), misiones semanales.
 A (recomendada): grupo de 1 a 5 del mismo rango, cada grupo en su sala, la dificultad crece con la gente. B: sala abierta por rango hasta 10, sin armar grupo. C: sin camino ni meta, solo aguantar oleadas (menos trabajo).
+
+**DECIDIDO (2026-12-13): Doppelganger A**, y los monstruos tienen que dar pelea según el rango (vida y daño calibrados por sala, probando). Sigue Imperial Guardian.
