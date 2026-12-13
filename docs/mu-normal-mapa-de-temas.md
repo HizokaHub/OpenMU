@@ -1714,3 +1714,8 @@ MU original (de memoria general, por verificar): calabozo por etapas en grupo, c
 A (recomendada): incursión semanal; a cualquier hora, 1 vez por semana por cuenta (se gasta solo al terminarla), grupo de 1 a 5 del mismo rango, las 4 zonas seguidas; premio: 1 pieza ancient de la clase y EXP y zen de 3 resets. B: como el original, evento diario con el mapa según el día y el premio de eventos A. C: apagado por ahora, para no repartir a la gente en más eventos.
 
 **DECIDIDO (2026-12-13): Imperial Guardian A** (incursión semanal, 1 por cuenta, grupo de 1 a 5, 4 zonas, 1 ancient de la clase + 3 resets de EXP y zen). Sigue Crywolf.
+
+**Crywolf (presentado, sin aprobar).**
+Hoy (código y base local, sin probar): no se puede jugar. El mapa tiene los 5 altares, la estatua del lobo y monstruos; el cliente tiene las pantallas completas (contrato de altar, jefe, ranking, bonus de Chaos Machine); falta toda la lógica en el servidor.
+MU original (de memoria general, por verificar): todo el servidor defiende la estatua; las elfas la protegen desde los altares; jefe Balgass; si se gana hay ventaja para todos y si se pierde, castigo.
+A (recomendada): 2 veces por semana, 30 min, todos juntos (sin salas); si se defiende, +5 puntos de éxito en la Chaos Machine para todo el servidor hasta el siguiente y los que pelearon reciben EXP y zen de 2 resets y 1 joya; si se pierde no hay castigo. B: como el original, con castigo al perder (monstruos más fuertes, menos joyas). C: apagado.
