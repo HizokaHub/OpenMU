@@ -1558,3 +1558,7 @@ Compromiso que sale del texto: en el punto 3 el premio tiene que crecer con el r
 | 41-60 | Tarkan | Golden Lizard King |
 | 61-90 | Aida | Golden Wheel |
 | 91+ | Kanturu | Golden Tantallos |
+
+**Punto 2, entradas vendidas hechas (presentado, sin aprobar).**
+Hoy (código): Invisibility Cloak = Scroll of Archangel + Blood Bone + Chaos (80 %, 50.000 a 1.050.000 de zen); Devil's Invitation = Devil's Eye + Devil's Key + Chaos (80/70 %, 100.000 a 2.000.000); Armor of Guardsman se vende hecha y la entrada cobra 25.000 a 1 millón. Piezas: caen de monstruos o se compran (Lumen). Cada entrada tiene un nivel que calza con su sala.
+A (recomendada): una entrada por evento, sin nivel, hecha en la tienda, precio único 200.000; sirve para la sala propia (≈42 millones al mes a 7 entradas diarias, ≈12 % del zen de un jugador de 4 h; calculado). B: sin objeto, se paga zen al entrar. C: se mantiene la fabricación y además se vende hecha al doble. Falta revisar cómo muestra el cliente las salas y entradas (hoy por nivel).
