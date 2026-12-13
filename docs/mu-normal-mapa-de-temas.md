@@ -1666,3 +1666,5 @@ A (recomendada): 2 al día; la Bless se sortea entre los que pegaron de verdad, 
 **Pendiente de revisar:** hoy un ancient no excelente se rompe si falla la Chaos Machine +10 a +15; la «entrada comodín» ahora vale poco; ventana del cliente por rangos; corregir el orden del puntaje de Devil Square; probar los eventos en juego. Tope: eventos juntos ≤ ≈1,2 Bless y ≈1,2 Soul al día.
 
 **Después del tema 10:** 11 endgame, 12 AFK, 13 operación. El juego no se ha modificado: todo es diseño.
+
+**DECIDIDO (2026-12-13): White Wizard A.** 2 veces al día (horas en el calendario); la Bless se sortea entre los que pelearon de verdad, máximo 1 por cuenta al día; el anillo como hoy. A programar. Sigue Castle Siege.
