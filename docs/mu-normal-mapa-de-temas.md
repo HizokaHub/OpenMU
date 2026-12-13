@@ -1646,3 +1646,7 @@ Hoy (`HappyHourPlugIn.cs` y base local, sin probar en juego): activo; 00:05, 06:
 A (recomendada): 2 al día, 13:00 y 21:00, 1 hora, EXP ×1,5; nada más. B: como hoy. C: como A más joyas ×1,5 (quien juega 4 h/día y toma una juntaría el set +15 ≈2-3 semanas antes; calculado). Común: aviso en español y 5 minutos antes.
 
 **DECIDIDO (2026-12-13): Happy Hour A.** 2 al día, 13:00 y 21:00 (hora del servidor), 1 hora, EXP ×1,5 normal y master, sin tocar joyas, objetos ni zen; aviso en español y 5 minutos antes. A programar. Sigue Dragón Rojo.
+
+**Invasión Dragón Rojo (presentado, sin aprobar).**
+Hoy (código y base local, sin probar en juego): activa; 02, 08, 14 y 20 h, 30 min; 5 dragones de nivel 47 y 15.000 de vida en Lorencia, Noria o Devias al azar; **cada dragón suelta siempre 1 joya** (Chaos, Bless o Soul) = hasta 20 al día, que se lleva quien llegue primero (rompe el tope de joyas). El Dragón Rojo ya es el jefe 8 (§36) y con la rotación de jefes (§28) sale cada 5 h.
+A (recomendada): se apaga la invasión; queda solo el jefe 8. B: se mantiene como espectáculo, sin joyas. C: se mantiene con joyas pero como la invasión dorada (por rango, a quien hizo más daño, máximo 1 por cuenta).
