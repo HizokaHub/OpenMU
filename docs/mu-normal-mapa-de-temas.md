@@ -1776,3 +1776,5 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 - **A (recomendada):** ranking mensual (resets hechos en el mes, eventos ganados, daño a jefes, PvP); los 3 primeros de cada uno reciben 7, 5 y 3 días de VIP y su nombre en un salón de la fama. Nadie pierde avance.
 - **B:** temporada nueva cada 6 meses: todos parten de cero en un servidor nuevo y el anterior queda abierto.
 - **C:** contenido nuevo cada 3-4 meses (un jefe y un set mejor).
+
+**DECIDIDO (2026-12-13): punto 1, A y C.** Ranking mensual (A) y, además, contenido nuevo cada 6 meses (C): el usuario quiere traer lo de las seasons posteriores a la 6 (sets nuevos que obliguen a farmear y juntar joyas, opciones Harmony, Ruud, mapas, etc.), repartido en «seasons» propias. Pendiente: inventario y reparto (documento `mu-normal-temporadas.md`).
