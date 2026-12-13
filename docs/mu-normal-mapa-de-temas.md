@@ -1505,3 +1505,29 @@ Precio de venta hoy (`ItemPriceCalculator`): Bless 3.000.000, Soul 2.000.000, Ch
 
 **Antes de publicar:** estructura de revisión en vivo (`mu-normal-revision-en-vivo.md`). Nada del juego se ha modificado todavía: todo es diseño.
 
+## 51. Tema 10: eventos (en curso, 2026-12-13)
+
+**Hoy (código y base local, sin probar en juego).** Horas del reloj del servidor.
+
+| Evento | Cuándo | Entra por | Cupo | Entrada | Premio |
+|---|---|---|---|---|---|
+| Blood Castle (8 salas) | cada 2 h | nivel 15 a 400 | 10 por sala | Invisibility Cloak (se fabrica) | EXP fija, zen 20.000-250.000, arma del Arcángel |
+| Devil Square (7 salas) | cada 4 h | nivel 15 a 400 | 10 por sala | Devil's Invitation (se fabrica) | EXP y zen según puesto |
+| Chaos Castle (7 salas) | cada 1 h | nivel 15 a 400 | 70 | Armor of Guardsman (se vende) + 25.000 a 1 millón | ganador: 1 joya (90 %) y ancient (20 % a 70 %, salas 2-7) |
+| Happy Hour | cada 6 h, 1 h | todos | — | — | EXP ×1,5 |
+| Invasión dorada | cada 4 h | todos | — | — | Box of Luck y Box of Kundun +1 a +5 |
+| Dragón Rojo | 02, 08, 14 y 20 h | todos | — | — | objetos |
+| White Wizard | cada 2 h de 12 a 22 h | todos | — | — | Jewel of Bless |
+| Castle Siege | programado y activo | gremios | — | — | castillo |
+
+Sin lógica de evento (solo mapas o piezas sueltas): Illusion Temple, Kanturu, Crywolf, Doppelganger, Imperial Guardian.
+
+**Choques con lo ya decidido:**
+- Una sola sala por tramo y 10 cupos en Blood Castle y Devil Square; con resets casi todos quedan en el tramo alto (calculado: el 65 % de la EXP está entre los niveles 350 y 400).
+- La EXP de los eventos es fija (no usa ×500): no aporta casi nada.
+- Box of Kundun da excelente con 20 %: 60 cajas por invasión ≈ 12 excelentes, ≈70 al día si se matan todos (calculado). Choca con §48; falta decidir.
+
+**Orden propuesto:** 1 salas y tramos · 2 entradas vendidas hechas · 3 premios y joyas excelentes · 4 Chaos Castle y ancient · 5 invasiones y Happy Hour · 6 calendario (con los jefes, §28).
+
+**Punto 1, quién entra a cada sala (presentado, sin aprobar).** A (recomendada): los 6 rangos de las salas de jefe (§28), se abre otra copia al llenarse y los monstruos se ajustan al rango. B: tramos por nivel como hoy, con copias al llenarse. C: los 11 tramos de resets de las jaulas (§43).
+
