@@ -1272,3 +1272,17 @@ Máximo de zen en el inventario: 2.000 millones (límite del cliente, `NewUICust
 Chaos Machine (código, `ChaosMixes.cs` ~93): +10 a +15 cuesta 2 a 12 millones por intento, éxito 60/60/55/55/50/50 % (+25 con suerte), si falla el objeto se pierde. Un objeto con suerte de +9 a +15 sale en promedio ≈90 millones de zen y 44 Bless y 44 Soul (sin suerte ≈360 millones). El sumidero grande es el set +15; 7 objetos ≈620 millones, ≈3,5 meses a ese ritmo.
 Caída por reset: A 5 millones (recomendada, ≈3,5 meses) · B 4 millones (≈5 meses) · C 6 millones (≈2,5 meses, bajo el mínimo de 3). Los gastos de pociones y reparaciones son supuestos sin medir.
 
+**DECIDIDO (2026-12-13): caen ≈5 millones de zen por reset** (opción A), separados de la EXP.
+
+**Carrera al reset 130 (presentada, sin aprobar).** «Set full» que se exige (zen medio de 7 objetos con suerte, calculado): +11 ≈52 millones · **+13 ≈220 millones (recomendado)** · +15 ≈620 millones. El set comprado en tienda no cuenta.
+
+| Puesto | Título y aura | VIP Premium | Zen | Joyas |
+|---|---|---|---|---|
+| 1.º | «Pionero», aura dorada | 3 meses | 100 millones | 30 Bless, 30 Soul |
+| 2.º | aura plata | 2 meses | 60 millones | 20 y 20 |
+| 3.º | aura bronce | 1 mes | 40 millones | 15 y 15 |
+| 4.º | solo título | 15 días | 20 millones | 10 y 10 |
+| 5.º | solo título | 7 días | 10 millones | 5 y 5 |
+
+Alternativas: B solo apariencia (título, aura, mascota); C objetos con poder (alas u objeto +15), que agranda la ventaja de quien ya va primero.
+
