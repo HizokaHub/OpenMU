@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). Sigue el tema 5, mapas y spots. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Sigue el tema 6, objetos y drops. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1392,4 +1392,16 @@ Efecto calculado, sin medir: máximo por hora de 6.000 / 9.600 / 14.400 (zonas d
 **Propuesto (sin aprobar):** mantener 3 s y bajar joyas y zen por monstruo para que el set +15 siga costando ≥3 meses.
 
 **DECIDIDO (2026-12-13): se compensan los 3 segundos** bajando joyas y zen por monstruo para que el set +15 siga costando ≥3 meses; cantidades en los temas 6 (objetos y drops), 7 (joyas) y 8 (zen). El zen por reset sigue siendo la referencia (≈5 millones).
+
+**DECIDIDO (2026-12-13):** niveles de entrada como hoy, salvo **Swamp baja de 400 a 340**; la Arena sigue en 50. A programar: `WarpInfo` del servidor y la lista de viaje del cliente (`movereq`, por comprobar).
+
+## 44. Tema 5: resumen vigente de mapas y zonas (cerrado, 2026-12-13)
+
+- **Zonas bajas:** Lost Tower 3 (12), Dungeon 3 (doble, 132), Lorencia (4 de 8), Noria (2 de 8), Elveland (2 de 8). Coordenadas en §43.
+- **Zonas altas:** 60 en Aida, Kanturu, Karutan, Raklion y Swamp (`mu-normal-zonas-altas.md`); ajustar al probar.
+- **Arena:** puertas y cancha de soccer abiertas desde el servidor; 10 jaulas por tramo (1-5, 6-10, 11-20, 21-30, 31-40, 41-55, 56-70, 71-90, 91-110, 111-130) y super spot doble 131+. Más resets que el rango: no se entra; menos: solo advertencia. Jaulas calibradas frente a Raklion, +25 % de EXP y mitad de objetos.
+- **Reaparición:** 3 s en zonas y jaulas, compensado con menos joyas y zen por monstruo (temas 6-8).
+- **`/reset`** en el juego, sin desconectar.
+- **Entrada:** como hoy; Swamp 340.
+- **Sin confirmar:** monstruo de cada jaula (opción A presentada); cerrar la cancha durante un partido; que `/reset` te deje donde estás.
 
