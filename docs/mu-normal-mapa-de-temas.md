@@ -1490,3 +1490,5 @@ Precio de venta hoy (`ItemPriceCalculator`): Bless 3.000.000, Soul 2.000.000, Ch
 
 **Punto 1, comisión del mercado global (presentado, sin aprobar).** Hoy solo hay intercambio directo y tienda personal con el vendedor conectado. Visión del usuario: mercado global tipo NosBazar. A (recomendada) 5 % de comisión al vender, publicación de 3 días, 10 por cuenta; B 2 %; C 10 %.
 
+**DECIDIDO (2026-12-13): mercado global con 5 % de comisión**, publicación de 3 días, máximo 10 por cuenta, pago en zen; los objetos que vendamos no se pueden publicar. A programar (servidor y ventana propia en el cliente). Con esto el tema 9 queda cerrado en lo principal; sigue el tema 10, eventos (ahí entran las joyas excelentes y las entradas vendidas hechas).
+
