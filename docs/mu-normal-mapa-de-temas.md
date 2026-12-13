@@ -1683,3 +1683,5 @@ A (recomendada): el dueño recibe 1 de los 5 puntos de la comisión del mercado;
 **DECIDIDO (2026-12-13): detalles de Castle Siege A** (1 punto de la comisión para el gremio dueño, Land of Trials +10 % de EXP y el resto de lo común). A programar.
 
 **Drop de ancient (idea del usuario, presentado sin aprobar).** Se entiende que es en Land of Trials; hoy la única fuente es Chaos Castle. Pieza de la clase de quien mata. Calculado a 2.000 muertes/h y 4 h/día: A (recomendada) solo Land of Trials, 0,001 % (≈2-3 al mes); B solo Land of Trials, 0,005 % (≈12 al mes, el castillo pasa a ser la fuente principal); C en todas las zonas altas para todos, 0,0005 % (≈1 al mes).
+
+**DECIDIDO (2026-12-13): drop de ancient A.** Solo en Land of Trials, 0,001 % por muerte, de la clase de quien mata. A programar. Con esto Castle Siege queda cerrado. Sigue Illusion Temple.
