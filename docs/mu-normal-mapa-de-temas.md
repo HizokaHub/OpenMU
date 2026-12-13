@@ -1463,3 +1463,5 @@ A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation
 
 **Bless y Soul hoy (base local):** Bless 100 % hasta +6. Soul +6→+9: 50 % por nivel (75 % con suerte); al fallar en +6 baja a +5, en +7 o +8 baja a +0. De +6 a +9 de una vez: 12 % sin suerte, 42 % con suerte; gasto medio 14 Soul y ≈22 Bless sin suerte, 5,5 Soul y ≈5 Bless con suerte. (Presentado: dejarlo así.)
 
+**DECIDIDO (2026-12-13): Bless y Soul quedan con las probabilidades de hoy.**
+
