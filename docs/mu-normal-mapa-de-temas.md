@@ -1465,3 +1465,5 @@ A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation
 
 **DECIDIDO (2026-12-13): Bless y Soul quedan con las probabilidades de hoy.**
 
+**Punto 3, alas (presentado, sin aprobar).** Hoy (`ChaosMixes.cs`): ala 1 = arma del Caos (+4 con adicional) + Chaos (Bless/Soul suben el %); ala 2 = ala 1 + Pluma de Loch (0,5 % ya decidido, más Fénix) + Chaos + excelentes opcionales, 5 millones, máx. 90 %, al fallar desaparece todo; ala 3 = dos etapas, máx. 60 % y 40 %, al fallar baja el ala. A (recomendada): al fallar el ala 2 se conserva el ala 1 (vuelve a +6), se pierden pluma, joyas y zen; y las alas de +10 a +15 tampoco se rompen (vuelven a +6). B: como hoy. C: se conserva intacta.
+
