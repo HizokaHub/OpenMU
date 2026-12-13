@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Sigue el tema 6, objetos y drops. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6, 7 y 8 casi cerrados (resumen y pendientes en §48). Sigue el tema 9, mercado. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1476,4 +1476,17 @@ A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation
 Precio de venta hoy (`ItemPriceCalculator`): Bless 3.000.000, Soul 2.000.000, Chaos 270.000; objeto de nivel alto ≈100.000 (estimado). Con el 3 % (60 objetos/h a 2.000 muertes/h) vender todo da ≈6-8 millones por hora, más que los 5 millones por reset presupuestados. A (recomendada): comerciantes pagan la décima parte por objetos y joyas (servidor y cliente, que calcula el precio que muestra). B: mantener precios y quitar el zen que cae por reset. C: dejar como está.
 
 **DECIDIDO (2026-12-13): los comerciantes pagan la décima parte** por objetos y joyas (servidor y cliente). Comprar en tiendas no cambia.
+
+## 48. Resumen vigente de objetos, joyas y zen (2026-12-13)
+
+- **Caída:** objeto normal 3 % por muerte, de +0 a +4. Excelente 0,04 %, 10 % con 2 opciones, suerte 50 %, sin la exigencia de 25 niveles. En jaulas, la mitad.
+- **Joya de opción excelente:** nueva, solo premio (≈3 por semana a quien participa siempre); hasta 6 opciones, éxito 70/60/50/40/30 %.
+- **Joyas:** Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation 0,005 %. Bless y Soul con las probabilidades de hoy.
+- **Chaos +10 a +15:** el excelente no se rompe, vuelve a +6; el normal como hoy. **Alas:** recetas como hoy.
+- **Zen:** ≈5 millones por reset (VIP +40 %, Premium +70 %); comerciantes pagan la décima parte.
+- **Sin confirmar:** sets por mapa (§45, escalera A presentada); «full D»; entradas de eventos vendidas hechas; contador de mala suerte.
+
+## 49. Tema 9: mercado (en curso)
+
+**Punto 1, comisión del mercado global (presentado, sin aprobar).** Hoy solo hay intercambio directo y tienda personal con el vendedor conectado. Visión del usuario: mercado global tipo NosBazar. A (recomendada) 5 % de comisión al vender, publicación de 3 días, 10 por cuenta; B 2 %; C 10 %.
 
