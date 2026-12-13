@@ -1175,3 +1175,13 @@ La opción A equivale a una EXP fija de ≈×400 (×800 hasta el reset 5): 2,5 h
 
 **¿Tres servidores (×100, ×500, ×1500)?** Se puede. En una sola instalación cada servidor tiene su experiencia (`GameServerDefinition.ExperienceRate`), pero comparten cuentas, personajes, economía y reglas: el personaje se subiría en el ×1500 y se usaría en el ×100. Para separarlos hay que hacer tres instalaciones (tres bases de datos), o programar que cada personaje quede amarrado a su servidor. 130 resets estimados (supuesto de la opción A): ×100 ≈880 h, ×500 ≈175 h, ×1500 ≈59 h (55, 11 y 4 días a 16 h). Riesgo principal: repartir pocos jugadores en tres mundos. Recomendado (sin aprobar): lanzar uno y abrir un segundo de otro ritmo cuando el primero tenga población.
 
+**El usuario: ×100 es lo que tenía en mente**, justifica balance completo de 1 a 400 con resets; ser full en ≈50 días le parece razonable. Pide la EXP exacta (2026-12-12; reemplaza la opción A de ×400).
+
+| Propuesta (sin aprobar; estimada, sin medir) | 1.er reset | 130 resets a 16 h / 8 h |
+|---|---|---|
+| **A (recomendada):** ×100 dinámica: resets 0-5 ×300, 6-20 ×200, 21-50 ×150, 51+ ×100 | ≈3,3 h | ≈45 / 90 días |
+| B: ×100 fija, ×200 hasta el reset 5 | ≈5 h (y 10 h en el 6) | ≈54 / 108 días |
+| C: ×150 fija, ×300 hasta el reset 5 | ≈3,3 h | ≈37 / 73 días |
+
+La dinámica por resets hay que programarla (ya existe `IExperienceCalculationPlugIn`). AFK: el juego ya trae MU Helper y `/offlevel`. Recomendado: ambos gratis, `/offlevel` con tope de 12 h por activación y sin auto reset al lanzar. Referencia: Nexus da helper y off level gratis y vende el auto reset (12 h, hasta 350).
+
