@@ -1721,3 +1721,8 @@ MU original (de memoria general, por verificar): todo el servidor defiende la es
 A (recomendada): 2 veces por semana, 30 min, todos juntos (sin salas); si se defiende, +5 puntos de éxito en la Chaos Machine para todo el servidor hasta el siguiente y los que pelearon reciben EXP y zen de 2 resets y 1 joya; si se pierde no hay castigo. B: como el original, con castigo al perder (monstruos más fuertes, menos joyas). C: apagado.
 
 **DECIDIDO (2026-12-13): Crywolf A**, difícil pero no imposible (propuesto: el jefe escala con los participantes; meta, que se gane ≈2 de cada 3 veces con buena asistencia). Sigue Kanturu.
+
+**Kanturu (presentado, sin aprobar).**
+Hoy (código y base local, sin probar): no se puede jugar. Mapas de Kanturu Relics y del evento (NPC Elphis y trampas, sin jefes); el cliente tiene las pantallas del evento (entrada, estado, cronómetro, resultado); falta la lógica en el servidor y los jefes.
+MU original (de memoria general, por verificar): incursión contra Maya y Nightmare en etapas; al ganar se abre por un rato la Torre de Refinería, una zona especial de caza.
+A (recomendada): 2 veces al día, hasta 15 por sala de rango, difícil pero no imposible; al ganar, 30 min en la Torre solo para quienes pelearon (+50 % de EXP y zen, joyas como normal). B: Maya y Nightmare como jefe 11 de la rotación, con las reglas de los jefes (menos trabajo). C: apagado.
