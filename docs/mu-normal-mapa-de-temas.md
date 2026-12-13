@@ -1221,3 +1221,6 @@ Máximo posible hoy con todo: gratis ≈×1.280, VIP ≈×1.520, Premium ≈×1.
 
 **DECIDIDO (2026-12-13):** las mejoras del árbol master pasan a **porcentaje** (árbol completo ≈+15 % de poder; valores en el balance).
 
+**Zen del reset (presentado, sin aprobar).** Hallazgo: el zen que cae es igual a la EXP ganada (`DefaultDropGenerator`: `gainedExperience + 7`, 50 % de las muertes), así que con ×500 cada reset dejaría ≈1.900 millones de zen (tope 2.147 millones) y el zen no valdría nada. **Hay que separarlo del multiplicador** (zen como con ×1): ≈3,8 millones por reset de jugador gratis. VIP y Premium necesitan +40 % / +80 % de zen, o juntarían menos por reset. Hoy el reset cobra 1 zen × número de reset y está apagado (`ResetStats = true` aún en la base).
+Costo por reset: **A (recomendada)** 2 millones fijos (≈la mitad de lo cazado); B por tramos 1 / 2 / 3 millones (1-50, 51-130, 131+); C crece con cada reset (30.000 × número), contrario a que sea cada vez más fácil.
+
