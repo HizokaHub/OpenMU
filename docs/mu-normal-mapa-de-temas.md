@@ -1213,3 +1213,6 @@ Máximo posible hoy con todo: gratis ≈×1.280, VIP ≈×1.520, Premium ≈×1.
 
 **Tope (sin aprobar):** A (recomendada) ×1.500 todo incluido; B ×1.200; C sin tope.
 
+**EXP master ×100 (pregunta del usuario, sin aprobar).** Campo propio `GameConfiguration.MasterExperienceRate`, hoy ×1 (≈6.000 h para los 200 niveles). Con ×100: 20.200 millones de EXP, ≈41.000 muertes (monstruos 130) a 91.000 (monstruos 100): 11 a 61 h de caza según 1.500-3.750 por hora (estimado). VIP ×140 y Premium ×180 (mismo `BonusExperienceRate`). Con la opción C (tope +1 por cada 4 resets desde el 130) cada nivel toma minutos y la duración la marcan los resets: tope 200 en el reset ≈930 (≈3 meses a 8 h).
+**Efecto a corregir:** el nivel master cuenta en `TotalLevel` y reduce la EXP normal tras resetear; con master 200 un reset tarda ≈27 % más (44 → 56 min). Arreglo propuesto: que la penalización use solo el nivel normal.
+
