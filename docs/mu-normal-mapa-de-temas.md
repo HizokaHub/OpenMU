@@ -1349,3 +1349,12 @@ Ojo: en 111,216 hoy aparece Strange Rabbit, no Hideous Rabbit (están en la otra
 **Propuesta (sin aprobar), A recomendada:** 5 tramos de 26 resets con 2 jaulas cada uno y 8 monstruos (niveles ≈80, 95, 105, 115, 125); la jaula doble es el super spot de 131+ (16 monstruos, nivel ≈140). B: 10 tramos de 13 resets, una jaula cada uno. C: 4 tramos.
 Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50 le da ≈11 veces menos EXP que uno de nivel 100 (calculado).
 
+**DECIDIDO (2026-12-13) sobre las jaulas, reemplaza la propuesta anterior:** monstruos editados (más fuertes) solo en las jaulas, para que den pelea al tramo recomendado y maten a quien esté muy por debajo; la primera jaula es de 1-5 resets; **sin teletransporte ni bloqueo**, solo una advertencia (cartel estilo MU o aviso al cruzar la entrada según los resets). **/reset automático en el juego, sin desconectar ni usar la web.**
+
+**Tabla propuesta (sin aprobar):** jaulas de 1-5, 6-10, 11-20, 21-30, 31-40, 41-55, 56-70, 71-90, 91-110 y 111-130 resets (una cada una, 8 monstruos) y la jaula doble como super spot 131+ (16). Puntos aproximados del personaje (clases de 5 por nivel): 2.000-12.000, 12.000-22.000, 22.000-41.000, 41.000-61.000, 61.000-80.000, 80.000-110.000, 110.000-140.000, 140.000-180.000, 180.000-220.000, 220.000-255.000. Al abrir, casi todos estarán en el tramo 1-5: las zonas de los mapas deben absorberlos.
+
+**Técnico (revisado, sin cambiar nada):**
+- Las 11 jaulas están cerradas por los cuatro lados. Hace falta abrir una puerta en `Terrain7.att` del servidor y en `World7/EncTerrain7.att` del cliente (requiere actualizar el cliente); revisar en juego si la reja queda dibujada sobre la puerta. Cartel como objeto del mapa: más trabajo. Aviso por mensaje al cruzar: solo servidor (recomendado).
+- `/reset` ya existe (`ResetChatCommandPlugIn`); la función de reset está inactiva en la base local y con `LogOut` y `MoveHome` en verdadero. Poner `LogOut=false` (propuesto también `MoveHome=false`, sin confirmar) y probar que el cliente se actualice sin reconectar.
+- Con `ResetStats=false` hay que dejar `PointsPerReset=0` y `ReplacePointsPerReset=false`; hoy entregan 1.500 × resets y duplicarían los puntos.
+
