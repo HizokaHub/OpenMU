@@ -1691,3 +1691,9 @@ Hoy (código y base local, sin probar): no se puede jugar. Hay 6 mapas con sus 1
 MU original (de memoria general, por verificar al programar): dos equipos, robar la reliquia de la estatua y llevarla a la base, 15 min, poderes especiales del evento.
 Común: entrada 200.000, EXP ×500, cuenta para las misiones semanales, morir no cuesta zen; premio: ganadores 1 joya (Chaos, Bless o Soul; máximo 1 al día), zen y EXP ≈1/4 de reset; perdedores zen y ≈1/10.
 A (recomendada): modo reliquia, de 3 contra 3 a 5 contra 5 (empieza con 6), 4 salas juntando rangos (1-2, 3-4, 5-6, 7-8), equipos repartidos parejos; los poderes especiales en una segunda etapa. B: como el original, 5 contra 5 exacto y 8 rangos (cuesta llenar). C: solo dos equipos a matarse, gana el que más mata (menos trabajo, pierde la gracia).
+
+**DECIDIDO (2026-12-13): Illusion Temple A** (modo reliquia 3v3 a 5v5, 4 salas). El premio queda en revisión.
+
+**Premio de los eventos (objeción del usuario: nadie jugaría por 1 joya). Presentado, sin aprobar.** Comparación (estimada; reset ≈45 min de caza): 1/4 de reset = ≈11 min de caza para un evento de 10-15 min más espera; perder (1/10) rinde menos que cazar; el zen de Blood Castle (300-800 mil) es menos que cazar ese rato (≈1,2 millones); cazando 15 min cae ≈0,5 joya.
+Aplica a Blood Castle, Devil Square e Illusion Temple (Chaos Castle ya da ancient). Los primeros 3 eventos del día pagan el premio grande; después, el actual.
+A (recomendada): ganar = EXP y zen de 1 reset entero; perder = la mitad; joyas como hoy (jugando 3 al día, ≈+23 % de resets y zen). B: ganar 3 joyas y perder 1 (el set +15 excelente baja a ≈2,7 meses, bajo el mínimo de 3). C: fichas de evento (ganar 3, perder 1) canjeables por título, aura y otros premios a elección.
