@@ -1650,3 +1650,5 @@ A (recomendada): 2 al día, 13:00 y 21:00, 1 hora, EXP ×1,5; nada más. B: como
 **Invasión Dragón Rojo (presentado, sin aprobar).**
 Hoy (código y base local, sin probar en juego): activa; 02, 08, 14 y 20 h, 30 min; 5 dragones de nivel 47 y 15.000 de vida en Lorencia, Noria o Devias al azar; **cada dragón suelta siempre 1 joya** (Chaos, Bless o Soul) = hasta 20 al día, que se lleva quien llegue primero (rompe el tope de joyas). El Dragón Rojo ya es el jefe 8 (§36) y con la rotación de jefes (§28) sale cada 5 h.
 A (recomendada): se apaga la invasión; queda solo el jefe 8. B: se mantiene como espectáculo, sin joyas. C: se mantiene con joyas pero como la invasión dorada (por rango, a quien hizo más daño, máximo 1 por cuenta).
+
+**DECIDIDO (2026-12-13): Dragón Rojo A.** Se apaga la invasión de 4 al día; queda solo el jefe 8 (§36). A programar. Sigue White Wizard.
