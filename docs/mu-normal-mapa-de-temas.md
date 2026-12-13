@@ -1446,3 +1446,8 @@ El punto 1 (sets por mapa) quedó sin respuesta.
 
 **DECIDIDO (2026-12-13): el objeto normal cae de +0 a +4** (más común bajo). Suerte 25 % y adicional como hoy.
 
+## 46. Tema 7: joyas y Chaos Machine (en curso, 2026-12-13)
+
+**Punto 1, cada cuánto caen las joyas (presentado, sin aprobar).** Hoy: grupo de joyas 0,1 % por muerte repartido entre 10 objetos (incluye Ale, Imp, Guardian Angel, Uniria, Town Portal) → ≈0,01 % cada joya.
+A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation 0,005 %, sin la basura; set +15 en ≈3-4 meses a 4 h/día (2.000 muertes/h). Se necesitan ≈270 Bless, 250 Soul y 60 Chaos para 5 piezas +15 (estimado). B: el doble (≈2 meses). C: como hoy (≈1 año).
+
