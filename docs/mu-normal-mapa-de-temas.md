@@ -1405,3 +1405,19 @@ Efecto calculado, sin medir: máximo por hora de 6.000 / 9.600 / 14.400 (zonas d
 - **Entrada:** como hoy; Swamp 340.
 - **Sin confirmar:** monstruo de cada jaula (opción A presentada); cerrar la cancha durante un partido; que `/reset` te deje donde estás.
 
+## 45. Tema 6: objetos y drops (en curso, 2026-12-13)
+
+**Hoy (base local y `DefaultDropGenerator.cs`):** por muerte, 50 % zen, 30 % un objeto cualquiera, 0,01 % excelente (monstruo ≥25 niveles sobre el objeto). Cae lo que tiene nivel de caída hasta 12 niveles bajo el monstruo; el objeto sale de +0 a +3 (una vez cada 3 niveles de diferencia), opción hasta nivel 3. Con 3 s de reaparición, 30 % por muerte son ≈2.900 objetos por hora en una zona de 8 (tope calculado).
+
+**Punto 1, qué set cae en cada mapa (presentado, sin aprobar).** A (recomendada): 5 escalones; cada escalón se reparte entre dos mapas (un set completo pide los dos), salvo el último.
+
+| Escalón | Mapas | Blade Knight | Soul Master | Elfa |
+|---|---|---|---|---|
+| 1 | Lorencia, Noria, Elveland, Devias, Dungeon | Leather a Plate | Pad a Sphinx | Vine a Spirit |
+| 2 | Lost Tower, Atlans, Tarkan | Dragon a Black Dragon | Legendary, Eclipse | Guardian a Divine |
+| 3 | Aida, Kanturu | Dark Phoenix, Great Dragon | Grand Soul | Red Spirit |
+| 4 | Karutan, Swamp | Brave, Titan | Dark Soul, Hades | Faith, Seraphim |
+| 5 | Raklion | Dragon Knight | Venom Mist | Sylphid Ray |
+
+B: como hoy (por nivel del monstruo). C: todos los mapas sueltan cualquier set y los altos con mejor calidad. Siguiente punto: cada cuánto cae (la medida debe ser por hora o por reset, no por muerte); falta aclarar «full D».
+
