@@ -1475,3 +1475,5 @@ A (recomendada): Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation
 
 Precio de venta hoy (`ItemPriceCalculator`): Bless 3.000.000, Soul 2.000.000, Chaos 270.000; objeto de nivel alto ≈100.000 (estimado). Con el 3 % (60 objetos/h a 2.000 muertes/h) vender todo da ≈6-8 millones por hora, más que los 5 millones por reset presupuestados. A (recomendada): comerciantes pagan la décima parte por objetos y joyas (servidor y cliente, que calcula el precio que muestra). B: mantener precios y quitar el zen que cae por reset. C: dejar como está.
 
+**DECIDIDO (2026-12-13): los comerciantes pagan la décima parte** por objetos y joyas (servidor y cliente). Comprar en tiendas no cambia.
+
