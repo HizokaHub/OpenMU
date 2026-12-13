@@ -1712,3 +1712,5 @@ A (recomendada): grupo de 1 a 5 del mismo rango, cada grupo en su sala, la dific
 Hoy (código y base local, sin probar): no se puede jugar. 4 mapas (69-72) con 92 a 110 monstruos puestos, objetos (Gaion's Order, fragmentos de Secromicon) y en el cliente la ventana de entrada, el cronómetro y el resultado; falta la lógica en el servidor.
 MU original (de memoria general, por verificar): calabozo por etapas en grupo, con puertas que romper y jefes; el mapa cambia según el día.
 A (recomendada): incursión semanal; a cualquier hora, 1 vez por semana por cuenta (se gasta solo al terminarla), grupo de 1 a 5 del mismo rango, las 4 zonas seguidas; premio: 1 pieza ancient de la clase y EXP y zen de 3 resets. B: como el original, evento diario con el mapa según el día y el premio de eventos A. C: apagado por ahora, para no repartir a la gente en más eventos.
+
+**DECIDIDO (2026-12-13): Imperial Guardian A** (incursión semanal, 1 por cuenta, grupo de 1 a 5, 4 zonas, 1 ancient de la clase + 3 resets de EXP y zen). Sigue Crywolf.
