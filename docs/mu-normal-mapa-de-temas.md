@@ -1566,3 +1566,5 @@ A (recomendada): una entrada por evento, sin nivel, hecha en la tienda, precio �
 **DECIDIDO (2026-12-13): entradas A.** Una entrada por evento, sin nivel, vendida hecha a 200.000 de zen, para la sala propia; sin fabricación (se entiende que Chaos Castle deja de cobrar aparte al entrar). Ojo: la «entrada comodín» (premio del Balrog, §29, y del sorteo de hitos, §41) ahora vale solo 200.000: revisar en premios.
 
 **Punto 3a, cómo se entregan las ≈3 joyas de opción excelente por semana (presentado, sin aprobar).** A (recomendada): misiones semanales por cuenta: 5 eventos = 1, 12 eventos = 1, 3 jefes = 1; ganar un evento da 10 % de una extra, máximo 1 extra por semana. B: solo sorteo entre ganadores. C: puntos por evento y jefe canjeables en un NPC. En los tres, cuenta solo si se participa de verdad (como el mínimo de 2 % de daño de los jefes); al Baúl; se reinicia el lunes.
+
+**DECIDIDO (2026-12-13): joyas excelentes A.** Misiones semanales por cuenta: 5 eventos = 1 joya, 12 eventos = 1, 3 jefes = 1; ganar un evento da 10 % de una extra (máximo 1 extra por semana). Cuenta solo la participación real; al Baúl; se reinicia el lunes. A programar.
