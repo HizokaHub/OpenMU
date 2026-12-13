@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Tema 10, eventos, en curso: **leer §51 (historial), §52 (resumen y pendientes) y §53 (Chaos Castle: premio decidido; sigue el punto 4b, ya presentado y sin respuesta) (2026-12-13)**. Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Tema 10, eventos, en curso: **leer §51 (historial), §52 (resumen y pendientes) y §53 (Chaos Castle: premio decidido; y ancient que sale decidido; sigue el punto 4c, sin presentar) (2026-12-13)**. Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1630,3 +1630,5 @@ A (recomendada): quien participa de verdad recibe Chaos (1 / 1 / 2 / 2 según ra
 - C: como hoy (cualquier clase) y se completa comerciando.
 
 **Siguiente, 4c:** fuerza de los bonos de set (hoy fijos: +10 fuerza, +20 defensa, +30 daño; con stats de miles casi no se notan).
+
+**DECIDIDO (2026-12-13): ancient B, de la clase del ganador, al azar y sin fichas.** Sale cualquier pieza de set ancient que la clase del ganador pueda usar (se entiende que el Rage Fighter recibe las de Leather, Scale, Brass y Plate). Sigue el 4c.
