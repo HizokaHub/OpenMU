@@ -1385,3 +1385,5 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 
 **Zonas altas propuestas (2026-12-13, sin aprobar):** 60 zonas (12 por mapa; Karutan 6 + 6), 458 monstruos sumados a los de hoy. Lista en `mu-normal-zonas-altas.md` e imagen en `mu-normal-zonas-altas.png`. Sin jefes (Hell Maine excluido). Falta que el usuario las revise en el juego.
 
+**DECIDIDO (2026-12-13): zonas de los mapas altos aprobadas** (`mu-normal-zonas-altas.md`); se ajustan al probarlas en el juego.
+

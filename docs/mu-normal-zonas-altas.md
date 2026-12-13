@@ -1,4 +1,4 @@
-# Zonas de caza de los mapas altos (propuesta, sin aprobar)
+# Zonas de caza de los mapas altos (aprobadas el 2026-12-13; ajustar al probar)
 
 Imagen: `mu-normal-zonas-altas.png` (rojo 12, naranja 8, celeste 5 monstruos; verde = zona segura). Coordenadas como las muestra el juego.
 
