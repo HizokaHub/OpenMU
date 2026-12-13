@@ -1290,3 +1290,10 @@ Alternativas: B solo apariencia (título, aura, mascota); C objetos con poder (a
 **Reset 200 (por confirmar):** «subiremos el set al primero en llegar a 200 rr». A) el primero en 200 recibe una subida de nivel del set (propuesta: set al 130 en +11 y al 200 en +13); B) el set pasa a entregarse en 200 en vez de 130.
 Tiempo estimado al 130 para quien juega sin parar: ≈8 días gratis, ≈4 con VIP Premium (×500 fija, AFK 24 h).
 
+**DECIDIDO (2026-12-13), reemplaza los dos bloques de carrera anteriores:** al reset 130 no se entrega nada; los premios son al **reset 200**. 1.º: **set full +15, el más fuerte de su clase, y 15 días de VIP normal**. Los sets que se vendan **no se pueden tradear: son únicos de la cuenta**.
+Pendiente: días de VIP del 2.º al 5.º (antes 25, 20, 15 y 7).
+
+**Armadura más alta por clase (base local, por nivel de drop; sin contar sets ancient):** Blade Master: Dragon Knight · Grand Master: Venom Mist · High Elf: Sylphid Ray · Duel Master: Volcano · Lord Emperor: Sunlight · Dimension Master: Aura · Fist Master: Phoenix Soul. Algunos son de sockets: definir qué incluye «full» (se supone: 5 piezas +15, excelente completo, suerte y adicional; sin armas ni alas).
+**A programar:** ligar a la cuenta un objeto concreto (hoy `IsBoundToCharacter` es por tipo de objeto y liga al personaje). Propuesto ligar también el set del premio.
+Tiempo estimado al reset 200 jugando sin parar: ≈10 días gratis, ≈6 con VIP Premium.
+
