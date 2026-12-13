@@ -1668,3 +1668,8 @@ A (recomendada): 2 al día; la Bless se sortea entre los que pegaron de verdad, 
 **Después del tema 10:** 11 endgame, 12 AFK, 13 operación. El juego no se ha modificado: todo es diseño.
 
 **DECIDIDO (2026-12-13): White Wizard A.** 2 veces al día (horas en el calendario); la Bless se sortea entre los que pelearon de verdad, máximo 1 por cuenta al día; el anillo como hoy. A programar. Sigue Castle Siege.
+
+**Castle Siege (presentado, sin aprobar).**
+Hoy (código y base local, sin probar en juego ni revisar el cliente): programado y activo; semanal: inscripción el lunes, marcas el miércoles, batalla el sábado 20:00-22:00; inscribirse pide líder con nivel 200 (nivel actual + master: recién reseteado no puede) y 20 miembros; hasta 3 gremios atacantes, elegidos por marcas×5 + miembros + nivel del líder/4; la corona se sostiene 30 s.
+**Huecos:** la marca (Sign of Lord = Rena +3) no la suelta ningún monstruo ni la vende ninguna tienda, y un gremio sin marcas no entra como atacante (deducido del código). El ganador no recibe nada: sin premio configurado, sin puntos de gremio, los impuestos se guardan pero no se aplican y Land of Trials no queda reservado.
+A (recomendada): sin marcas, gremio de 10, líder de cualquier nivel con 1+ reset o nivel 200; sábado, 1 hora; el gremio ganador luce título y aura la semana, cada miembro que participó recibe 1 joya de opción excelente y zen; los demás participantes, algo de zen; máximo 1 premio por cuenta por semana. B: como el MU original: impuestos (parte de la comisión del mercado), Land of Trials reservado y marcas que se cazan. C: apagarlo hasta que haya al menos 3 gremios.
