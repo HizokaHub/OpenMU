@@ -1685,3 +1685,9 @@ A (recomendada): el dueño recibe 1 de los 5 puntos de la comisión del mercado;
 **Drop de ancient (idea del usuario, presentado sin aprobar).** Se entiende que es en Land of Trials; hoy la única fuente es Chaos Castle. Pieza de la clase de quien mata. Calculado a 2.000 muertes/h y 4 h/día: A (recomendada) solo Land of Trials, 0,001 % (≈2-3 al mes); B solo Land of Trials, 0,005 % (≈12 al mes, el castillo pasa a ser la fuente principal); C en todas las zonas altas para todos, 0,0005 % (≈1 al mes).
 
 **DECIDIDO (2026-12-13): drop de ancient A.** Solo en Land of Trials, 0,001 % por muerte, de la clase de quien mata. A programar. Con esto Castle Siege queda cerrado. Sigue Illusion Temple.
+
+**Illusion Temple (presentado, sin aprobar).**
+Hoy (código y base local, sin probar): no se puede jugar. Hay 6 mapas con sus 11 estatuas, la receta de la entrada, los mensajes del protocolo y el cliente con las ventanas (entrada, marcador, resultado; `w_CursedTemple.cpp`, `NewUICursedTemple*`); falta la lógica del evento en el servidor.
+MU original (de memoria general, por verificar al programar): dos equipos, robar la reliquia de la estatua y llevarla a la base, 15 min, poderes especiales del evento.
+Común: entrada 200.000, EXP ×500, cuenta para las misiones semanales, morir no cuesta zen; premio: ganadores 1 joya (Chaos, Bless o Soul; máximo 1 al día), zen y EXP ≈1/4 de reset; perdedores zen y ≈1/10.
+A (recomendada): modo reliquia, de 3 contra 3 a 5 contra 5 (empieza con 6), 4 salas juntando rangos (1-2, 3-4, 5-6, 7-8), equipos repartidos parejos; los poderes especiales en una segunda etapa. B: como el original, 5 contra 5 exacto y 8 rangos (cuesta llenar). C: solo dos equipos a matarse, gana el que más mata (menos trabajo, pierde la gracia).
