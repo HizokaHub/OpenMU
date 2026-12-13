@@ -1765,3 +1765,14 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 **Al programar:** el calendario de Blood Castle, Devil Square y Chaos Castle es configuración (lista de horas). La cuenta regresiva del evento usa siempre UTC (`MiniGameStartBasePlugIn.cs:41`) y el inicio usa la zona configurada: corregir antes de poner zona horaria.
 
 **DECIDIDO (2026-12-13): calendario A** (bloque de 2 h: jefes en :00 y :30, eventos en :05 y :35), con las horas fijas y en hora de Chile. A programar. **Con esto el tema 10, eventos, queda cerrado.** Sigue el tema 11, endgame.
+
+## 57. Tema 11: endgame (en curso, 2026-12-13)
+
+**Ya decidido en otros temas:** hitos cada 50 resets (150-1.000), master 200 desde el reset 130, grand reset (máximo 10), premios al reset 200, salas de jefe veteranas en 300 y 600, sets ancient y excelentes. Calculado: con 4 h al día, 1.000 resets ≈7 meses y el set +15 excelente ≈4-5 meses.
+
+**Puntos del tema:** 1 qué perseguir cuando ya se tiene todo · 2 cantidades de los hitos (§41, sin aprobar) · 3 alas de 3.º y cómo se entra a Barracks of Balgass.
+
+**Punto 1 (presentado, sin decidir).** Hoy no encontré ranking de resets ni temporadas (solo puntajes dentro de eventos).
+- **A (recomendada):** ranking mensual (resets hechos en el mes, eventos ganados, daño a jefes, PvP); los 3 primeros de cada uno reciben 7, 5 y 3 días de VIP y su nombre en un salón de la fama. Nadie pierde avance.
+- **B:** temporada nueva cada 6 meses: todos parten de cero en un servidor nuevo y el anterior queda abierto.
+- **C:** contenido nuevo cada 3-4 meses (un jefe y un set mejor).
