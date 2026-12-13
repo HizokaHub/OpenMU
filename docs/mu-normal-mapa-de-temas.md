@@ -1195,3 +1195,21 @@ La dinámica por resets hay que programarla (ya existe `IExperienceCalculationPl
 - MOBA: pedir «nivel 400 o al menos 1 reset», porque al resetear se vuelve a nivel 10.
 - Hoy: solo existe la marca `IsVip` (usada por comandos), sin EXP ni vencimiento; hay bonos de mascotas, anillo y happy hour que se suman. No se encontró requisito de nivel para el MOBA.
 
+**DECIDIDO (2026-12-12): EXP fija ×500, VIP ×700, VIP Premium ×900.** Reemplaza los escalones, el ×2 inicial y la curva de horas por reset. Consecuencia estimada (stats llenos): gratis 23 días a 8 h (11 a 16 h), VIP 16 (8), Premium 13 (6). Al aplicar: VIP se suma como `BonusExperienceRate` +0,4 / +0,8; la EXP master se fija aparte (el multiplicador del servidor también la sube).
+
+**Qué sube la EXP hoy** (código y base local, sobre ×500):
+
+| Fuente | Suma | Nota |
+|---|---|---|
+| Happy Hour (activo: 00:05, 06:05, 12:05, 18:05, 1 h) | +250 | ×1,5 sobre la base |
+| Pet Panda | +250 | no cae ni se vende |
+| Pet Skeleton | +150 | no cae ni se vende |
+| Skeleton Transformation Ring con Pet Skeleton | +150 | sin verificar si dos anillos suman dos veces |
+| Grupo de 2 / 3 / 4 / 5 | ×1,05 / 1,10 / 1,16 / 1,22 | cada miembro recibe la EXP de las muertes de todos |
+| Mapas | nada | todos en ×1 |
+| Azar por muerte | 0,8 a 1,2 | en promedio nada |
+
+Máximo posible hoy con todo: gratis ≈×1.280, VIP ≈×1.520, Premium ≈×1.760. Diseñado sin programar: bendición de clan +15 % (§37), de servidor +20 % (§38), zonas élite +30/60/100 % (§40); sumados, un Premium rondaría ×2.600.
+
+**Tope (sin aprobar):** A (recomendada) ×1.500 todo incluido; B ×1.200; C sin tope.
+
