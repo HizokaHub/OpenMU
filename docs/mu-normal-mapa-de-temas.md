@@ -1679,3 +1679,7 @@ A (recomendada): sin marcas, gremio de 10, líder de cualquier nivel con 1+ rese
 **Detalles de Castle Siege (presentado, sin aprobar).** Land of Trials hoy tiene monstruos de nivel 75 a 102 (bajos para el endgame).
 Común: gremio de 10; líder con 1+ reset o nivel 200; batalla de 1 hora el sábado; marca en 1 de cada 1.000 muertes (≈8 al día jugando 4 h), no se venden ni se tradean; lo recaudado se reparte en partes iguales entre los miembros que pelearon; monstruos de Land of Trials subidos a nivel de endgame.
 A (recomendada): el dueño recibe 1 de los 5 puntos de la comisión del mercado; Land of Trials +10 % de EXP. B: 2 puntos; +25 % de EXP y joyas ×1,25. C: 2 puntos, +25 % de EXP y joyas ×1,25, y además impuesto en tiendas y Chaos Machine fijado por el dueño.
+
+**DECIDIDO (2026-12-13): detalles de Castle Siege A** (1 punto de la comisión para el gremio dueño, Land of Trials +10 % de EXP y el resto de lo común). A programar.
+
+**Drop de ancient (idea del usuario, presentado sin aprobar).** Se entiende que es en Land of Trials; hoy la única fuente es Chaos Castle. Pieza de la clase de quien mata. Calculado a 2.000 muertes/h y 4 h/día: A (recomendada) solo Land of Trials, 0,001 % (≈2-3 al mes); B solo Land of Trials, 0,005 % (≈12 al mes, el castillo pasa a ser la fuente principal); C en todas las zonas altas para todos, 0,0005 % (≈1 al mes).
