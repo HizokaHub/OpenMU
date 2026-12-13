@@ -1387,3 +1387,7 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 
 **DECIDIDO (2026-12-13): zonas de los mapas altos aprobadas** (`mu-normal-zonas-altas.md`); se ajustan al probarlas en el juego.
 
+**DECIDIDO (2026-12-13): reaparición de 3 segundos** (se aplica a zonas y jaulas; se entiende que los monstruos sueltos siguen en 10 s). `RespawnDelay` es por monstruo, no por zona: en mapas normales hará falta programar o usar copias de los monstruos.
+Efecto calculado, sin medir: máximo por hora de 6.000 / 9.600 / 14.400 (zonas de 5 / 8 / 12), ≈3 veces más que con 10 s. Con ≈3.000 monstruos por reset, un personaje que mate al instante haría un reset en ≈20 min en una zona de 8, y 130 resets en menos de una semana a 16 h (antes ≈11 días). También ≈3 veces más joyas, objetos y zen por hora.
+**Propuesto (sin aprobar):** mantener 3 s y bajar joyas y zen por monstruo para que el set +15 siga costando ≥3 meses.
+
