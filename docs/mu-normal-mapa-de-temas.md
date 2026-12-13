@@ -1531,3 +1531,17 @@ Sin lógica de evento (solo mapas o piezas sueltas): Illusion Temple, Kanturu, C
 
 **Punto 1, quién entra a cada sala (presentado, sin aprobar).** A (recomendada): los 6 rangos de las salas de jefe (§28), se abre otra copia al llenarse y los monstruos se ajustan al rango. B: tramos por nivel como hoy, con copias al llenarse. C: los 11 tramos de resets de las jaulas (§43).
 
+
+**DECIDIDO (2026-12-13):**
+- Orden: 1 salas · 2 entradas vendidas hechas · 3 premios y joyas excelentes · 4 Chaos Castle y ancient · 5 invasiones y Happy Hour · 6 calendario. Además se verifica **cada evento y su premio**.
+- **Illusion Temple, Kanturu, Crywolf, Doppelganger e Imperial Guardian tienen que funcionar** (a programar; el cliente no se ha revisado). Propuesto: definirlos uno por uno después del punto 5 y antes del calendario, en ese orden: Illusion Temple, Doppelganger, Imperial Guardian, Crywolf, Kanturu.
+- **La EXP de los eventos usa el multiplicador del server (×500)**, para incentivar ir a subir allí. Calculado: el premio final de Blood Castle 8 pasaría de ≈0,48 a ≈240 millones (≈6 % de un reset); Devil Square 6, 1.er puesto, ≈12 millones (≈0,3 %). Las muertes dentro ya usan el multiplicador. Las cantidades base se ven en el punto 3.
+- **Salas: A, con rangos y copias.** El usuario pidió 8 rangos y cortes 61-90 y 91+. Con eso y los anteriores salen 7; **propuesto, sin confirmar**, partir 21-60: nivel 30-200 sin reset · 201-400 sin reset · 1-5 · 6-20 · 21-40 · 41-60 · 61-90 · 91+ resets (con 1 o más resets manda el número de resets, no el nivel). Se entiende que las salas de jefe (§28) usan los mismos rangos.
+- **Los rangos se anuncian explicando el porqué** (pedido del usuario: decir solo «los veteranos no aplastan al nuevo» puede caer mal).
+
+**Texto para los jugadores (propuesto):**
+> **Salas por rango: compites con los de tu tamaño.** En los eventos gana quien más mata o quien queda en pie. Si en la misma sala entran un personaje con 100 resets y uno sin reset, el veterano acaba con todo antes de que el nuevo alcance a pegar: el nuevo no gana nada y deja de ir, y el evento se va quedando vacío. Si eres veterano no pierdes nada: tienes monstruos y rivales a tu altura y premios mayores, porque el premio crece con el rango. Si eres nuevo, puedes ganar desde tus primeras horas. Tu sala se asigna sola.
+
+Compromiso que sale del texto: en el punto 3 el premio tiene que crecer con el rango.
+
+**Invasión dorada (presentado, sin aprobar).** Corrige lo anterior: ≈70 excelentes al día en todo el servidor es ≈+20 % sobre lo que dan 100 jugadores cazando 4 h (calculado); el problema es que los acapara quien mata más rápido. A (recomendada): cada 4 h; cada tipo de monstruo dorado es de un rango (quien tiene más resets no le hace daño, como en las jaulas), el Golden Dragon para todos; la caja mejora con el rango (Box of Luck a Kundun +5), va a quien hizo más daño y máximo 3 por cuenta por invasión. B: abierta como hoy, máximo 3 por cuenta. C: como hoy con la mitad de cajas.
