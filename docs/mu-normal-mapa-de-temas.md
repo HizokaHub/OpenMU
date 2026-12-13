@@ -1268,3 +1268,7 @@ Sorteo de cada premio de jefe: entrada comodín 25 %, mascota por 1 día 20 %, t
 **DECIDIDO (2026-12-13): costo del reset por tramos:** resets 1-50, 1 millón; 51-130, 2 millones; 131 en adelante, 3 millones.
 Máximo de zen en el inventario: 2.000 millones (límite del cliente, `NewUICustomMessageBox.cpp` ~4582; el servidor admite 2.147). Propuesta sin aprobar: con el zen separado de la EXP, que caigan ≈5 millones por reset (con 3,8 el tramo de 3 millones se llevaría el 80 %, sin contar pociones, helper ni reparaciones).
 
+**En qué se gasta el zen (presupuesto estimado del primer mes, cuenta gratis, 4 h al día ≈ 70 resets, con 5 millones de caída por reset).** Entran ≈350 millones de caza (jefes y eventos aparte). Salen: resets 90 · Chaos Machine 200 · pociones 30 · ayudante, reparaciones y viajes 20. Queda ≈10.
+Chaos Machine (código, `ChaosMixes.cs` ~93): +10 a +15 cuesta 2 a 12 millones por intento, éxito 60/60/55/55/50/50 % (+25 con suerte), si falla el objeto se pierde. Un objeto con suerte de +9 a +15 sale en promedio ≈90 millones de zen y 44 Bless y 44 Soul (sin suerte ≈360 millones). El sumidero grande es el set +15; 7 objetos ≈620 millones, ≈3,5 meses a ese ritmo.
+Caída por reset: A 5 millones (recomendada, ≈3,5 meses) · B 4 millones (≈5 meses) · C 6 millones (≈2,5 meses, bajo el mínimo de 3). Los gastos de pociones y reparaciones son supuestos sin medir.
+
