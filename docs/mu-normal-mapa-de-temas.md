@@ -1383,3 +1383,5 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 
 **Siguiente punto (presentado, sin decidir): dónde van las zonas de los 5 mapas altos.** A (recomendada): se proponen coordenadas desde el mapa (transitables, fuera de zona segura, donde hoy viven esos monstruos) y el usuario las corrige en el juego; B: las da el usuario, como las bajas; C: empezar solo con Raklion y Swamp, probar y seguir.
 
+**Zonas altas propuestas (2026-12-13, sin aprobar):** 60 zonas (12 por mapa; Karutan 6 + 6), 458 monstruos sumados a los de hoy. Lista en `mu-normal-zonas-altas.md` e imagen en `mu-normal-zonas-altas.png`. Sin jefes (Hell Maine excluido). Falta que el usuario las revise en el juego.
+
