@@ -1358,3 +1358,10 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 - `/reset` ya existe (`ResetChatCommandPlugIn`); la función de reset está inactiva en la base local y con `LogOut` y `MoveHome` en verdadero. Poner `LogOut=false` (propuesto también `MoveHome=false`, sin confirmar) y probar que el cliente se actualice sin reconectar.
 - Con `ResetStats=false` hay que dejar `PointsPerReset=0` y `ReplacePointsPerReset=false`; hoy entregan 1.500 × resets y duplicarían los puntos.
 
+**Corrección (2026-12-13, capturas del usuario y revisión): las jaulas ya traen su entrada dibujada; solo está bloqueada por el atributo del terreno.** El paso bloqueado de la primera captura (Arena 64,121) lleva a la cancha del evento de soccer.
+- El terreno del cliente (`EncTerrain7.att`) y el del servidor coinciden en los bloqueos (0 diferencias).
+- **No hace falta actualizar el cliente:** el servidor puede desbloquear casillas al entrar al mapa (`IChangeTerrainAttributesViewPlugin`, paquete 0x46, que el cliente ya maneja en `ReceiveSetAttribute`) y actualizar su `WalkMap`. A programar y probar. Reemplaza lo dicho antes sobre `Terrain7.att` y cliente actualizado.
+- Visualmente son 12 jaulas (3 columnas × 4 filas); las dos últimas de la columna x 42-52 (y 69-98) comparten un mismo espacio en el terreno: son el super spot.
+- Pendiente al programar: coordenadas exactas de cada puerta.
+- Propuesto: abrir solo las jaulas; la cancha de soccer queda cerrada.
+
