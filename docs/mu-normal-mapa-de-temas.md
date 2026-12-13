@@ -1251,3 +1251,17 @@ Qué da cada hito (sin aprobar): **A (recomendada)** título y caja de joyas cad
 **Calendario propuesto:** 150 título y joyas · 200 aura bronce · 250 baúl · 300 sala de jefes veterana · 350 talismán y entradas · 400 aura plata · 450 vales de stats y master · 500 mascota y anuncio · 550 plumas · 600 segunda sala veterana · 650 inventario · 700 título y anillo · 750 amuletos · 800 aura oro · 850 color de nombre · 900 brillo de arma · 950 caja grande de joyas · 1.000 estatua, título «Leyenda» y paso al grand reset.
 Reglas propuestas: objetos ligados a la cuenta y entregados una vez por cuenta; prestigio por personaje; sin poder permanente.
 
+**DECIDIDO (2026-12-13):** las 20 ideas anteriores quedan como **catálogo de venta** (tienda, a definir), no como premio de hitos; reemplazan al calendario propuesto. Cada hito entrega un **paquete según el reset alcanzado**: joyas, zen y premio(s) de jefe al azar; en 300 y 600 además se abren **salas de jefes para veteranos** (rango 7: 300+ resets; rango 8: 600+).
+
+**Cantidades (sin aprobar), se reciben en el Baúl, una vez por cuenta:**
+
+| Hitos | Zen | Joyas | Premios de jefe al azar |
+|---|---|---|---|
+| 150-300 | 10 millones | 5 Bless, 5 Soul | 1 |
+| 350-500 | 20 millones | 10 Bless, 10 Soul, 3 Life | 1 |
+| 550-750 | 30 millones | 15 Bless, 15 Soul, 5 Life | 2 |
+| 800-950 | 40 millones | 20 Bless, 20 Soul, 10 Life | 2 |
+| 1.000 | 100 millones | 30 Bless, 30 Soul, 15 Life | 3, uno es Pluma de Loch |
+
+Sorteo de cada premio de jefe: entrada comodín 25 %, mascota por 1 día 20 %, talismán 20 %, amuleto protector 15 %, fruta del jefe 15 %, Pluma de Loch 5 %. Quedan fuera las bendiciones y el título del Dragón Rojo (solo del jefe). Alternativas: el doble (B) o la mitad (C) de zen y joyas.
+
