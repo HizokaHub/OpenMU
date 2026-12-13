@@ -1367,3 +1367,5 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 
 **DECIDIDO (2026-12-13):** aprobada la tabla de jaulas por tramos de reset (10 jaulas + super spot doble), abrir las entradas de las jaulas **y abrir también la cancha de soccer** (desde el servidor, a programar). Sugerido, sin confirmar: cerrar la cancha sola mientras haya un partido.
 
+**Monstruo de cada jaula (presentado, sin aprobar).** A (recomendada), por tramo: Lizard King, Tantallos, Iron Wheel, Death Rider, Alpha Crust, Death Beam Knight, Phantom Knight, Genocider, Dark Phoenix, Dark Mammoth; super spot: Dark Iron Knight y Dark Coolutin. B clásicos: Hound, Elite Yeti, Hell Spider, Gorgon, Ice Queen, Death Cow, Death Knight, Death Gorgon, Balrog, Hydra. C los elige el usuario. Mismo aspecto y nombre; más fuertes solo dentro de la jaula.
+
