@@ -1297,3 +1297,8 @@ Pendiente: días de VIP del 2.º al 5.º (antes 25, 20, 15 y 7).
 **A programar:** ligar a la cuenta un objeto concreto (hoy `IsBoundToCharacter` es por tipo de objeto y liga al personaje). Propuesto ligar también el set del premio.
 Tiempo estimado al reset 200 jugando sin parar: ≈10 días gratis, ≈6 con VIP Premium.
 
+**DECIDIDO (2026-12-13), premios finales al reset 200 (sin set de premio):** VIP normal 30, 25, 20, 15 y 7 días del 1.º al 5.º. Sigue en pie: los sets que se vendan no se tradean.
+
+**Grand reset (presentado, sin aprobar).** Hoy no existe en el código. 1.000 resets ≈880 h con ×500 (≈110 días a 8 h, 55 a 16 h), estimado. Propuestas: **A (recomendada)** al llegar a 1.000, cuesta 100 millones de zen, el contador vuelve a 0 y se conserva todo; da título y aura propios de cada grand reset y los hitos de 50 se repiten; máximo 10 (≈3 años a 8 h). B cada grand reset sube 1.000 el tope por stat (hasta +10.000). C solo ranking y título.
+Con 1.000 grand resets (lo pedido antes) serían unos 300 años: se propone máximo 10.
+
