@@ -1365,3 +1365,5 @@ Motivo de los niveles altos: a un personaje de nivel 400 un monstruo de nivel 50
 - Pendiente al programar: coordenadas exactas de cada puerta.
 - Propuesto: abrir solo las jaulas; la cancha de soccer queda cerrada.
 
+**DECIDIDO (2026-12-13):** aprobada la tabla de jaulas por tramos de reset (10 jaulas + super spot doble), abrir las entradas de las jaulas **y abrir también la cancha de soccer** (desde el servidor, a programar). Sugerido, sin confirmar: cerrar la cancha sola mientras haya un partido.
+
