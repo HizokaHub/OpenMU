@@ -1990,3 +1990,14 @@ Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets f
 - **Sin decidir:** A (recomendada) dos metas, set full con cualquier número de huecos y set perfecto de 3 huecos; B exigir 3 huecos; C una intermedia (mínimo 2 huecos, sin simular).
 
 **Máximo de huecos, verificado (2026-12-14):** las piezas de set admiten 3 en el servidor y según una guía de fans (muonlinefanz.com/guide/items/socket), que da 5 solo a armas de dos manos. El cliente soporta hasta 5 (`MAX_SOCKETS`). Las páginas oficiales de Webzen probadas ya no existen (404), así que no hay confirmación oficial; tampoco sobre si la semilla pide excelente **y** ancient u **o**.
+
+**Con 5 huecos (2026-12-14):** el usuario mostró capturas de piezas de set con 5 (probablemente servidores privados: mezclan elementos de arma en armadura). El servidor (`ItemSerializerHelper.MaximumSockets = 5`) y el cliente (`MAX_SOCKETS 5`) los soportan; sería cambiar `MaximumSockets` de las piezas, sin probar en juego.
+
+| Con máximo 5 (huecos al azar 1 a 5) | Set a los 6 meses | El más rápido (día) |
+|---|---:|---:|
+| Cualquier número | 33 % | 22 |
+| Mínimo 3 | 19 % | 23 |
+| Mínimo 4 | 10 % | 42 |
+| Exigir 5 | 6 % | 44 |
+
+Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier número, set perfecto con 5). Falta medir cuánto más fuerte deja al personaje.
