@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 7 decididas; sigue la 8** (habilidades: cómo se consiguen). (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 7 decididas; sigue la 8** (habilidades: cómo se consiguen). (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); lo que falta, con recomendaciones sin decidir, en §67. Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
 
@@ -2022,3 +2022,22 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 - **Sockets nuevos:** Summoner set Aura; Rage Fighter set Phoenix Soul y el arma Phoenix Soul Star (que pasa a caer). Magic Gladiator y Rage Fighter tienen 4 piezas.
 - **A programar:** máximo de huecos, sockets nuevos en servidor y en la lista del cliente (`CSocketItemMgr::IsSocketItem`), caída por mapa (quitar esferas de la caída general), abrir el viaje a Vulcanus (quitar la regla de Gens del cliente, revisar el índice 42 contra el 37 del servidor, nivel y costo).
 - **Falta definir:** porcentaje de las piezas con socket en cada mapa; de dónde y cuánto sale el ancient (freno principal) y la Harmony; si la semilla pide excelente **y** ancient u **o**; endurecer Vulcanus (nivel 107-124); cuánto más fuerte deja el personaje con 25 huecos; simular el diseño completo (lo simulado en §65 no incluye el reparto por mapa ni las esferas).
+
+## 67. Sockets: recomendaciones sobre lo que falta (2026-12-14; presentado, sin decidir)
+
+**Hallazgos (código, sin probar en juego):**
+- No se encontró ningún límite para repetir la misma opción de socket (`MountSeedSphereCrafting` solo mira que el hueco esté libre). Con los valores de hoy y esferas 5 en 25 huecos: vida x1,08 por hueco = x6,8; reducción de daño +8 % por hueco = 200 %. En el arma, daño excelente +14 % por hueco = 70 %.
+- El bono de socket solo mira los primeros 3 huecos (`Index < 3`): ajustar al subir a 5.
+- La receta pide ≈95 Creation para 25 huecos; con 0,005 % de caída son ≈950 h de caza (calculado, 2.000 muertes/h): sería el freno real, no el ancient.
+- Los excelentes que caen ya salen con huecos (1 a 5).
+- Vulcanus: ≈230 monstruos comunes con 20.000-60.000 de vida (más débil que el Raklion de hoy) y ≈19 de más de 500.000.
+
+**1. Caída de piezas excelentes con socket (por muerte, en su mapa):** A (recomendada) 0,02 % (1 cada 2½ h; set ≈60 h con comercio) · B 0,04 % (≈30 h) · C 0,01 % (≈125 h). Las normales caen como cualquier objeto.
+
+**2. Ancient:** A (recomendada) sin fuentes nuevas (Chaos Castle y Land of Trials) y semilla con excelente **y** ancient (≈39 ancient); hoy según el simulador sobran, esto les da salida; volver a simular · B sumar jefes de sala · C bajar el premio de Chaos Castle a 3 por semana.
+
+**3. Harmony y Creation:** A (recomendada) Gemstone cae 0,02 % en Karutan, Swamp, Raklion y Vulcanus (≈120 h para ≈39 Harmony); la Creation se pide solo en el primer paso (≈39) y sube a 0,02 % (≈100 h) · B Gemstone 0,02 % sin tocar la Creation (≈950 h) · C ambas a 0,05 % (≈190 h la Creation con la receta de hoy).
+
+**4a. Dificultad de Vulcanus:** A (recomendada) como la jaula 5 (resets 31-40, ≈x7 de Raklion, ≈130.000 de vida en la tabla de §39) · B como las jaulas 9-11 (x11, ≈210.000) · C como hoy.
+
+**4b. Cuánto más fuerte deja el set perfecto (sobre el mejor set excelente +15):** A (recomendada) ≈+25 % en daño y aguante (el ancient quedó en ≈+10 %) · B ≈+15 % · C ≈+50 %. En las tres: no repetir la misma opción en una pieza y recalcular todos los valores.
