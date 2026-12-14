@@ -8,7 +8,7 @@
 - Opciones: excelente, suerte, adicional, ancient, **Harmony** (joya de Harmony, opciones amarillas), **sockets** (semillas y esferas), **opción 380** (joya Guardian, en PvP), alas.
 - Mapas hasta Karutan (Season 6 Episodio 3).
 
-Por lo tanto Harmony, sockets y la opción 380 no son contenido nuevo del código, pero pueden presentarse como novedad de una temporada si al abrir se dejan apagadas.
+Por lo tanto Harmony, sockets y la opción 380 no son contenido nuevo del código. **DECIDIDO (2026-12-13):** están abiertos desde el primer día, así que no sirven como novedad de temporada.
 
 ## 2. Qué trajo cada season después de la 6
 

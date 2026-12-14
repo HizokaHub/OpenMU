@@ -35,3 +35,4 @@ Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partid
 | Permanencia | Jugadores por día, duración de sesión, quiénes no vuelven | Caída de más de 20 % en una semana |
 | Fallos | Errores, desconexiones, retrasos | Cualquier repetición |
 | Grand reset (§63; aplazado) | Cuántos llegan cerca de 1.000 resets y en cuántos días | El primero pasa de 800: decidir el grand reset |
+| Harmony, sockets y Guardian (§63) | Cuántos los usan, materiales creados y gastados, poder que agregan | Casi nadie los usa, o son obligatorios para competir |

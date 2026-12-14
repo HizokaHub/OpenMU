@@ -1910,6 +1910,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 3. **Rangos de salas:** jefes con 6 (§28), eventos con 8 (§51) y salas veteranas en 300 y 600 (§41). Sugerido: los 8 de eventos para todo y dos más en 300 y 600.
    **DECIDIDO (2026-12-13): A.** Eventos y jefes usan los 8 rangos: sin reset 30-200 · sin reset 201-400 · 1-5 · 6-20 · 21-40 · 41-60 · 61-90 · 91+ (reemplaza los 6 de §28). Solo los jefes agregan dos salas de veteranos, 300-599 y 600+ (entonces 91+ de jefes es 91-299). Bote de joyas por sala de jefe: rangos 1-2: 1; 3-4: 2; 5-8: 3; veteranos: 4 (reemplaza §29). Jaulas sin cambio. A programar.
 4. **Harmony, sockets, joya Guardian, refinado:** no se definió dónde caen ni si están al abrir. Sugerido: apagados al abrir y presentados en una temporada.
+   **DECIDIDO (2026-12-13): B, todo abierto desde el primer día** (Harmony, sockets, joya Guardian y piedras de refinado). Falta definir antes de abrir cuánto cae cada cosa y los costos (Gemstone y Harmony no caen de monstruos comunes; Guardian solo en Land of Trials) y simularlo.
 5. **Objetos sacados del grupo de joyas** (Town Portal, Imp, Guardian Angel, Uniria, Ale): ¿de dónde salen? Sugerido: tienda NPC.
 6. **Desbloqueo de clases** (Rage Fighter 150, Gladiador 220, Lord 250): ¿con resets? Sugerido: se mantiene; basta con haberlo alcanzado una vez.
 7. **Grupo:** reparto de EXP y botín, grupo con distintos resets, y elfa que da buffs con el tope de 10 h.
