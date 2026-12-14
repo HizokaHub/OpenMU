@@ -2005,6 +2005,8 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 - Referencias sin antigüedad conocida: Mu Reino Latino (packs US$ 15-90; Yape, transferencia, Binance, PayPal, Western Union), MU Perú (Mercado Pago, S/ 3,60 = 100 monedas), muonline.ai (VIP desde € 9,99/30 días; Stripe y PayPal).
 - Que otros usen un medio de pago **no prueba** que la empresa lo permita (ver 18 c).
 
+**18 e. Medios que usa Nexus (revisado 2026-12-14).** Llamarlo «donación» no cambia nada: si se entrega VIP u objetos es una venta (donación es gratuita, art. 1386 del Código Civil). **Zelle:** pide cuenta y teléfono de EE. UU. y es de uso personal. **PayPal:** prohíbe lo que infringe marcas o derechos de autor. **Binance:** términos no leídos. **Cuentas por país** (México, Perú, Argentina, etc.): hay que tener cuenta o alguien de confianza en cada uno. **SII (Ley 21.713):** el banco informa las cuentas con 50 o más abonos de RUT distintos en un mes, o 100 en un semestre. La activación del VIP no depende del medio de pago: se puede programar ya.
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
