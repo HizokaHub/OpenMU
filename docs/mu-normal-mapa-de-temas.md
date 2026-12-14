@@ -1914,6 +1914,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 5. **Objetos sacados del grupo de joyas** (Town Portal, Imp, Guardian Angel, Uniria, Ale): ¿de dónde salen? Sugerido: tienda NPC.
    **DECIDIDO (2026-12-13): A, los tres que faltaban (Guardian Angel, Imp, Uniria) se venden en los NPC**, al precio normal del juego; Town Portal y Ale ya se venden. A programar. Consecuencia: el Dinorant (10 Uniria + Chaos) queda fácil.
 6. **Desbloqueo de clases** (Rage Fighter 150, Gladiador 220, Lord 250): ¿con resets? Sugerido: se mantiene; basta con haberlo alcanzado una vez.
+   **DECIDIDO (2026-12-13): C, todas las clases libres desde el inicio.** A programar (servidor: marcar todas como desbloqueadas; el juego del jugador oculta las que el servidor no le envía). Nota: hoy el servidor no comprueba el desbloqueo al crear (`CreateCharacterAction`).
 7. **Grupo:** reparto de EXP y botín, grupo con distintos resets, y elfa que da buffs con el tope de 10 h.
 8. **Tope de 10 h:** qué cuenta como hora de caza, a qué hora se reinicia y si el jugador ve el contador. Sugerido: bloques de 5 min con muertes, 00:00 de Chile, visible.
 9. **Premios grandes de eventos por cuenta:** 3 cuentas suman 9 al día. Sugerido: 3 por IP.
