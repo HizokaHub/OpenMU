@@ -1882,3 +1882,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 **DECIDIDO (2026-12-13): ancient no excelente A**: al fallar de +10 a +15 vuelve a +6, igual que el excelente. A programar.
 
 **Pendiente 6, premio propio del Balrog (§29; presentado, sin decidir).** La «entrada comodín» ahora vale 200.000. A (recomendada): 1 ficha que hace que un 4.º evento del día pague el premio grande (máx. 2 por semana), más daño +10 % 30 min. B: 2 entradas de evento gratis más daño +10 % 1 hora. C: solo daño +20 % 1 hora.
+
+**DECIDIDO (2026-12-13): premio del Balrog B**: 2 entradas de evento gratis más daño +10 % por 1 hora. Reemplaza la «entrada comodín». A programar.
+
+**Pendiente 7, detalles menores (presentado, sin decidir).** Recomendado: tope de bonos de EXP ×1.500 · al MOBA se entra con nivel 400 o con al menos 1 reset · el nivel master no reduce la EXP normal · la cancha de soccer se cierra sola durante un partido · `/reset` te deja donde estás. A: las cinco como se recomiendan. B: todo como hoy. C: las recomendadas salvo las que el usuario cambie.
