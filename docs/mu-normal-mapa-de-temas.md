@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-13):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** preguntas 1 a 7 decididas (anotadas en §63); **sigue la pregunta 8** (tope de 10 h), luego la 9 y la 10, después las 20 cosas obligatorias, las 10 opcionales y el plan de programación por bloques. Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-13):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** preguntas 1 a 8 decididas (anotadas en §63); **sigue la pregunta 9** (premios de eventos por cuenta), luego la 10, después las 20 cosas obligatorias, las 10 opcionales y el plan de programación por bloques. Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Por revisar cuando exista el informe del simulador** (`mu-normal-simulacion-informe.md`, lo hace otra sesión en `tools/mu_sim`, no tocar desde el diseño): set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
 
@@ -1920,6 +1920,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 7. **Grupo:** reparto de EXP y botín, grupo con distintos resets, y elfa que da buffs con el tope de 10 h.
    **DECIDIDO (2026-12-13): A.** El grupo funciona como hoy (5, EXP según nivel, zen y objetos), pero quien esté 3 o más rangos de sala por debajo del más fuerte del grupo recibe la mitad de EXP. Del tope de 10 h: lo que cae depende de las horas de quien mata; quien solo da buffs no gasta horas. A programar. El simulador no incluye grupos de caza: falta medirlo (un grupo de 5 podría subir hasta ≈6 veces más rápido, teórico).
 8. **Tope de 10 h:** qué cuenta como hora de caza, a qué hora se reinicia y si el jugador ve el contador. Sugerido: bloques de 5 min con muertes, 00:00 de Chile, visible.
+   **DECIDIDO (2026-12-13): A.** Cada bloque de 5 min con al menos un monstruo muerto por el personaje cuenta 5 min; quieto, en ciudad o comerciando no cuenta. Se reinicia a las 00:00 de Chile. Comando para ver lo que queda y aviso a las 9 y 10 h. Las cuentas de la misma IP suman sus bloques (dos cazando a la vez gastan el doble). A programar.
 9. **Premios grandes de eventos por cuenta:** 3 cuentas suman 9 al día. Sugerido: 3 por IP.
 10. **Ranking mensual de PvP:** se puede inflar matando a cuentas propias. Sugerido: cuenta una vez por víctima al día, nunca de la misma IP.
 
