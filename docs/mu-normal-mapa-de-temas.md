@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Tema 10, eventos, **cerrado** (§51-§56; calendario A en §56). Sigue el tema 11, endgame; después 12 AFK y 13 operación. Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Temas 10 (eventos, §51-§56) y 11 (endgame, §57 y temporadas) **cerrados**. **Sigue el tema 12, AFK: leer §58.** Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1786,3 +1786,12 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 **DECIDIDO (2026-12-13): premios por hito A** (cantidades de §41, y en el sorteo la entrada comodín cambia por 1 joya de opción excelente). A programar. Sigue el punto 3, alas de 3.º y Barracks of Balgass.
 
 **Punto 3, alas de 3.º y Barracks of Balgass (presentado, sin decidir).** La receta queda como hoy (§48). **Problema (código, sin probar):** la Flame of Condor solo cae en Barracks (0,1 %) y a Barracks solo se entra con la quest de 3.ª clase activa (`EnterQuestMapAction.cs`, NPC Werewolf, 3 millones): quien ya es 3.ª clase no puede volver. A (recomendada): con 3.ª clase se entra cuando se quiera, pagando lo mismo (revisar si el cliente muestra la entrada; si no, por la lista de viaje). B: la Flame cae también en Raklion y Swamp, muy poco. C: la Flame es premio de Crywolf y de jefes.
+
+**DECIDIDO (2026-12-13): Barracks A.** Con la 3.ª clase se puede entrar cuando se quiera, pagando 3 millones (a programar; revisar si el cliente muestra la entrada, si no, por la lista de viaje). **Con esto el tema 11, endgame, queda cerrado.**
+
+## 58. Estado para continuar (2026-12-13, noche)
+
+- **Cerrados:** temas 1 a 11 en lo principal. **Sigue: 12 AFK** (frenar a quien farmea 16 h; visión del usuario: AFK desde el reset ~10) y **13 operación**.
+- **Sin confirmar (no insistir salvo que calce):** sets por mapa (§45); monstruo de cada jaula (§43); «full D»; contador de mala suerte; premio extra de eventos (poco/medio/mucho, §55); reglas de cada temporada y clases por temporada o por año ([mu-normal-temporadas.md](mu-normal-temporadas.md)).
+- **Aparte:** el simulador se construye en otra conversación ([mu-normal-simulacion-spec.md](mu-normal-simulacion-spec.md)).
+- **El juego no se ha modificado:** todo es diseño.
