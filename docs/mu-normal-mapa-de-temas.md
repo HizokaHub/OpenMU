@@ -11,7 +11,9 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. **Los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso: §63.** Después, el plan de programación por bloques (§60, punto 3). Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-13):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** preguntas 1 a 7 decididas (anotadas en §63); **sigue la pregunta 8** (tope de 10 h), luego la 9 y la 10, después las 20 cosas obligatorias, las 10 opcionales y el plan de programación por bloques. Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+
+**Por revisar cuando exista el informe del simulador** (`mu-normal-simulacion-informe.md`, lo hace otra sesión en `tools/mu_sim`, no tocar desde el diseño): set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
