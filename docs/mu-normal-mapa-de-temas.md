@@ -1912,6 +1912,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 4. **Harmony, sockets, joya Guardian, refinado:** no se definió dónde caen ni si están al abrir. Sugerido: apagados al abrir y presentados en una temporada.
    **DECIDIDO (2026-12-13): B, todo abierto desde el primer día** (Harmony, sockets, joya Guardian y piedras de refinado). Falta definir antes de abrir cuánto cae cada cosa y los costos (Gemstone y Harmony no caen de monstruos comunes; Guardian solo en Land of Trials) y simularlo.
 5. **Objetos sacados del grupo de joyas** (Town Portal, Imp, Guardian Angel, Uniria, Ale): ¿de dónde salen? Sugerido: tienda NPC.
+   **DECIDIDO (2026-12-13): A, los tres que faltaban (Guardian Angel, Imp, Uniria) se venden en los NPC**, al precio normal del juego; Town Portal y Ale ya se venden. A programar. Consecuencia: el Dinorant (10 Uniria + Chaos) queda fácil.
 6. **Desbloqueo de clases** (Rage Fighter 150, Gladiador 220, Lord 250): ¿con resets? Sugerido: se mantiene; basta con haberlo alcanzado una vez.
 7. **Grupo:** reparto de EXP y botín, grupo con distintos resets, y elfa que da buffs con el tope de 10 h.
 8. **Tope de 10 h:** qué cuenta como hora de caza, a qué hora se reinicia y si el jugador ve el contador. Sugerido: bloques de 5 min con muertes, 00:00 de Chile, visible.
