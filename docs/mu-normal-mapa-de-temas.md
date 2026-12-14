@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-13):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** preguntas 1 a 9 decididas (anotadas en §63); **sigue la pregunta 10** (ranking de PvP), después las 20 cosas obligatorias, las 10 opcionales y el plan de programación por bloques. Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-13):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63); **siguen las 20 cosas obligatorias** (§63 B), después, las 10 opcionales y el plan de programación por bloques. Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Por revisar cuando exista el informe del simulador** (`mu-normal-simulacion-informe.md`, lo hace otra sesión en `tools/mu_sim`, no tocar desde el diseño): set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
 
@@ -1925,6 +1925,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
    **DECIDIDO (2026-12-13): A, límite por IP** (3 premios grandes al día; misiones semanales e incursión una vez por IP). La excepción de familia **se verifica según cómo se comportan las cuentas** (acciones y tiempos: si las maneja una persona o dos). Vale también para las 10 h compartidas.
    **DECIDIDO (2026-12-13): comprobación B, automática:** el juego da y quita la excepción solo, mirando acciones manuales a la vez en ambas cuentas (caminar, chat, NPC, comercio, inventario, pelea con el helper apagado) y horarios; no lee lo que se escribe. Propuesto (dicho al usuario): registro de cada excepción y botón para anularla; días de observación y umbral se ajustan en la beta; avisarlo en las reglas del servidor. A programar.
 10. **Ranking mensual de PvP:** se puede inflar matando a cuentas propias. Sugerido: cuenta una vez por víctima al día, nunca de la misma IP.
+    **DECIDIDO (2026-12-13): A con cambio.** Cada víctima cuenta una vez al día y solo si es de tu rango de sala o superior; una cuenta de la misma IP solo cuenta si el verificador automático las reconoce como familia. A programar. **Con esto quedan respondidas las 10 preguntas; siguen las 20 cosas obligatorias (B).**
 
 ### B. Veinte cosas que faltan configurar sí o sí
 
