@@ -1979,6 +1979,8 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 
 **Carga (sin demostrar):** lo medido es 50 contra 50 con bots y 1 cliente real en el mapa del MOBA; 100 contra 100 y el Castle Siege no se han probado. En Castle Siege entran las alianzas completas y puede haber 1 bando defensor y 3 atacantes, así que el límite real son los conectados.
 
+**13. Chat, anti-spam y comandos (presentado 2026-12-14, sin decidir).** Hoy (código, sin probar en juego): `/post` es el chat de todo el servidor, gratis y sin espera; **un silenciado igual puede usar `/post`** (el silencio no revisa los comandos); ningún canal tiene freno de repetición; se pueden bloquear todos los susurros, no a una persona; `!` anuncia solo el administrador. Comandos de jugador: `/add` (stats), `/reset`, `/move`, `/post`, `/war`, `/battlesoccer`, `/language`, `/offlevel` (decidido apagarlo), `/help`; `/addagi` no hizo nada en una prueba (sin revisar). Opciones: **A (recomendada)** `/post` gratis desde nivel 50 o 1+ reset, 1 cada 30 s; freno a repetidos y a más de 5 mensajes en 10 s; el silencio calla también `/post`; comandos nuevos `/reportar`, `/bloquear nombre` y `/horas`. **B** igual, pero `/post` cuesta 100.000 zen y es 1 cada 60 s. **C** como hoy: solo arreglar el silencio y sumar `/reportar`, `/bloquear` y `/horas`. Ya decidido y se mantiene: reglas de moderación 5, 22, 23, 41, 42, 43 y 62. Los números son de partida.
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
