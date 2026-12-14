@@ -34,3 +34,4 @@ Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partid
 | Comunidad | Quejas y pedidos repetidos, `/sugerencia` | El mismo tema de 5 jugadores distintos en una semana |
 | Permanencia | Jugadores por día, duración de sesión, quiénes no vuelven | Caída de más de 20 % en una semana |
 | Fallos | Errores, desconexiones, retrasos | Cualquier repetición |
+| Grand reset (§63; aplazado) | Cuántos llegan cerca de 1.000 resets y en cuántos días | El primero pasa de 800: decidir el grand reset |

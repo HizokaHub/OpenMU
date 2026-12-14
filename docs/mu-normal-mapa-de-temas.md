@@ -1316,7 +1316,7 @@ Reemplaza todo lo que §41 diga distinto.
 - **Hitos cada 50 resets (150-1.000):** joyas, zen y premio de jefe al azar; salas de jefes para veteranos en 300 y 600.
 - **Carrera al reset 200:** VIP normal 30, 25, 20, 15 y 7 días (1.º a 5.º).
 - **Tienda:** las 20 ideas son catálogo de venta; los sets vendidos no se tradean y son de la cuenta.
-- **Grand reset:** a los 1.000 resets, 100 millones de zen, conserva todo, contador a 0, los hitos se repiten; máximo 10; sin título ni aura.
+- **Grand reset:** no habrá al abrir; se decide con el servidor en marcha (§63, pregunta 1). El tope es 1.000 resets.
 
 **Propuestas sin confirmar:** tope de bonos de EXP ×1.500; cantidades del paquete de hitos (§41); MOBA «nivel 400 o al menos 1 reset»; que la penalización de EXP use solo el nivel normal, sin el master.
 
@@ -1904,6 +1904,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 ### A. Preguntas sobre lo ya configurado (ir una por una, con 3 recomendaciones)
 
 1. **Grand reset:** el contador vuelve a 0; ¿el veterano vuelve a las salas, jaulas y dorados de novato? Sugerido: contar 1.000 por cada grand reset para los rangos.
+   **DECIDIDO (2026-12-13): sin grand reset por ahora; se ve con el servidor en marcha.** Reemplaza lo de §42 y §57: al abrir, el tope es 1.000 resets y no hay grand reset.
 2. **Premio de EXP al llegar a 400:** lo que sobra se pierde (el simulador preliminar dice 57 %). Sugerido: guardar el sobrante y aplicarlo tras el `/reset`.
 3. **Rangos de salas:** jefes con 6 (§28), eventos con 8 (§51) y salas veteranas en 300 y 600 (§41). Sugerido: los 8 de eventos para todo y dos más en 300 y 600.
 4. **Harmony, sockets, joya Guardian, refinado:** no se definió dónde caen ni si están al abrir. Sugerido: apagados al abrir y presentados en una temporada.
