@@ -1886,3 +1886,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 **DECIDIDO (2026-12-13): premio del Balrog B**: 2 entradas de evento gratis más daño +10 % por 1 hora. Reemplaza la «entrada comodín». A programar.
 
 **Pendiente 7, detalles menores (presentado, sin decidir).** Recomendado: tope de bonos de EXP ×1.500 · al MOBA se entra con nivel 400 o con al menos 1 reset · el nivel master no reduce la EXP normal · la cancha de soccer se cierra sola durante un partido · `/reset` te deja donde estás. A: las cinco como se recomiendan. B: todo como hoy. C: las recomendadas salvo las que el usuario cambie.
+
+**DECIDIDO (2026-12-13), se entiende de «solo me hace pensar la de reset»:** tope de bonos de EXP ×1.500 · al MOBA con nivel 400 o 1 reset · el master no reduce la EXP normal · la cancha se cierra durante un partido.
+
+**`/reset`, dónde quedas (presentado, sin decidir).** Si te deja donde estás, tras el primer reset los niveles de entrada de los mapas dejan de importar (quedas en nivel 10 en Raklion). A (recomendada ahora): a la ciudad, como hoy; subir de 10 a 280 es ≈6 % de la EXP (calculado). B: donde estás. C: a la ciudad, pero con 1 reset o más se viaja a cualquier mapa sin mirar el nivel.
