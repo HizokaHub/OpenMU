@@ -241,7 +241,7 @@ Spam y mensajes repetidos (F, S) · publicidad de otros servidores y enlaces (F,
 
 | N.º | Qué | Acción | Etapa |
 |---|---|---|---|
-| 121 | Líder ausente que deja trabado el gremio (traspaso a los 30 días) | N | 2 |
+| 121 | Líder ausente que deja trabado el gremio: **sin traspaso** (decidido 2026-12-14, mapa de temas §64 punto 12) | — | — |
 | 122 | Expulsar miembros justo antes del premio | F (premio a quien participó) | 2 |
 | 123 | Cambiar de gremio para cambiar de bando en Castle Siege | F (espera de 7 días) | 2 |
 | 124 | Dos gremios del mismo dueño inscritos | F (cuenta uno) | 2 |
