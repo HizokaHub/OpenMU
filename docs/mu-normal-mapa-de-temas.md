@@ -1848,3 +1848,17 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 8. Por aclarar con el usuario: qué es «full D» y si quiere un contador de mala suerte.
 
 Después: simulador ([mu-normal-simulacion-spec.md](mu-normal-simulacion-spec.md), en otra conversación) y plan de programación por bloques.
+
+## 62. Repaso de pendientes (2026-12-13)
+
+**Pendiente 1, sets por mapa (presentado con las 7 clases, sin decidir).** A (recomendada): escalera de 5 escalones con la tabla siguiente; las piezas se reparten entre los mapas del escalón. B: como hoy, según el nivel del monstruo. C: cualquier set en cualquier mapa; los altos con mejor calidad. Los sets de las temporadas van por encima del escalón 5.
+
+| Escalón (mapas) | Caballero | Mago | Elfa | Gladiador | Lord | Summoner | Rage Fighter |
+|---|---|---|---|---|---|---|---|
+| 1 (Lorencia, Noria, Elveland, Devias, Dungeon) | Leather a Plate | Pad a Sphinx | Vine a Spirit | Leather a Plate, Pad a Sphinx | Leather, Bronze, Scale | Mistery | Leather, Scale, Brass, Plate |
+| 2 (Lost Tower, Atlans, Tarkan) | Dragon, Ashcrow, Black Dragon | Legendary, Eclipse | Guardian, Iris, Divine | Legendary, Dragon, Storm Crow | Light Plate, Adamantine | Red Wing, Ancient | Sacred, Storm Hard |
+| 3 (Aida, Kanturu) | Dark Phoenix, Great Dragon | Grand Soul | Red Spirit | Valiant, Thunder Hawk | Dark Steel, Glorious | Black Rose | Piercing |
+| 4 (Karutan, Swamp) | Brave, Titan | Dark Soul, Hades | Faith, Seraphim | Phantom, Hurricane, Destroy | Dark Master, Paewang | Lilium | (no tiene) |
+| 5 (Raklion) | Dragon Knight | Venom Mist | Sylphid Ray | Volcano | Sunlight | Aura | Phoenix Soul |
+
+El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el Piercing con mejor calidad).
