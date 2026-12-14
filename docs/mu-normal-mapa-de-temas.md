@@ -1956,3 +1956,19 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 **5 c. Moderación completa (2026-12-13).** Todo en [mu-normal-moderacion.md](mu-normal-moderacion.md): expediente por cuenta y personaje (pedido del usuario) y 140 reglas. **DECIDIDO: A, por etapas** (1 antes de abrir, 2 beta y primeros meses, 3 solo si aparece). Sin confirmar: plazos de guardado (chat 7 días, casos 1 año). **Siguen las obligatorias 6 a 20.**
 
 **6. Personaje nuevo (DECIDIDO 2026-12-14: B, kit de bienvenida).** Cada personaje recibe arma (las 7 clases; hoy Dark Wizard, Summoner y Rage Fighter parten sin arma), pociones de vida y maná y un set básico +4 de su clase usable desde nivel 1. 100.000 zen **una sola vez por cuenta**. Los anillos del guerrero (40 y 80) se mantienen, pero entregan piezas de la clase. Nada de lo regalado se vende ni se tradea (propuesto: tampoco se puede botar al suelo). Falta: revisar qué piezas puede usar cada clase en nivel 1 y cuántas pociones. A programar.
+
+## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
+
+Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
+
+| Caso | Set a los 6 meses | El más rápido (día) |
+|---|---:|---:|
+| Hoy: cae de cualquier raza | 36 % | 22 |
+| Solo de tu raza | 72 % | 14 |
+| Todos los sets iguales | 39 % | 17 |
+| Hoy + material con límite semanal (piso de 91 días, aproximado) | 32 % | 91 |
+
+- **Cualquier raza ya es así** en el juego (`DefaultDropGenerator` no filtra por clase) y en el simulador.
+- **Sockets:** hay sets y recetas de semillas en el servidor (sin probar en juego); Summoner y Rage Fighter no tienen set con sockets.
+- **Recomendado (sin decidir):** A, el set con sockets como etapa final, con un material por cuenta, sin tradeo y con cupo semanal; más un álbum donde entregar piezas sobrantes. B, sockets sin cupo. C, todos los sets iguales más álbum.
+- **También abierto:** qué es «personaje completo» (las armas no se simulan; alas de 3.º y +15 tampoco) y corregir en el simulador la Pluma de Loch (usa 0,05 %; lo decidido es 0,5 %).
