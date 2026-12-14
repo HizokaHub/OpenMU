@@ -44,7 +44,7 @@ Cliente S21 local (`OneDrive\Desktop\RadicaL\Nexus MU Online`, ≈3,2 GB de dato
 
 ## 5. Cómo repartirlo
 
-**DECIDIDO (2026-12-13): A, paquetes propios.** La tabla de temporadas es el punto de partida; se ajusta al probar la importación. Sin confirmar: las reglas del §4 en detalle y si las clases llegan una por temporada o una al año.
+**DECIDIDO (2026-12-13): A, paquetes propios.** La tabla de temporadas es el punto de partida; se ajusta al probar la importación. **DECIDIDO (2026-12-13):** reglas del §4 aprobadas (incluida: los sets ancient suben a la base del set nuevo para seguir valiendo ≈+10 %). **Las clases nuevas no tienen fecha**: cada una sale cuando esté lista; la columna «Clase» de la tabla es solo orientativa.
 
 - **A (recomendada), por paquetes propios:** cada temporada toma de cualquier season lo que mejor calce con la regla de arriba.
 

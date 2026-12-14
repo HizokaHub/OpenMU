@@ -1874,3 +1874,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 **DECIDIDO (2026-12-13): premio extra de eventos B, medio** (por victoria en los primeros 3 eventos del día: 15 % pieza excelente de la clase y rango, 5 % joya de opción excelente, máximo 2 joyas extra por semana). Reemplaza el 10 % de joya extra de §51. A programar.
 
 **Pendiente 4, temporadas (presentado, sin decidir).** Reglas comunes propuestas: cada 6 meses un set, 2 mapas, 1 jefe y un solo sistema nuevo; se entra por resets (nivel máximo 400); set nuevo ≈10-15 % mejor (a simular) y el anterior sirve de material; los sets ancient suben a la base del set nuevo para seguir valiendo ≈+10 %; se simula antes de publicar. Clases: A (recomendada) una al año (temporada 1 Rune Wizard, temporada 3 Grow Lancer…); B una por temporada; C sin fecha, cuando cada una esté lista.
+
+**DECIDIDO (2026-12-13): temporadas, clases nuevas sin fecha (C)**: cada clase sale cuando esté lista. Las reglas comunes se dan por aprobadas.
+
+**Pendiente 5, ancient no excelente en la Chaos Machine (presentado, sin decidir).** Hoy, al fallar de +10 a +15, el excelente vuelve a +6 (decidido) y el ancient que no es excelente se destruye. A (recomendada): el ancient se trata como el excelente (vuelve a +6). B: vuelve a +9. C: se destruye, como un normal.
