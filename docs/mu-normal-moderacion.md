@@ -1,7 +1,8 @@
 # MU normal: moderación
 
 > **Estado: diseño, nada programado.** Fecha: 2026-12-13. Parte de [mu-normal-mapa-de-temas.md](mu-normal-mapa-de-temas.md) §64.
-> Las reglas 1 a 40 y la base están **decididas**. Las 41 a 140 y las etapas están **propuestas, sin confirmar**.
+> **Decidido:** la base, las reglas 1 a 140 y programarlas **por etapas (A)**: etapa 1 antes de abrir, etapa 2 en la beta y los primeros meses, etapa 3 solo si el problema aparece.
+> **Sin confirmar:** plazos de guardado del chat y de los casos (§3).
 
 ## 1. Reglas generales (decidido)
 
@@ -61,7 +62,7 @@ Se puede buscar por cuenta, personaje o regla.
 | Más datos personales guardados | plazos de borrado y aviso de privacidad |
 | Peso en el servidor | guardar solo lo necesario; no revisar cada paso (sin medir) |
 
-**Etapas propuestas:** 1 = antes de abrir; 2 = durante la beta y los primeros meses; 3 = solo si el problema aparece.
+**Etapas (decidido el 2026-12-13, opción A):** 1 = antes de abrir; 2 = durante la beta y los primeros meses; 3 = solo si el problema aparece.
 
 ## 5. Lista
 
@@ -114,7 +115,7 @@ Spam y mensajes repetidos (F, S) · publicidad de otros servidores y enlaces (F,
 | 39 | Cobrar por subirle la cuenta a otro | M | 3 |
 | 40 | Acaparar para inflar precios | M | 3 |
 
-### 41 a 140 (propuestas)
+### 41 a 140 (decididas con las etapas)
 
 #### Chat y comunicación
 

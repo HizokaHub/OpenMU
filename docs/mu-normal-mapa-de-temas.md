@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-13):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **Las 20 cosas obligatorias (§63 B) van en la 5** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-13):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 5 decididas; sigue la 6** (personaje nuevo: equipo y zen) (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Por revisar cuando exista el informe del simulador** (`mu-normal-simulacion-informe.md`, lo hace otra sesión en `tools/mu_sim`, no tocar desde el diseño): set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
 
@@ -1953,4 +1953,4 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 
 **5 b. Qué se modera, ajustes del usuario (2026-12-13).** Teléfonos y redes sociales (grupo de WhatsApp, YouTube, etc.) **se permiten**; ciudades, provincias, pueblos y localidades también; solo se ocultan **direcciones exactas**. El filtro de publicidad no debe bloquear las redes ni el grupo oficial. Propuestas 1-20 presentadas; quedan por confirmar la 12 (varias cuentas en una sala) y la 16 (macros), y las 21-40.
 
-**5 c. Moderación completa (2026-12-13).** Todo en [mu-normal-moderacion.md](mu-normal-moderacion.md): reglas 1-40 decididas, expediente por cuenta y personaje (pedido del usuario), y 41-140 con sus etapas propuestas, sin confirmar. **Siguen las obligatorias 6 a 20.**
+**5 c. Moderación completa (2026-12-13).** Todo en [mu-normal-moderacion.md](mu-normal-moderacion.md): expediente por cuenta y personaje (pedido del usuario) y 140 reglas. **DECIDIDO: A, por etapas** (1 antes de abrir, 2 beta y primeros meses, 3 solo si aparece). Sin confirmar: plazos de guardado (chat 7 días, casos 1 año). **Siguen las obligatorias 6 a 20.**
