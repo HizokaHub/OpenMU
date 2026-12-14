@@ -1988,3 +1988,5 @@ Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets f
 - La receta casi no alarga (≈2 días): sobran Creation, Chaos, excelentes y ancient; solo el zen atrasa un poco. «Excelente o ancient» y Harmony ×4 dan lo mismo. Lo que alarga es exigir 3 huecos.
 - **Supuestos sin medir:** Harmony cae como la Creation (no está definido), las esferas no faltan, todas las clases tienen set con sockets; no se cuentan las Bless para subir a +4 lo sacrificado.
 - **Sin decidir:** A (recomendada) dos metas, set full con cualquier número de huecos y set perfecto de 3 huecos; B exigir 3 huecos; C una intermedia (mínimo 2 huecos, sin simular).
+
+**Máximo de huecos, verificado (2026-12-14):** las piezas de set admiten 3 en el servidor y según una guía de fans (muonlinefanz.com/guide/items/socket), que da 5 solo a armas de dos manos. El cliente soporta hasta 5 (`MAX_SOCKETS`). Las páginas oficiales de Webzen probadas ya no existen (404), así que no hay confirmación oficial; tampoco sobre si la semilla pide excelente **y** ancient u **o**.
