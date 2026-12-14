@@ -1916,6 +1916,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 6. **Desbloqueo de clases** (Rage Fighter 150, Gladiador 220, Lord 250): ¿con resets? Sugerido: se mantiene; basta con haberlo alcanzado una vez.
    **DECIDIDO (2026-12-13): C, todas las clases libres desde el inicio.** A programar (servidor: marcar todas como desbloqueadas; el juego del jugador oculta las que el servidor no le envía). Nota: hoy el servidor no comprueba el desbloqueo al crear (`CreateCharacterAction`).
 7. **Grupo:** reparto de EXP y botín, grupo con distintos resets, y elfa que da buffs con el tope de 10 h.
+   **DECIDIDO (2026-12-13): A.** El grupo funciona como hoy (5, EXP según nivel, zen y objetos), pero quien esté 3 o más rangos de sala por debajo del más fuerte del grupo recibe la mitad de EXP. Del tope de 10 h: lo que cae depende de las horas de quien mata; quien solo da buffs no gasta horas. A programar. El simulador no incluye grupos de caza: falta medirlo (un grupo de 5 podría subir hasta ≈6 veces más rápido, teórico).
 8. **Tope de 10 h:** qué cuenta como hora de caza, a qué hora se reinicia y si el jugador ve el contador. Sugerido: bloques de 5 min con muertes, 00:00 de Chile, visible.
 9. **Premios grandes de eventos por cuenta:** 3 cuentas suman 9 al día. Sugerido: 3 por IP.
 10. **Ranking mensual de PvP:** se puede inflar matando a cuentas propias. Sugerido: cuenta una vez por víctima al día, nunca de la misma IP.
