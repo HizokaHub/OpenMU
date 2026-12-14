@@ -1795,3 +1795,17 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 - **Sin confirmar (no insistir salvo que calce):** sets por mapa (§45); monstruo de cada jaula (§43); «full D»; contador de mala suerte; premio extra de eventos (poco/medio/mucho, §55); reglas de cada temporada y clases por temporada o por año ([mu-normal-temporadas.md](mu-normal-temporadas.md)).
 - **Aparte:** el simulador se construye en otra conversación ([mu-normal-simulacion-spec.md](mu-normal-simulacion-spec.md)).
 - **El juego no se ha modificado:** todo es diseño.
+
+## 59. Tema 12: AFK (en curso, 2026-12-13)
+
+**Puntos:** 1 cuánto rinde cazar muchas horas · 2 reglas del helper y de `/offlevel` · 3 varias cuentas y bots externos.
+
+**Hoy (código, sin probar en juego).** MU Helper cobra zen cada 5 min (20 a 120 × nivel, sube cada 200 min; en nivel 400 como mucho ≈580.000 por hora). `/offlevel` deja al personaje cazando con el juego cerrado, sin límite de tiempo, y termina al morir. Máximo de conexiones por IP: 3. Ya decidido: sin freno diario de resets (§41).
+
+**Punto 1 (presentado, sin decidir).** El tope vale para todo el que caza (a mano, helper u offlevel), por cuenta y por día; eventos y jefes no cuentan; la EXP y el zen no cambian. Días hasta el set +15 excelente (Bless de caza + eventos al tope; calculado, sin medir):
+
+| Opción | Regla | Juega 4 h | Caza 16 h |
+|---|---|---|---|
+| A (recomendada) | 6 h completas; después no caen joyas ni objetos | ≈3,3 meses | ≈2,5 meses |
+| B | 8 h completas; después caen a la cuarta parte | ≈3,3 | ≈1,6 |
+| C | sin tope | ≈3,3 | ≈1,1 |
