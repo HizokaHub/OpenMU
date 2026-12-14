@@ -1862,3 +1862,5 @@ Después: simulador ([mu-normal-simulacion-spec.md](mu-normal-simulacion-spec.md
 | 5 (Raklion) | Dragon Knight | Venom Mist | Sylphid Ray | Volcano | Sunlight | Aura | Phoenix Soul |
 
 El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el Piercing con mejor calidad).
+
+**DECIDIDO (2026-12-13): sets por mapa A** (escalera de 5 escalones de la tabla anterior; Rage Fighter recibe Piercing de mejor calidad en los mapas del escalón 4). A programar.
