@@ -17,8 +17,7 @@
 
 - Sin confirmar: la Large Complex cura SD igual que vida (10 % contra monstruos, 5 % entre jugadores); maná grande a 5.000; pila máxima 255; reparar set completo ≈1,5 millones.
 - Simular: presupuesto de zen con pociones a 5.000 y reparación diaria; sockets completos (§66); Pluma de Loch a 0,5 %; armas y alas de 3.º; definir «personaje completo».
-- Sin confirmar del punto 12 (§64): comando del aviso de gremio (`@>`) y costo de crear gremio (5 millones).
-- Probar antes de abrir: carga de Castle Siege (hasta 100 contra 100); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
+- Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
 **Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
 
@@ -1976,7 +1975,7 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 
 **11. Grupos (DECIDIDO 2026-12-14: C).** Sin buscador nuevo: se busca grupo por el chat. Vale lo de §63 pregunta 7 (grupo de 5, EXP según nivel, mitad de EXP si estás 3 o más rangos por debajo del más fuerte).
 
-**12. Gremios y alianzas (DECIDIDO 2026-12-14: A con cambios del usuario).** Tope de **30 miembros** y alianzas de **3 gremios** (90 por bando). **1 sublíder** (Assistant) y **3 oficiales** (Battle Master) que invitan y expulsan (propuesto: el oficial expulsa solo a miembros normales, el sublíder también a oficiales, nadie al líder). **Sin traspaso de liderazgo**, tampoco automático (anula el de la regla 121 de moderación). Hay aviso de gremio. **Sin confirmar:** aviso con `@>mensaje` como en el MU original, escrito por líder y sublíder (`@@` es el chat de alianza); crear con nivel 100 o 1+ reset por 5 millones. Sin bonos nuevos; si el líder sale, el gremio se disuelve (como hoy). Hoy (código, sin probar en juego): sin tope de miembros; alianza 5; el cliente trae la ventana de cargos y muestra el aviso, pero el servidor no atiende ninguno de los dos; solo el líder invita y expulsa. A programar (servidor y ajustes en el cliente).
+**12. Gremios y alianzas (DECIDIDO 2026-12-14: A con cambios del usuario).** Tope de **25 miembros** y alianzas de **3 gremios** (75 por bando; cambio del usuario, antes 30). **1 sublíder** (Assistant) y **3 oficiales** (Battle Master) que invitan y expulsan (el oficial expulsa solo a miembros normales, el sublíder también a oficiales, nadie al líder). **Sin traspaso de liderazgo**, tampoco automático (anula el de la regla 121 de moderación). Hay aviso de gremio. Aviso con `@>mensaje` como en el MU original, escrito por líder y sublíder (`@@` es el chat de alianza). Crear con nivel 100 o 1+ reset por 5 millones de zen. Sin bonos nuevos; si el líder sale, el gremio se disuelve (como hoy). Hoy (código, sin probar en juego): sin tope de miembros; alianza 5; el cliente trae la ventana de cargos y muestra el aviso, pero el servidor no atiende ninguno de los dos; solo el líder invita y expulsa. A programar (servidor y ajustes en el cliente).
 
 **Carga (sin demostrar):** lo medido es 50 contra 50 con bots y 1 cliente real en el mapa del MOBA; 100 contra 100 y el Castle Siege no se han probado. En Castle Siege entran las alianzas completas y puede haber 1 bando defensor y 3 atacantes, así que el límite real son los conectados.
 
