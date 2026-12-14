@@ -1965,6 +1965,8 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 
 **9. Misiones de 2.ª y 3.ª clase (DECIDIDO 2026-12-14: B, como hoy).** Se mantienen las misiones, objetos y zen actuales (≈30 millones en total; nivel 150, 220, 380 y 400). Falta antes de abrir: probar que Barracks y Refuge funcionen (y que con poca gente no traben la 3.ª clase) y que Hell Maine y Phoenix sigan soltando su objeto de la misión, ya que en el diseño son jefes de sala (si no, pasar el objeto a esos jefes). Sin revisar en juego.
 
+**10. Muerte, durabilidad y reparación (presentado 2026-12-14, sin decidir).** Hoy (código, sin probar): morir ante un monstruo quita ≈1 % de EXP y 1-3 % del zen del inventario y del almacén; cada golpe recibido gasta durabilidad de una pieza defensiva (daño/2000) y de la mascota (daño/100.000). **Problema:** con el daño de Vulcanus (≈12.000) son 6 puntos por golpe: el set se rompe en ≈1 minuto (calculado); reparar equipo +15 puede costar hasta ≈8,5 millones por pieza. Opciones: A (recomendada) morir: 3 % del zen del inventario, sin EXP ni almacén; desgaste según el % de vida recibido, reparar cada ≈1-2 h y que cueste ≈5 % de lo ganado (≈150.000 por hora) · B fórmulas de hoy subiendo el divisor de desgaste (×100) y muerte como hoy · C sin desgaste ni reparación.
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
