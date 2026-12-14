@@ -1878,3 +1878,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 **DECIDIDO (2026-12-13): temporadas, clases nuevas sin fecha (C)**: cada clase sale cuando esté lista. Las reglas comunes se dan por aprobadas.
 
 **Pendiente 5, ancient no excelente en la Chaos Machine (presentado, sin decidir).** Hoy, al fallar de +10 a +15, el excelente vuelve a +6 (decidido) y el ancient que no es excelente se destruye. A (recomendada): el ancient se trata como el excelente (vuelve a +6). B: vuelve a +9. C: se destruye, como un normal.
+
+**DECIDIDO (2026-12-13): ancient no excelente A**: al fallar de +10 a +15 vuelve a +6, igual que el excelente. A programar.
+
+**Pendiente 6, premio propio del Balrog (§29; presentado, sin decidir).** La «entrada comodín» ahora vale 200.000. A (recomendada): 1 ficha que hace que un 4.º evento del día pague el premio grande (máx. 2 por semana), más daño +10 % 30 min. B: 2 entradas de evento gratis más daño +10 % 1 hora. C: solo daño +20 % 1 hora.
