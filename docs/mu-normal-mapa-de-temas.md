@@ -1974,3 +1974,17 @@ Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets f
 - **También abierto:** qué es «personaje completo» (las armas no se simulan; alas de 3.º y +15 tampoco) y corregir en el simulador la Pluma de Loch (usa 0,05 %; lo decidido es 0,5 %).
 
 **Respuesta del usuario (2026-12-14): no quiere cupo semanal ni álbum.** Pidió saber cómo se sockea. Receta hoy en el servidor (`SocketSystem.cs`, sin probar en juego), NPC en Elveland: semilla = 1 excelente +4 **y** 1 ancient +4 + Chaos + Creation + Harmony + 1.000.000 (80 %, máx. 90 %); esfera de semilla = semilla + esfera (cae de monstruos) + Chaos + Creation + 1.000.000 (80 %, máx. 90 %); montar = esfera de semilla + pieza con socket libre + Chaos + Creation + 1.000.000 (100 %); quitar 1.000.000. Las piezas caen con 1 a 3 sockets. 5 piezas × 3 sockets, a 80 %: ≈57 M de zen, ≈57 Chaos, ≈57 Creation, ≈23 Harmony, ≈23 excelentes y ≈23 ancient (calculado, no simulado). Falta revisar si la semilla debe pedir excelente **o** ancient.
+
+**Huecos (datos del servidor, 2026-12-14):** las 5 piezas de set, espadas, mazas, bastones y escudos tienen máximo 3; solo el Stinger Bow admite 5. Al caer salen 1 a N al azar, igual en todos los mapas.
+
+**Simulación de la receta (2026-12-14, copia del simulador, 8 repeticiones, comercio perfecto, jugadores gratis del primer día, 6 meses):**
+
+| Meta | La logran | El más rápido (día) |
+|---|---:|---:|
+| Hoy (set excelente +15, sin sockets) | 36 % | 22 |
+| Con sockets llenos, sirve cualquier número de huecos | 34 % | 22 |
+| Con sockets llenos y 3 huecos en cada pieza | 8 % | 35 |
+
+- La receta casi no alarga (≈2 días): sobran Creation, Chaos, excelentes y ancient; solo el zen atrasa un poco. «Excelente o ancient» y Harmony ×4 dan lo mismo. Lo que alarga es exigir 3 huecos.
+- **Supuestos sin medir:** Harmony cae como la Creation (no está definido), las esferas no faltan, todas las clases tienen set con sockets; no se cuentan las Bless para subir a +4 lo sacrificado.
+- **Sin decidir:** A (recomendada) dos metas, set full con cualquier número de huecos y set perfecto de 3 huecos; B exigir 3 huecos; C una intermedia (mínimo 2 huecos, sin simular).
