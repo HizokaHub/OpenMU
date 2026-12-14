@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. Temas 10 (eventos, §51-§56) y 11 (endgame, §57 y temporadas) **cerrados**. **Sigue el tema 12, AFK: leer §58.** Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. **Los 13 temas están definidos en lo principal; lo sin confirmar está en §61.** Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1833,3 +1833,18 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 **DECIDIDO (2026-12-13): duplicación A** (registro de movimientos valiosos, revisión diaria con alerta y guardado inmediato de ambos al cerrar un trato; el mercado mueve zen y objeto en una sola operación). A programar.
 
 **Punto 3, pruebas antes de abrir (presentado, sin decidir).** A (recomendada): 1) simulador; 2) programar por bloques, cada uno probado con bots; 3) beta cerrada de 2 semanas con 10-20 amigos y borrado al final (los que prueban reciben VIP); 4) abrir solo si: una semana sin errores graves, cada evento jugado al menos una vez con gente, y una restauración de respaldo probada. B: beta abierta sin borrado, corrigiendo en vivo. C: beta cerrada de 2 meses. Al abrir: [mu-normal-revision-en-vivo.md](mu-normal-revision-en-vivo.md).
+
+**DECIDIDO (2026-12-13): pruebas A, por etapas** (simulador; programar por bloques con bots; beta cerrada de 2 semanas con borrado final y VIP a quienes prueban; abrir solo con una semana sin errores graves, cada evento jugado con gente y un respaldo restaurado). **Con esto el tema 13 queda cerrado y los 13 temas del mapa están definidos en lo principal.**
+
+## 61. Lo que quedó sin confirmar (2026-12-13; reemplaza la lista de §58)
+
+1. Sets normales por mapa: escalera de 5 escalones (§45, opción A).
+2. Monstruo de cada jaula (§43, opción A).
+3. Premio extra al ganar eventos: poco, medio o mucho (§55).
+4. Temporadas: reglas de cada una y clases nuevas por temporada o por año.
+5. Ancient que no es excelente: hoy se rompe si falla la Chaos Machine +10 a +15 (§53).
+6. Premio de Balrog: «entrada comodín», que ahora vale 200.000 (§29).
+7. Detalles menores: tope de bonos de EXP ×1.500; MOBA «nivel 400 o al menos 1 reset»; que el master no reduzca la EXP normal (§42); cerrar la cancha de soccer durante un partido; que `/reset` deje donde estás.
+8. Por aclarar con el usuario: qué es «full D» y si quiere un contador de mala suerte.
+
+Después: simulador ([mu-normal-simulacion-spec.md](mu-normal-simulacion-spec.md), en otra conversación) y plan de programación por bloques.
