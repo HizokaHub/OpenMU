@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP) tiene precios pero el cobro está sin proveedor (§64, 18 c y d); sigue la 19.** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP): venta abierta desde la apertura (§64, 18 h); falta cómo se cobra y qué más se vende; después la 19.** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Cabos sueltos al cortar el 2026-12-14:**
 
@@ -2022,6 +2022,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - **Ley chilena de datos (21.719):** la Ley 21.855 (23-11-2026) la aplazó al 15-10-2027.
 
 **18 g. Donaciones y Global66 (2026-12-14).** Planteado, **sin confirmar por el usuario**: opción A (VIP programado, abrir sin cobrar) más donaciones sin ningún premio, por transferencia en Chile; VIP solo como premio de eventos. **Global66** (términos de Global 81 SpA leídos en parte): no nombran donaciones ni propiedad intelectual; pueden bloquear sin aviso por sospecha de uso ilícito y pedir origen de fondos; no es banco y el saldo no tiene garantía estatal; el saldo sin usar puede quedar administrado por 100x Corp (Panamá). Sus páginas de ayuda: mínimo US$ 20 por envío, envíos desde Argentina, Colombia, Ecuador, México y Perú (además de Chile), y no admite organizaciones benéficas sin registro. Sirve poco para donaciones chicas.
+
+**18 h. DECIDIDO (2026-12-14): venta abierta desde la apertura.** El usuario no quiere abrir sin cobrar: se cobra, se entregan cosas a cambio y **se presenta como venta**, no como donación. **Reemplaza** «el cobro se abre después del lanzamiento» y descarta la propuesta de donaciones (18 g). Siguen los precios de 30 días (VIP $4.990, Premium $8.990) y el contador antes de cobrar. **Por decidir:** cómo se toma y confirma cada pago (ninguna pasarela revisada lo permite según sus reglas) y qué se vende además del VIP.
 
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
