@@ -2025,6 +2025,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 
 **18 h. DECIDIDO (2026-12-14): venta abierta desde la apertura.** El usuario no quiere abrir sin cobrar: se cobra, se entregan cosas a cambio y **se presenta como venta**, no como donación. **Reemplaza** «el cobro se abre después del lanzamiento» y descarta la propuesta de donaciones (18 g). Siguen los precios de 30 días (VIP $4.990, Premium $8.990) y el contador antes de cobrar. **Por decidir:** cómo se toma y confirma cada pago (ninguna pasarela revisada lo permite según sus reglas) y qué se vende además del VIP.
 
+**18 i. DECIDIDO A (2026-12-14): pedido en la web con código.** El jugador pide el VIP en el portal, recibe un código, hace una transferencia bancaria normal con ese código en el comentario, el usuario comprueba la plata en su cuenta y aprueba con un clic; el VIP se activa solo. Nunca activar solo por el comprobante. Al principio solo Chile. Los datos de la cuenta se muestran solo a quien tiene un pedido (incluyen nombre y RUT). Propuesta sin confirmar: el pedido vence en 48 h. **Por decidir:** qué cuenta recibe.
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
