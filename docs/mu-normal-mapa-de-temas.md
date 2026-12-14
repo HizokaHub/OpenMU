@@ -18,6 +18,7 @@
 - Sin confirmar: la Large Complex cura SD igual que vida (10 % contra monstruos, 5 % entre jugadores); maná grande a 5.000; pila máxima 255; reparar set completo ≈1,5 millones.
 - Simular: presupuesto de zen con pociones a 5.000 y reparación diaria; sockets completos (§66); Pluma de Loch a 0,5 %; armas y alas de 3.º; definir «personaje completo».
 - Simulador: corrió con decisiones hasta §64 punto 5 y con el ritmo de caza supuesto; antes del plan de programación, medir monstruos por hora y volver a correr con lo decidido después.
+- Antes de abrir: escribir términos y privacidad (§64, 18 f).
 - Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
 **Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
@@ -2006,6 +2007,19 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 - Que otros usen un medio de pago **no prueba** que la empresa lo permita (ver 18 c).
 
 **18 e. Medios que usa Nexus (revisado 2026-12-14).** Llamarlo «donación» no cambia nada: si se entrega VIP u objetos es una venta (donación es gratuita, art. 1386 del Código Civil). **Zelle:** pide cuenta y teléfono de EE. UU. y es de uso personal. **PayPal:** prohíbe lo que infringe marcas o derechos de autor. **Binance:** términos no leídos. **Cuentas por país** (México, Perú, Argentina, etc.): hay que tener cuenta o alguien de confianza en cada uno. **SII (Ley 21.713):** el banco informa las cuentas con 50 o más abonos de RUT distintos en un mes, o 100 en un semestre. La activación del VIP no depende del medio de pago: se puede programar ya.
+
+**18 f. Términos y privacidad: ideas para los nuestros (leído 2026-12-14; son propuestas, escribirlos antes de abrir).**
+
+Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), Agartha (solo términos), Mu Instinto (solo reglamento). MuAwaY no se leyó.
+
+- Lo comprado es una licencia de uso, no propiedad. Reembolso solo si no se entregó o hubo falla técnica, con plazo corto y por el mismo medio.
+- Si se retira o cambia algo pagado: aviso previo y reemplazo o devolución (Nexus). **Ninguno regula el cierre del servidor ni un reinicio: hay que escribirlo.**
+- Reglas claras (las de mu-normal-moderacion.md), sanciones por escalones y forma de apelar.
+- Privacidad: qué datos se guardan, para qué, con quién se comparten (hosting, pagos), cuánto tiempo, y borrado en 30 días.
+- Una sola edad mínima en todos los textos (ellos usan 13, 16 o 18).
+- Aviso de que el servidor no es de Webzen.
+- **No copiar:** baneo permanente por reclamar un cobro, «sin reembolso bajo ninguna circunstancia», pedir carnet, sanciones a criterio del GM sin apelación, borrar cuentas sin aviso.
+- **Ley chilena de datos (21.719):** la Ley 21.855 (23-11-2026) la aplazó al 15-10-2027.
 
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
