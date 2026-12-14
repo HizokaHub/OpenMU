@@ -1809,3 +1809,7 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 | A (recomendada) | 6 h completas; después no caen joyas ni objetos | ≈3,3 meses | ≈2,5 meses |
 | B | 8 h completas; después caen a la cuarta parte | ≈3,3 | ≈1,6 |
 | C | sin tope | ≈3,3 | ≈1,1 |
+
+**DECIDIDO (2026-12-13): tope de 10 horas.** Las primeras 10 horas de caza del día (por cuenta) dan el botín completo; después las joyas y los objetos caen un 85 % menos. EXP y zen sin cambio; eventos y jefes no cuentan. A programar. Calculado (set +15 excelente): 4 h/día ≈3,3 meses; 10 h ≈1,6; 16 h ≈1,5; sin tope 16 h ≈1,1.
+
+**Punto 2, helper y `/offlevel` (presentado, sin decidir).** Sin reset automático, un personaje que queda cazando se detiene en el nivel 400: suma como mucho 1 reset por vez que se deja. A (recomendada): gratis para todos; `/offlevel` hasta 12 h por activación; sin reset automático. B: como A, con reset automático al llegar a 400 (si hay zen). C: sin `/offlevel`; solo helper con el juego abierto.
