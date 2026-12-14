@@ -1864,3 +1864,5 @@ Después: simulador ([mu-normal-simulacion-spec.md](mu-normal-simulacion-spec.md
 El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el Piercing con mejor calidad).
 
 **DECIDIDO (2026-12-13): sets por mapa A** (escalera de 5 escalones de la tabla anterior; Rage Fighter recibe Piercing de mejor calidad en los mapas del escalón 4). A programar.
+
+**Pendiente 2, monstruo de cada jaula (presentado, sin decidir).** A (recomendada), por jaula 1 a 10: Lizard King, Tantallos, Iron Wheel, Death Rider, Alpha Crust, Death Beam Knight, Phantom Knight, Genocider, Dark Giant (antes Dark Phoenix, que es el jefe 6), Dark Mammoth; super spot: Dark Iron Knight y Dark Coolutin. B clásicos (incluye Ice Queen, Balrog e Hydra, que son jefes). C: los elige el usuario. Todos existen en la base local.
