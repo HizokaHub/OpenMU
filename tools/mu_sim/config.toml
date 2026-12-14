@@ -1,0 +1,379 @@
+# Simulador del MU normal: TODOS los números viven aquí.
+# Marcas: [D §x] = decidido en docs/mu-normal-mapa-de-temas.md o en la especificación.
+#         [C]    = leído del código del servidor.
+#         [S]    = supuesto del simulador (sin medir en el juego). Cambiarlo y volver a correr.
+
+[simulacion]
+dias = 180                       # [D spec §3]
+jugadores = 100                  # [D spec §1] se compara con 200
+semillas = [1, 2, 3]             # [S]
+dia_inicial_semana = 0           # 0 = lunes
+
+[progresion]
+exp_normal = 500                 # [D §42]
+exp_vip = 700                    # [D §42]
+exp_premium = 900                # [D §42]
+tope_multiplicador = 1500        # [S] sin confirmar (§42)
+nivel_maximo = 400               # [C]
+nivel_tras_reset = 10            # [D §42]
+resets_maximos = 1000            # [D §42]
+costo_reset = [[50, 1_000_000], [130, 2_000_000], [1000, 3_000_000]]   # [D §42] hasta el reset N, cuesta
+puntos_por_nivel = 5             # [D §41]
+puntos_por_nivel_rapidas = 7     # [D §41] MG, DL, RF
+tope_por_stat = 65500            # [D §41]
+resets_stats_llenos = 130        # [D §42]
+grand_reset_costo = 100_000_000  # [D §42] solo si hay grand reset: a los 1.000 el contador vuelve a 0 y se conserva todo
+grand_reset_maximo = 0           # [D §63.1] sin grand reset al abrir (10 = como decía §42, para comparar)
+grand_reset_baja_de_sala = true  # [D §42] solo con grand reset: sala y jaulas van por el contador (false = por los resets totales)
+parte_stat_principal = 0.6       # [D §39] 60 % al stat principal
+curva_exponente = 0.6            # [D §7] f(pts)=(pts/65500)^0,6
+dano_stats_base = 12500          # [D §39] golpe = 12500 × f(principal) × (1 + f(segundo))
+equipo_minimo = 0.6              # [S] sin equipo pegas 60 % de lo que con el equipo completo
+
+[clases]
+# peso = proporción de jugadores [S]; stats = stats que hay que llenar
+DK = { peso = 0.22, stats = 4, rapida = false }
+DW = { peso = 0.18, stats = 4, rapida = false }
+ELF = { peso = 0.16, stats = 4, rapida = false }
+MG = { peso = 0.16, stats = 4, rapida = true }
+DL = { peso = 0.12, stats = 5, rapida = true }
+SUM = { peso = 0.08, stats = 4, rapida = false }
+RF = { peso = 0.08, stats = 4, rapida = true }
+
+[vip]
+proporcion = { gratis = 0.75, vip = 0.18, premium = 0.07 }   # [S]
+dias_de_regalo = 30              # [D §42] 1 mes de VIP a los nuevos
+
+[zen]
+por_reset = 5_000_000            # [D §41] un reset de jugador gratis deja ≈5 millones
+bono_vip = 0.4                   # [D §42]
+bono_premium = 0.7               # [D §42]
+tope_inventario = 2_000_000_000  # [C]
+gastos_por_hora = 400_000        # [S] pociones, reparaciones, ayudante, viajes (§41)
+pk_probabilidad_por_hora = 0.02  # [S] probabilidad de morir en PK por hora de caza en zona alta
+pk_perdida = 0.03                # [D §28] 3 % del inventario
+
+[caza]
+golpes_por_segundo = 1.2         # [D §39] 1 a 1,4
+enemigos_a_la_vez = 5            # [S] habilidades de área en zonas de 5-12
+segundos_entre_muertes = 8.5     # [S] juntar y moverse: un veterano hace ≈2.000/h [D spec §4] y el reset 130 tarda ≈40 min
+tope_muertes_por_hora = 6000     # [D spec §4] «hasta 6.000»
+segundos_maximos_por_monstruo = 25.0   # [S] más que eso, no se caza ahí
+eficiencia_afk = 0.7             # [S] el ayudante automático rinde 70 %
+grupo_proporcion = 0.0           # [S] fracción (sin contar AFK) que caza en grupo; 0 = nadie (no medido)
+grupo_exp = 1.0                  # [S] cuánto multiplica la EXP cazar en grupo
+exploracion_zonas = 0.08         # [S] probabilidad de probar otra zona
+aprendizaje = 0.25               # [S] cuánto pesa la última experiencia
+horas_botin_completo = 10        # [D §59] horas de caza al día con joyas y objetos completos
+botin_despues_del_tope = 0.15    # [D §59] después caen un 85 % menos (EXP y zen igual)
+copia_de_pares = 0.2             # [S] cuánto copia cada semana a quien avanza más
+
+# Zonas: nivel de monstruo (para la EXP), vida, defensa, escalón de objetos (§45).
+[[zonas]]
+nombre = "Lorencia/Noria"
+nivel = 15
+vida = 700                       # [D §39]
+defensa = 0.05
+escalon = 1
+[[zonas]]
+nombre = "Devias/Dungeon"
+nivel = 40
+vida = 1900
+defensa = 0.10
+escalon = 1
+[[zonas]]
+nombre = "Lost Tower/Atlans"
+nivel = 60
+vida = 2900
+defensa = 0.15
+escalon = 2
+[[zonas]]
+nombre = "Tarkan"
+nivel = 85
+vida = 4500
+defensa = 0.20
+escalon = 2
+[[zonas]]
+nombre = "Aida/Kanturu"
+nivel = 105
+vida = 10000
+defensa = 0.25
+escalon = 3
+[[zonas]]
+nombre = "Karutan/Swamp"
+nivel = 118                      # [S]
+vida = 14000                     # [S] entre Aida y Raklion
+defensa = 0.28
+escalon = 4
+[[zonas]]
+nombre = "Raklion"
+nivel = 130                      # [S]
+vida = 19000                     # [D §39]
+defensa = 0.30
+escalon = 5
+
+[jaulas]                          # [D §43]
+rangos = [[1, 5], [6, 10], [11, 20], [21, 30], [31, 40], [41, 55], [56, 70], [71, 90], [91, 110], [111, 130]]
+fuerza = [1.7, 2.7, 3.9, 5.4, 6.9, 8.8, 10.2, 10.8, 11.0, 11.0]   # vida respecto de Raklion
+fuerza_super = 12.0               # [S] súper spot 131+
+exp = 1.25                        # [D §43] +25 % de EXP frente a Raklion
+objetos = 0.5                     # [D §43] mitad de objetos y joyas
+
+[land_of_trials]                   # [D §54] solo gremio dueño del castillo
+nivel = 135                       # [S] monstruos subidos a nivel de endgame
+vida = 30000                      # [S]
+exp = 1.10
+ancient_por_muerte = 0.00001      # 0,001 %
+
+[caida]                            # [D §48] probabilidad por muerte
+objeto_normal = 0.03
+objeto_normal_niveles = [0.40, 0.25, 0.17, 0.12, 0.06]     # +0 a +4 [S] más común bajo
+objeto_normal_suerte = 0.25
+excelente = 0.0004
+excelente_dos_opciones = 0.10
+excelente_suerte = 0.50
+piezas_posibles = 40              # [D §48] objetos excelentes posibles por zona
+piezas_de_set = 35                # [S] 7 clases × 5 piezas; el resto son armas y otros
+joyas = { bless = 0.0003, soul = 0.0003, life = 0.0002, chaos = 0.00015, creation = 0.00005 }
+
+[sets]
+piezas = 5                        # [S] casco, armadura, pantalón, guantes, botas
+escalones = 5                     # [D §45]
+modo = "escalera"                 # [S] sin confirmar: "escalera" (§45 A) o "todos" (cualquier zona da el mejor)
+
+[mejoras]                           # [D §46] y [C] ChaosMixes.cs
+bless_hasta = 6
+soul_hasta = 9
+soul_exito = 0.50
+soul_suerte = 0.25
+chaos_exito = [0.60, 0.60, 0.55, 0.55, 0.50, 0.50]   # +10 a +15
+chaos_suerte = 0.25
+chaos_castigo_excelente = 0.10     # [C] el código resta 10 puntos a excelentes (el diseño no lo menciona)
+chaos_tope = 0.95
+chaos_zen = [2_000_000, 4_000_000, 6_000_000, 8_000_000, 10_000_000, 12_000_000]  # [C]
+chaos_bless = [1, 2, 3, 4, 5, 6]   # [C]
+chaos_soul = [1, 2, 3, 4, 5, 6]    # [C]
+excelente_vuelve_a = 6             # [D §46]
+zen_guardado_para_subir = 40_000_000  # [S] con stats llenos, antes de resetear guardan zen para la Chaos Machine
+opcion_exito = [0.70, 0.60, 0.50, 0.40, 0.30]   # [D §48] opciones 2.ª a 6.ª
+talisman_bono = 0.15               # [D §32]
+mala_suerte_por_fallo = 0.02       # [D §62] +2 puntos por cada fallo seguido en la Chaos Machine y alas
+life_exito = 0.50                  # [C]
+life_niveles = 4                   # [C] +4 a +16
+
+[alas]                              # [D §46] como hoy (simplificado)
+zen_ala1 = 3_000_000               # [S]
+exito_ala1 = 0.60                  # [S]
+zen_ala2 = 5_000_000               # [C]
+exito_ala2 = 0.90                  # [C]
+pluma_en_icarus = 0.0005           # [D §34] 0,05 % por muerte en la zona de Aida/Kanturu [S: solo quien va a Icarus]
+
+[mercado]                           # [D §49]
+comision = 0.05
+comision_al_castillo = 0.01        # [D §54] 1 punto de los 5
+publicacion_dias = 3
+vender_piezas = true               # [S] las piezas excelentes se pueden publicar
+vender_ancient = true              # [S] sin decidir
+publicaciones_maximas = 10
+joyas_por_publicacion = 10         # [S] joyas empaquetadas
+precio_npc = { bless = 300_000, soul = 200_000, chaos = 27_000, life = 100_000, creation = 100_000, opcion = 100_000, talisman = 50_000, amuleto = 50_000, pluma = 100_000, pieza = 100_000, ancient = 150_000 }  # [D §47] décima parte
+precio_inicial = { bless = 6_000_000, soul = 4_000_000, chaos = 2_000_000, life = 2_000_000, creation = 5_000_000, opcion = 30_000_000, talisman = 20_000_000, amuleto = 25_000_000, pluma = 8_000_000, pieza = 60_000_000, ancient = 80_000_000 }  # [S]
+objeto_normal_npc = 10_000         # [D §47]
+
+[eventos]
+entrada = 200_000                  # [D §51]
+premios_grandes_por_dia = 3        # [D §54] los primeros 3 del día
+grande_gana_resets = 1.0           # [D] ganar = EXP y zen de 1 reset
+grande_pierde_resets = 0.5
+misiones_eventos = [5, 12]         # [D §51] eventos por semana → 1 joya de opción cada uno
+misiones_jefes = 3                 # [D §51]
+nivel_minimo = 30                  # [D §51] los rangos parten en nivel 30
+exp_sobrante = "reserva"           # [D §63.2] se guarda hasta 3 resets y se entrega tras el /reset. Comparar: "se_pierde" (hoy), "se_guarda" (sin límite)
+reserva_resets = 3                 # [D §63.2]
+lleno_cobra_zen = false            # [S] prueba: con stats llenos, la EXP de premios se paga en zen
+escalon_por_rango = [2, 3, 3, 4, 4, 5, 5, 5]   # [S] escalón de la pieza de premio según el rango
+fatiga = 0.93                      # [S] cada actividad del día baja un poco las ganas de la siguiente
+
+[eventos.extra]                    # [D §55] al ganar, primeros 3 del día. Se compara poco/medio/mucho
+nivel = "medio"
+poco = { pieza = 0.08, joya = 0.02, joyas_por_semana = 99 }
+medio = { pieza = 0.15, joya = 0.05, joyas_por_semana = 2 }
+mucho = { pieza = 0.30, joya = 0.10, joyas_por_semana = 99 }
+
+[eventos.blood_castle]
+duracion = 20
+cupo = 10
+exito_base = 0.35                  # [S] probabilidad de entregar el arma
+exito_por_jugador = 0.10           # [S]
+joyas = [1, 1, 2, 2]               # por tramo de rango 1-2, 3-4, 5-6, 7-8 [D §52]
+zen = [300_000, 400_000, 600_000, 800_000]
+exp_gana = 0.25                    # fracción de un reset [D §52]
+exp_pierde = 0.10
+
+[eventos.devil_square]
+duracion = 25
+cupo = 10
+chaos = [1, 1, 2, 2]               # [D §51]
+zen = [200_000, 300_000, 400_000, 500_000]
+joyas_primero = 2
+joyas_segundo_tercero = 1
+exp = 0.10
+exp_podio = 0.25
+
+[eventos.chaos_castle]
+duracion = 15
+cupo = 70
+ganador_solo = 0.20                # [S] un jugador solo sobrevive y mata todo
+ganador_por_jugador = 0.10         # [S]
+ancient = [0.40, 0.60, 0.80, 1.00]  # [D §53]
+joyas = [1, 1, 2, 2]
+zen = [500_000, 700_000, 900_000, 1_200_000]
+exp_gana = 0.25
+exp_participa = 0.05
+participa_probabilidad = 0.80      # [S] llega a 6 puntos
+ancient_por_semana = 7             # [D §53] 1 premio de ganador al día; prueba con menos
+
+[eventos.illusion_temple]
+duracion = 20
+minimo = 6                         # [D §54] 3 contra 3
+maximo = 10
+salas = 4                          # [D §54] juntando rangos 1-2, 3-4, 5-6, 7-8
+exp_gana = 0.25
+exp_pierde = 0.10
+zen = [300_000, 400_000, 600_000, 800_000]   # [S] como Blood Castle
+
+[eventos.doppelganger]
+duracion = 12
+grupo_maximo = 5
+exito = 0.70                       # [S]
+exp = 0.10                         # [S] premio base
+zen = [200_000, 300_000, 400_000, 500_000]
+
+[eventos.imperial_guardian]
+duracion = 40
+grupo_maximo = 5
+exito = 0.70                       # [S]
+resets = 3.0                       # [D §54]
+
+[eventos.crywolf]
+duracion = 30
+victoria = 0.667                   # [D §55] 2 de cada 3
+resets = 2.0                       # [D §54]
+bono_chaos = 0.05
+
+[eventos.kanturu]
+duracion = 20
+cupo = 15
+exito_base = 0.20                  # [S]
+exito_por_jugador = 0.08           # [S]
+torre_minutos = 30
+torre_bono = 0.50
+
+[eventos.jefe]
+duracion = 6
+cupo = 10
+joyas = [1, 1, 2, 2, 3, 3, 3, 3, 4, 4]   # [D §63.3] 8 rangos y 2 salas de veteranos
+salas_veteranas = [300, 600]       # [D §63.3] solo jefes
+minutos_de_caza = 30               # [D spec §4] zen y EXP equivalentes a 30 min
+zen_es_bote = true                 # [S] el zen de la sala se reparte por daño (§25/§36); false = a cada uno
+premios = ["nada", "nada", "nada", "talisman", "fruta", "pluma", "amuleto", "titulo", "bendicion", "bendicion"]  # [D §25-§38] rotación de 10
+
+[eventos.invasion_dorada]
+duracion = 10
+dorados_por_mapa = 15              # [S]
+cajas_por_cuenta = 3               # [D §51]
+excelente = [0.0, 0.0, 0.05, 0.10, 0.20, 0.20, 0.20, 0.20]   # [C/S] probabilidad por caja según rango
+joya = 0.30                        # [S]
+zen = 500_000                      # [S] si no sale otra cosa
+
+[eventos.white_wizard]
+duracion = 10
+
+[eventos.castle_siege]
+duracion = 60
+gremio_minimo = 10
+
+[calendario]
+esquema = "A"                      # [D §56] decidido A; B y C son las opciones descartadas, para comparar
+
+[hitos]                             # [D §41, §57] paquete cada 50 resets; se repite tras el grand reset
+cada = 50
+desde = 150
+repetir_tras_grand_reset = true    # [D §42] «los hitos se repiten» (solo con grand reset)
+hasta = [300, 500, 750, 950, 1000]  # último hito de cada tramo
+zen = [10_000_000, 20_000_000, 30_000_000, 40_000_000, 100_000_000]
+bless = [5, 10, 15, 20, 30]
+soul = [5, 10, 15, 20, 30]
+life = [0, 3, 5, 10, 15]
+premios = [1, 1, 2, 2, 3]           # premios de jefe al azar (en el 1.000 uno es siempre Pluma)
+sorteo = { opcion = 0.25, mascota = 0.20, talisman = 0.20, amuleto = 0.15, fruta = 0.15, pluma = 0.05 }  # [D §57] la entrada comodín pasa a joya de opción
+
+[abandono]
+progreso_minimo_semana = 0.01      # [S] avanzar menos que esto frustra
+semanas_antes_de_bajar = 2         # [S]
+baja_de_horas = 0.25               # [S]
+semanas_antes_de_irse = 4          # [S]
+salida_base_semana = 0.015         # [S] gente que se va sin motivo del juego
+atraso_extra = 0.02                # [S] salida extra si va muy atrás del grupo
+nuevos_por_semana = 0.03           # [S] fracción de la población inicial que entra cada semana
+
+[valoracion]                        # cómo pesa cada cosa para cada jugador (utilidad)
+reset_equivale_zen = 5_000_000      # 1 reset de EXP se valora como este zen
+exp_despues_de_lleno = 0.3          # con stats llenos, la EXP pesa menos
+horas_pieza = 50                    # [D §48] horas para que caiga una pieza concreta
+horas_opcion = 10                   # [S]
+
+# Personalidades [D spec §3]. horas = mín/máx por día; dias = días por semana.
+# gustos multiplican lo que rinde cada actividad (1 = neutro).
+[[personalidades]]
+nombre = "casual"
+peso = 0.30
+horas = [1.5, 2.5]
+dias = 5
+gustos = { evento = 1.1, jefe = 1.0, mercado = 0.6, exp = 1.0, botin = 0.8 }
+[[personalidades]]
+nombre = "regular"
+peso = 0.30
+horas = [3.0, 5.0]
+dias = 6
+gustos = { evento = 1.1, jefe = 1.0, mercado = 1.0, exp = 1.0, botin = 1.0 }
+[[personalidades]]
+nombre = "intensivo"
+peso = 0.10
+horas = [8.0, 16.0]
+dias = 7
+gustos = { evento = 1.0, jefe = 1.0, mercado = 1.0, exp = 1.3, botin = 1.2 }
+[[personalidades]]
+nombre = "afk"
+peso = 0.10
+horas = [16.0, 22.0]
+dias = 7
+afk = true
+gustos = { evento = 0.0, jefe = 0.0, mercado = 0.5, exp = 1.2, botin = 1.0 }
+[[personalidades]]
+nombre = "eventero"
+peso = 0.07
+horas = [3.0, 6.0]
+dias = 6
+gustos = { evento = 1.8, jefe = 1.3, mercado = 0.8, exp = 0.9, botin = 1.0 }
+[[personalidades]]
+nombre = "comerciante"
+peso = 0.05
+horas = [3.0, 6.0]
+dias = 6
+comerciante = true
+gustos = { evento = 0.9, jefe = 0.9, mercado = 2.0, exp = 0.8, botin = 1.3 }
+[[personalidades]]
+nombre = "gremio"
+peso = 0.05
+horas = [4.0, 6.0]
+dias = 6
+gremio = true
+gustos = { evento = 1.1, jefe = 1.8, mercado = 1.0, exp = 1.0, botin = 1.0 }
+[[personalidades]]
+nombre = "rutero"
+peso = 0.03
+horas = [3.0, 5.0]
+dias = 6
+rutero = true
+gustos = { evento = 0.8, jefe = 0.8, mercado = 0.9, exp = 1.0, botin = 1.0 }
