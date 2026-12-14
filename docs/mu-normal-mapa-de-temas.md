@@ -1870,3 +1870,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 **DECIDIDO (2026-12-13): monstruos de jaulas A.** A programar.
 
 **Pendiente 3, premio extra al ganar eventos (presentado de nuevo, sin decidir).** Con 3 eventos al día y ganando 2 de cada 3 (≈14 victorias por semana, supuesto): poco (8 % pieza excelente de la clase y rango, 2 % joya de opción) ≈1 pieza y 0,3 joyas por semana; medio (15 % y 5 %, máx. 2 joyas extra por semana; recomendado) ≈2 piezas y 0,7 joyas; mucho (30 % y 10 %) ≈4 piezas y 1,4 joyas. Referencia: cazando 4 h/día caen ≈22 excelentes al azar por semana y las misiones dan 3 joyas de opción.
+
+**DECIDIDO (2026-12-13): premio extra de eventos B, medio** (por victoria en los primeros 3 eventos del día: 15 % pieza excelente de la clase y rango, 5 % joya de opción excelente, máximo 2 joyas extra por semana). Reemplaza el 10 % de joya extra de §51. A programar.
+
+**Pendiente 4, temporadas (presentado, sin decidir).** Reglas comunes propuestas: cada 6 meses un set, 2 mapas, 1 jefe y un solo sistema nuevo; se entra por resets (nivel máximo 400); set nuevo ≈10-15 % mejor (a simular) y el anterior sirve de material; los sets ancient suben a la base del set nuevo para seguir valiendo ≈+10 %; se simula antes de publicar. Clases: A (recomendada) una al año (temporada 1 Rune Wizard, temporada 3 Grow Lancer…); B una por temporada; C sin fecha, cuando cada una esté lista.
