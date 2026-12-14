@@ -1890,3 +1890,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 **DECIDIDO (2026-12-13), se entiende de «solo me hace pensar la de reset»:** tope de bonos de EXP ×1.500 · al MOBA con nivel 400 o 1 reset · el master no reduce la EXP normal · la cancha se cierra durante un partido.
 
 **`/reset`, dónde quedas (presentado, sin decidir).** Si te deja donde estás, tras el primer reset los niveles de entrada de los mapas dejan de importar (quedas en nivel 10 en Raklion). A (recomendada ahora): a la ciudad, como hoy; subir de 10 a 280 es ≈6 % de la EXP (calculado). B: donde estás. C: a la ciudad, pero con 1 reset o más se viaja a cualquier mapa sin mirar el nivel.
+
+**DECIDIDO (2026-12-13): `/reset` A, lleva a la ciudad, como hoy** (sin desconectar). Con esto el pendiente 7 queda cerrado.
+
+**Pendiente 8, contador de mala suerte (presentado, sin decidir).** Hoy no existe. A (recomendada): en la Chaos Machine (+10 a +15 y alas), +5 puntos de éxito por cada fallo seguido, máximo +15, se borra al acertar; simular que el set +15 no baje de 3 meses. B: además, en las caídas (si pasan muchas horas sin joya ni excelente, cae una segura). C: sin contador. «Full D» ya no afecta nada: las caídas quedaron definidas en §48.
