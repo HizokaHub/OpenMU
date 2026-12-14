@@ -42,7 +42,9 @@ Cliente S21 local (`OneDrive\Desktop\RadicaL\Nexus MU Online`, ≈3,2 GB de dato
 - El set nuevo es ≈10-15 % mejor que el anterior (número por simular); el anterior sirve como material para fabricarlo.
 - Antes de publicar cada una: simular (`tools/mu_sim`).
 
-## 5. Cómo repartirlo (presentado, sin decidir)
+## 5. Cómo repartirlo
+
+**DECIDIDO (2026-12-13): A, paquetes propios.** La tabla de temporadas es el punto de partida; se ajusta al probar la importación. Sin confirmar: las reglas del §4 en detalle y si las clases llegan una por temporada o una al año.
 
 - **A (recomendada), por paquetes propios:** cada temporada toma de cualquier season lo que mejor calce con la regla de arriba.
 

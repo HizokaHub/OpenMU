@@ -1778,3 +1778,7 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 - **C:** contenido nuevo cada 3-4 meses (un jefe y un set mejor).
 
 **DECIDIDO (2026-12-13): punto 1, A y C.** Ranking mensual (A) y, además, contenido nuevo cada 6 meses (C): el usuario quiere traer lo de las seasons posteriores a la 6 (sets nuevos que obliguen a farmear y juntar joyas, opciones Harmony, Ruud, mapas, etc.), repartido en «seasons» propias. Pendiente: inventario y reparto (documento `mu-normal-temporadas.md`).
+
+**DECIDIDO (2026-12-13): temporadas A, paquetes propios** ([mu-normal-temporadas.md](mu-normal-temporadas.md) §5).
+
+**Punto 2, premios por hito (presentado de nuevo, sin decidir).** Cambio propuesto sobre la tabla de §41: la «entrada comodín» del sorteo (25 %) pasa a ser **1 joya de opción excelente**, porque la entrada ahora vale solo 200.000. A (recomendada): cantidades de §41 · B el doble de zen y joyas · C la mitad. Calculado a 4 h/día sumando caza y eventos al tope: el set +15 excelente sale en ≈3,0 meses con A, ≈2,8 con B y ≈3,2 con C (mínimo decidido: 3 meses; falta simular).
