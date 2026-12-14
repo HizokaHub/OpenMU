@@ -1866,3 +1866,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 **DECIDIDO (2026-12-13): sets por mapa A** (escalera de 5 escalones de la tabla anterior; Rage Fighter recibe Piercing de mejor calidad en los mapas del escalón 4). A programar.
 
 **Pendiente 2, monstruo de cada jaula (presentado, sin decidir).** A (recomendada), por jaula 1 a 10: Lizard King, Tantallos, Iron Wheel, Death Rider, Alpha Crust, Death Beam Knight, Phantom Knight, Genocider, Dark Giant (antes Dark Phoenix, que es el jefe 6), Dark Mammoth; super spot: Dark Iron Knight y Dark Coolutin. B clásicos (incluye Ice Queen, Balrog e Hydra, que son jefes). C: los elige el usuario. Todos existen en la base local.
+
+**DECIDIDO (2026-12-13): monstruos de jaulas A.** A programar.
+
+**Pendiente 3, premio extra al ganar eventos (presentado de nuevo, sin decidir).** Con 3 eventos al día y ganando 2 de cada 3 (≈14 victorias por semana, supuesto): poco (8 % pieza excelente de la clase y rango, 2 % joya de opción) ≈1 pieza y 0,3 joyas por semana; medio (15 % y 5 %, máx. 2 joyas extra por semana; recomendado) ≈2 piezas y 0,7 joyas; mucho (30 % y 10 %) ≈4 piezas y 1,4 joyas. Referencia: cazando 4 h/día caen ≈22 excelentes al azar por semana y las misiones dan 3 joyas de opción.
