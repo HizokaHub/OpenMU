@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. **Los 13 temas están definidos y los pendientes repasados (§62). El diseño está completo; sigue el plan de programación por bloques (§60, punto 3) y el simulador.** Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
+**Dónde vamos (2026-12-12, noche):** temas 1 y 2 **cerrados** (clases, fórmulas §21-§22, 32 bits §19, velocidad §20; los 10 jefes §30-§38; tabla de monstruos con daño B §39; zonas élite §40). **Tema 3 (resets) cerrado: vale el resumen de §42** (§41 guarda el historial, con opciones ya reemplazadas). **Tema 5 (mapas y zonas) cerrado: resumen en §44.** El tema 4 (curva de EXP) queda resuelto con la EXP fija de §42. Temas 6 a 9 cerrados en lo principal. **Los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso: §63.** Después, el plan de programación por bloques (§60, punto 3). Lo sin confirmar de temas anteriores está en §50. Leer §18 a §41: las posteriores mandan sobre las anteriores.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -1898,3 +1898,30 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 **DECIDIDO (2026-12-13): contador de mala suerte, +2 puntos de éxito por cada fallo seguido** en la Chaos Machine (+10 a +15 y alas); se borra al acertar. Interpretado, a confirmar si molesta: sin tope propio; se suma aunque la receta tenga máximo; se cuenta por cuenta, por nivel o receta, y aparte para normales y para excelentes o ancient (para que no se junte fallando con objetos baratos). A programar. Efecto pequeño sobre el gasto de joyas; lo confirma el simulador.
 
 **Con esto queda terminado el repaso de §61. Sigue: simulador (otra conversación) y plan de programación por bloques.** Aclarar solo si el usuario quiere: qué era «full D».
+
+## 63. Segundo repaso (pedido del usuario, 2026-12-13; todo por decidir)
+
+### A. Preguntas sobre lo ya configurado (ir una por una, con 3 recomendaciones)
+
+1. **Grand reset:** el contador vuelve a 0; ¿el veterano vuelve a las salas, jaulas y dorados de novato? Sugerido: contar 1.000 por cada grand reset para los rangos.
+2. **Premio de EXP al llegar a 400:** lo que sobra se pierde (el simulador preliminar dice 57 %). Sugerido: guardar el sobrante y aplicarlo tras el `/reset`.
+3. **Rangos de salas:** jefes con 6 (§28), eventos con 8 (§51) y salas veteranas en 300 y 600 (§41). Sugerido: los 8 de eventos para todo y dos más en 300 y 600.
+4. **Harmony, sockets, joya Guardian, refinado:** no se definió dónde caen ni si están al abrir. Sugerido: apagados al abrir y presentados en una temporada.
+5. **Objetos sacados del grupo de joyas** (Town Portal, Imp, Guardian Angel, Uniria, Ale): ¿de dónde salen? Sugerido: tienda NPC.
+6. **Desbloqueo de clases** (Rage Fighter 150, Gladiador 220, Lord 250): ¿con resets? Sugerido: se mantiene; basta con haberlo alcanzado una vez.
+7. **Grupo:** reparto de EXP y botín, grupo con distintos resets, y elfa que da buffs con el tope de 10 h.
+8. **Tope de 10 h:** qué cuenta como hora de caza, a qué hora se reinicia y si el jugador ve el contador. Sugerido: bloques de 5 min con muertes, 00:00 de Chile, visible.
+9. **Premios grandes de eventos por cuenta:** 3 cuentas suman 9 al día. Sugerido: 3 por IP.
+10. **Ranking mensual de PvP:** se puede inflar matando a cuentas propias. Sugerido: cuenta una vez por víctima al día, nunca de la misma IP.
+
+### B. Veinte cosas que faltan configurar sí o sí
+
+1 registro de cuentas y página web (descarga, recuperar clave) · 2 dónde corre el servidor y cómo entran desde internet (puede costar dinero) · 3 instalador y actualizador del cliente · 4 reglas, términos y datos personales · 5 herramientas de administrador y quién modera · 6 personaje nuevo: equipo y zen iniciales · 7 tiendas NPC: qué venden y precios · 8 habilidades: cómo se consiguen · 9 quests de 2.ª y 3.ª clase · 10 muerte, durabilidad y reparación · 11 grupos · 12 gremios y alianzas · 13 chat, anti-spam y comandos de jugador · 14 mensajes del juego en español · 15 protección contra trampas · 16 aviso de caída y reinicio automático · 17 cómo se publican cambios y mantenimientos · 18 VIP: precio, pago y entrega · 19 contenido de cajas (Box of Luck, Box of Kundun) · 20 viajes: niveles y costos.
+
+### C. Diez opcionales
+
+1 guía o tutorial dentro del juego · 2 ranking y perfil en la web · 3 Discord con avisos automáticos · 4 logros y títulos · 5 tienda de apariencia · 6 premio por conexión diaria · 7 invitar a un amigo · 8 fines de semana con EXP extra · 9 mercaderes ambulantes (ya existe el plug-in) · 10 mascotas y monturas propias (Dinorant, Fenrir, Dark Horse).
+
+### Simulador (al 2026-12-13)
+
+Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay código y tablas en `tools/mu_sim/` (sin subir; no tocar desde la conversación de diseño). No existe aún `mu-normal-simulacion-informe.md`. Resultados preliminares (1 semilla): set +15 excelente gratis más rápido, día 35; primer jugador en 1.000 resets, día 28; 57 % de la EXP de premios se pierde. Contradicen los tiempos calculados en el diseño: revisarlos antes de programar.
