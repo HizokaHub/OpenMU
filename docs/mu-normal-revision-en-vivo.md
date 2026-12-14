@@ -36,3 +36,4 @@ Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partid
 | Fallos | Errores, desconexiones, retrasos | Cualquier repetición |
 | Grand reset (§63; aplazado) | Cuántos llegan cerca de 1.000 resets y en cuántos días | El primero pasa de 800: decidir el grand reset |
 | Harmony, sockets y Guardian (§63) | Cuántos los usan, materiales creados y gastados, poder que agregan | Casi nadie los usa, o son obligatorios para competir |
+| Límites por IP y familias (§63) | Excepciones pedidas, aprobadas y quitadas; acciones a la vez entre cuentas de la misma IP | Excepciones que dejan de parecer de dos personas; quejas de familias |

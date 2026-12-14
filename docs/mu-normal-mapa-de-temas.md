@@ -1922,6 +1922,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 8. **Tope de 10 h:** qué cuenta como hora de caza, a qué hora se reinicia y si el jugador ve el contador. Sugerido: bloques de 5 min con muertes, 00:00 de Chile, visible.
    **DECIDIDO (2026-12-13): A.** Cada bloque de 5 min con al menos un monstruo muerto por el personaje cuenta 5 min; quieto, en ciudad o comerciando no cuenta. Se reinicia a las 00:00 de Chile. Comando para ver lo que queda y aviso a las 9 y 10 h. Las cuentas de la misma IP suman sus bloques (dos cazando a la vez gastan el doble). A programar.
 9. **Premios grandes de eventos por cuenta:** 3 cuentas suman 9 al día. Sugerido: 3 por IP.
+   **DECIDIDO (2026-12-13): A, límite por IP** (3 premios grandes al día; misiones semanales e incursión una vez por IP). La excepción de familia **se verifica según cómo se comportan las cuentas** (acciones y tiempos: si las maneja una persona o dos). Vale también para las 10 h compartidas. Falta definir cómo se verifica.
 10. **Ranking mensual de PvP:** se puede inflar matando a cuentas propias. Sugerido: cuenta una vez por víctima al día, nunca de la misma IP.
 
 ### B. Veinte cosas que faltan configurar sí o sí
