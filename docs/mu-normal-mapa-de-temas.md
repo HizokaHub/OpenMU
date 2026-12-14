@@ -1782,3 +1782,5 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 **DECIDIDO (2026-12-13): temporadas A, paquetes propios** ([mu-normal-temporadas.md](mu-normal-temporadas.md) §5).
 
 **Punto 2, premios por hito (presentado de nuevo, sin decidir).** Cambio propuesto sobre la tabla de §41: la «entrada comodín» del sorteo (25 %) pasa a ser **1 joya de opción excelente**, porque la entrada ahora vale solo 200.000. A (recomendada): cantidades de §41 · B el doble de zen y joyas · C la mitad. Calculado a 4 h/día sumando caza y eventos al tope: el set +15 excelente sale en ≈3,0 meses con A, ≈2,8 con B y ≈3,2 con C (mínimo decidido: 3 meses; falta simular).
+
+**DECIDIDO (2026-12-13): premios por hito A** (cantidades de §41, y en el sorteo la entrada comodín cambia por 1 joya de opción excelente). A programar. Sigue el punto 3, alas de 3.º y Barracks of Balgass.
