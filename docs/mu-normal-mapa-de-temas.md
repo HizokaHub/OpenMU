@@ -1942,3 +1942,5 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 ## 64. Las 20 cosas obligatorias (§63 B): decisiones
 
 **1. Registro y web (DECIDIDO 2026-12-13: A).** Completar el portal que ya existe (`portal/`, puerto 8080, hoy del MOBA): correo obligatorio con recuperación de contraseña, cambio de contraseña, captcha, HTTPS y ranking y textos del MU normal. Misma cuenta para MU normal y MOBA. Correo y captcha con planes gratuitos; un dominio propio se paga cada año (no contratar nada sin preguntar). A programar.
+
+**2. Dónde corre el servidor (2026-12-13).** Al abrir al público, lo más probable es arrendar un servidor en Santiago (≈US$35-80 al mes, precios publicados por confirmar) y tener página web. Se quiere usar el plan gratis de Oracle Cloud (2 núcleos ARM, 12 GB) para probar desde ya en vez de ZeroTier; falta crear la cuenta (la crea el usuario) y medir si alcanza. No contratar ni pasar a plan de pago sin preguntar.
