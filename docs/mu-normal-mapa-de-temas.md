@@ -1906,6 +1906,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 1. **Grand reset:** el contador vuelve a 0; ¿el veterano vuelve a las salas, jaulas y dorados de novato? Sugerido: contar 1.000 por cada grand reset para los rangos.
    **DECIDIDO (2026-12-13): sin grand reset por ahora; se ve con el servidor en marcha.** Reemplaza lo de §42 y §57: al abrir, el tope es 1.000 resets y no hay grand reset.
 2. **Premio de EXP al llegar a 400:** lo que sobra se pierde (el simulador preliminar dice 57 %). Sugerido: guardar el sobrante y aplicarlo tras el `/reset`.
+   **DECIDIDO (2026-12-13): A, guardarla.** La EXP de premios (eventos y jefes; no la de cazar en nivel 400) que no cabe queda en una reserva de máximo 3 resets y se entrega tras el `/reset`; cada reset sigue costando zen. A programar. Medir en el simulador: acelera los resets; si van demasiado rápido, achicar los premios.
 3. **Rangos de salas:** jefes con 6 (§28), eventos con 8 (§51) y salas veteranas en 300 y 600 (§41). Sugerido: los 8 de eventos para todo y dos más en 300 y 600.
 4. **Harmony, sockets, joya Guardian, refinado:** no se definió dónde caen ni si están al abrir. Sugerido: apagados al abrir y presentados en una temporada.
 5. **Objetos sacados del grupo de joyas** (Town Portal, Imp, Guardian Angel, Uniria, Ale): ¿de dónde salen? Sugerido: tienda NPC.

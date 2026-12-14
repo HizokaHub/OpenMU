@@ -28,6 +28,8 @@ No usar modelos de IA de pago para manejar bots.
 
 **Grand reset:** no existe al abrir (decidido el 2026-12-13, mapa §63): tope 1.000 resets.
 
+**Reserva de EXP** (mapa §63): la EXP de premios que pasa de 400 se guarda (máximo 3 resets) y se entrega tras el `/reset`.
+
 **Zen:** ≈5 M por reset (VIP +40 %, Premium +70 %). Los NPC pagan la décima parte. PK: pérdida de zen de §28.
 
 **Caída** (§48): objeto normal 3 % por muerte, +0 a +4, suerte 25 %; excelente 0,04 % (10 % con 2 opciones, suerte 50 %); en jaulas la mitad. Bless 0,03 %, Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation 0,005 %. Ritmo de caza supuesto: 2.000 muertes/h (hasta 6.000).
