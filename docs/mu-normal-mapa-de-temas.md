@@ -1975,6 +1975,8 @@ Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay 
 
 **11. Grupos (DECIDIDO 2026-12-14: C).** Sin buscador nuevo: se busca grupo por el chat. Vale lo de §63 pregunta 7 (grupo de 5, EXP según nivel, mitad de EXP si estás 3 o más rangos por debajo del más fuerte).
 
+**12. Gremios y alianzas (presentado 2026-12-14, sin decidir).** Hoy (código, sin probar en juego): crear en el NPC Guild Master con nivel 100 actual, gratis; entrar con nivel 6, junto al líder; **sin tope de miembros** (el atributo existe, nivel/10, pero no se comprueba); alianza de hasta 5 gremios; solo el líder invita y expulsa (hay cargos en el código, pero no se pueden asignar); no hay aviso de gremio ni traspaso de líder; si el líder sale, el gremio se disuelve; guerra de gremios (a 20 puntos) y rivalidad sin castigo por PK ya existen; no hay baúl de gremio. Opciones: **A (recomendada)** ordenar lo que hay: crear con nivel 100 o 1+ reset y 5 millones; tope 30 miembros; alianza de 2 gremios; sublíder y 3 oficiales que invitan y expulsan; traspaso de líder (automático a los 30 días, regla 121) y aviso de gremio; sin bonos nuevos. **B** como hoy, activando solo el tope que trae el código (nivel/10) y alianza de 5. **C** gremio con niveles por actividad, baúl compartido y bono chico de EXP. Ya decidido y se mantiene: Castle Siege (10 miembros), bendición de Erohim, espera de 7 días al cambiar de gremio (123).
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
