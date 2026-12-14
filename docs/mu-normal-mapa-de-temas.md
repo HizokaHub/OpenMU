@@ -1938,3 +1938,7 @@ El Rage Fighter no tiene set de escalón 4 (propuesto: en esos mapas le cae el P
 ### Simulador (al 2026-12-13)
 
 Lo construye la sesión «Construir el simulador del MU normal (etapa 1)». Hay código y tablas en `tools/mu_sim/` (sin subir; no tocar desde la conversación de diseño). No existe aún `mu-normal-simulacion-informe.md`. Resultados preliminares (1 semilla): set +15 excelente gratis más rápido, día 35; primer jugador en 1.000 resets, día 28; 57 % de la EXP de premios se pierde. Contradicen los tiempos calculados en el diseño: revisarlos antes de programar.
+
+## 64. Las 20 cosas obligatorias (§63 B): decisiones
+
+**1. Registro y web (DECIDIDO 2026-12-13: A).** Completar el portal que ya existe (`portal/`, puerto 8080, hoy del MOBA): correo obligatorio con recuperación de contraseña, cambio de contraseña, captcha, HTTPS y ranking y textos del MU normal. Misma cuenta para MU normal y MOBA. Correo y captcha con planes gratuitos; un dominio propio se paga cada año (no contratar nada sin preguntar). A programar.
