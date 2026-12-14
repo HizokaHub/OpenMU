@@ -2021,6 +2021,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - **No copiar:** baneo permanente por reclamar un cobro, «sin reembolso bajo ninguna circunstancia», pedir carnet, sanciones a criterio del GM sin apelación, borrar cuentas sin aviso.
 - **Ley chilena de datos (21.719):** la Ley 21.855 (23-11-2026) la aplazó al 15-10-2027.
 
+**18 g. Donaciones y Global66 (2026-12-14).** Planteado, **sin confirmar por el usuario**: opción A (VIP programado, abrir sin cobrar) más donaciones sin ningún premio, por transferencia en Chile; VIP solo como premio de eventos. **Global66** (términos de Global 81 SpA leídos en parte): no nombran donaciones ni propiedad intelectual; pueden bloquear sin aviso por sospecha de uso ilícito y pedir origen de fondos; no es banco y el saldo no tiene garantía estatal; el saldo sin usar puede quedar administrado por 100x Corp (Panamá). Sus páginas de ayuda: mínimo US$ 20 por envío, envíos desde Argentina, Colombia, Ecuador, México y Perú (además de Chile), y no admite organizaciones benéficas sin registro. Sirve poco para donaciones chicas.
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
