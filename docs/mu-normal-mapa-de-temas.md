@@ -2047,6 +2047,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 
 **18 s. DECIDIDO (2026-12-14): no habrá carrera de resets.** Basta con el mes de VIP de regalo a los nuevos. Quedan sin efecto los premios de la carrera (§41 y §42) y la pregunta de 18 r. Los hitos cada 50 resets no cambian.
 
+**18 t. DECIDIDO (2026-12-14): catálogo de la tienda X al abrir.** VIP, VIP Premium, set socket, set ancient, set excelente y **alas de 3.er nivel full**. **Nada más por ahora:** ninguna de las 20 ideas entra al abrir (siguen anotadas). Las alas quedan amarradas a la cuenta como los sets (18 q). **Por decidir:** precio de las alas.
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
