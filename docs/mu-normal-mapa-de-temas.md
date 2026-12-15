@@ -2209,3 +2209,7 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 - **Canal público (jugadores):** caídas y vuelta, mantenimientos, notas de cambios, Castle Siege, invasión dorada (cada 4 h) y Kundun.
 - **Canal privado (usuario y, si los hay, moderadores):** avisos graves de moderación y reinicios.
 - Avisos de un solo sentido (webhooks), sin bot. Hoy no hay nada de Discord en el código. El usuario crea el servidor de Discord; la invitación va en la web. Sin costo.
+
+**4. Logros y títulos (APLAZADO 2026-12-14): se ve cuando el servidor esté en marcha.** Se presentó: A unos 15 títulos difíciles sin poder, B solo los ya decididos, C logros con premios. Queda por confirmar qué pasa con el título del premio del Dragón Rojo (§36) y los de los hitos: se entiende que al abrir el Dragón Rojo da solo el aura.
+
+**5. Tienda de apariencia: no entra al abrir** (ya decidido en §64, 18 t: en la tienda X solo VIP, sets y alas). Se ve después junto con las 20 ideas de venta.
