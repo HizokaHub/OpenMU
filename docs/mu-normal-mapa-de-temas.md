@@ -2219,3 +2219,5 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **7. Invitar a un amigo (DECIDIDO 2026-12-14: B, sin sistema de invitación).** El nuevo ya recibe el kit y un mes de VIP.
 
 **8. Fines de semana con EXP extra (DECIDIDO 2026-12-14: B, todos los fines de semana). A programar.** Sábado y domingo EXP ×1,5. Se suma con el Happy Hour y respeta el tope de ×1.500 (gratis ×750, VIP ×1.050, Premium ×1.350; en Happy Hour, VIP y Premium topan en ×1.500). Calculado: ≈14 % más EXP a la semana jugando igual todos los días. **Simular**: acelera los resets, que ya van más rápido de lo planeado.
+
+**9. Mercaderes ambulantes (DECIDIDO 2026-12-14: A). A programar.** Los mercaderes ambulantes (NPC 248 y 250) se siguen moviendo y venden lo mismo; Marlon y Zyro quedan fijos (quitarles el modo ambulante). Hoy: plug-in `WanderingMerchants`, cambia de lugar cada 1 a 3 horas (código; sin probar ni revisar si está encendido).
