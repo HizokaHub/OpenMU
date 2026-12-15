@@ -2049,6 +2049,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 
 **18 t. DECIDIDO (2026-12-14): catálogo de la tienda X al abrir.** VIP, VIP Premium, set socket, set ancient, set excelente y **alas de 3.er nivel full**. **Nada más por ahora:** ninguna de las 20 ideas entra al abrir (siguen anotadas). Las alas quedan amarradas a la cuenta como los sets (18 q). **Por decidir:** precio de las alas.
 
+**18 u. DECIDIDO (2026-12-14): el set completo lleva anillos y alas.** Cada set (socket, ancient y excelente) se vende con arma y escudo (o 2 armas), **2 anillos y alas de 3.er nivel, todo full**. El pendiente no se nombró y no va. Las alas sueltas quedan en 9.000 WCoins (entendido del «sí» a la opción A). **Por decidir:** precio del set completo (los 20.000 y 12.000 de 18 p eran sin anillos ni alas).
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
