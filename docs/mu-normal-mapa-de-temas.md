@@ -2051,6 +2051,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 
 **18 u. DECIDIDO (2026-12-14): el set completo lleva anillos y alas.** Cada set (socket, ancient y excelente) se vende con arma y escudo (o 2 armas), **2 anillos y alas de 3.er nivel, todo full**. El pendiente no se nombró y no va. Las alas sueltas quedan en 9.000 WCoins (entendido del «sí» a la opción A). **Por decidir:** precio del set completo (los 20.000 y 12.000 de 18 p eran sin anillos ni alas).
 
+**18 v. DECIDIDO C (2026-12-14): precio del set completo (con 2 anillos y alas).** Socket 20.000 WCoins; ancient o excelente 12.000. Packs de WCoins (venían en la opción A de 18 l): 5.000 · 9.000 · 20.000 (+1.000 de regalo) · 40.000 (+4.000), 1 WCoin = $1. VIP 5.000 y Premium 9.000 siguen provisionales (falta ver el precio del WCoin de Nexus). **Por revisar:** alas sueltas a 9.000 son casi el precio de un set completo de 12.000.
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
