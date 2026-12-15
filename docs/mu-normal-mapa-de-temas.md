@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP): venta abierta desde la apertura (§64, 18 h); cobro por packs de WCoins (18 k); 1 WCoin = $1 (18 l); falta el precio final del VIP, los packs, el catálogo de la tienda X y (apuesta en zen ya cerrada, 18 n); después la 19.** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); **sigue la 19** (contenido de las cajas).** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Cabos sueltos al cortar el 2026-12-14:**
 
@@ -19,6 +19,7 @@
 - Simular: presupuesto de zen con pociones a 5.000 y reparación diaria; sockets completos (§66); Pluma de Loch a 0,5 %; armas y alas de 3.º; definir «personaje completo».
 - Simulador: corrió con decisiones hasta §64 punto 5 y con el ritmo de caza supuesto; antes del plan de programación, medir monstruos por hora y volver a correr con lo decidido después.
 - Antes de abrir: escribir términos y privacidad (§64, 18 f).
+- Precio del VIP contra Nexus, pregunta a MACH y contador antes de cobrar (§64, 18 w).
 - Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
 **Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
@@ -2052,6 +2053,19 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 **18 u. DECIDIDO (2026-12-14): el set completo lleva anillos y alas.** Cada set (socket, ancient y excelente) se vende con arma y escudo (o 2 armas), **2 anillos y alas de 3.er nivel, todo full**. El pendiente no se nombró y no va. Las alas sueltas quedan en 9.000 WCoins (entendido del «sí» a la opción A). **Por decidir:** precio del set completo (los 20.000 y 12.000 de 18 p eran sin anillos ni alas).
 
 **18 v. DECIDIDO C (2026-12-14): precio del set completo (con 2 anillos y alas).** Socket 20.000 WCoins; ancient o excelente 12.000. Packs de WCoins (venían en la opción A de 18 l): 5.000 · 9.000 · 20.000 (+1.000 de regalo) · 40.000 (+4.000), 1 WCoin = $1. VIP 5.000 y Premium 9.000 siguen provisionales (falta ver el precio del WCoin de Nexus). **Por revisar:** alas sueltas a 9.000 son casi el precio de un set completo de 12.000.
+
+**18 w. RESUMEN VIGENTE DEL PUNTO 18 (2026-12-14). Cerrado; reemplaza de 18 a 18 v donde difieran.**
+
+- **Venta** abierta desde la apertura, presentada como venta. Sin pasarelas (sus reglas no lo permiten).
+- **Cobro:** la web vende solo packs de WCoins → pedido con código → transferencia a la cuenta corriente MACH → el usuario ve la plata y aprueba → saldo en la cuenta. Panel con registro exportable. Solo Chile al inicio. Sigue siendo venta y se declara; contador antes de cobrar.
+- **WCoin:** 1 = $1. Packs 5.000 · 9.000 · 20.000 (+1.000) · 40.000 (+4.000).
+- **Tienda X al abrir (nada más):** VIP 30 días 5.000 y VIP Premium 9.000 (**provisionales**) · set socket completo 20.000 · set ancient o excelente completo 12.000 · alas de 3.er nivel sueltas 6.000.
+- **Set completo:** set + arma y escudo (o 2 armas) + 2 anillos + alas de 3.er nivel, todo full. Socket = excelente +15 con 5 huecos.
+- Lo comprado queda **amarrado a la cuenta**.
+- VIP: EXP ×700 y Premium ×900, zen +40 % y +70 % (§42); 1 mes de regalo a los nuevos. **No hay carrera.**
+- Las 20 ideas de venta siguen anotadas, fuera de la apertura.
+- **A programar:** tienda X en el servidor (hoy solo paquetes definidos), saldo de WCoins, lista de productos del cliente, marca por objeto comprado, web de pedidos y panel.
+- **Pendiente:** precio del VIP contra Nexus (VIP Premium 1.800 y Premium Plus 2.800 WCoins; falta una foto de los packs en fast.nexus-mu.com/usercp/wcoin/ para saber cuánto es en plata); preguntar a MACH si la cuenta admite pagos por ventas y sus topes.
 
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
