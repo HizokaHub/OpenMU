@@ -2060,7 +2060,7 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - **Venta** abierta desde la apertura, presentada como venta. Sin pasarelas (sus reglas no lo permiten).
 - **Cobro:** la web vende solo packs de WCoins → pedido con código → transferencia a la cuenta corriente MACH → el usuario ve la plata y aprueba → saldo en la cuenta. Panel con registro exportable. Solo Chile al inicio. Sigue siendo venta y se declara; contador antes de cobrar.
 - **WCoin:** 1 = $1. Packs 5.000 · 9.000 · 20.000 (+1.000) · 40.000 (+4.000).
-- **Tienda X al abrir (nada más):** VIP 30 días 5.000 y VIP Premium 9.000 (**provisionales**) · set socket completo 20.000 · set ancient o excelente completo 12.000 · alas de 3.er nivel sueltas 6.000 · **Fenrir dorado 4.000** (2026-12-14; aporte por decidir).
+- **Tienda X al abrir (nada más):** VIP 30 días 5.000 y VIP Premium 9.000 (**provisionales**) · set socket completo 20.000 · set ancient o excelente completo 12.000 · alas de 3.er nivel sueltas 6.000 · **Fenrir dorado 4.000** (+7 % de daño y +7 % de vida).
 - **Set completo:** set + arma y escudo (o 2 armas) + 2 anillos + alas de 3.er nivel, todo full. Socket = excelente +15 con 5 huecos.
 - Lo comprado queda **amarrado a la cuenta**.
 - VIP: EXP ×700 y Premium ×900, zen +40 % y +70 % (§42); 1 mes de regalo a los nuevos. **No hay carrera.**
@@ -2068,7 +2068,7 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - **A programar:** tienda X en el servidor (hoy solo paquetes definidos), saldo de WCoins, lista de productos del cliente, marca por objeto comprado, web de pedidos y panel.
 - **Pendiente:** precio del VIP contra Nexus (VIP Premium 1.800 y Premium Plus 2.800 WCoins; falta una foto de los packs en fast.nexus-mu.com/usercp/wcoin/ para saber cuánto es en plata). MACH y contador los maneja el usuario: no recordárselos.
 
-**18 x. DECIDIDO (2026-12-14): la tienda X vende el Fenrir dorado.** Queda amarrado a la cuenta (18 q). Según el código (sin probar), da vida y maná + nivel total x 0,5, daño físico + nivel/12 y mágico + nivel/25 (a nivel 400: +200 vida y maná, +33 y +16 de daño), además de la velocidad. **Precio (DECIDIDO 2026-12-14): 4.000 WCoins**, y debe dar un aporte que se note: el de hoy es ínfimo contra un personaje lleno (§39 escala B: vida 200.000 y golpe 50.000; +200 de vida = 0,1 % y +33 de daño = 0,07 %). **Falta:** el porcentaje, y si además se puede conseguir jugando (no revisado si sale de la máquina).
+**18 x. DECIDIDO (2026-12-14): la tienda X vende el Fenrir dorado.** Queda amarrado a la cuenta (18 q). Según el código (sin probar), da vida y maná + nivel total x 0,5, daño físico + nivel/12 y mágico + nivel/25 (a nivel 400: +200 vida y maná, +33 y +16 de daño), además de la velocidad. **Precio (DECIDIDO 2026-12-14): 4.000 WCoins**, y debe dar un aporte que se note: el de hoy es ínfimo contra un personaje lleno (§39 escala B: vida 200.000 y golpe 50.000; +200 de vida = 0,1 % y +33 de daño = 0,07 %). **Aporte (DECIDIDO 2026-12-14: A):** +7 % de daño y +7 % de vida (reemplaza los valores por nivel; la velocidad se mantiene), y solo se usa **un Fenrir a la vez**, aunque las demás mascotas sí se suman. A programar y simular. **Falta:** si además se puede conseguir jugando (no revisado si sale de la máquina).
 
 **19. Contenido de las cajas (DECIDIDO 2026-12-14: C, cajas generosas). A programar.**
 
