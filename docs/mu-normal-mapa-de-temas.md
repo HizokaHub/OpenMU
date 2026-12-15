@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); la 19 (cajas) decidida: C (§64, 19); **sigue la 20** (viajes: niveles y costos).** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); la 19 (cajas) decidida: C (§64, 19); **la 20 (viajes) decidida: A. Las 20 obligatorias están completas; siguen las 10 opcionales (§63 C) y el plan de programación por bloques.** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Cabos sueltos al cortar el 2026-12-14:**
 
@@ -2091,7 +2091,15 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - **Box of Luck** (entendido así al elegir C, **sin confirmar**): 50 % objeto de **+0 a +4** (lo decidido para lo normal; hoy +6), 15 % una Bless o Soul, 35 % zen (10.000).
 - **Sin tope diario**: solo el ya decidido, 3 por cuenta en cada invasión (hasta 18 al día). La caja se puede guardar y tradear.
 
-**Calculado, sin simular** (contra 4 h de caza: ≈3,2 excelentes, 2,4 Bless y 2,4 Soul): con 6 cajas al día, +2,4 excelentes y +0,45 Bless y Soul; con 18 (ganando todo), **+7,2 excelentes y +1,35 Bless y +1,35 Soul**. Con 18 las cajas solas pasan el tope de §52 (eventos juntos ≈1,2 Bless y ≈1,2 Soul al día) y con Blood Castle y Devil Square sería ≈2. Se dijo al presentar que las joyas iban más rápido con C; **simular antes de programar** y, si el set +15 se acorta demasiado, poner tope diario o bajar el 15 %.
+**Calculado de las cajas (punto 19), sin simular** (contra 4 h de caza: ≈3,2 excelentes, 2,4 Bless y 2,4 Soul): con 6 cajas al día, +2,4 excelentes y +0,45 Bless y Soul; con 18 (ganando todo), **+7,2 excelentes y +1,35 Bless y +1,35 Soul**. Con 18 las cajas solas pasan el tope de §52 (eventos juntos ≈1,2 Bless y ≈1,2 Soul al día) y con Blood Castle y Devil Square sería ≈2. Se dijo al presentar que las joyas iban más rápido con C; **simular antes de programar** y, si el set +15 se acorta demasiado, poner tope diario o bajar el 15 %.
+
+**20. Viajes: niveles y costos (DECIDIDO 2026-12-14: A, costos como hoy). A programar** solo lo de Swamp y Vulcanus.
+
+- **Costos:** los de hoy en la lista de viaje (2.000 a 18.000 de zen); Vulcanus 15.000. Con ≈10 viajes por reset (supuesto) es ≈2 % de los 5 millones que caen por reset.
+- **Niveles:** como hoy (§43), salvo **Swamp 340** (antes 400). La Arena sigue en 50. **Vulcanus 400** (§66; hoy 30), con monstruos fuertes (§66). Magic Gladiator, Dark Lord y Rage Fighter mantienen el descuento de 1/3, salvo en los destinos de 400 (código).
+- `/reset` lleva a la ciudad (§62). Al programar: servidor (`WarpInfo`) y lista de viaje del cliente; para Vulcanus, además, quitar la regla de Gens y revisar el índice (§66).
+
+**Con esto quedan decididas las 20 cosas obligatorias (§63 B).**
 
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
