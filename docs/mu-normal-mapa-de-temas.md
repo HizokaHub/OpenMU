@@ -1789,7 +1789,7 @@ A (recomendada): 1) simulador rápido aparte (sin abrir el juego): 100/200 jugad
 - **B:** temporada nueva cada 6 meses: todos parten de cero en un servidor nuevo y el anterior queda abierto.
 - **C:** contenido nuevo cada 3-4 meses (un jefe y un set mejor).
 
-**DECIDIDO (2026-12-13): punto 1, A y C.** Ranking mensual (A) y, además, contenido nuevo cada 6 meses (C): el usuario quiere traer lo de las seasons posteriores a la 6 (sets nuevos que obliguen a farmear y juntar joyas, opciones Harmony, Ruud, mapas, etc.), repartido en «seasons» propias. Pendiente: inventario y reparto (documento `mu-normal-temporadas.md`).
+**Cambiado el 2026-12-14 (§68, 2): el ranking no es mensual ni da VIP, y no hay salón de la fama.** **DECIDIDO (2026-12-13): punto 1, A y C.** Ranking mensual (A) y, además, contenido nuevo cada 6 meses (C): el usuario quiere traer lo de las seasons posteriores a la 6 (sets nuevos que obliguen a farmear y juntar joyas, opciones Harmony, Ruud, mapas, etc.), repartido en «seasons» propias. Pendiente: inventario y reparto (documento `mu-normal-temporadas.md`).
 
 **DECIDIDO (2026-12-13): temporadas A, paquetes propios** ([mu-normal-temporadas.md](mu-normal-temporadas.md) §5).
 
@@ -2194,3 +2194,12 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 ## 68. Las 10 opcionales (§63 C): decisiones
 
 **1. Guía dentro del juego (DECIDIDO 2026-12-14: solo la guía en la ventana de F1). A programar (cliente).** Páginas cortas en español, una por tema. Sin avisos automáticos, sin comando `/guia` y sin misiones ni premios. Hoy F1 muestra las teclas (`NewUIHelpWindow.cpp`, sin revisar en pantalla). Temas propuestos, sin confirmar: reset · salas por rango · jaulas · jefes · eventos y entradas · invasión dorada y cajas · joyas, Chaos Machine y sockets · mercado y comercio · tope de 10 h y `/horas` · VIP y tienda X · comandos y reglas. Escribirlas al final, con las reglas ya programadas.
+
+**2. Ranking y perfil en la web (DECIDIDO 2026-12-14: A). A programar.**
+
+- **Rankings (acumulados, no por mes):** Resets, Nivel Master, PK, Duelos, Gremios, Blood Castle, Devil Square y Chaos Castle.
+- **Sin rankings mensuales, sin salón de la fama y sin premios:** nadie recibe VIP por ranking. **Reemplaza** el ranking mensual con VIP (7, 5 y 3 días) y el salón de la fama decididos en §57 (punto 1, A); el contenido nuevo cada 6 meses (C) no cambia.
+- **PK:** se mantiene §63 pregunta 10 (cada víctima una vez al día, de tu rango o superior; misma IP solo si el verificador las reconoce como familia).
+- **Perfil:** nombre del personaje, clase, nivel y master, resets, los cuatro stats, estado PK y gremio. **No muestra** premios ganados, equipo, zen, mapa, si está conectado ni la cuenta.
+- Referencia: Nexus MU (mirado el 2026-12-14) publica Nivel Master, Reset, Grand Reset, Guild, Asesinos, Duelos, Gens, Blood Castle, Devil Square, Chaos Castle, Bomb Game, Mu Rummy y Caza de Monstruos; su perfil muestra además país, grand resets y Gens.
+- Falta: que el servidor guarde los datos (hoy el portal solo tiene ranking y perfil del MOBA).
