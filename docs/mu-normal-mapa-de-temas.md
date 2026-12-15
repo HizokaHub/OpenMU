@@ -20,7 +20,7 @@
 - Simulador: corrió con decisiones hasta §64 punto 5 y con el ritmo de caza supuesto; antes del plan de programación, medir monstruos por hora y volver a correr con lo decidido después.
 - Antes de abrir: escribir términos y privacidad (§64, 18 f).
 - Cajas (§64, 19): confirmar el contenido de la Box of Luck y simular las joyas (con 18 cajas al día pasan el tope de §52). Falta decidir qué trae la «caja de joyas» de los hitos (§41).
-- Precio del VIP contra Nexus (§64, 18 w). MACH y contador los maneja el usuario: no recordárselos.
+- Precio del VIP: llegaron las fotos de Nexus (§64, 18 y); falta elegirlo. MACH y contador los maneja el usuario: no recordárselos.
 - Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
 **Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
@@ -2069,6 +2069,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - **Pendiente:** precio del VIP contra Nexus (VIP Premium 1.800 y Premium Plus 2.800 WCoins; falta una foto de los packs en fast.nexus-mu.com/usercp/wcoin/ para saber cuánto es en plata). MACH y contador los maneja el usuario: no recordárselos.
 
 **18 x. DECIDIDO (2026-12-14): la tienda X vende el Fenrir dorado.** Queda amarrado a la cuenta (18 q). Según el código (sin probar), da vida y maná + nivel total x 0,5, daño físico + nivel/12 y mágico + nivel/25 (a nivel 400: +200 vida y maná, +33 y +16 de daño), además de la velocidad. **Precio (DECIDIDO 2026-12-14): 4.000 WCoins**, y debe dar un aporte que se note: el de hoy es ínfimo contra un personaje lleno (§39 escala B: vida 200.000 y golpe 50.000; +200 de vida = 0,1 % y +33 de daño = 0,07 %). **Aporte (DECIDIDO 2026-12-14: A):** +7 % de daño y +7 % de vida (reemplaza los valores por nivel; la velocidad se mantiene), y solo se usa **un Fenrir a la vez**, aunque las demás mascotas sí se suman. A programar y simular. **Falta:** si además se puede conseguir jugando (no revisado si sale de la máquina).
+
+**18 y. Referencia de Nexus MU (fotos del usuario, 2026-12-15).** Su WCoin cuesta **$10,5** en el pack de 500 ($5.250) y baja con los packs grandes: 2.060 por $21.000 ($10,2) · 2.620 por $24.940 ($9,5) · 3.180 por $29.140 ($9,2) · 5.240 por $47.250 ($9,0) · 10.500 por $91.880 ($8,7) · 21.250 por $183.750 ($8,7) · 35.000 por $267.750 ($7,65). En pesos, entre el pack mejor y el más chico: **VIP Premium 1.800 = $13.800 a $18.900** · Premium Plus 2.800 = $21.400 a $29.400 · Pack de beneficios 2.000 = $15.300 a $21.000 · set socket 7.900 = $60.400 a $83.000 · Jewel of Luck 120 = $900 a $1.260. Su tienda dentro del juego tiene pestañas de WCoins, Goblin Points (se ganan jugando) y Pack de inicio, y categorías General, Muuns, Buffs por WC, Pets, Earrings, Evoluciones, Artefactos y Seeds. Los nuestros: VIP 5.000 y Premium 9.000 provisionales (1 WCoin = $1), set socket 20.000, ancient o excelente 12.000, alas 6.000, Fenrir dorado 4.000; es decir, entre un tercio y la mitad de lo de Nexus.
 
 **19. Contenido de las cajas (DECIDIDO 2026-12-14: C, cajas generosas). A programar.**
 
