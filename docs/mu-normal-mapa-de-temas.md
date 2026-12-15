@@ -2203,3 +2203,9 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 - **Perfil:** nombre del personaje, clase, nivel y master, resets, los cuatro stats, estado PK y gremio. **No muestra** premios ganados, equipo, zen, mapa, si está conectado ni la cuenta.
 - Referencia: Nexus MU (mirado el 2026-12-14) publica Nivel Master, Reset, Grand Reset, Guild, Asesinos, Duelos, Gens, Blood Castle, Devil Square, Chaos Castle, Bomb Game, Mu Rummy y Caza de Monstruos; su perfil muestra además país, grand resets y Gens.
 - Falta: que el servidor guarde los datos (hoy el portal solo tiene ranking y perfil del MOBA).
+
+**3. Discord con avisos automáticos (DECIDIDO 2026-12-14: A). A programar.**
+
+- **Canal público (jugadores):** caídas y vuelta, mantenimientos, notas de cambios, Castle Siege, invasión dorada (cada 4 h) y Kundun.
+- **Canal privado (usuario y, si los hay, moderadores):** avisos graves de moderación y reinicios.
+- Avisos de un solo sentido (webhooks), sin bot. Hoy no hay nada de Discord en el código. El usuario crea el servidor de Discord; la invitación va en la web. Sin costo.
