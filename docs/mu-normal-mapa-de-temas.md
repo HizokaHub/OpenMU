@@ -1324,7 +1324,7 @@ Reemplaza todo lo que §41 diga distinto.
 - **Zen:** separado de la EXP, ≈5 millones por reset. VIP +40 % y Premium +70 % de zen (≈5 y ≈4,7 millones por reset).
 - **Master:** bloqueado hasta el reset 130; después libre hasta 200, en los spawns normales; mejoras del árbol en porcentaje (≈+15 %).
 - **Hitos cada 50 resets (150-1.000):** joyas, zen y premio de jefe al azar; salas de jefes para veteranos en 300 y 600.
-- **Carrera al reset 200:** VIP normal 30, 25, 20, 15 y 7 días (1.º a 5.º).
+- **Carrera:** no habrá (2026-12-14, §64 18 s); basta el mes de VIP de regalo.
 - **Tienda:** las 20 ideas son catálogo de venta; los sets vendidos no se tradean y son de la cuenta.
 - **Grand reset:** no habrá al abrir; se decide con el servidor en marcha (§63, pregunta 1). El tope es 1.000 resets.
 
@@ -2044,6 +2044,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 **18 q. DECIDIDO A (2026-12-14): lo comprado queda amarrado a la cuenta.** No se tradea, no se vende (ni a NPC ni a jugadores) ni se tira; puede ir al baúl y a otro personaje de la misma cuenta. **A programar:** marca por objeto (hoy `IsBoundToCharacter` es por tipo de objeto, en `ItemDefinition`), y esa marca permite saber quién compró. **Por decidir:** qué más vende la tienda X además de VIP y sets.
 
 **18 r. Corrección (2026-12-14).** La frase «el set comprado no cuenta en la carrera» era una propuesta vieja **sin aprobar** (de cuando la carrera exigía set full) y **no rige**. Carrera vigente (§42): al reset 200, VIP de 30, 25, 20, 15 y 7 días del 1.º al 5.º, sin requisito ni premio de set. **Por decidir:** como el set comprado ayuda a correr, si la carrera se separa. Además, ya existe un catálogo de venta decidido: las **20 ideas** del 2026-12-13 (prestigio, comodidad, objetos y sala de jefes veterana); las opciones A, B y C de «qué más vender» se preguntaron sin tenerlas en cuenta.
+
+**18 s. DECIDIDO (2026-12-14): no habrá carrera de resets.** Basta con el mes de VIP de regalo a los nuevos. Quedan sin efecto los premios de la carrera (§41 y §42) y la pregunta de 18 r. Los hitos cada 50 resets no cambian.
 
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
