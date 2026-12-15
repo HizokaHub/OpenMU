@@ -2215,3 +2215,5 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **5. Tienda de apariencia: no entra al abrir** (ya decidido en §64, 18 t: en la tienda X solo VIP, sets y alas). Se ve después junto con las 20 ideas de venta.
 
 **6. Premio por conexión diaria (DECIDIDO 2026-12-14: B, no habrá).** Los eventos, las misiones semanales y las cajas ya dan motivos para volver.
+
+**7. Invitar a un amigo (DECIDIDO 2026-12-14: B, sin sistema de invitación).** El nuevo ya recibe el kit y un mes de VIP.
