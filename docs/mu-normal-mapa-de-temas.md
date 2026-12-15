@@ -2041,6 +2041,8 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 
 **18 p. DECIDIDO A (2026-12-14): precios de los sets.** Set socket 20.000 WCoins; set ancient y set excelente 12.000 cada uno. Cada set trae arma y escudo, o 2 armas (propuesto, como Nexus; sin objeción). **Por decidir:** si lo comprado se puede tradear o vender.
 
+**18 q. DECIDIDO A (2026-12-14): lo comprado queda amarrado a la cuenta.** No se tradea, no se vende (ni a NPC ni a jugadores) ni se tira; puede ir al baúl y a otro personaje de la misma cuenta. **A programar:** marca por objeto (hoy `IsBoundToCharacter` es por tipo de objeto, en `ItemDefinition`), la misma marca sirve para excluirlo de la carrera. **Por decidir:** qué más vende la tienda X además de VIP y sets.
+
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
 Ideas del usuario: que las piezas caigan de cualquier raza; que todos los sets full aporten lo mismo; que el set con sockets sea el mejor. Probado en una copia del simulador (8 repeticiones, jugadores gratis del primer día; `tools/mu_sim` sin tocar):
