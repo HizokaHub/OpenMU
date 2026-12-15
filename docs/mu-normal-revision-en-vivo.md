@@ -36,4 +36,5 @@ Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partid
 | Fallos | Errores, desconexiones, retrasos | Cualquier repetición |
 | Grand reset (§63; aplazado) | Cuántos llegan cerca de 1.000 resets y en cuántos días | El primero pasa de 800: decidir el grand reset |
 | Harmony, sockets y Guardian (§63) | Cuántos los usan, materiales creados y gastados, poder que agregan | Casi nadie los usa, o son obligatorios para competir |
+| Cajas de la invasión dorada (§64, 19) | Cajas abiertas por cuenta al día; excelentes, Bless y Soul que salen de ellas; quién las gana; precio en el mercado | Más de 1,2 Bless o Soul al día sumando eventos; las ganan siempre los mismos; un rango sin participantes |
 | Límites por IP y familias (§63) | Excepciones pedidas, aprobadas y quitadas; acciones a la vez entre cuentas de la misma IP | Excepciones que dejan de parecer de dos personas; quejas de familias |

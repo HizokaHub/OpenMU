@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); **sigue la 19** (contenido de las cajas).** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); la 19 (cajas) decidida: C (§64, 19); **sigue la 20** (viajes: niveles y costos).** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Cabos sueltos al cortar el 2026-12-14:**
 
@@ -19,6 +19,7 @@
 - Simular: presupuesto de zen con pociones a 5.000 y reparación diaria; sockets completos (§66); Pluma de Loch a 0,5 %; armas y alas de 3.º; definir «personaje completo».
 - Simulador: corrió con decisiones hasta §64 punto 5 y con el ritmo de caza supuesto; antes del plan de programación, medir monstruos por hora y volver a correr con lo decidido después.
 - Antes de abrir: escribir términos y privacidad (§64, 18 f).
+- Cajas (§64, 19): confirmar el contenido de la Box of Luck y simular las joyas (con 18 cajas al día pasan el tope de §52). Falta decidir qué trae la «caja de joyas» de los hitos (§41).
 - Precio del VIP contra Nexus (§64, 18 w). MACH y contador los maneja el usuario: no recordárselos.
 - Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
@@ -2066,6 +2067,31 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - Las 20 ideas de venta siguen anotadas, fuera de la apertura.
 - **A programar:** tienda X en el servidor (hoy solo paquetes definidos), saldo de WCoins, lista de productos del cliente, marca por objeto comprado, web de pedidos y panel.
 - **Pendiente:** precio del VIP contra Nexus (VIP Premium 1.800 y Premium Plus 2.800 WCoins; falta una foto de los packs en fast.nexus-mu.com/usercp/wcoin/ para saber cuánto es en plata). MACH y contador los maneja el usuario: no recordárselos.
+
+**19. Contenido de las cajas (DECIDIDO 2026-12-14: C, cajas generosas). A programar.**
+
+**Hoy (código de inicialización, sin probar en juego ni revisar la base).** La caja es un solo objeto con nivel (Box of Luck = 0, Kundun +1 a +5 = 8 a 12) y se abre tirándola al suelo. Box of Luck: 50 % un objeto **+6** (armas y sets bajos, rara vez Chaos, Bless o Soul), si no, 10.000 de zen. Kundun: 20 % un excelente +0, si no, 50.000 / 100.000 / 150.000 / 200.000 / 250.000 de zen. No traen sets con sockets ni ancient. Los dorados Soldier, Vepar y Wheel no sueltan caja.
+
+**Caja por rango** (los mapas son los de §51):
+
+| Rango | Dorado | Caja |
+|---|---|---|
+| Sin reset, 30-200 | Budge Dragon | Box of Luck |
+| Sin reset, 201-400 | Goblin | Kundun +1 |
+| 1-5 | Soldier | Kundun +2 |
+| 6-20 | Titan | Kundun +3 |
+| 21-40 | Vepar | Kundun +3 |
+| 41-60 | Lizard King | Kundun +4 |
+| 61-90 | Wheel | Kundun +4 |
+| 91+ | Tantallos | Kundun +5 |
+| Todos | Golden Dragon | Kundun +3 |
+
+**Contenido:**
+- **Kundun +1 a +5:** 40 % excelente, 15 % una Bless o Soul, 45 % zen (cantidades de hoy). El excelente sigue las reglas de §45 (suerte 50 %, 10 % con 2 opciones). Los sets de cada caja, como hoy.
+- **Box of Luck** (entendido así al elegir C, **sin confirmar**): 50 % objeto de **+0 a +4** (lo decidido para lo normal; hoy +6), 15 % una Bless o Soul, 35 % zen (10.000).
+- **Sin tope diario**: solo el ya decidido, 3 por cuenta en cada invasión (hasta 18 al día). La caja se puede guardar y tradear.
+
+**Calculado, sin simular** (contra 4 h de caza: ≈3,2 excelentes, 2,4 Bless y 2,4 Soul): con 6 cajas al día, +2,4 excelentes y +0,45 Bless y Soul; con 18 (ganando todo), **+7,2 excelentes y +1,35 Bless y +1,35 Soul**. Con 18 las cajas solas pasan el tope de §52 (eventos juntos ≈1,2 Bless y ≈1,2 Soul al día) y con Blood Castle y Devil Square sería ≈2. Se dijo al presentar que las joyas iban más rápido con C; **simular antes de programar** y, si el set +15 se acorta demasiado, poner tope diario o bajar el 15 %.
 
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
