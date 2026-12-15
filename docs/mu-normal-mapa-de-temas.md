@@ -19,7 +19,7 @@
 - Simular: presupuesto de zen con pociones a 5.000 y reparación diaria; sockets completos (§66); Pluma de Loch a 0,5 %; armas y alas de 3.º; definir «personaje completo».
 - Simulador: corrió con decisiones hasta §64 punto 5 y con el ritmo de caza supuesto; antes del plan de programación, medir monstruos por hora y volver a correr con lo decidido después.
 - Antes de abrir: escribir términos y privacidad (§64, 18 f).
-- Precio del VIP contra Nexus, pregunta a MACH y contador antes de cobrar (§64, 18 w).
+- Precio del VIP contra Nexus (§64, 18 w). MACH y contador los maneja el usuario: no recordárselos.
 - Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
 **Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
@@ -2065,7 +2065,7 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - VIP: EXP ×700 y Premium ×900, zen +40 % y +70 % (§42); 1 mes de regalo a los nuevos. **No hay carrera.**
 - Las 20 ideas de venta siguen anotadas, fuera de la apertura.
 - **A programar:** tienda X en el servidor (hoy solo paquetes definidos), saldo de WCoins, lista de productos del cliente, marca por objeto comprado, web de pedidos y panel.
-- **Pendiente:** precio del VIP contra Nexus (VIP Premium 1.800 y Premium Plus 2.800 WCoins; falta una foto de los packs en fast.nexus-mu.com/usercp/wcoin/ para saber cuánto es en plata); preguntar a MACH si la cuenta admite pagos por ventas y sus topes.
+- **Pendiente:** precio del VIP contra Nexus (VIP Premium 1.800 y Premium Plus 2.800 WCoins; falta una foto de los packs en fast.nexus-mu.com/usercp/wcoin/ para saber cuánto es en plata). MACH y contador los maneja el usuario: no recordárselos.
 
 ## 65. Alargar el set +15 (2026-12-14, en evaluación, sin decidir)
 
