@@ -128,4 +128,58 @@ public class MuNormalRulesTest
 
         Assert.That(progression.RequiredZen, Is.EqualTo(expectedZen));
     }
+
+    /// <summary>
+    /// Verifies the zen which a killed player loses.
+    /// </summary>
+    [TestCase(false, false, 3, 0)]
+    [TestCase(false, true, 3, 0)]
+    [TestCase(true, false, 6, 3)]
+    [TestCase(true, true, 10, 5)]
+    public void ZenLossOfPlayerKill(bool victimIsKiller, bool killerIsKiller, int inventory, int vault)
+    {
+        var rules = new MuNormalConfiguration();
+
+        Assert.That(rules.GetZenLossPercentages(victimIsKiller, killerIsKiller), Is.EqualTo((inventory, vault)));
+    }
+
+    /// <summary>
+    /// Verifies that the zen goes to the killer, but only once in a while for the same victim.
+    /// </summary>
+    [Test]
+    public async Task ZenMovesToTheKillerAsync()
+    {
+        var killer = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var victim = await PlayerTestHelper.CreatePlayerAsync(killer.GameContext).ConfigureAwait(false);
+        killer.GameContext.FeaturePlugIns.AddPlugIn(new MuNormalFeaturePlugIn { Configuration = new MuNormalConfiguration() }, true);
+        killer.SelectedCharacter!.Name = "Killer";
+        victim.SelectedCharacter!.Name = "Victim";
+        killer.GameContext.Configuration.MaximumInventoryMoney = int.MaxValue;
+        killer.Money = 0;
+        victim.Money = 1_000_000;
+
+        Assert.That(MuNormalPvp.TransferZenOfKill(victim, killer), Is.EqualTo(30_000));
+        Assert.That(MuNormalPvp.TransferZenOfKill(victim, killer), Is.EqualTo(0));
+        Assert.That(victim.Money, Is.EqualTo(970_000));
+        Assert.That(killer.Money, Is.EqualTo(30_000));
+    }
+
+    /// <summary>
+    /// Verifies that a much weaker player can't be attacked first.
+    /// </summary>
+    [Test]
+    public async Task WeakPlayersCantBeAttackedFirstAsync()
+    {
+        var strong = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var weak = await PlayerTestHelper.CreatePlayerAsync(strong.GameContext).ConfigureAwait(false);
+        strong.GameContext.FeaturePlugIns.AddPlugIn(new MuNormalFeaturePlugIn { Configuration = new MuNormalConfiguration() }, true);
+        strong.Attributes![Stats.Level] = 400;
+        weak.Attributes![Stats.Level] = 200;
+
+        Assert.That(weak.IsMuNormalAttackAllowed(strong), Is.False);
+        Assert.That(strong.IsMuNormalAttackAllowed(weak), Is.True);
+
+        weak.Attributes[Stats.Level] = 280;
+        Assert.That(weak.IsMuNormalAttackAllowed(strong), Is.True);
+    }
 }

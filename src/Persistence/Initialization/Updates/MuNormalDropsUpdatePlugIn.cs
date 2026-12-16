@@ -68,6 +68,7 @@ public class MuNormalDropsUpdatePlugIn : UpdatePlugInBase, IOptionalConfiguratio
         UpdateItemDrops(gameConfiguration);
         UpdateJewelDrops(context, gameConfiguration);
         UpdateFeatherDrop(gameConfiguration);
+        AddAncientDrop(context, gameConfiguration);
         UpdateCombinations(gameConfiguration);
         FixKantata(gameConfiguration);
 
@@ -155,6 +156,20 @@ public class MuNormalDropsUpdatePlugIn : UpdatePlugInBase, IOptionalConfiguratio
             {
                 group.Chance = 0.005;
             }
+        }
+    }
+
+    private static void AddAncientDrop(IContext context, GameConfiguration gameConfiguration)
+    {
+        var group = context.CreateNew<DropItemGroup>();
+        group.SetGuid(1008);
+        group.ItemType = SpecialItemType.Ancient;
+        group.Chance = 0.00001;
+        group.Description = "Ancient item of the Land of Trials";
+        gameConfiguration.DropItemGroups.Add(group);
+        foreach (var map in gameConfiguration.Maps.Where(m => m.Number == LandOfTrialsNumber))
+        {
+            map.DropItemGroups.Add(group);
         }
     }
 

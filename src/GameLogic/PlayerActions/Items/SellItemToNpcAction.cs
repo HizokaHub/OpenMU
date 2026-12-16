@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 
@@ -61,7 +62,8 @@ public class SellItemToNpcAction
         var isMobaSale = PlugIns.Moba.MobaShop.TryGetSellPrice(player, item, out var mobaPrice);
         var sellingPrice = isMobaSale
             ? mobaPrice
-            : (int)this._itemPriceCalculator.CalculateSellingPrice(item, item.Durability());
+            : (int)(this._itemPriceCalculator.CalculateSellingPrice(item, item.Durability())
+                    * (double)(player.GameContext.GetMuNormalRules()?.MerchantPayFactor ?? 1));
         player.Logger.LogDebug("Calculated selling price {0} for item {1}", sellingPrice, item);
         if (!player.TryAddMoney(sellingPrice))
         {

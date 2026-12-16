@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.MuNormal;
 
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
 
 /// <summary>
@@ -74,6 +75,15 @@ public static class MuNormalRules
             ? Math.Min(multiplier, rules.MaximumExperienceMultiplier)
             : multiplier;
     }
+
+    /// <summary>
+    /// Gets the experience factor of the player killer state of a player.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="player">The player.</param>
+    /// <returns>The factor.</returns>
+    public static float GetPlayerKillerFactor(this MuNormalConfiguration rules, Player player)
+        => player.SelectedCharacter?.State >= HeroState.PlayerKiller1stStage ? rules.PlayerKillerExperienceFactor : 1;
 
     /// <summary>
     /// Gets the level of a normal item which is dropped by a monster.

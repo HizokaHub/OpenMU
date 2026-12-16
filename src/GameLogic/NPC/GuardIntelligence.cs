@@ -4,6 +4,7 @@
 namespace MUnique.OpenMU.GameLogic.NPC;
 
 using MUnique.OpenMU.Pathfinding;
+using MUnique.OpenMU.GameLogic.MuNormal;
 
 /// <summary>
 /// An intelligence for guard NPCs.
@@ -41,7 +42,8 @@ public sealed class GuardIntelligence : BasicMonsterIntelligence
         var nextTarget = currentMap.GetAttackablesInRange(this.Npc.Position, this.Npc.Definition.ViewRange)
             .OfType<Player>()
             .Where(o => o is { SelectedCharacter.State: >= HeroState.PlayerKiller1stStage, IsAlive: true }
-                && !o.IsAtSafezone())
+                && !o.IsAtSafezone()
+                && o.GameContext.GetMuNormalRules() is null) // player killing is free in the MU normal game
             .MinBy(this.Npc.GetDistanceTo) as IAttackable;
 
         return nextTarget;

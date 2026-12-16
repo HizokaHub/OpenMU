@@ -45,6 +45,11 @@ public class DefaultDropGenerator : IDropGenerator
     private readonly byte _excellentItemDropLevelDelta;
 
     /// <summary>
+    /// The class of the killer, when ancient items shall be usable by it (MU normal game).
+    /// </summary>
+    private CharacterClass? _ancientItemClass;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="DefaultDropGenerator" /> class.
     /// </summary>
     /// <param name="config">The configuration.</param>
@@ -98,7 +103,9 @@ public class DefaultDropGenerator : IDropGenerator
         var moneyBase = player.IsMobaClone ? null : player.GameContext.GetMuNormalRules()?.GetMoneyDrop(monster[Stats.Level]);
 
         uint money = 0;
+        this._ancientItemClass = player.IsMobaClone || player.GameContext.GetMuNormalRules() is null ? null : character.CharacterClass;
         var (droppedItems, moneyResult) = this.GenerateDrops(monster, moneyBase ?? gainedExperience);
+        this._ancientItemClass = null;
         if (moneyResult > 0)
         {
             money = moneyResult;
@@ -218,7 +225,10 @@ public class DefaultDropGenerator : IDropGenerator
     /// <returns>A random ancient item.</returns>
     protected Item? GenerateRandomAncient()
     {
-        var item = this.GenerateRandomItem(this._ancientItems);
+        var possible = this._ancientItemClass is { } characterClass
+            ? this._ancientItems.Where(i => i.QualifiedCharacters.Contains(characterClass)).ToList()
+            : this._ancientItems;
+        var item = this.GenerateRandomItem(possible);
         if (item is null)
         {
             return null;

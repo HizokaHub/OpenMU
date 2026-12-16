@@ -411,7 +411,7 @@ public sealed class Party : AsyncDisposable
             var exp = (int)(perLevel
                             * attributes[Stats.TotalLevel]
                             * partyFactor
-                            * (rules?.GetExperienceMultiplier(player.GameContext.MasterExperienceRate, masterRate, DateTime.UtcNow)
+                            * (rules?.GetExperienceMultiplier(player.GameContext.MasterExperienceRate, masterRate * rules.GetPlayerKillerFactor(player), DateTime.UtcNow)
                                ?? player.GameContext.MasterExperienceRate * masterRate));
 
             await player.AddMasterExperienceAsync(exp, killed).ConfigureAwait(false);
@@ -422,7 +422,7 @@ public sealed class Party : AsyncDisposable
         var normalExperience = (int)(perLevel
                                      * attributes[Stats.Level]
                                      * partyFactor
-                                     * (rules?.GetExperienceMultiplier(player.GameContext.ExperienceRate, rate, DateTime.UtcNow)
+                                     * (rules?.GetExperienceMultiplier(player.GameContext.ExperienceRate, rate * rules.GetPlayerKillerFactor(player), DateTime.UtcNow)
                                         ?? player.GameContext.ExperienceRate * rate));
 
         if (!isAtMaxLevel)

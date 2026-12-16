@@ -71,6 +71,48 @@ public class MuNormalConfiguration
     public int MaximumGuildMembers { get; set; } = 25;
 
     /// <summary>
+    /// Gets or sets the part of the usual price which merchants pay for items.
+    /// </summary>
+    [Display(Name = "Merchant pay factor")]
+    public float MerchantPayFactor { get; set; } = 0.1f;
+
+    /// <summary>
+    /// Gets or sets the percentage of zen which a normal player loses to the killer.
+    /// </summary>
+    [Display(Name = "Zen % of a killed normal player")]
+    public int ZenPercentOfNormalVictim { get; set; } = 3;
+
+    /// <summary>
+    /// Gets or sets the percentage of zen which a player killer loses to a normal killer.
+    /// </summary>
+    [Display(Name = "Zen % of a killed player killer")]
+    public int ZenPercentOfPlayerKillerVictim { get; set; } = 6;
+
+    /// <summary>
+    /// Gets or sets the percentage of zen which a player killer loses to another player killer.
+    /// </summary>
+    [Display(Name = "Zen % between player killers")]
+    public int ZenPercentOfPlayerKillerByPlayerKiller { get; set; } = 10;
+
+    /// <summary>
+    /// Gets or sets the time in which the same killer can't take zen of the same victim again.
+    /// </summary>
+    [Display(Name = "Cooldown for the same victim")]
+    public TimeSpan SameVictimCooldown { get; set; } = TimeSpan.FromMinutes(30);
+
+    /// <summary>
+    /// Gets or sets the progress (resets and level) in percent of the own one which another player needs to be attacked first. With 0, everyone can be attacked.
+    /// </summary>
+    [Display(Name = "Minimum progress to be attacked (%)")]
+    public int MinimumProgressPercentToAttack { get; set; } = 70;
+
+    /// <summary>
+    /// Gets or sets the experience factor of an active player killer.
+    /// </summary>
+    [Display(Name = "Experience factor of a player killer")]
+    public float PlayerKillerExperienceFactor { get; set; } = 1.02f;
+
+    /// <summary>
     /// Gets or sets the number of resets which unlocks the master experience.
     /// </summary>
     [Display(Name = "Resets required for master experience")]

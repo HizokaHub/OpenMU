@@ -86,7 +86,7 @@ internal sealed class PlayerExperience
         var killerLevel = rules is null || isMasterExperience ? attributes[Stats.TotalLevel] : attributes[Stats.Level];
         var experience = killedObject.CalculateBaseExperience(killerLevel);
         var playerRate = attributes[expRateAttribute] + attributes[Stats.BonusExperienceRate];
-        experience *= rules?.GetExperienceMultiplier(gameRate, playerRate, DateTime.UtcNow) ?? gameRate * playerRate;
+        experience *= rules?.GetExperienceMultiplier(gameRate, playerRate * rules.GetPlayerKillerFactor(this._player), DateTime.UtcNow) ?? gameRate * playerRate;
         experience *= this._player.CurrentMap?.Definition.ExpMultiplier ?? 1;
 
         if (this._player.GameContext.PlugInManager.GetPlugInPoint<IExperienceCalculationPlugIn>() is { } plugInPoint)

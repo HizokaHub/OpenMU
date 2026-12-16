@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Duel;
 
 using Microsoft.Extensions.Logging;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
@@ -265,13 +266,13 @@ public class DuelActions
             return false;
         }
 
-        if (selectedCharacter.State >= HeroState.PlayerKiller2ndStage)
+        if (selectedCharacter.State >= HeroState.PlayerKiller2ndStage && player.GameContext.GetMuNormalRules() is null)
         {
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.NoDuelWhileBeingPlayerKiller)).ConfigureAwait(false);
             return false;
         }
 
-        if (targetCharacter.State >= HeroState.PlayerKiller2ndStage)
+        if (targetCharacter.State >= HeroState.PlayerKiller2ndStage && player.GameContext.GetMuNormalRules() is null)
         {
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.NoDuelWithPlayerKiller)).ConfigureAwait(false);
             return false;

@@ -9,6 +9,7 @@ using System.Globalization;
 using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.MiniGames;
 using MUnique.OpenMU.GameLogic.MuHelper;
@@ -816,6 +817,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         if (this.IsAttackBlockedBySafezone(attacker))
         {
             PlugIns.Moba.MobaCombatDebug.LogNoDamage(attacker, this, skill?.Skill, "safezone");
+            return null;
+        }
+
+        if (!this.IsMuNormalAttackAllowed(attacker))
+        {
             return null;
         }
 
