@@ -178,6 +178,34 @@ public class MuNormalDataTest
     }
 
     /// <summary>
+    /// Verifies that all updates of the MU normal game can be applied one after another, like in the admin panel.
+    /// </summary>
+    [Test]
+    public async Task AllUpdatesInOrderAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        UpdatePlugInBase[] updates =
+        [
+            new MuNormalRulesUpdatePlugIn(),
+            new MuNormalDropsUpdatePlugIn(),
+            new MuNormalSocialUpdatePlugIn(),
+            new MuNormalZonesUpdatePlugIn(),
+            new MuNormalEventsUpdatePlugIn(),
+        ];
+
+        foreach (var update in updates)
+        {
+            await update.ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+        }
+
+        Assert.That(await context.SaveChangesAsync().ConfigureAwait(false), Is.True);
+        Assert.That(configuration.PlugInConfigurations.GroupBy(c => c.TypeId).All(g => g.Count() == 1), Is.True);
+    }
+
+    /// <summary>
     /// Verifies the chances of the levels of dropped items.
     /// </summary>
     [TestCase(0.0, 0)]
