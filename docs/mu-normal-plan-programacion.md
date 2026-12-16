@@ -174,7 +174,7 @@ El simulador suponía una caza más lenta que la medida. Corrido de nuevo (100 j
 Son supuestos de comportamiento, no jugadores reales: sirve la dirección, no el número exacto.
 
 **Decidido:** no toco el ×500 ni las caídas (los decidiste tú y la velocidad real depende de la vida de los monstruos, que se programa en B2 y B3). La reaparición queda en 3 s.
-**Propuesta para aprobar:** bajar la EXP a **×250** (VIP ×350, Premium ×450). Es un número en el panel.
+**Propuesta de bajar a ×250: RECHAZADA por el usuario (2026-12-16).** ×500 ya se ve bajo para la comunidad. Por decidir: qué número anunciar (se ve solo en la publicidad).
 
 ### 6.5 Duelos (cuenta a mano; las fórmulas nuevas no están programadas)
 
