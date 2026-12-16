@@ -2060,7 +2060,7 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 - **Venta** abierta desde la apertura, presentada como venta. Sin pasarelas (sus reglas no lo permiten).
 - **Cobro:** la web vende solo packs de WCoins → pedido con código → transferencia a la cuenta corriente MACH → el usuario ve la plata y aprueba → saldo en la cuenta. Panel con registro exportable. Solo Chile al inicio. Sigue siendo venta y se declara; contador antes de cobrar.
 - **WCoin:** 1 = $1. Packs 5.000 · 9.000 · 20.000 (+1.000) · 40.000 (+4.000).
-- **Tienda X al abrir (nada más):** VIP 30 días **8.000** y VIP Premium **15.000** (decidido el 2026-12-16, 18 y) · set socket completo 20.000 · set ancient o excelente completo 12.000 · alas de 3.er nivel sueltas 6.000 · **Fenrir dorado 4.000** (+7 % de daño y +7 % de vida).
+- **Tienda X al abrir (nada más):** VIP 30 días **8.000** y VIP Premium **15.000** (decidido el 2026-12-16, 18 y) · set socket completo **30.000** · set ancient o excelente completo **22.000** (decidido el 2026-12-16; reemplaza 20.000 y 12.000 de 18 v) · alas de 3.er nivel sueltas 6.000 · **Fenrir dorado 4.000** (+7 % de daño y +7 % de vida).
 - **Set completo:** set + arma y escudo (o 2 armas) + 2 anillos + alas de 3.er nivel, todo full. Socket = excelente +15 con 5 huecos.
 - Lo comprado queda **amarrado a la cuenta**.
 - VIP: EXP ×700 y Premium ×900, zen +40 % y +70 % (§42); 1 mes de regalo a los nuevos. **No hay carrera.**
