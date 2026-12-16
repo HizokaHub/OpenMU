@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
@@ -40,6 +41,7 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
         await player.InvokeViewPlugInAsync<IUpdateMoneyPlugIn>(p => p.UpdateMoneyAsync()).ConfigureAwait(false);
 
         var success = Rand.NextRandomBool(successRate);
+        MuNormalJournal.Write(player.GameContext, "crafting", new { character = player.Name, mix = this.GetType().Name, items = items.SelectMany(i => i.Items).Select(i => i.ToString()).ToList(), successRate, success });
         if (success)
         {
             player.Logger.LogInformation("Crafting succeeded with success chance: {successRate} %", successRate);

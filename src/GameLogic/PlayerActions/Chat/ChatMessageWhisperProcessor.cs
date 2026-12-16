@@ -17,7 +17,7 @@ public class ChatMessageWhisperProcessor : BannableChatMessageBaseProcessor
     public override async ValueTask SubclassProcessMessageAsync(Player sender, (string Message, string PlayerName) content)
     {
         var whisperReceiver = sender.GameContext.GetPlayerByCharacterName(content.PlayerName);
-        if (whisperReceiver != null)
+        if (whisperReceiver != null && !MuNormal.MuNormalChatGuard.HasBlocked(whisperReceiver, sender))
         {
             var eventArgs = new CancelEventArgs();
             sender.GameContext.PlugInManager.GetPlugInPoint<IWhisperMessageReceivedPlugIn>()?.WhisperMessageReceived(sender, whisperReceiver, content.Message, eventArgs);

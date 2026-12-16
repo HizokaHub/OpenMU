@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Chat;
 
 using MUnique.OpenMU.GameLogic.Views;
+using MUnique.OpenMU.GameLogic.MuNormal;
 
 /// <summary>
 /// Action to send chat messages.
@@ -67,6 +68,13 @@ public class ChatMessageAction
         if (!this._chatProcessMessages.ContainsKey(messageType))
         {
             sender.Logger.LogDebug("Not implemented chat message type: {0}", messageType);
+            return;
+        }
+
+        var isPublic = messageType != ChatMessageType.Command || message.StartsWith("/post ", StringComparison.OrdinalIgnoreCase);
+        if (isPublic && !MuNormalChatGuard.Allow(sender, message, DateTime.UtcNow))
+        {
+            await sender.ShowBlueMessageAsync("Espera un momento antes de enviar más mensajes.").ConfigureAwait(false);
             return;
         }
 

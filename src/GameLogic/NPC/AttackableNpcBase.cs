@@ -489,6 +489,11 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
         var firstItem = !droppedMoney.HasValue;
         foreach (var item in generatedItems)
         {
+            if (!killer.IsMobaClone && IsWorthRecording(item))
+            {
+                MuNormalJournal.Write(killer.GameContext, "drop", new { character = killer.Name, map = this.CurrentMap.Definition.Number, monster = this.Definition.Number, item = item.ToString() });
+            }
+
             Point dropCoordinates;
             if (firstItem)
             {
@@ -505,6 +510,11 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
             await this.CurrentMap.AddAsync(droppedItem).ConfigureAwait(false);
         }
     }
+
+    private static bool IsWorthRecording(Item item)
+        => item.Definition is { Group: 12 or 14, Number: 13 or 14 or 15 or 16 or 22 or 31 or 42 }
+           || item.ItemOptions.Any(o => object.Equals(o.ItemOption?.OptionType, DataModel.Configuration.Items.ItemOptionTypes.Excellent))
+           || item.ItemSetGroups.Any(s => s.AncientSetDiscriminator != 0);
 
     private async ValueTask DropItemDelayedAsync(Player player, IReadOnlyList<ExperienceShare> experienceShares)
     {

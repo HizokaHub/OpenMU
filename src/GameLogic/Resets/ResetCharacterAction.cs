@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.Resets;
 
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.Views.Character;
@@ -85,6 +86,7 @@ public class ResetCharacterAction
         this._player.Attributes[Stats.Level] = configuration.LevelAfterReset;
         this._player.SelectedCharacter.Experience = 0;
         this.UpdateStats(configuration, resetProgression);
+        MuNormalJournal.Write(this._player.GameContext, "reset", new { character = this._player.Name, resets = resetProgression.NextResetCount, zen = this._player.Money });
         if (configuration.MoveHome)
         {
             await this.MoveHomeAsync(configuration.LogOut).ConfigureAwait(false);

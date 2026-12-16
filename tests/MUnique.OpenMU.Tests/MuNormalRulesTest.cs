@@ -182,4 +182,24 @@ public class MuNormalRulesTest
         weak.Attributes[Stats.Level] = 280;
         Assert.That(weak.IsMuNormalAttackAllowed(strong), Is.True);
     }
+
+    /// <summary>
+    /// Verifies that floods and repetitions in the chat are stopped.
+    /// </summary>
+    [Test]
+    public async Task ChatFloodIsStoppedAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.GameContext.FeaturePlugIns.AddPlugIn(new MuNormalFeaturePlugIn { Configuration = new MuNormalConfiguration() }, true);
+        var now = Wednesday;
+
+        Assert.That(MuNormalChatGuard.Allow(player, "hola", now), Is.True);
+        Assert.That(MuNormalChatGuard.Allow(player, "hola", now), Is.True);
+        Assert.That(MuNormalChatGuard.Allow(player, "hola", now), Is.False);
+        Assert.That(MuNormalChatGuard.Allow(player, "a", now), Is.True);
+        Assert.That(MuNormalChatGuard.Allow(player, "b", now), Is.True);
+        Assert.That(MuNormalChatGuard.Allow(player, "c", now), Is.True);
+        Assert.That(MuNormalChatGuard.Allow(player, "d", now), Is.False);
+        Assert.That(MuNormalChatGuard.Allow(player, "d", now.AddSeconds(11)), Is.True);
+    }
 }

@@ -125,6 +125,7 @@ public static class MuNormalPvp
             moved += fromVault;
         }
 
+        MuNormalJournal.Write(killed.GameContext, "pvp", new { killer = killer.Name, victim = killed.Name, map = killed.CurrentMap?.Definition.Number, zen = moved });
         return moved;
     }
 

@@ -113,6 +113,24 @@ public class MuNormalConfiguration
     public float PlayerKillerExperienceFactor { get; set; } = 1.02f;
 
     /// <summary>
+    /// Gets or sets the number of chat messages which a player may send within 10 seconds. With 0, there is no limit.
+    /// </summary>
+    [Display(Name = "Chat messages per 10 seconds")]
+    public int ChatMessagesPerTenSeconds { get; set; } = 5;
+
+    /// <summary>
+    /// Gets or sets how often the same message may be sent within 30 seconds. With 0, there is no limit.
+    /// </summary>
+    [Display(Name = "Same message per 30 seconds")]
+    public int ChatRepetitionsPerHalfMinute { get; set; } = 2;
+
+    /// <summary>
+    /// Gets or sets the folder of the local record of the game. Empty, to switch it off.
+    /// </summary>
+    [Display(Name = "Record folder")]
+    public string JournalDirectory { get; set; } = "logs/mu-normal";
+
+    /// <summary>
     /// Gets or sets the number of resets which unlocks the master experience.
     /// </summary>
     [Display(Name = "Resets required for master experience")]
