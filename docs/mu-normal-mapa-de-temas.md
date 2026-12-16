@@ -2258,3 +2258,9 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **P11, la caza en grupo puede acelerar mucho todo (DECIDIDO 2026-12-16: A). A programar.** Hoy cada miembro recibe la EXP completa de cada monstruo del grupo más 5 % por miembro extra (`Party.cs`), así que 5 pueden subir ≈6 veces más rápido. Se deja el reparto **configurable**, se **mide con bots antes de abrir** y, si un grupo de 5 sube más del doble de rápido que uno solo, se baja hasta ese doble.
 
 **Con esto P1-P11 quedan decididos.**
+
+## 70. Lo que faltaba del juego: decisiones
+
+**Joya Guardian (DECIDIDO 2026-12-16). A programar.** Cae en **Land of Trials como hoy (0,1 %)** y además **en todos los demás mapas a 0,01 % por muerte** (3 veces más difícil que la Soul, 0,03 %). A 2.000 muertes/h (sin medir): una cada ≈5 h. La receta se mantiene (Guardian + 1 Harmony + 10 millones; 50/60/70 %; al fallar no se pierde el objeto). Sus opciones pasan a **porcentaje: un equipo completo da ≈+5 % entre jugadores** (hoy +200 puntos, casi nada). Interpretado, a confirmar si molesta: «los demás mapas» = todos, y se mantiene el +5 %. Equipo completo ≈9 intentos ≈90 millones de zen (calculado): revisar con el zen.
+
+**Piedras de refinado:** nada que decidir; se fabrican en NPC con objetos que sobran (código, sin probar).
