@@ -11,19 +11,19 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); la 19 (cajas) decidida: C (§64, 19); **la 20 (viajes) decidida: A. Las 20 obligatorias están completas; las 10 opcionales decididas (§68). P1-P11 del simulador decididos (§69). Sigue: lo que falta definir del juego y el plan de programación por bloques.** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); la 19 (cajas) decidida: C (§64, 19); **la 20 (viajes) decidida: A. Las 20 obligatorias están completas; las 10 opcionales decididas (§68). P1-P11 del simulador decididos (§69). Lo que faltaba del juego quedó decidido (§70). Sigue: el plan de programación por bloques.** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Cabos sueltos al cortar el 2026-12-14:**
 
-- Sin confirmar: la Large Complex cura SD igual que vida (10 % contra monstruos, 5 % entre jugadores); maná grande a 5.000; pila máxima 255; reparar set completo ≈1,5 millones.
+- Poción grande, kit, tiendas, Box of Luck, Fenrir dorado y packs: decididos el 2026-12-16 (§70).
 - Simular: presupuesto de zen con pociones a 5.000 y reparación diaria; sockets completos (§66); Pluma de Loch a 0,5 %; armas y alas de 3.º; definir «personaje completo».
 - Simulador: corrió con decisiones hasta §64 punto 5 y con el ritmo de caza supuesto; antes del plan de programación, medir monstruos por hora y volver a correr con lo decidido después.
 - Antes de abrir: escribir términos y privacidad (§64, 18 f).
-- Cajas (§64, 19): confirmar el contenido de la Box of Luck y simular las joyas (con 18 cajas al día pasan el tope de §52). Falta decidir qué trae la «caja de joyas» de los hitos (§41).
+- Cajas (§64, 19): simular las joyas (con 18 cajas al día pasan el tope de §52).
 - Packs de WCoins: ajustarlos al nuevo precio del VIP (§64, 18 y). MACH y contador los maneja el usuario: no recordárselos.
 - Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
-**Informe del simulador** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Sus 11 problemas (P1-P11) quedaron decididos el 2026-12-16 (§69).** Falta simular: cajas generosas, sockets de 5 huecos (Chaos y ancient), mapas de sockets fuertes, jaulas nuevas y caza en grupo. Sigue: lo que falta definir del juego y el plan de programación por bloques.
+**Informe del simulador** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Sus 11 problemas (P1-P11) quedaron decididos el 2026-12-16 (§69).** Falta simular: cajas generosas, sockets de 5 huecos (Chaos y ancient), mapas de sockets fuertes, jaulas nuevas y caza en grupo. Lo que faltaba del juego quedó decidido (§70). Sigue: el plan de programación por bloques.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -2059,8 +2059,7 @@ Leídos: Nexus, InfinityMU, muonline.ai, Reino Latino (términos y privacidad), 
 
 - **Venta** abierta desde la apertura, presentada como venta. Sin pasarelas (sus reglas no lo permiten).
 - **Cobro:** la web vende solo packs de WCoins → pedido con código → transferencia a la cuenta corriente MACH → el usuario ve la plata y aprueba → saldo en la cuenta. Panel con registro exportable. Solo Chile al inicio. Sigue siendo venta y se declara; contador antes de cobrar.
-- **WCoin:** 1 = $1. Packs 5.000 · 9.000 · 20.000 (+1.000) · 40.000 (+4.000).
-- **Packs propuestos con los precios nuevos (2026-12-16, sin confirmar):** 5.000 · 8.000 · 15.000 · 22.000 (+1.000) · 30.000 (+2.000) · 40.000 (+4.000).
+- **WCoin:** 1 = $1. Packs 5.000 · 8.000 · 15.000 · 22.000 (+1.000) · 30.000 (+2.000) · 40.000 (+4.000) (confirmados el 2026-12-16).
 - **Tienda X al abrir (nada más):** VIP 30 días **8.000** y VIP Premium **15.000** (decidido el 2026-12-16, 18 y) · set socket completo **30.000** · set ancient o excelente completo **22.000** (decidido el 2026-12-16; reemplaza 20.000 y 12.000 de 18 v) · alas de 3.er nivel sueltas **8.000** · **Fenrir dorado 5.000** (+7 % de daño y +7 % de vida).
 - **Set completo:** set + arma y escudo (o 2 armas) + 2 anillos + alas de 3.er nivel, todo full. Socket = excelente +15 con 5 huecos.
 - Lo comprado queda **amarrado a la cuenta**.
@@ -2270,3 +2269,13 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **Pelea entre clases (DECIDIDO 2026-12-16: A). A programar.** Antes de abrir se mide con bots cada clase contra cada clase y se ajusta **solo el daño entre jugadores**; meta: con el mismo equipo, ninguna gana más de 6 de cada 10. El duelo debe durar **≈17 s como mínimo** (reemplaza los 12-18 s de §18; interpretado, a confirmar si molesta: meta 17-20 s, con las pociones puestas). La medición con bots es aproximada; lo fino se corrige con el servidor abierto.
 
 **Opciones de socket (DECIDIDO 2026-12-16: A). A programar.** Todas en **porcentaje y parejas**: el set completo con esferas 5 da ≈+20 % de daño y ≈+20 % de aguante sobre el mejor excelente +15, sin repetir opción en una pieza; las esferas 1 a 4, menos en proporción. Los números por opción se calculan al programar y se comprueban con bots.
+
+**Detalles chicos (DECIDIDO 2026-12-16). A programar.**
+- **Kit de bienvenida:** arma y el primer set de su clase +4, 50 pociones de vida y 50 de maná.
+- **Tiendas:** todos los sets del primer escalón de cada clase, con sus armas (regla de §64, 7).
+- **Poción grande:** cura SD igual que vida (10 % contra monstruos, 5 % entre jugadores); maná grande 5.000; pila 255; reparar un set completo ≈1,5 millones.
+- **Box of Luck:** 50 % objeto +0 a +4, 15 % Bless o Soul, 35 % 10.000 de zen.
+- **Fenrir dorado:** solo en la tienda X.
+- **Packs de WCoins:** 5.000 · 8.000 · 15.000 · 22.000 (+1.000) · 30.000 (+2.000) · 40.000 (+4.000).
+
+**Con esto queda definido el juego.** Falta medir en el juego (no es decisión todavía): ritmo de caza, zen y lo anotado para simular (§0).
