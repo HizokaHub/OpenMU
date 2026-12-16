@@ -2244,3 +2244,5 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **P5, salas vacías (DECIDIDO 2026-12-16: A, unir solo si no alcanza). A programar.** Illusion Temple mantiene sus 4 salas por resets (sin reset · 1-20 · 21-60 · 61+); si al partir una no junta 4 jugadores, **se une solo con la de al lado**. Parte desde 2 contra 2 (antes 3 contra 3), con **6 turnos al día** (antes 12) y equipos repartidos parejos por resets. Chaos Castle no pierde turnos (de ahí sale el ancient). Sin probar ni simular.
 
 **P6, salas bajas solas (DECIDIDO 2026-12-16: A). A programar.** Todos los eventos con salas por resets siguen la regla de P5: si al partir una sala junta menos de 3 jugadores, se une con la de al lado. En la unida, los monstruos son los de la sala más baja y cada uno cobra el premio de su rango. Sin probar ni simular.
+
+**P7, los jefes rinden mucho más (DECIDIDO 2026-12-16: C, dejarlo así).** Cada jefe sigue pagando como 30 min de caza en EXP y zen: es lo que más gente junta. No se frena por aquí el ritmo de resets (ver P1).
