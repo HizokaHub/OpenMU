@@ -52,6 +52,19 @@ public class MuNormalConfiguration
     public string TimeZoneId { get; set; } = "America/Santiago";
 
     /// <summary>
+    /// Gets or sets the number of monsters from which on a spawn area of up to 7 x 7 fields
+    /// is a hunting zone. With 0, there are no zones.
+    /// </summary>
+    [Display(Name = "Minimum monsters of a hunting zone")]
+    public int ZoneMinimumQuantity { get; set; } = 5;
+
+    /// <summary>
+    /// Gets or sets the time after which a killed monster of a hunting zone respawns.
+    /// </summary>
+    [Display(Name = "Respawn delay of hunting zones")]
+    public TimeSpan ZoneRespawnDelay { get; set; } = TimeSpan.FromSeconds(3);
+
+    /// <summary>
     /// Gets or sets the maximum number of members of a guild. With 0, there is no limit.
     /// </summary>
     [Display(Name = "Maximum guild members")]

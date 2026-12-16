@@ -107,6 +107,24 @@ public static class MuNormalRules
     }
 
     /// <summary>
+    /// Gets the time after which a killed monster respawns.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="spawnArea">The spawn area of the monster.</param>
+    /// <param name="defaultDelay">The delay of the monster outside of hunting zones.</param>
+    /// <returns>The delay.</returns>
+    public static TimeSpan GetRespawnDelay(this MuNormalConfiguration rules, DataModel.Configuration.MonsterSpawnArea spawnArea, TimeSpan defaultDelay)
+    {
+        const int maximumZoneSize = 7;
+        var isZone = rules.ZoneMinimumQuantity > 0
+                     && spawnArea.SpawnTrigger == DataModel.Configuration.SpawnTrigger.Automatic
+                     && spawnArea.Quantity >= rules.ZoneMinimumQuantity
+                     && spawnArea.X2 - spawnArea.X1 < maximumZoneSize
+                     && spawnArea.Y2 - spawnArea.Y1 < maximumZoneSize;
+        return isZone && rules.ZoneRespawnDelay < defaultDelay ? rules.ZoneRespawnDelay : defaultDelay;
+    }
+
+    /// <summary>
     /// Gets the zen of a money drop of a monster.
     /// </summary>
     /// <param name="rules">The rules.</param>

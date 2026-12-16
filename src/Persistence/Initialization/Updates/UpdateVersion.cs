@@ -570,4 +570,9 @@ public enum UpdateVersion
     /// The version of the <see cref="MuNormalSocialUpdatePlugIn"/>.
     /// </summary>
     MuNormalSocial = 202,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalZonesUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalZones = 203,
 }

@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Tests;
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
+using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.PlugIns;
@@ -106,6 +107,46 @@ public class MuNormalDataTest
         Assert.That(wandering.All(s => s.SpawnTrigger == SpawnTrigger.Automatic), Is.True);
         Assert.That(configuration.GlobalBaseAttributeValues.Single(v => v.Definition!.Id == Stats.MaximumAllianceSize.Id).Value, Is.EqualTo(3));
         Assert.That(configuration.PlugInConfigurations.Single(c => c.TypeId == typeof(PlayerLosesExperienceAfterDeathPlugIn).GUID).IsActive, Is.False);
+    }
+
+    /// <summary>
+    /// Verifies that the hunting zones are placed on walkable fields.
+    /// </summary>
+    [Test]
+    public async Task ZonesUpdateAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        var dungeon = configuration.Maps.First(m => m.Number == 1);
+        var dungeonMonsters = dungeon.MonsterSpawns.Sum(s => (int)s.Quantity);
+
+        await new MuNormalZonesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        Assert.That(dungeon.MonsterSpawns.Sum(s => (int)s.Quantity) - dungeonMonsters, Is.EqualTo(66));
+
+        var problems = new List<string>();
+        foreach (var zone in MuNormalZonesUpdatePlugIn.Zones)
+        {
+            var map = configuration.Maps.First(m => m.Number == zone.Map && m.Discriminator == 0);
+            var terrain = new GameMapTerrain(map);
+            var walkable = 0;
+            for (var x = zone.X - 3; x <= zone.X + 3; x++)
+            {
+                for (var y = zone.Y - 3; y <= zone.Y + 3; y++)
+                {
+                    walkable += terrain.WalkMap[x, y] && !terrain.SafezoneMap[x, y] ? 1 : 0;
+                }
+            }
+
+            if (walkable < zone.Quantity)
+            {
+                problems.Add($"{map.Name} {zone.X},{zone.Y} {zone.Monster}: {walkable} free fields for {zone.Quantity} monsters");
+            }
+        }
+
+        Assert.That(problems, Is.Empty);
     }
 
     /// <summary>
