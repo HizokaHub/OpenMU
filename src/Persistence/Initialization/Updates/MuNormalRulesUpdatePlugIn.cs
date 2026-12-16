@@ -27,7 +27,7 @@ public class MuNormalRulesUpdatePlugIn : UpdatePlugInBase, IOptionalConfiguratio
     /// <summary>
     /// The plug in description.
     /// </summary>
-    internal const string PlugInDescription = "Experience x500 (master x100), reset without losing stats with its zen costs, Happy Hour at 13:00 and 21:00 and the rules of the MU normal game. Only for the MU normal server.";
+    internal const string PlugInDescription = "Experience x1000 with a level table of twice the experience (master x100), reset without losing stats with its zen costs, Happy Hour at 13:00 and 21:00 and the rules of the MU normal game. Only for the MU normal server.";
 
     /// <inheritdoc />
     public override string Name => PlugInName;
@@ -50,7 +50,10 @@ public class MuNormalRulesUpdatePlugIn : UpdatePlugInBase, IOptionalConfiguratio
     /// <inheritdoc />
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
-        gameConfiguration.ExperienceRate = 500;
+        // The announced rate is 1000. The level table asks for twice the experience,
+        // so characters level as fast as with a rate of 500 on the original table.
+        gameConfiguration.ExperienceRate = 1000;
+        gameConfiguration.ExperienceFormula = $"2 * ({gameConfiguration.ExperienceFormula})";
         gameConfiguration.MasterExperienceRate = 100;
 
         PlugInSettings.Configure<MuNormalFeaturePlugIn>(context, gameConfiguration, new MuNormalConfiguration());

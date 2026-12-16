@@ -41,7 +41,11 @@ public class MuNormalDataTest
 
         await new MuNormalRulesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
 
-        Assert.That(configuration.ExperienceRate, Is.EqualTo(500));
+        Assert.That(configuration.ExperienceRate, Is.EqualTo(1000));
+        Assert.That(configuration.ExperienceFormula, Does.StartWith("2 * ("));
+        var table = new org.mariuszgromada.math.mxparser.Argument("level", 400);
+        var formula = new org.mariuszgromada.math.mxparser.Expression(configuration.ExperienceFormula, table);
+        Assert.That(formula.calculate(), Is.EqualTo(2 * ((10.0 * 408 * 399 * 399) + (1000.0 * 153 * 144 * 144))));
         Assert.That(configuration.MasterExperienceRate, Is.EqualTo(100));
 
         var reset = Read<ResetFeaturePlugIn, ResetConfiguration>(configuration);

@@ -4,7 +4,7 @@ Formulas copiadas de: GameContext.DefaultExperienceFormula y AttackableExtension
 Uso: python -I -X utf8 reset.py
 """
 
-RATE = 500          # EXP del servidor, decidida (gratis)
+RATE = 500          # velocidad real (gratis): se anuncia x1000 con la tabla al doble; VIP 600, Premium 700
 JAIL_BONUS = 1.25   # jaulas: +25 % de EXP
 
 
@@ -45,4 +45,4 @@ ROUTES = {
 if __name__ == "__main__":
     print("EXP de 10 a 400:", f"{exp_table(400) - exp_table(10):,.0f}")
     for name, route in ROUTES.items():
-        print(f"{name}: {kills_for_reset(route):,} muertes por reset (VIP x700: {kills_for_reset(route, 700):,}; Premium x900: {kills_for_reset(route, 900):,})")
+        print(f"{name}: {kills_for_reset(route):,} muertes por reset (VIP x1200: {kills_for_reset(route, 600):,}; Premium x1400: {kills_for_reset(route, 700):,})")

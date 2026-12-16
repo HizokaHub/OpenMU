@@ -41,17 +41,17 @@ public class MuNormalRulesTest
     /// <summary>
     /// Verifies weekend bonus and cap of the experience multiplier.
     /// </summary>
-    [TestCase(false, 1.0f, 500)]
-    [TestCase(true, 1.0f, 750)]
-    [TestCase(false, 1.4f, 700)]
-    [TestCase(true, 1.8f, 1350)]
-    [TestCase(true, 2.7f, 1500)]
-    [TestCase(false, 4.0f, 1500)]
+    [TestCase(false, 1.0f, 1000)]
+    [TestCase(true, 1.0f, 1500)]
+    [TestCase(false, 1.4f, 1400)]
+    [TestCase(true, 1.8f, 2700)]
+    [TestCase(true, 2.7f, 3000)]
+    [TestCase(false, 4.0f, 3000)]
     public void ExperienceMultiplier(bool isWeekend, float playerRate, float expected)
     {
         var rules = new MuNormalConfiguration();
 
-        var multiplier = rules.GetExperienceMultiplier(500, playerRate, isWeekend ? Saturday : Wednesday);
+        var multiplier = rules.GetExperienceMultiplier(1000, playerRate, isWeekend ? Saturday : Wednesday);
 
         Assert.That(multiplier, Is.EqualTo(expected).Within(0.01));
     }

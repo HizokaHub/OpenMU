@@ -37,7 +37,7 @@ public class MuNormalConfiguration
     /// With 0, there is no limit.
     /// </summary>
     [Display(Name = "Maximum experience multiplier")]
-    public float MaximumExperienceMultiplier { get; set; } = 1500;
+    public float MaximumExperienceMultiplier { get; set; } = 3000;
 
     /// <summary>
     /// Gets or sets the experience multiplier of saturdays and sundays.
