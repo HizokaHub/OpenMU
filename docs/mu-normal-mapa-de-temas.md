@@ -2240,3 +2240,5 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **P3, sobran Soul y Chaos (DECIDIDO 2026-12-16: C, dejarlo así).** Soul barata ayuda a los nuevos; no se cambian caídas ni costos por este motivo. La Chaos tiene gasto nuevo con los sets de 5 huecos (≈95 por set, un paso = 1 Chaos) y **puede incluso faltar** (≈300 h solo cazando, calculado, sin contar eventos): simular.
 
 **P4, excelentes y ancient no valen nada (DECIDIDO 2026-12-16: A, dejarlo así).** Las semillas de socket (excelente + ancient) les dan gasto: ≈39 de cada una por set de 5 huecos. Sin reciclaje por ahora. **Simular con 5 huecos:** el ancient (solo Chaos Castle y Land of Trials) podría pasar de sobrar a faltar.
+
+**P5, salas vacías (DECIDIDO 2026-12-16: A, unir solo si no alcanza). A programar.** Illusion Temple mantiene sus 4 salas por resets (sin reset · 1-20 · 21-60 · 61+); si al partir una no junta 4 jugadores, **se une solo con la de al lado**. Parte desde 2 contra 2 (antes 3 contra 3), con **6 turnos al día** (antes 12) y equipos repartidos parejos por resets. Chaos Castle no pierde turnos (de ahí sale el ancient). Sin probar ni simular.
