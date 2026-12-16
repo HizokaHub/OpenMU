@@ -115,7 +115,7 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 | Bloque | Programado (con pruebas automáticas) | Falta |
 |---|---|---|
 | B0 | Medidor de caza, cálculo de reset y de duelos, mediciones de la §6 | Peleas de clases con bots (necesita B2) |
-| B1 | Reset (400 → 10, costo por tramos, tope 1.000, sin desconectar, a la ciudad), EXP ×500, tope ×1.500, fin de semana, Happy Hour, master desde el reset 130 con ×100, zen aparte, clases libres, grupo | Grand reset (apagado), hitos (necesita Baúl), reserva de EXP de premios, VIP |
+| B1 | Reset (400 → 10, costo por tramos, tope 1.000, sin desconectar, a la ciudad), EXP ×1000 con la tabla al doble, tope ×3.000, fin de semana, Happy Hour, master desde el reset 130 con ×100, zen aparte, clases libres, grupo | Grand reset (apagado), hitos (necesita Baúl), reserva de EXP de premios, VIP |
 | B2 | — | Todo (fórmulas, kits, pociones, duelo con apuesta); necesita cambios en el cliente |
 | B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Tabla de vida y daño (va con B2), jaulas, mapas fuertes, Kalima |
 | B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
@@ -128,7 +128,7 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 
 **Cómo aplicarlo** (cuando quieras probarlo, en una base aparte): panel de administración → Actualizaciones → «MU normal: base rules», «drops and jewels», «social rules», «hunting zones» y «event calendar and travel», y reiniciar el servidor. Son opcionales: el servidor del MOBA no cambia si no se aplican.
 
-**Pendiente en el cliente** (sin esto se ve distinto de lo que hace el servidor): precio de venta que muestran los comerciantes (muestra 10 veces más), niveles de la lista de viaje (Swamp y Vulcanus), regla de Gens de Vulcanus, icono de PK.
+**Pendiente en el cliente** (sin esto se ve distinto de lo que hace el servidor): precio de venta que muestran los comerciantes (muestra 10 veces más), niveles de la lista de viaje (Swamp y Vulcanus), regla de Gens de Vulcanus, icono de PK, **barra de EXP** (el cliente calcula solo el siguiente nivel con la tabla normal: hay que aplicarle el doble sin afectar al MOBA).
 
 ## 6. Lo medido y lo decidido con eso (2026-12-16)
 
@@ -174,7 +174,8 @@ El simulador suponía una caza más lenta que la medida. Corrido de nuevo (100 j
 Son supuestos de comportamiento, no jugadores reales: sirve la dirección, no el número exacto.
 
 **Decidido:** no toco el ×500 ni las caídas (los decidiste tú y la velocidad real depende de la vida de los monstruos, que se programa en B2 y B3). La reaparición queda en 3 s.
-**Propuesta de bajar a ×250: RECHAZADA por el usuario (2026-12-16).** ×500 ya se ve bajo para la comunidad. Por decidir: qué número anunciar (se ve solo en la publicidad).
+**Propuesta de bajar a ×250: RECHAZADA por el usuario (2026-12-16).**
+**DECIDIDO y programado (2026-12-16): se anuncia ×1000 y la tabla de niveles pide el doble** (sube igual de rápido que con ×500). VIP ×1200 y Premium ×1400 (interpretado: la misma ventaja de antes, +200 y +400); VIP aún sin programar. Tope total ×3000. Monstruos por reset: 1.480 gratis, 1.230 VIP, 1.060 Premium.
 
 ### 6.5 Duelos (cuenta a mano; las fórmulas nuevas no están programadas)
 
@@ -183,7 +184,7 @@ Con lo decidido (poción 5 % por segundo, cura y buffs completos), en 11 de 49 c
 
 ### 6.6 Cosas que interpreté
 
-- El tope de EXP ×1.500 no incluye el extra del mapa (jaulas).
+- El tope de EXP ×3.000 no incluye el extra del mapa (jaulas).
 - Gemstone cae solo en Karutan, Swamp, Raklion y Vulcanus; Guardian cae desde el nivel 30.
 - La reaparición de 3 s vale para grupos de 5 o más en un cuadro de 7 × 7; el resto sigue como antes.
 - El mismo atacante no vuelve a cobrar zen de la misma víctima por 30 minutos (estaba recomendado, sin aprobar).

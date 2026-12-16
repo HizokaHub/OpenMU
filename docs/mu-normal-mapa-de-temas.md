@@ -2279,3 +2279,7 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 - **Packs de WCoins:** 5.000 · 8.000 · 15.000 · 22.000 (+1.000) · 30.000 (+2.000) · 40.000 (+4.000).
 
 **Con esto queda definido el juego.** Falta medir en el juego (no es decisión todavía): ritmo de caza, zen y lo anotado para simular (§0).
+
+## 71. Rate que se anuncia (DECIDIDO 2026-12-16)
+
+**Se anuncia ×1000** (VIP ×1200, Premium ×1400) **y la tabla de niveles pide el doble de EXP**, así que se sube igual de rápido que con el ×500 de §42. El usuario rechazó bajar la velocidad: en la comunidad un ×500 ya se ve lento. Los VIP, con la misma ventaja de antes y no el doble (interpretado, a confirmar). Programado en el servidor; falta la barra de EXP del cliente y el VIP.
