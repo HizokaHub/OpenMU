@@ -116,15 +116,19 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 |---|---|---|
 | B0 | Medidor de caza, cálculo de reset y de duelos, mediciones de la §6 | Peleas de clases con bots (necesita B2) |
 | B1 | Reset (400 → 10, costo por tramos, tope 1.000, sin desconectar, a la ciudad), EXP ×500, tope ×1.500, fin de semana, Happy Hour, master desde el reset 130 con ×100, zen aparte, clases libres, grupo | Grand reset (apagado), hitos (necesita Baúl), reserva de EXP de premios, VIP |
-| B2 | — | Todo |
-| B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Marlon y Zyro fijos | Tabla de vida y daño, jaulas, mapas fuertes, Kalima, Swamp 340 y Vulcanus 400 |
-| B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido | Sets por mapa, ancient en Land of Trials, joya de opción excelente, sockets, +2 por fallo, bonos en % |
-| B5 | — | Todo |
-| B6 | Gremio 25, alianza 3, `/post` respeta el silencio, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás | Zen por PK 3/6/10 %, cargos, `/reportar`, `/bloquear`, `/horas`, tope de 10 h, moderación |
-| B7 | Devil Square premia al mejor | Todo lo demás |
-| B8 a B10 | — | Todo |
+| B2 | — | Todo (fórmulas, kits, pociones, duelo con apuesta); necesita cambios en el cliente |
+| B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Tabla de vida y daño (va con B2), jaulas, mapas fuertes, Kalima |
+| B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
+| B5 | Comerciantes pagan la décima parte | Tiendas del primer escalón, habilidades en tiendas, pociones, entradas a 200.000, kit de bienvenida, mercado global |
+| B6 | Gremio 25, alianza 3, `/post` respeta el silencio, freno de chat, `/reportar`, `/sugerencia`, `/bloquear`, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás, PK libre (zen 3/6/10 %, límite del 70 %, +2 % EXP al PK, sin guardias) | Cargos de gremio, `/horas` y tope de 10 h, moderación |
+| B7 | Calendario en hora de Chile (Blood, Chaos y Devil Square cada 2 h, White Wizard 2 al día, sin dragón rojo), Devil Square premia al mejor | Salas por rango, premios, invasión dorada por rango, jefes en el calendario, el resto de eventos |
+| B8 | — | Todo |
+| B9 | — | Todo |
+| B10 | Registro local para la revisión en vivo (`logs/mu-normal/`, un archivo por día) | Vigilante, avisos, respaldos, rutina de publicación |
 
-**Cómo aplicarlo** (cuando quieras probarlo, en una base aparte): panel de administración → Actualizaciones → «MU normal: base rules», «MU normal: drops and jewels», «MU normal: social rules», «MU normal: hunting zones», y reiniciar el servidor. La zona horaria del servidor debe ser la de Chile. Son opcionales: el servidor del MOBA no cambia si no se aplican.
+**Cómo aplicarlo** (cuando quieras probarlo, en una base aparte): panel de administración → Actualizaciones → «MU normal: base rules», «drops and jewels», «social rules», «hunting zones» y «event calendar and travel», y reiniciar el servidor. Son opcionales: el servidor del MOBA no cambia si no se aplican.
+
+**Pendiente en el cliente** (sin esto se ve distinto de lo que hace el servidor): precio de venta que muestran los comerciantes (muestra 10 veces más), niveles de la lista de viaje (Swamp y Vulcanus), regla de Gens de Vulcanus, icono de PK.
 
 ## 6. Lo medido y lo decidido con eso (2026-12-16)
 
@@ -182,3 +186,7 @@ Con lo decidido (poción 5 % por segundo, cura y buffs completos), en 11 de 49 c
 - El tope de EXP ×1.500 no incluye el extra del mapa (jaulas).
 - Gemstone cae solo en Karutan, Swamp, Raklion y Vulcanus; Guardian cae desde el nivel 30.
 - La reaparición de 3 s vale para grupos de 5 o más en un cuadro de 7 × 7; el resto sigue como antes.
+- El mismo atacante no vuelve a cobrar zen de la misma víctima por 30 minutos (estaba recomendado, sin aprobar).
+- El límite del 70 % no corre en duelos, Chaos Castle, guerra de gremios, gremios rivales ni Valley of Loren.
+- Freno de chat: 5 mensajes en 10 s y el mismo texto 2 veces en 30 s.
+- `/bloquear` corta los susurros y se olvida al reiniciar el servidor.
