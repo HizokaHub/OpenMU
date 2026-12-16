@@ -87,7 +87,7 @@ public class ResetCharacterAction
         this.UpdateStats(configuration, resetProgression);
         if (configuration.MoveHome)
         {
-            await this.MoveHomeAsync().ConfigureAwait(false);
+            await this.MoveHomeAsync(configuration.LogOut).ConfigureAwait(false);
         }
 
         if (configuration.LogOut)
@@ -196,12 +196,19 @@ public class ResetCharacterAction
         }
     }
 
-    private async ValueTask MoveHomeAsync()
+    private async ValueTask MoveHomeAsync(bool isLoggingOut)
     {
         var homeMapDef = this._player.SelectedCharacter!.CharacterClass!.HomeMap;
         if (homeMapDef is { }
             && await this._player.GameContext.GetMapAsync((ushort)homeMapDef.Number).ConfigureAwait(false) is { SafeZoneSpawnGate: { } spawnGate })
         {
+            if (!isLoggingOut && this._player.CurrentMap is not null)
+            {
+                // The player stays in the game, so he has to be moved there right away.
+                await this._player.WarpToAsync(spawnGate).ConfigureAwait(false);
+                return;
+            }
+
             this._player.SelectedCharacter.PositionX = (byte)Rand.NextInt(spawnGate.X1, spawnGate.X2);
             this._player.SelectedCharacter.PositionY = (byte)Rand.NextInt(spawnGate.Y1, spawnGate.Y2);
             this._player.SelectedCharacter.CurrentMap = spawnGate.Map;

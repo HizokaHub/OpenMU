@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using Nito.AsyncEx;
 
 /// <summary>
@@ -86,8 +87,11 @@ public class DefaultDropGenerator : IDropGenerator
             this.PartitionDropGroups(await GetQuestItemGroupsAsync(player).ConfigureAwait(false) ?? [], monster);
         }
 
+        // In the MU normal game, the money of a drop depends on the monster, not on the experience.
+        var moneyBase = player.IsMobaClone ? null : player.GameContext.GetMuNormalRules()?.GetMoneyDrop(monster[Stats.Level]);
+
         uint money = 0;
-        var (droppedItems, moneyResult) = this.GenerateDrops(monster, gainedExperience);
+        var (droppedItems, moneyResult) = this.GenerateDrops(monster, moneyBase ?? gainedExperience);
         if (moneyResult > 0)
         {
             money = moneyResult;

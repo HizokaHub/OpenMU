@@ -1,0 +1,66 @@
+// <copyright file="MuNormalConfiguration.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.MuNormal;
+
+/// <summary>
+/// Configuration of the rules of the "MU normal" game, see <c>docs/mu-normal-plan-programacion.md</c>.
+/// </summary>
+public class MuNormalConfiguration
+{
+    /// <summary>
+    /// Gets or sets the zen of a money drop per level of the killed monster. Money does not follow
+    /// the experience anymore, so that the experience rate of the server doesn't inflate it.
+    /// With 0, money is derived from the gained experience, as in the original game.
+    /// </summary>
+    [Display(Name = "Zen per monster level")]
+    public float MoneyPerMonsterLevel { get; set; } = 60;
+
+    /// <summary>
+    /// Gets or sets the maximum total experience multiplier (server rate, account bonuses, events
+    /// and weekends together). The bonus of a map (e.g. the cages of the arena) is not included.
+    /// With 0, there is no limit.
+    /// </summary>
+    [Display(Name = "Maximum experience multiplier")]
+    public float MaximumExperienceMultiplier { get; set; } = 1500;
+
+    /// <summary>
+    /// Gets or sets the experience multiplier of saturdays and sundays.
+    /// </summary>
+    [Display(Name = "Weekend experience multiplier")]
+    public float WeekendExperienceMultiplier { get; set; } = 1.5f;
+
+    /// <summary>
+    /// Gets or sets the time zone which decides when the weekend is.
+    /// </summary>
+    [Display(Name = "Time zone")]
+    public string TimeZoneId { get; set; } = "America/Santiago";
+
+    /// <summary>
+    /// Gets or sets the number of resets which unlocks the master experience.
+    /// </summary>
+    [Display(Name = "Resets required for master experience")]
+    public int MinimumResetsForMaster { get; set; } = 130;
+
+    /// <summary>
+    /// Gets or sets the experience bonus of a party for each additional member.
+    /// </summary>
+    [Display(Name = "Party experience bonus per additional member")]
+    public float PartyExperienceBonusPerMember { get; set; } = 1.05f;
+
+    /// <summary>
+    /// Gets or sets a factor which is applied to the experience of party members when the party
+    /// has five members. Smaller parties are interpolated. It limits how much faster a party levels
+    /// than a single player.
+    /// </summary>
+    [Display(Name = "Experience factor of a full party")]
+    public float FullPartyExperienceFactor { get; set; } = 1;
+
+    /// <summary>
+    /// Gets or sets the number of room ranks below the strongest party member from which on a
+    /// member only receives half of the experience. With 0, nobody is penalized.
+    /// </summary>
+    [Display(Name = "Party rank gap for half experience")]
+    public int PartyRankGapForHalfExperience { get; set; } = 3;
+}

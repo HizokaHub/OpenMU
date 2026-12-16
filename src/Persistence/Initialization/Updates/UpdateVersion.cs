@@ -554,4 +554,10 @@ public enum UpdateVersion
     /// The version of the <see cref="AddRushMasterNodePlugIn"/>.
     /// </summary>
     AddRushMasterNode = 109,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalRulesUpdatePlugIn"/>. The MU normal updates start at 200,
+    /// to stay apart from the numbers of the MOBA updates until both are merged.
+    /// </summary>
+    MuNormalRules = 200,
 }

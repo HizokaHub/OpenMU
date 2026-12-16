@@ -1,0 +1,304 @@
+// Medidor del MU normal. Un proceso = un escenario; los datos se crean en memoria (como "-demo").
+// Uso: mu_medicion zona <clase> <skill> <cantidad> <segundos_por_muerte> <segundos_de_medicion> [grupo]
+//      clase: Dk | Dw | Elf | Dl | Mg   skill: numero (0 = golpe basico)   grupo: 1 (solo) o 5
+using System.ComponentModel.Design;
+using System.Diagnostics;
+using System.Globalization;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using MUnique.OpenMU.AttributeSystem;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuHelper;
+using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.Offline;
+using MUnique.OpenMU.Persistence;
+using MUnique.OpenMU.Persistence.InMemory;
+using MUnique.OpenMU.Persistence.Initialization;
+using MUnique.OpenMU.PlugIns;
+using BasicModel = MUnique.OpenMU.Persistence.BasicModel;
+
+CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+
+var clase = args.ElementAtOrDefault(1) ?? "Dk";
+var skillNumber = int.Parse(args.ElementAtOrDefault(2) ?? "41");
+var count = int.Parse(args.ElementAtOrDefault(3) ?? "8");
+var killSeconds = double.Parse(args.ElementAtOrDefault(4) ?? "3", CultureInfo.InvariantCulture);
+var measureSeconds = int.Parse(args.ElementAtOrDefault(5) ?? "60");
+var groupSize = int.Parse(args.ElementAtOrDefault(6) ?? "1");
+
+// Zonas aprobadas de Aida (mu-normal-zonas-altas.md): 4 = (226,59) de 12, 2 = (180,18) de 8, 5 = (169,127) de 5.
+var (x, y) = count switch { >= 12 => ((byte)226, (byte)59), >= 8 => ((byte)180, (byte)18), _ => ((byte)169, (byte)127) };
+const short MapNumber = 33; // Aida
+
+var loggerFactory = NullLoggerFactory.Instance;
+var provider = new InMemoryPersistenceContextProvider();
+var services = new ServiceContainer();
+services.AddService(typeof(ILoggerFactory), loggerFactory);
+services.AddService(typeof(IPersistenceContextProvider), provider);
+var referenceHandler = new ByDataSourceReferenceHandler(new GameConfigurationDataSource(NullLogger<GameConfigurationDataSource>.Instance, provider));
+_ = MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.DataInitialization.Id;
+var initPlugins = new PlugInManager(null, loggerFactory, services, referenceHandler);
+initPlugins.DiscoverAndRegisterPlugInsOf<IDataInitializationPlugIn>();
+var initialization = initPlugins.GetStrategy<IDataInitializationPlugIn>("season6") ?? throw new InvalidOperationException("sin datos season6");
+await initialization.CreateInitialDataAsync(1, true);
+
+using var context = provider.CreateNewContext();
+var configuration = (await context.GetAsync<GameConfiguration>()).First();
+
+var plugInManager = new PlugInManager(null, loggerFactory, services, referenceHandler);
+plugInManager.DiscoverAndRegisterPlugIns();
+var realInitializer = new MapInitializer(configuration, NullLogger<MapInitializer>.Instance, NullDropGenerator.Instance, null);
+var initializer = new EmptyMapInitializer(realInitializer);
+var gameContext = new GameContext(configuration, provider, initializer, loggerFactory, plugInManager, NullDropGenerator.Instance, new ConfigurationChangeMediator());
+realInitializer.PlugInManager = gameContext.PlugInManager;
+realInitializer.PathFinderPool = gameContext.PathFinderPool;
+
+var map = await gameContext.GetMapAsync((ushort)MapNumber) ?? throw new InvalidOperationException("sin mapa");
+
+// Personajes de la cuenta de prueba nivel 400 (equipados), puestos en el centro de la zona.
+var names = groupSize > 1 ? new[] { "test400Dk", "test400Dw", "test400Elf", "test400Dl", "test400Mg" } : new[] { "test400" + clase };
+var account = (await context.GetAsync<Account>()).First(a => a.LoginName == "test400");
+var bots = new List<OfflinePlayer>();
+foreach (var name in names)
+{
+    var character = account.Characters.First(c => c.Name == name);
+    character.CurrentMap = map.Definition;
+    character.PositionX = x;
+    character.PositionY = y;
+    var cls = name["test400".Length..];
+    var skill = groupSize > 1 ? cls switch { "Dk" => 41, "Dw" => 9, "Elf" => 24, "Dl" => 61, _ => 56 } : skillNumber;
+    if (skill > 0 && character.LearnedSkills.All(s => s.Skill?.Number != skill))
+    {
+        var entry = context.CreateNew<SkillEntry>();
+        entry.Skill = configuration.Skills.First(s => s.Number == skill);
+        entry.Level = 0;
+        character.LearnedSkills.Add(entry);
+    }
+
+    var bot = new OfflinePlayer(gameContext) { MuHelperSettings = new Settings(skill) };
+    if (!await bot.InitializeAsync("test400", name))
+    {
+        throw new InvalidOperationException("no parte " + name);
+    }
+
+    bots.Add(bot);
+}
+
+if (bots.Count > 1)
+{
+    var party = gameContext.PartyManager.CreateParty();
+    foreach (var bot in bots)
+    {
+        if (!await party.AddAsync(bot))
+        {
+            throw new InvalidOperationException("no entra al grupo " + bot.Name);
+        }
+    }
+}
+
+// Los monstruos casi no hacen dano: se mide el ritmo de matar, no el peligro.
+var template = configuration.Monsters.First(m => m.Number == 549 || m.Designation.ToString()!.Contains("Death Tree"));
+var damageSum = 0L;
+var damageHits = 0;
+var kills = 0;
+var spawnIndex = 0;
+
+async Task<List<Monster>> SpawnAsync(int amount, float health, int spread)
+{
+    var definition = MonsterFactory.Create(template, health);
+    var list = new List<Monster>();
+    for (var i = 0; i < amount; i++)
+    {
+        var area = new BasicModel.MonsterSpawnArea
+        {
+            MonsterDefinition = definition,
+            GameMap = map.Definition,
+            X1 = (byte)Math.Clamp(x - spread, 0, 255),
+            X2 = (byte)Math.Clamp(x + spread, 0, 255),
+            Y1 = (byte)Math.Clamp(y - spread, 0, 255),
+            Y2 = (byte)Math.Clamp(y + spread, 0, 255),
+            Quantity = 1,
+            SpawnTrigger = SpawnTrigger.Automatic,
+        };
+        if (await realInitializer.InitializeSpawnAsync(spawnIndex++, map, area) is Monster monster)
+        {
+            list.Add(monster);
+        }
+    }
+
+    return list;
+}
+
+// Sin recargas: mana, AG y vida al maximo todo el tiempo.
+using var refill = new Timer(_ =>
+{
+    foreach (var bot in bots)
+    {
+        if (bot.Attributes is { } a)
+        {
+            a[Stats.CurrentMana] = a[Stats.MaximumMana];
+            a[Stats.CurrentAbility] = a[Stats.MaximumAbility];
+            a[Stats.CurrentHealth] = a[Stats.MaximumHealth];
+            a[Stats.CurrentShield] = a[Stats.MaximumShield];
+        }
+    }
+}, null, 100, 200);
+
+// 1) Calibracion: un muneco con vida enorme para saber el dano por golpe y los golpes por segundo.
+var dummy = (await SpawnAsync(1, 2_000_000_000f, 1)).Single();
+dummy.DamageReceived += (_, damage) => { Interlocked.Add(ref damageSum, damage); Interlocked.Increment(ref damageHits); };
+await Task.Delay(TimeSpan.FromSeconds(3));
+damageSum = 0;
+damageHits = 0;
+var clock = Stopwatch.StartNew();
+await Task.Delay(TimeSpan.FromSeconds(12));
+var totalDamage = Interlocked.Read(ref damageSum);
+var totalHits = damageHits;
+var calibration = clock.Elapsed.TotalSeconds;
+await map.RemoveAsync(dummy);
+dummy.Dispose();
+if (totalHits == 0)
+{
+    Console.WriteLine($"ERROR sin golpes clase={clase} skill={skillNumber}");
+    return 1;
+}
+
+// En grupo, la vida se fija segun el primer personaje (lo que aguantaria contra uno solo).
+var dps = totalDamage / calibration / bots.Count;
+var health = (float)(dps * killSeconds);
+
+// 2) Medicion.
+var monsters = await SpawnAsync(count, health, 3);
+foreach (var monster in monsters)
+{
+    monster.Died += (_, _) => Interlocked.Increment(ref kills);
+}
+
+await Task.Delay(TimeSpan.FromSeconds(10));
+kills = 0;
+clock.Restart();
+await Task.Delay(TimeSpan.FromSeconds(measureSeconds));
+var measured = kills;
+
+var elapsed = clock.Elapsed.TotalSeconds;
+var perHour = measured * 3600.0 / elapsed;
+
+Console.WriteLine(string.Join(';', "RESULTADO", clase, skillNumber, count, killSeconds, groupSize, (int)perHour, measured, (int)elapsed, (totalHits / calibration / bots.Count).ToString("0.00"), (long)dps, (long)health));
+return 0;
+
+/// <summary>Mapa sin los monstruos normales: solo los que pone el medidor.</summary>
+internal sealed class EmptyMapInitializer(MapInitializer inner) : IMapInitializer
+{
+    public GameMap? CreateGameMap(ushort mapNumber) => inner.CreateGameMap(mapNumber);
+
+    public GameMap CreateGameMap(GameMapDefinition mapDefinition) => inner.CreateGameMap(mapDefinition);
+
+    public ValueTask InitializeStateAsync(GameMap createdMap) => ValueTask.CompletedTask;
+
+    public ValueTask<NonPlayerCharacter?> InitializeSpawnAsync(int spawnIndex, GameMap gameMap, MonsterSpawnArea spawnArea, IEventStateProvider? eventStateProvider = null, IDropGenerator? dropGenerator = null)
+        => inner.InitializeSpawnAsync(spawnIndex, gameMap, spawnArea, eventStateProvider, dropGenerator);
+
+    public ValueTask InitializeNpcsOnEventStartAsync(GameMap createdMap, IEventStateProvider eventStateProvider) => ValueTask.CompletedTask;
+
+    public ValueTask InitializeNpcsOnWaveStartAsync(GameMap createdMap, IEventStateProvider eventStateProvider, byte waveNumber) => ValueTask.CompletedTask;
+}
+
+internal static class MonsterFactory
+{
+    public static MonsterDefinition Create(MonsterDefinition source, float health)
+    {
+        var copy = new BasicModel.MonsterDefinition
+        {
+            Id = Guid.NewGuid(),
+            Number = source.Number,
+            Designation = source.Designation,
+            ObjectKind = source.ObjectKind,
+            MoveRange = source.MoveRange,
+            AttackRange = source.AttackRange,
+            ViewRange = source.ViewRange,
+            MoveDelay = source.MoveDelay,
+            AttackDelay = source.AttackDelay,
+            RespawnDelay = TimeSpan.FromSeconds(3),
+            Attribute = source.Attribute,
+            NumberOfMaximumItemDrops = 0,
+        };
+        foreach (var attribute in source.Attributes)
+        {
+            var value = attribute.AttributeDefinition == Stats.MaximumHealth ? health : attribute.Value;
+            if (attribute.AttributeDefinition == Stats.MinimumPhysBaseDmg || attribute.AttributeDefinition == Stats.MaximumPhysBaseDmg)
+            {
+                value = 1;
+            }
+
+            if (attribute.AttributeDefinition == Stats.DefenseBase || attribute.AttributeDefinition == Stats.DefenseRatePvm)
+            {
+                value = 0;
+            }
+
+            copy.Attributes.Add(new BasicModel.MonsterAttribute { AttributeDefinition = attribute.AttributeDefinition, Value = value });
+        }
+
+        return copy;
+    }
+}
+
+internal sealed class Settings(int skill) : IMuHelperSettings
+{
+    public int BasicSkillId => skill;
+    public int ActivationSkill1Id => 0;
+    public int ActivationSkill2Id => 0;
+    public int DelayMinSkill1 => 0;
+    public int DelayMinSkill2 => 0;
+    public bool Skill1UseTimer => false;
+    public bool Skill1UseCondition => false;
+    public bool Skill1ConditionAttacking => false;
+    public int Skill1SubCondition => 0;
+    public bool Skill2UseTimer => false;
+    public bool Skill2UseCondition => false;
+    public bool Skill2ConditionAttacking => false;
+    public int Skill2SubCondition => 0;
+    public bool UseCombo => false;
+    public int HuntingRange => 8;
+    public int MaxSecondsAway => 5;
+    public bool LongRangeCounterAttack => false;
+    public bool ReturnToOriginalPosition => true;
+    public int BuffSkill0Id => 0;
+    public int BuffSkill1Id => 0;
+    public int BuffSkill2Id => 0;
+    public bool BuffOnDuration => false;
+    public bool BuffDurationForParty => false;
+    public int BuffCastIntervalSeconds => 0;
+    public bool AutoHeal => false;
+    public int HealThresholdPercent => 0;
+    public bool UseDrainLife => false;
+    public bool UseHealPotion => false;
+    public int PotionThresholdPercent => 0;
+    public bool SupportParty => false;
+    public bool AutoHealParty => false;
+    public int HealPartyThresholdPercent => 0;
+    public bool UseSelfDefense => false;
+    public bool AutoAcceptFriend => false;
+    public bool AutoAcceptGuild => false;
+    public bool PickAllItems => false;
+    public bool PickSelectItems => false;
+    public bool PickJewel => false;
+    public bool PickAncient => false;
+    public bool PickZen => false;
+    public bool PickExcellent => false;
+    public bool PickExtraItems => false;
+    public bool PickUpgradeItems => false;
+    public IReadOnlyList<string> ExtraItemNames => [];
+    public int ObtainRange => 0;
+    public bool RepairItem => false;
+    public bool FallbackBasicAttack => true;
+    public bool AutoSelectBestSkill => false;
+    public bool AutoSelectBuffs => false;
+    public bool UseManaPotion => false;
+    public bool OnlyHuntSafeMonsters => false;
+    public bool UseDarkRaven => false;
+    public int DarkRavenMode => 0;
+}

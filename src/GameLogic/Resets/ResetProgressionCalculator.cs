@@ -19,17 +19,29 @@ public static class ResetProgressionCalculator
     public static ResetProgression Calculate(int currentResetCount, int pointsPerResetOverride, ResetConfiguration configuration)
     {
         var nextResetCount = currentResetCount + 1;
-        var requiredZen = Math.Max(0, configuration.RequiredMoney);
-        if (configuration.MultiplyRequiredMoneyByResetCount)
-        {
-            requiredZen *= nextResetCount;
-        }
+        var requiredZen = GetRequiredZen(configuration, nextResetCount);
 
         var pointsForReset = GetPointsForReset(configuration, pointsPerResetOverride, nextResetCount);
         var totalPointsAfterReset = GetTotalPointsAfterReset(configuration, pointsPerResetOverride, nextResetCount, pointsForReset);
         var requiredItemAmount = GetRequiredItemAmount(configuration, nextResetCount);
 
         return new ResetProgression(nextResetCount, requiredZen, requiredItemAmount, pointsForReset, totalPointsAfterReset);
+    }
+
+    private static int GetRequiredZen(ResetConfiguration configuration, int nextResetCount)
+    {
+        if (GetMatchingTier(configuration.MoneyCostTiers, nextResetCount, tier => tier.MinimumResetCount) is { } tier)
+        {
+            return Math.Max(0, tier.RequiredMoney);
+        }
+
+        var requiredZen = Math.Max(0, configuration.RequiredMoney);
+        if (configuration.MultiplyRequiredMoneyByResetCount)
+        {
+            requiredZen *= nextResetCount;
+        }
+
+        return requiredZen;
     }
 
     private static int GetPointsForReset(ResetConfiguration configuration, int pointsPerResetOverride, int nextResetCount)

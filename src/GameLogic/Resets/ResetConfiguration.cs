@@ -44,6 +44,15 @@ public class ResetConfiguration
     public bool MultiplyRequiredMoneyByResetCount { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets the money costs per reset range. When a tier applies, it replaces
+    /// <see cref="RequiredMoney"/> and it's not multiplied with the reset count.
+    /// </summary>
+    [Display(Name = "Money cost tiers")]
+    [MemberOfAggregate]
+    [ScaffoldColumn(true)]
+    public ICollection<ResetMoneyCostTier> MoneyCostTiers { get; set; } = [];
+
+    /// <summary>
     /// Gets or sets the required item for a reset.
     /// </summary>
     [Display(Name = "Required reset item")]
@@ -121,6 +130,24 @@ public class ResetConfiguration
         /// </summary>
         [Display(Name = "Points granted")]
         public int PointsGranted { get; set; }
+    }
+
+    /// <summary>
+    /// Tier definition for the required money.
+    /// </summary>
+    public class ResetMoneyCostTier
+    {
+        /// <summary>
+        /// Gets or sets the minimum reset count at which this tier applies.
+        /// </summary>
+        [Display(Name = "Minimum reset count")]
+        public int MinimumResetCount { get; set; }
+
+        /// <summary>
+        /// Gets or sets the required money for this tier.
+        /// </summary>
+        [Display(Name = "Required money")]
+        public int RequiredMoney { get; set; }
     }
 
     /// <summary>

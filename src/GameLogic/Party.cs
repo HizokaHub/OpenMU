@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic;
 using System.Diagnostics.Metrics;
 using System.Threading;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Party;
@@ -338,11 +339,12 @@ public sealed class Party : AsyncDisposable
     private static float CalculatePartyExperiencePerLevel(List<Player> recipients, IAttackable killed)
     {
         var memberCount = recipients.Count;
-        var totalLevel = recipients.Sum(p => (int)p.Attributes![Stats.TotalLevel]);
+        var totalLevel = recipients.Sum(GetExperienceLevel);
         var averageLevel = totalLevel / memberCount;
         var baseExperience = killed.CalculateBaseExperience(averageLevel);
 
-        var partyBonusMultiplier = Math.Pow(1.05, memberCount - 1);
+        // In the MU normal game, the party bonus is part of the capped experience multiplier of each member.
+        var partyBonusMultiplier = recipients[0].GameContext.GetMuNormalRules() is null ? Math.Pow(1.05, memberCount - 1) : 1;
         var mapExperienceMultiplier = killed.CurrentMap?.Definition.ExpMultiplier ?? 1;
         var totalBaseExperience = baseExperience * memberCount * partyBonusMultiplier * mapExperienceMultiplier;
 
@@ -352,6 +354,24 @@ public sealed class Party : AsyncDisposable
         var totalExperience = CalculateTotalExperience(totalBaseExperience, randomMinMultiplier, randomMaxMultiplier);
 
         return (float)totalExperience / totalLevel;
+    }
+
+    private static int GetExperienceLevel(Player player)
+    {
+        var attributes = player.Attributes!;
+        if (player.IsMobaClone || player.GameContext.GetMuNormalRules() is null || GainsMasterExperience(player))
+        {
+            return (int)attributes[Stats.TotalLevel];
+        }
+
+        return (int)attributes[Stats.Level];
+    }
+
+    private static bool GainsMasterExperience(Player player)
+    {
+        return (short)player.Attributes![Stats.Level] == player.GameContext.Configuration.MaximumLevel
+               && (player.SelectedCharacter?.CharacterClass?.IsMasterClass ?? false)
+               && player.IsMasterExperienceUnlocked();
     }
 
     private static int CalculateTotalExperience(double totalBaseExperience, float randomMinMultiplier, float randomMaxMultiplier)
@@ -371,27 +391,39 @@ public sealed class Party : AsyncDisposable
         return (int)totalBaseExperience;
     }
 
-    private static async ValueTask<int> AwardExperienceAsync(Player player, float perLevel, IAttackable killed)
+    private static async ValueTask<int> AwardExperienceAsync(Player player, float perLevel, IAttackable killed, int memberCount, int highestRank)
     {
         var attributes = player.Attributes!;
         var isAtMaxLevel = (short)attributes[Stats.Level] == player.GameContext.Configuration.MaximumLevel;
-        var isMasterClass = player.SelectedCharacter?.CharacterClass?.IsMasterClass ?? false;
+        var rules = player.IsMobaClone ? null : player.GameContext.GetMuNormalRules();
 
-        if (isAtMaxLevel && isMasterClass)
+        var partyBonus = 1f;
+        var partyFactor = 1f;
+        if (rules is not null)
         {
+            partyBonus = (float)Math.Pow(rules.PartyExperienceBonusPerMember, memberCount - 1);
+            partyFactor = rules.GetPartyExperienceFactor(memberCount) * rules.GetPartyRankFactor(player.GetRoomRank(), highestRank);
+        }
+
+        if (GainsMasterExperience(player))
+        {
+            var masterRate = (attributes[Stats.MasterExperienceRate] + attributes[Stats.BonusExperienceRate]) * partyBonus;
             var exp = (int)(perLevel
                             * attributes[Stats.TotalLevel]
-                            * player.GameContext.MasterExperienceRate
-                            * (attributes[Stats.MasterExperienceRate] + attributes[Stats.BonusExperienceRate]));
+                            * partyFactor
+                            * (rules?.GetExperienceMultiplier(player.GameContext.MasterExperienceRate, masterRate, DateTime.UtcNow)
+                               ?? player.GameContext.MasterExperienceRate * masterRate));
 
             await player.AddMasterExperienceAsync(exp, killed).ConfigureAwait(false);
             return exp;
         }
 
+        var rate = (attributes[Stats.ExperienceRate] + attributes[Stats.BonusExperienceRate]) * partyBonus;
         var normalExperience = (int)(perLevel
                                      * attributes[Stats.Level]
-                                     * player.GameContext.ExperienceRate
-                                     * (attributes[Stats.ExperienceRate] + attributes[Stats.BonusExperienceRate]));
+                                     * partyFactor
+                                     * (rules?.GetExperienceMultiplier(player.GameContext.ExperienceRate, rate, DateTime.UtcNow)
+                                        ?? player.GameContext.ExperienceRate * rate));
 
         if (!isAtMaxLevel)
         {
@@ -487,9 +519,11 @@ public sealed class Party : AsyncDisposable
 
         // The shares are copied into their own list, because _distributionList is reused and cleared by the caller.
         var shares = new List<ExperienceShare>(this._distributionList.Count);
+        var memberCount = this._distributionList.Count;
+        var highestRank = this._distributionList.Max(p => p.GetRoomRank());
         foreach (var player in this._distributionList)
         {
-            var experience = await AwardExperienceAsync(player, perLevel, killedObject).ConfigureAwait(false);
+            var experience = await AwardExperienceAsync(player, perLevel, killedObject, memberCount, highestRank).ConfigureAwait(false);
             shares.Add(new ExperienceShare(player, experience));
         }
 

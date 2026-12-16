@@ -203,6 +203,7 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
     {
         var updates = plugInManager.GetStrategyProvider<int, IConfigurationUpdatePlugIn>()
                           ?.AvailableStrategies.Where(up => up.DataInitializationKey == this.Key)
+                          .Where(up => up is not IOptionalConfigurationUpdatePlugIn)
                           .OrderBy(up => up.Version)
                           .ToList();
         if (updates is not { Count: > 0 })
