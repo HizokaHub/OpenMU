@@ -11,6 +11,7 @@ using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
@@ -147,6 +148,33 @@ public class MuNormalDataTest
         }
 
         Assert.That(problems, Is.Empty);
+    }
+
+    /// <summary>
+    /// Verifies the update of the event calendar and the travel levels.
+    /// </summary>
+    [Test]
+    public async Task EventsUpdateAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+
+        await new MuNormalEventsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var warps = configuration.WarpList.ToDictionary(w => w.Name.ValueInNeutralLanguage, w => w.LevelRequirement);
+        Assert.That(warps["PeaceSwamp"], Is.EqualTo(340));
+        Assert.That(warps["Vulcanus"], Is.EqualTo(400));
+
+        var devilSquare = configuration.PlugInConfigurations
+            .Single(c => c.TypeId == typeof(DevilSquareStartPlugIn).GUID);
+        var timetable = System.Text.Json.Nodes.JsonNode.Parse(devilSquare.CustomConfiguration!)!["Timetable"]!.AsArray()
+            .Select(node => node!.GetValue<string>())
+            .ToList();
+        Assert.That(timetable, Has.Count.EqualTo(12));
+        Assert.That(timetable[0], Is.EqualTo("01:05:00"));
+        Assert.That(timetable[^1], Is.EqualTo("23:05:00"));
     }
 
     /// <summary>
