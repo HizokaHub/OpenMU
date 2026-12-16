@@ -40,3 +40,7 @@ Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partid
 | Viajes (§64, 20) | Zen gastado en viajes por día; destinos que se usan; quejas por el nivel de Vulcanus | Un destino que nadie usa; los viajes pasan de 5 % del zen que entra |
 | Logros y títulos, tienda de apariencia (§68, 4 y 5; aplazados) | Si los jugadores piden reconocimiento o apariencias | Pedido repetido: volver a presentar las opciones |
 | Límites por IP y familias (§63) | Excepciones pedidas, aprobadas y quitadas; acciones a la vez entre cuentas de la misma IP | Excepciones que dejan de parecer de dos personas; quejas de familias |
+| Velocidad de caza (plan §6.1) | Monstruos por hora por zona, separando sin reset y con 10 o más resets | Sin reset fuera de 1.500-3.000; veteranos sobre 6.000 |
+| Zen por reset (plan §6.3) | Zen recogido entre un reset y el siguiente | Fuera de 4 a 7 millones |
+| Grupo (plan §6.2) | EXP por hora en grupo contra solo, del mismo rango | Más del doble, o nadie usa grupo |
+| Duelos (plan §6.5) | Duración y ganador por cruce de clases | Nadie muere en 60 s; una clase gana más de 6 de 10 |

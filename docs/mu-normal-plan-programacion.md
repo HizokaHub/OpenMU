@@ -1,0 +1,184 @@
+# MU normal: plan de programación por bloques
+
+> Hecho el 2026-12-16. El usuario lo aprobó por adelantado («el plan que decidas lo apruebo desde ya»); lo que quiera cambiar, se cambia.
+> El diseño manda: [mu-normal-mapa-de-temas.md](mu-normal-mapa-de-temas.md). Las medidas reales van en [mu-normal-revision-en-vivo.md](mu-normal-revision-en-vivo.md).
+
+## 0. Cómo leer esto
+
+- **Tamaño:** chico (un archivo o un ajuste de datos), mediano (una regla nueva con pruebas), grande (un sistema nuevo), muy grande (varios sistemas y ventanas nuevas en el cliente).
+- **Probado:** «prueba automática» es código que corre solo; «en juego» es que alguien lo vio funcionando con el cliente. Casi nada de lo que ya trae el juego está probado en juego.
+- El estado de cada bloque está en la §5.
+
+## 1. Convivir con el MOBA (decidido)
+
+El diseño pide una sola cuenta y entrar al MOBA desde el MU normal (nivel 400 o 1 reset), así que al final es **un solo servidor**.
+
+| Opción | Cómo sería | |
+|---|---|---|
+| **A (elegida)** | Rama `mu-normal` sacada de `moba/f10-balance`, en su propia carpeta. El código del MU normal va en carpetas y complementos propios. Se trae lo nuevo del MOBA cada semana y se unen antes de abrir. | No estorba las calibraciones del MOBA |
+| B | La misma rama, con un interruptor por regla | Un cambio a medias rompe lo del otro |
+| C | Dos servidores y dos repositorios | Choca con la cuenta única y la entrada al MOBA |
+
+Reglas: lo del MOBA ya se distingue por `IsMobaClone`; si se toca un archivo compartido, las pruebas del MOBA deben seguir pasando. Las pruebas se hacen en memoria o en una base aparte; **no se toca la base ni el servidor que se usan hoy**.
+
+## 2. Qué ya existe (leído en el código)
+
+| Cosa | Estado |
+|---|---|
+| Bots sin cliente que cazan, suben, resetean, forman grupo y compran (`GameLogic/Bots`) | Existe; no usado todavía para medir el MU normal |
+| Reset (`GameLogic/Resets`) con tope, nivel de vuelta y costo | Existe; apagado. Falta costo por tramos |
+| Blood Castle, Devil Square, Chaos Castle, invasiones dorada, roja y White Wizard, Happy Hour | Existen; sin probar en juego. Devil Square premia al revés |
+| Castle Siege | Existe; sin probar. Faltan premios, marcas e impuestos |
+| Illusion Temple, Doppelganger, Imperial Guardian, Crywolf, Kanturu | Mapas y ventanas del cliente; **sin lógica en el servidor** |
+| Jefes por sala, Baúl de premios, mercado global, tienda X con WCoins, VIP | **No existen** |
+| Sockets (máximo 3 en piezas), ancient, Chaos Machine, árbol master, mercaderes ambulantes | Existen; sin probar en juego. Kantata tiene un bono 100 veces mayor de lo debido |
+| Pasar a 32 bits y velocidad de ataque nueva | Hechos y probados en juego |
+| Portal web: registro, estado, ranking y perfil | Existe (del MOBA). Sin recuperar clave ni captcha |
+| Respaldo diario, arranque automático, publicar cliente, instalador | Existen; sin vigilante de caídas |
+
+## 3. Orden y dependencias
+
+Primero lo que permite medir; después las reglas que fijan el ritmo (resets, EXP, zen, caídas); después combate y monstruos; eventos y jefes encima; web, cobro y operación al final.
+
+```
+B0 medir ─► B1 progresión ─► B3 monstruos y mapas ─► B7 eventos ─► B8 jefes
+   │             │                  ▲
+   │             └─► B4 objetos ─► B5 economía ─► B9 web y cobro
+   └──► B2 combate y clases ────────┘
+B6 social y reglas (independiente)       B10 operación (antes de abrir)
+```
+
+## 4. Bloques
+
+### B0. Medir y base de trabajo — mediano
+- **Servidor:** medidor `tools/mu_medicion` (usa el código real con datos en memoria): monstruos por hora, caza en grupo. Cálculo de reset y de duelos.
+- **Depende de:** nada. **Se prueba:** corriéndolo.
+- **Hecho:** ver §6.
+
+### B1. Progresión: resets, EXP, zen y master — mediano
+- **Servidor y datos:** reset en nivel 400 a nivel 10, conserva stats, costo 1 / 2 / 3 millones (1-50, 51-130, 131+), tope 1.000, sin desconectar y a la ciudad; EXP ×500; tope de bonos ×1.500; sábado y domingo ×1,5; Happy Hour 13:00 y 21:00; master cerrado hasta el reset 130, EXP master ×100 y sin reducir la EXP normal; zen que cae separado de la EXP (≈5 millones por reset); clases todas libres; grand reset programado y apagado; hitos cada 50 resets (necesita Baúl, B8); reserva de EXP de premios (3 resets).
+- **Cliente:** nada obligatorio. **Web:** nada.
+- **Depende de:** B0 (cuántas muertes tiene un reset). **Se prueba:** pruebas automáticas de cada regla; bots que resetean solos; en juego, un reset sin desconectar.
+
+### B2. Combate y clases — muy grande
+- **Servidor:** fórmulas de stats (§21-§22 del diseño, curva `f`), defensa en %, esquiva y acierto; tope 65.500 por stat; los 7 kits (combo del BM, cadena del GM, marcas de la elfa, filo arcano y arma encantada, dos estilos del DL y del RF, maldición de la summoner) y sus buffs; pociones (1 por segundo, 10 % / 5 %); muerte 3 % de zen; desgaste según % de vida; duelo con apuesta en zen; reglas de daño entre jugadores.
+- **Cliente:** iconos de buffs y marcas, efectos, auto-pota, ventana de reto con monto, apilar y separar.
+- **Depende de:** B0. **Se prueba:** pruebas de fórmulas; bots clase contra clase (meta: nadie gana más de 6 de 10 y duelo ≥17 s).
+
+### B3. Monstruos y mapas — grande
+- **Datos:** tabla de vida, daño y defensa (§39, daño ×2,5); zonas bajas y 60 zonas altas; reaparición 3 s; 10 jaulas y super spot en la Arena; Karutan, Swamp, Raklion y Vulcanus fuertes; Kalima por etapas; Swamp 340 y Vulcanus 400.
+- **Servidor:** abrir jaulas por jugador y bloquear a quien ya pasó el rango.
+- **Cliente:** quitar la regla de Gens de Vulcanus; lista de viaje.
+- **Depende de:** B2 (la fuerza de los monstruos depende de las fórmulas). Las zonas y la reaparición se pueden poner antes.
+- **Se prueba:** medidor en cada zona; recorrido en juego.
+
+### B4. Objetos, caídas y joyas — grande
+- **Servidor y datos:** normal 3 % por muerte y +0 a +4; excelente 0,04 %, 10 % con 2 opciones, suerte 50 %, sin exigir 25 niveles; sets por mapa; ancient solo en Land of Trials 0,001 %; joyas (Bless y Soul 0,03 %, Life 0,02 %, Chaos 0,015 %, Creation y Gemstone 0,035 %, Guardian 0,01 %); Pluma de Loch 0,5 %; joya de opción excelente (objeto nuevo); sockets hasta 5, reparto por mapa, esferas en Vulcanus, garantía de 9 h; excelente y ancient vuelven a +6 al fallar; +2 puntos por fallo seguido; corregir Kantata; bonos ancient en %; Guardian en %.
+- **Cliente:** lista de objetos con socket; la joya nueva.
+- **Depende de:** B0 (muertes por hora) y B1. **Se prueba:** pruebas del generador de caídas con miles de muertes; medidor.
+
+### B5. Economía — grande
+- **Servidor y datos:** tiendas del primer escalón con suerte y +4; habilidades en tiendas; poción grande 5.000 y pilas de 255; entradas a 200.000; comerciantes pagan la décima parte; kit de bienvenida; mercado global 5 %; registro de movimientos valiosos y guardado inmediato de ambos.
+- **Cliente:** precios que muestra, apilar y separar, ventana del mercado.
+- **Depende de:** B1, B4. **Se prueba:** pruebas de compra y venta; intercambio con dos bots.
+
+### B6. Social y reglas — grande
+- **Servidor:** PK libre (zen 3 / 6 / 10 %, límite del 70 %); grupo (mitad de EXP a quien va 3 o más rangos abajo, reparto ajustable); gremio 25, alianza 3, cargos y aviso; `/post` sin espera pero respetando el silencio y el freno de repetidos, `/reportar`, `/bloquear`, `/horas`; tope de 10 horas compartido por IP; apagar `/offlevel`; detector de velocidad sin expulsión para siempre; moderación etapa 1.
+- **Cliente:** ventana de cargos de gremio, icono de PK.
+- **Depende de:** B1. **Se prueba:** pruebas automáticas; dos cuentas en juego.
+
+### B7. Eventos — muy grande
+1. Salas por 8 rangos con copias, entradas únicas, premios de Blood Castle, Devil Square (corregir el orden) y Chaos Castle, invasión dorada por rango, apagar la roja, White Wizard 2 al día, calendario en hora de Chile.
+2. Misiones semanales y premio extra (necesita Baúl).
+3. Castle Siege con premios, marcas e impuestos.
+4. Illusion Temple, Doppelganger, Imperial Guardian, Crywolf y Kanturu, en ese orden.
+- **Depende de:** B1, B4. **Se prueba:** pruebas de cada sala; bots dentro; cada evento una vez con gente.
+
+### B8. Jefes — muy grande
+Salas por rango con inscripción y banner; Baúl de premios (ventana nueva); Reina de Hielo primero (prueba el sistema), después Fénix Oscuro y Dragón Rojo, y el resto. Buffs de jefe que duran tras desconectarse.
+- **Depende de:** B3, B4, B7.1.
+
+### B9. Cuentas, web y cobro — grande
+Portal (correo obligatorio, recuperar clave, captcha, HTTPS, textos legales, rankings y perfil); tienda X en el servidor, saldo de WCoins, objetos amarrados a la cuenta, pedidos con código y panel; VIP con vencimiento y mes de regalo.
+- **Depende de:** B4, B5.
+
+### B10. Operación antes de abrir — mediano
+Vigilante que reinicia y avisa; avisos en Discord; respaldo cada 15 minutos y copia cifrada cada hora; rutina de publicación; instalador y lanzador; registro para la revisión en vivo y `/sugerencia`; mensajes en español; guía en F1.
+
+### Fuera de la apertura
+Grand reset encendido · temporadas y clases nuevas · logros y títulos · tienda de apariencia y las 20 ideas de venta · premio diario e invitaciones · moderación etapas 2 y 3 · poderes especiales de Illusion Temple · pagos internacionales.
+
+## 5. Estado
+
+Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). **Nada probado en juego** y nada aplicado a la base que se usa hoy.
+
+| Bloque | Programado (con pruebas automáticas) | Falta |
+|---|---|---|
+| B0 | Medidor de caza, cálculo de reset y de duelos, mediciones de la §6 | Peleas de clases con bots (necesita B2) |
+| B1 | Reset (400 → 10, costo por tramos, tope 1.000, sin desconectar, a la ciudad), EXP ×500, tope ×1.500, fin de semana, Happy Hour, master desde el reset 130 con ×100, zen aparte, clases libres, grupo | Grand reset (apagado), hitos (necesita Baúl), reserva de EXP de premios, VIP |
+| B2 | — | Todo |
+| B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Marlon y Zyro fijos | Tabla de vida y daño, jaulas, mapas fuertes, Kalima, Swamp 340 y Vulcanus 400 |
+| B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido | Sets por mapa, ancient en Land of Trials, joya de opción excelente, sockets, +2 por fallo, bonos en % |
+| B5 | — | Todo |
+| B6 | Gremio 25, alianza 3, `/post` respeta el silencio, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás | Zen por PK 3/6/10 %, cargos, `/reportar`, `/bloquear`, `/horas`, tope de 10 h, moderación |
+| B7 | Devil Square premia al mejor | Todo lo demás |
+| B8 a B10 | — | Todo |
+
+**Cómo aplicarlo** (cuando quieras probarlo, en una base aparte): panel de administración → Actualizaciones → «MU normal: base rules», «MU normal: drops and jewels», «MU normal: social rules», «MU normal: hunting zones», y reiniciar el servidor. La zona horaria del servidor debe ser la de Chile. Son opcionales: el servidor del MOBA no cambia si no se aplican.
+
+## 6. Lo medido y lo decidido con eso (2026-12-16)
+
+Medidor: código real del servidor, personajes fuertes quietos en su zona, sin caminar ni morir. Es el **máximo** posible.
+
+### 6.1 Monstruos por hora
+
+«Muerte en 1 / 3 / 8 s» = lo que tarda un monstruo si lo pegas tú solo (§23 del diseño: mapa alto sin reset ≈8 s, con 10 resets ≈2 s).
+
+| Cómo caza | Zona de 5 | Zona de 8 | Zona de 12 |
+|---|---|---|---|
+| DK con golpe básico | 2.650 · 1.140 · 430 | 2.800 · 1.170 · 430 | 2.740 · 1.110 · 430 |
+| DK con área | 3.660 · 2.580 · 1.440 | 6.010 · 4.320 · 2.310 | 8.820 · 6.480 · 3.450 |
+| DW con área | 4.450 · 2.850 · 1.570 | 7.240 · 4.570 · 2.550 | 10.540 · 7.500 · 3.720 |
+| Elfa con área | 4.450 · 3.030 · 1.590 | 7.110 · 4.680 · 2.520 | 10.410 · 6.970 · 3.780 |
+
+- **Sin reset** (8 s, zona de 8): ≈2.300 por hora. El diseño supuso 2.000: calza.
+- **Veteranos** (1 a 3 s): 4.300 a 10.500 por hora, es decir 2 a 5 veces lo supuesto. Las caídas y el reset van a esa velocidad.
+
+### 6.2 Grupo
+
+Un grupo de 5 en una zona de 12 mata 11.000 por hora (3 s) y 8.300 (8 s). Como cada miembro recibe la EXP completa más el 5 %, subía 2,1 y 2,9 veces más rápido que uno solo.
+**Decidido y programado (P11):** factor de grupo completo ×0,7 → 1,4 veces (3 s) y 2,0 veces (8 s). Se cambia en el panel.
+
+### 6.3 Reset y zen
+
+- Un reset (nivel 10 → 400) son 3.822 millones de EXP: ≈1.480 monstruos con ×500 siguiendo la ruta de mapas (≈40 min a 2.300 por hora).
+- **Decidido y programado:** zen que cae = nivel del monstruo × 60. Da ≈5,3 millones por reset siguiendo la ruta, como decía el diseño.
+
+### 6.4 Velocidad de caza contra el simulador (lo que tienes que mirar)
+
+El simulador suponía una caza más lenta que la medida. Corrido de nuevo (100 jugadores, 180 días, mismo calendario):
+
+| Caso | Stats llenos (días) | Llegan a 1.000 resets | Quedan a los 180 días | Precio Bless final |
+|---|---:|---:|---:|---:|
+| Lo supuesto antes (×500) | 11 | 23 % | 39 % | 4,0 M |
+| Caza medida moderada (×500) | 7 | 45 % | 17 % | 2,5 M |
+| Caza medida rápida (×500) | 6 | 71 % | 6 % | 0,3 M |
+| Moderada con ×250 | 12 | 32 % | 35 % | 0,6 M |
+| Moderada con ×125 | 22 | 18 % | 50 % | 0,3 M |
+| Rápida con ×125 | 15 | 33 % | 35 % | 0,3 M |
+
+Son supuestos de comportamiento, no jugadores reales: sirve la dirección, no el número exacto.
+
+**Decidido:** no toco el ×500 ni las caídas (los decidiste tú y la velocidad real depende de la vida de los monstruos, que se programa en B2 y B3). La reaparición queda en 3 s.
+**Propuesta para aprobar:** bajar la EXP a **×250** (VIP ×350, Premium ×450). Es un número en el panel.
+
+### 6.5 Duelos (cuenta a mano; las fórmulas nuevas no están programadas)
+
+Con lo decidido (poción 5 % por segundo, cura y buffs completos), en 11 de 49 cruces de clases **nadie muere nunca**.
+**Propuesta para B2** (cambia algo decidido, falta tu OK): entre jugadores, poción 2,5 %/s, cura a un tercio, buffs de vida y reducción a la mitad y daño ×0,85. Queda sin duelos eternos, mediana 18 s, entre 11 y 43 s; después se ajusta un factor por cada cruce.
+
+### 6.6 Cosas que interpreté
+
+- El tope de EXP ×1.500 no incluye el extra del mapa (jaulas).
+- Gemstone cae solo en Karutan, Swamp, Raklion y Vulcanus; Guardian cae desde el nivel 30.
+- La reaparición de 3 s vale para grupos de 5 o más en un cuadro de 7 × 7; el resto sigue como antes.
