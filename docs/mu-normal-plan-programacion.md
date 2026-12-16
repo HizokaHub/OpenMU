@@ -128,7 +128,9 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 
 **Cómo aplicarlo** (cuando quieras probarlo, en una base aparte): panel de administración → Actualizaciones → «MU normal: base rules», «drops and jewels», «social rules», «hunting zones» y «event calendar and travel», y reiniciar el servidor. Son opcionales: el servidor del MOBA no cambia si no se aplican.
 
-**Pendiente en el cliente** (sin esto se ve distinto de lo que hace el servidor): precio de venta que muestran los comerciantes (muestra 10 veces más), niveles de la lista de viaje (Swamp y Vulcanus), regla de Gens de Vulcanus, icono de PK, **barra de EXP** (el cliente calcula solo el siguiente nivel con la tabla normal: hay que aplicarle el doble sin afectar al MOBA).
+**Pendiente en el cliente** (sin esto se ve distinto de lo que hace el servidor): precio de venta que muestran los comerciantes (muestra 10 veces más), niveles de la lista de viaje (Swamp y Vulcanus), regla de Gens de Vulcanus, icono de PK.
+
+**Barra de EXP del cliente (2026-12-16): arreglada y compilada** (`mu-main`, rama `moba-camera`): toma del servidor cuántas veces pide la tabla original al entrar, así el MOBA no cambia. Sin probar en juego.
 
 ## 6. Lo medido y lo decidido con eso (2026-12-16)
 
