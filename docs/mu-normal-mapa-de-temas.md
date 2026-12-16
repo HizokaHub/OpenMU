@@ -23,7 +23,7 @@
 - Packs de WCoins: ajustarlos al nuevo precio del VIP (§64, 18 y). MACH y contador los maneja el usuario: no recordárselos.
 - Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
-**Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
+**Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11; decisiones en §69) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -2230,3 +2230,7 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **10. Mascotas y monturas (DECIDIDO 2026-12-14: A). A programar.** Dinorant, Fenrir, Dark Horse y Dark Raven desde el primer día, con las recetas de hoy. Antes de abrir, comprobar que los materiales caigan y que cada montura funcione (recetas vistas en el código, sin probar; caída de materiales sin revisar).
 
 **Resumen de las opcionales:** 1 guía en F1 · 2 rankings acumulados y perfil básico · 3 avisos en Discord · 4 logros aplazados · 5 tienda de apariencia no al abrir · 6 sin premio diario · 7 sin invitaciones · 8 EXP ×1,5 todos los fines de semana · 9 mercaderes ambulantes, misiones fijas · 10 todas las monturas.
+
+## 69. Problemas del simulador (P1-P11): decisiones
+
+**P1, los resets se terminan en ≈3 semanas (DECIDIDO 2026-12-16: A). A programar.** Se abre **sin grand reset** (como ya estaba, §63 A1), pero queda **programado y apagado**, para que el usuario lo encienda cuando los primeros se acerquen a 1.000. Los premios por hito se cobran **una sola vez**. Simulado: quedan 66 de cada 100 a los 6 meses, contra 38 sin nada. No se bajó la EXP ×500. **Falta al programar:** qué da y qué cuesta cada grand reset (base: §42) y cómo cuentan los rangos de salas después (propuesto, sin confirmar: sumar 1.000 por cada grand reset).
