@@ -53,9 +53,9 @@ public class MuNormalRulesUpdatePlugIn : UpdatePlugInBase, IOptionalConfiguratio
         gameConfiguration.ExperienceRate = 500;
         gameConfiguration.MasterExperienceRate = 100;
 
-        Configure<MuNormalFeaturePlugIn>(context, gameConfiguration, new MuNormalConfiguration());
-        Configure<ResetFeaturePlugIn>(context, gameConfiguration, CreateResetConfiguration());
-        Configure<HappyHourPlugIn>(context, gameConfiguration, CreateHappyHourConfiguration());
+        PlugInSettings.Configure<MuNormalFeaturePlugIn>(context, gameConfiguration, new MuNormalConfiguration());
+        PlugInSettings.Configure<ResetFeaturePlugIn>(context, gameConfiguration, CreateResetConfiguration());
+        PlugInSettings.Configure<HappyHourPlugIn>(context, gameConfiguration, CreateHappyHourConfiguration());
 
         return ValueTask.CompletedTask;
     }
@@ -93,19 +93,4 @@ public class MuNormalRulesUpdatePlugIn : UpdatePlugInBase, IOptionalConfiguratio
         ExperienceMultiplier = 1.5f,
     };
 
-    private static void Configure<TPlugIn>(IContext context, GameConfiguration gameConfiguration, object configuration)
-    {
-        var typeId = typeof(TPlugIn).GUID;
-        var plugInConfiguration = gameConfiguration.PlugInConfigurations.FirstOrDefault(c => c.TypeId == typeId);
-        if (plugInConfiguration is null)
-        {
-            plugInConfiguration = context.CreateNew<PlugInConfiguration>();
-            plugInConfiguration.SetGuid(typeId);
-            plugInConfiguration.TypeId = typeId;
-            gameConfiguration.PlugInConfigurations.Add(plugInConfiguration);
-        }
-
-        plugInConfiguration.IsActive = true;
-        plugInConfiguration.SetConfiguration(configuration, null);
-    }
 }

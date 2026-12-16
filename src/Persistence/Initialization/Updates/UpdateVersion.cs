@@ -565,4 +565,9 @@ public enum UpdateVersion
     /// The version of the <see cref="MuNormalDropsUpdatePlugIn"/>.
     /// </summary>
     MuNormalDrops = 201,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalSocialUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalSocial = 202,
 }

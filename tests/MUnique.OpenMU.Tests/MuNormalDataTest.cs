@@ -9,6 +9,7 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuNormal;
+using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
@@ -81,6 +82,30 @@ public class MuNormalDataTest
         var kantata = configuration.ItemSetGroups.First(s => s.Name == "Kantata");
         var excellentChance = kantata.Options!.PossibleOptions.Single(o => o.PowerUpDefinition!.TargetAttribute == Stats.ExcellentDamageChance);
         Assert.That(excellentChance.PowerUpDefinition!.Boost!.ConstantValue.Value, Is.EqualTo(0.10f));
+    }
+
+    /// <summary>
+    /// Verifies the update of the social rules.
+    /// </summary>
+    [Test]
+    public async Task SocialUpdateAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+
+        await new MuNormalSocialUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var wandering = configuration.Maps
+            .SelectMany(m => m.MonsterSpawns)
+            .Where(s => s.MonsterDefinition?.Number is 229 or 568)
+            .ToList();
+        Assert.That(wandering.Select(s => s.MonsterDefinition!.Number).Distinct().Count(), Is.EqualTo(2));
+        Assert.That(wandering, Has.Count.EqualTo(2));
+        Assert.That(wandering.All(s => s.SpawnTrigger == SpawnTrigger.Automatic), Is.True);
+        Assert.That(configuration.GlobalBaseAttributeValues.Single(v => v.Definition!.Id == Stats.MaximumAllianceSize.Id).Value, Is.EqualTo(3));
+        Assert.That(configuration.PlugInConfigurations.Single(c => c.TypeId == typeof(PlayerLosesExperienceAfterDeathPlugIn).GUID).IsActive, Is.False);
     }
 
     /// <summary>

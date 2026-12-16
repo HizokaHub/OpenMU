@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Guild;
 
 using MUnique.OpenMU.GameLogic.Views.Guild;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.Interfaces;
 
 /// <summary>
@@ -49,6 +50,15 @@ public class GuildRequestAnswerAction
             || lastGuildRequester.PlayerState.CurrentState != PlayerState.EnteredWorld)
         {
             await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.GuildMasterOrRequesterIsBusy)).ConfigureAwait(false);
+        }
+
+        if (accept
+            && player.GameContext.GetMuNormalRules() is { MaximumGuildMembers: > 0 } rules
+            && (await guildServer.GetGuildListAsync(player.GuildStatus.GuildId).ConfigureAwait(false)).Count >= rules.MaximumGuildMembers)
+        {
+            await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.GuildFull)).ConfigureAwait(false);
+            player.LastGuildRequester = null;
+            return;
         }
 
         if (accept)

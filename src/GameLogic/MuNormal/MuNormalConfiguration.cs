@@ -52,6 +52,12 @@ public class MuNormalConfiguration
     public string TimeZoneId { get; set; } = "America/Santiago";
 
     /// <summary>
+    /// Gets or sets the maximum number of members of a guild. With 0, there is no limit.
+    /// </summary>
+    [Display(Name = "Maximum guild members")]
+    public int MaximumGuildMembers { get; set; } = 25;
+
+    /// <summary>
     /// Gets or sets the number of resets which unlocks the master experience.
     /// </summary>
     [Display(Name = "Resets required for master experience")]
