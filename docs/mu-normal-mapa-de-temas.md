@@ -2238,3 +2238,5 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **P2, el set +15 no dura 3 meses para todos (DECIDIDO 2026-12-16: A).** Se deja como está: quien juega 3-6 h tarda ≈99 días y el más dedicado ≈1 mes (simulado); no se bajan los excelentes. **Falta:** simular las cajas generosas (§64, 19), que lo adelantan y no estaban en el informe.
 
 **P3, sobran Soul y Chaos (DECIDIDO 2026-12-16: C, dejarlo así).** Soul barata ayuda a los nuevos; no se cambian caídas ni costos por este motivo. La Chaos tiene gasto nuevo con los sets de 5 huecos (≈95 por set, un paso = 1 Chaos) y **puede incluso faltar** (≈300 h solo cazando, calculado, sin contar eventos): simular.
+
+**P4, excelentes y ancient no valen nada (DECIDIDO 2026-12-16: A, dejarlo así).** Las semillas de socket (excelente + ancient) les dan gasto: ≈39 de cada una por set de 5 huecos. Sin reciclaje por ahora. **Simular con 5 huecos:** el ancient (solo Chaos Castle y Land of Trials) podría pasar de sobrar a faltar.
