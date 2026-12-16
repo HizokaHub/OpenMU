@@ -126,8 +126,22 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
         switch (mixResult)
         {
             case MixResult.Disappear:
+            case MixResult.ExcellentOrAncientKeptAtLevelSix:
                 var point = player.GameContext.PlugInManager.GetPlugInPoint<IItemDestroyedPlugIn>();
-                foreach (var item in itemLink.Items)
+                var lostItems = itemLink.Items.ToList();
+                if (mixResult == MixResult.ExcellentOrAncientKeptAtLevelSix)
+                {
+                    lostItems = lostItems.Where(item => !item.IsExcellent() && !item.IsAncient()).ToList();
+                    foreach (var item in itemLink.Items.Except(lostItems))
+                    {
+                        var previousLevel = item.Level;
+                        item.Level = 6;
+                        item.Durability = item.GetMaximumDurabilityOfOnePiece();
+                        player.Logger.LogDebug("Item {0} was downgraded from level {1} to 6.", item, previousLevel);
+                    }
+                }
+
+                foreach (var item in lostItems)
                 {
                     player.Logger.LogDebug("Item {0} is getting destroyed.", item);
                     await player.TemporaryStorage!.RemoveItemAsync(item).ConfigureAwait(false);

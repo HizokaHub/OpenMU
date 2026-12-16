@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuNormal;
+using MUnique.OpenMU.PlugIns;
 using Nito.AsyncEx;
 
 /// <summary>
@@ -20,6 +21,8 @@ public class DefaultDropGenerator : IDropGenerator
     private const int BaseMoneyDrop = 7;
     private const int DropLevelMaxGap = 12;
     private const int SkillDropChancePercent = 50;
+
+    private readonly MuNormalConfiguration? _muNormalRules;
 
     private const byte DefaultMaxItemOptionLevelDrop = 3;
     private const byte MinItemOptionLevelDrop = 1;
@@ -49,6 +52,10 @@ public class DefaultDropGenerator : IDropGenerator
     public DefaultDropGenerator(GameConfiguration config, IRandomizer randomizer)
     {
         this._excellentItemDropLevelDelta = config.ExcellentItemDropLevelDelta;
+        var muNormalPlugInId = typeof(MuNormalFeaturePlugIn).GUID;
+        this._muNormalRules = config.PlugInConfigurations?
+            .FirstOrDefault(c => c.TypeId == muNormalPlugInId && c.IsActive)?
+            .GetConfiguration<MuNormalConfiguration>(null);
         this._randomizer = randomizer;
         this._maxItemOptionLevelDrop = IsValidOptionLevelDrop(config.MaximumItemOptionLevelDrop)
             ? config.MaximumItemOptionLevelDrop
@@ -146,7 +153,9 @@ public class DefaultDropGenerator : IDropGenerator
             return null;
         }
 
-        item.Level = GetItemLevelByMonsterLevel(item.Definition!, monsterLevel);
+        item.Level = !isSocketItem && this._muNormalRules?.GetDroppedItemLevel(this._randomizer.NextInt(0, 10000) / 10000.0) is { } level
+            ? Math.Min(level, item.Definition!.MaximumItemLevel)
+            : GetItemLevelByMonsterLevel(item.Definition!, monsterLevel);
         item.Durability = item.GetMaximumDurabilityOfOnePiece();
         return item;
     }
@@ -198,6 +207,7 @@ public class DefaultDropGenerator : IDropGenerator
         item.HasSkill = item.CanHaveSkill(); // every excellent item got skill
 
         this.AddRandomExcOptions(item);
+        this.AddExcellentLuck(item);
         item.Durability = item.GetMaximumDurabilityOfOnePiece();
         return item;
     }
@@ -420,6 +430,27 @@ public class DefaultDropGenerator : IDropGenerator
                 };
                 item.ItemOptions.Add(itemOptionLink);
             }
+        }
+    }
+
+    /// <summary>
+    /// Adds the luck option with the extra chance which excellent items have in the MU normal game.
+    /// </summary>
+    /// <param name="item">The excellent item, which already had the normal chance to get luck.</param>
+    private void AddExcellentLuck(Item item)
+    {
+        if (this._muNormalRules is not { ExcellentLuckChance: > 0 } rules
+            || item.ItemOptions.Any(link => object.Equals(link.ItemOption?.OptionType, ItemOptionTypes.Luck))
+            || item.Definition!.PossibleItemOptions.FirstOrDefault(o => o.PossibleOptions.Any(p => object.Equals(p.OptionType, ItemOptionTypes.Luck))) is not { } luck
+            || luck.AddChance >= 1)
+        {
+            return;
+        }
+
+        var extraChance = (rules.ExcellentLuckChance - luck.AddChance) / (1 - luck.AddChance);
+        if (extraChance > 0 && this._randomizer.NextRandomBool((double)extraChance))
+        {
+            item.ItemOptions.Add(new ItemOptionLink { ItemOption = luck.PossibleOptions.First() });
         }
     }
 

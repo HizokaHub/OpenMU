@@ -6,6 +6,8 @@ namespace MUnique.OpenMU.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.Resets;
 using MUnique.OpenMU.Persistence.InMemory;
@@ -46,6 +48,53 @@ public class MuNormalDataTest
         Assert.That(ResetProgressionCalculator.Calculate(50, 0, reset).RequiredZen, Is.EqualTo(2_000_000));
         Assert.That(ResetProgressionCalculator.Calculate(50, 0, reset).PointsForReset, Is.Zero);
         Assert.That(Read<MuNormalFeaturePlugIn, MuNormalConfiguration>(configuration).MinimumResetsForMaster, Is.EqualTo(130));
+    }
+
+    /// <summary>
+    /// Verifies the update of drops, jewels, combinations and the Kantata set.
+    /// </summary>
+    [Test]
+    public async Task DropsUpdateAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+
+        await new MuNormalRulesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+        await new MuNormalDropsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var lorencia = configuration.Maps.First(m => m.Number == 0 && m.Discriminator == 0);
+        Assert.That(lorencia.DropItemGroups.Where(g => g.ItemType == SpecialItemType.Jewel).Select(g => g.Chance).Sum(), Is.EqualTo(0.0014).Within(0.000001));
+        var swamp = configuration.Maps.First(m => m.Number == 56);
+        Assert.That(swamp.DropItemGroups.Any(g => g.Description == "Gemstone"), Is.True);
+        var landOfTrials = configuration.Maps.First(m => m.Number == 31);
+        Assert.That(landOfTrials.DropItemGroups.Count(g => g.PossibleItems.Any(i => i.Group == 14 && i.Number == 31)), Is.EqualTo(1));
+        Assert.That(configuration.ExcellentItemDropLevelDelta, Is.Zero);
+
+        var upgrades = configuration.Monsters
+            .SelectMany(m => m.ItemCraftings)
+            .SelectMany(c => c.SimpleCraftingSettings?.RequiredItems ?? Enumerable.Empty<ItemCraftingRequiredItem>())
+            .Count(r => r.FailResult == MixResult.ExcellentOrAncientKeptAtLevelSix);
+        Assert.That(upgrades, Is.EqualTo(6));
+
+        var kantata = configuration.ItemSetGroups.First(s => s.Name == "Kantata");
+        var excellentChance = kantata.Options!.PossibleOptions.Single(o => o.PowerUpDefinition!.TargetAttribute == Stats.ExcellentDamageChance);
+        Assert.That(excellentChance.PowerUpDefinition!.Boost!.ConstantValue.Value, Is.EqualTo(0.10f));
+    }
+
+    /// <summary>
+    /// Verifies the chances of the levels of dropped items.
+    /// </summary>
+    [TestCase(0.0, 0)]
+    [TestCase(0.39, 0)]
+    [TestCase(0.40, 1)]
+    [TestCase(0.66, 2)]
+    [TestCase(0.84, 3)]
+    [TestCase(0.999, 4)]
+    public void DroppedItemLevel(double random, int expectedLevel)
+    {
+        Assert.That(new MuNormalConfiguration().GetDroppedItemLevel(random), Is.EqualTo((byte)expectedLevel));
     }
 
     private static TConfiguration Read<TPlugIn, TConfiguration>(GameConfiguration configuration)

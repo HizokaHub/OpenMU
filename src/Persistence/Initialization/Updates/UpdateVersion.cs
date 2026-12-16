@@ -560,4 +560,9 @@ public enum UpdateVersion
     /// to stay apart from the numbers of the MOBA updates until both are merged.
     /// </summary>
     MuNormalRules = 200,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalDropsUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalDrops = 201,
 }

@@ -18,6 +18,20 @@ public class MuNormalConfiguration
     public float MoneyPerMonsterLevel { get; set; } = 60;
 
     /// <summary>
+    /// Gets or sets the relative chances of the levels +0, +1, +2 and so on of a normal item
+    /// which is dropped by a monster, separated by commas. Empty keeps the original rule.
+    /// </summary>
+    [Display(Name = "Level chances of dropped items")]
+    public string DroppedItemLevelChances { get; set; } = "40,25,18,12,5";
+
+    /// <summary>
+    /// Gets or sets the chance of an excellent item to have luck. With 0, excellent items have the
+    /// same chance as normal ones.
+    /// </summary>
+    [Display(Name = "Luck chance of excellent items")]
+    public float ExcellentLuckChance { get; set; } = 0.5f;
+
+    /// <summary>
     /// Gets or sets the maximum total experience multiplier (server rate, account bonuses, events
     /// and weekends together). The bonus of a map (e.g. the cages of the arena) is not included.
     /// With 0, there is no limit.

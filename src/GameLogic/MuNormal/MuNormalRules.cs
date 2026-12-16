@@ -76,6 +76,37 @@ public static class MuNormalRules
     }
 
     /// <summary>
+    /// Gets the level of a normal item which is dropped by a monster.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="random">A random number from 0 (inclusive) to 1 (exclusive).</param>
+    /// <returns>The level, or <c>null</c> when the original rule applies.</returns>
+    public static byte? GetDroppedItemLevel(this MuNormalConfiguration rules, double random)
+    {
+        var chances = rules.DroppedItemLevelChances
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(text => double.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var value) ? Math.Max(value, 0) : 0)
+            .ToList();
+        var total = chances.Sum();
+        if (total <= 0)
+        {
+            return null;
+        }
+
+        var remaining = random * total;
+        for (byte level = 0; level < chances.Count; level++)
+        {
+            remaining -= chances[level];
+            if (remaining < 0)
+            {
+                return level;
+            }
+        }
+
+        return (byte)(chances.Count - 1);
+    }
+
+    /// <summary>
     /// Gets the zen of a money drop of a monster.
     /// </summary>
     /// <param name="rules">The rules.</param>
