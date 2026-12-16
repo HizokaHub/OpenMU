@@ -2252,3 +2252,5 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **P8, las jaulas casi no se usan (DECIDIDO 2026-12-16). A programar.** Jaulas con **2,5 veces más EXP**, monstruos igual de fuertes, joyas, zen y excelentes como en cualquier mapa (ya no la mitad) y **sin piezas de set**: el set se busca en los mapas. Reemplaza el «+25 % EXP y mitad de objetos». Sin simular; lo probado con objetos normales daba 17 % de la caza (6-129 resets), y sin sets será algo menos.
 
 **P9, se pierde la mitad de la EXP de premios (DECIDIDO 2026-12-16: A).** Se deja la reserva de 3 resets (§63 A2) sin cambios; a los de 1.000 resets les da uso el grand reset (P1).
+
+**P10, el tope de 10 h casi no cambia nada (DECIDIDO 2026-12-16: A).** Se deja el tope: protege contra varias cuentas cazando, que el simulador no mide.
