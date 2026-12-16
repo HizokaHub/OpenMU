@@ -88,7 +88,7 @@ public class MuNormalConfiguration
     /// than a single player.
     /// </summary>
     [Display(Name = "Experience factor of a full party")]
-    public float FullPartyExperienceFactor { get; set; } = 1;
+    public float FullPartyExperienceFactor { get; set; } = 0.7f;
 
     /// <summary>
     /// Gets or sets the number of room ranks below the strongest party member from which on a
