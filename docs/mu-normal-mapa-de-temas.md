@@ -11,7 +11,7 @@
 
 **Cómo trabajamos:** un tema a la vez, en el orden de la §3. En cada tema: explicación, lo que hay hoy y **3 recomendaciones**; el usuario elige y se anota en la §7. En cada clase revisar también **sus buffs** (pedido del usuario, 2026-12-12). Todo en español y explicado con claridad. **No cambiar lógica ni configuración del juego** hasta que el usuario lo pida.
 
-**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); la 19 (cajas) decidida: C (§64, 19); **la 20 (viajes) decidida: A. Las 20 obligatorias están completas; las 10 opcionales decididas (§68). Sigue: revisar P1-P11 del informe del simulador y luego el plan de programación por bloques.** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
+**Dónde vamos (2026-12-14):** los 13 temas están definidos y los pendientes repasados (§62). **Sigue el segundo repaso, §63:** las 10 preguntas decididas (anotadas en §63). **De las 20 cosas obligatorias (§63 B), 1 a 17 decididas; la 18 (VIP, tienda y cobro) cerrada (§64, leer 18 w); duelos con apuesta en zen decididos (18 n); la 19 (cajas) decidida: C (§64, 19); **la 20 (viajes) decidida: A. Las 20 obligatorias están completas; las 10 opcionales decididas (§68). P1-P11 del simulador decididos (§69). Sigue: lo que falta definir del juego y el plan de programación por bloques.** (decisiones en §64; moderación en [mu-normal-moderacion.md](mu-normal-moderacion.md)); después, las 10 opcionales y el plan de programación por bloques. **Sockets y set +15: decidido el 2026-12-14, ver §66** (§65 es el historial); las recomendaciones y respuestas, en §67 (la receta quedó decidida: ver §66). Las secciones posteriores mandan sobre las anteriores; lo decidido en §63 manda sobre todo lo anterior.
 
 **Cabos sueltos al cortar el 2026-12-14:**
 
@@ -23,7 +23,7 @@
 - Packs de WCoins: ajustarlos al nuevo precio del VIP (§64, 18 y). MACH y contador los maneja el usuario: no recordárselos.
 - Probar antes de abrir: carga de Castle Siege (75 por bando, varios bandos); Barracks y Refuge; objeto de misión de Hell Maine y Phoenix (§64 punto 9).
 
-**Informe del simulador ya disponible** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Pendiente revisar sus 11 problemas (P1-P11; decisiones en §69) antes del plan de programación**, en especial: set +15 en ≈1 mes y 1.000 resets en ≈30 días (preliminar) contra lo calculado; grupos de caza, reserva de EXP, sin grand reset.
+**Informe del simulador** (`mu-normal-simulacion-informe.md`; `tools/mu_sim` no se toca desde el diseño). **Sus 11 problemas (P1-P11) quedaron decididos el 2026-12-16 (§69).** Falta simular: cajas generosas, sockets de 5 huecos (Chaos y ancient), mapas de sockets fuertes, jaulas nuevas y caza en grupo. Sigue: lo que falta definir del juego y el plan de programación por bloques.
 
 **Cómo va cada jefe:** ficha corta con mecánica y premio propio, 3 opciones por punto. Ya es común a todos: salas por rango (6, §28); zen = 3 veces 10 min de caza del rango; EXP = 30 min de caza; joyas por sala 1-2: 1, 3-4: 2, 5-6: 3; reparto por daño (§25); premios al Baúl por cuenta, uno por cuenta en cada aparición; PK libre (§26-§28).
 
@@ -2254,3 +2254,7 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **P9, se pierde la mitad de la EXP de premios (DECIDIDO 2026-12-16: A).** Se deja la reserva de 3 resets (§63 A2) sin cambios; a los de 1.000 resets les da uso el grand reset (P1).
 
 **P10, el tope de 10 h casi no cambia nada (DECIDIDO 2026-12-16: A).** Se deja el tope: protege contra varias cuentas cazando, que el simulador no mide.
+
+**P11, la caza en grupo puede acelerar mucho todo (DECIDIDO 2026-12-16: A). A programar.** Hoy cada miembro recibe la EXP completa de cada monstruo del grupo más 5 % por miembro extra (`Party.cs`), así que 5 pueden subir ≈6 veces más rápido. Se deja el reparto **configurable**, se **mide con bots antes de abrir** y, si un grupo de 5 sube más del doble de rápido que uno solo, se baja hasta ese doble.
+
+**Con esto P1-P11 quedan decididos.**
