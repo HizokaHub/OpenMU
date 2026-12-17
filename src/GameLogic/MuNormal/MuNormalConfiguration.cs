@@ -242,42 +242,6 @@ public class MuNormalConfiguration
     public float ComboDamageFactor { get; set; } = 1.75f;
 
     /// <summary>
-    /// Gets or sets the damage factor of the third spell of an elemental chain of a Grand Master.
-    /// </summary>
-    [Display(Name = "Elemental chain damage factor")]
-    public double ChainDamageFactor { get; set; } = 1.75;
-
-    /// <summary>
-    /// Gets or sets the additional damage per mark which the finisher of a High Elf consumes.
-    /// </summary>
-    [Display(Name = "Damage per mark of the hunter")]
-    public double MarkDamageFactor { get; set; } = 0.3;
-
-    /// <summary>
-    /// Gets or sets the numbers of the skills of the High Elf which consume the marks, separated by commas.
-    /// </summary>
-    [Display(Name = "Skills which consume the marks (52 = Penetration)")]
-    public string ElfFinisherSkills { get; set; } = "52";
-
-    /// <summary>
-    /// Gets or sets the damage factor of the powered attack of a mixed Duel Master.
-    /// </summary>
-    [Display(Name = "Arcane edge damage factor")]
-    public double ArcaneEdgeFactor { get; set; } = 1.5;
-
-    /// <summary>
-    /// Gets or sets the damage factor of a Summoner against targets with her curse.
-    /// </summary>
-    [Display(Name = "Damage factor against cursed targets")]
-    public double CurseDamageFactor { get; set; } = 1.25;
-
-    /// <summary>
-    /// Gets or sets the damage factor of the classes without a mechanic of their own (Dark Lord, Rage Fighter, pure Duel Master).
-    /// </summary>
-    [Display(Name = "Damage factor of classes without mechanic")]
-    public double ClassWithoutMechanicFactor { get; set; } = 1.12;
-
-    /// <summary>
     /// Gets or sets a value indicating whether a new Dark Lord starts with a Dark Raven.
     /// </summary>
     [Display(Name = "Dark Raven for new Dark Lords")]

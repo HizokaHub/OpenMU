@@ -66,7 +66,7 @@ public static class MuNormalBuffs
     /// <summary>The skill number of Heal.</summary>
     public const short HealSkill = 26;
 
-    private static readonly ConditionalWeakTable<IAttackable, ConcurrentDictionary<short, Note>> Notes = new();
+    private static readonly ConditionalWeakTable<IAttackable, ConcurrentDictionary<short, double>> Notes = new();
 
     private static readonly ConditionalWeakTable<IAttackable, ConcurrentDictionary<IAttacker, DateTime>> Sleeps = new();
 
@@ -156,7 +156,7 @@ public static class MuNormalBuffs
             return true;
         }
 
-        Notes.GetOrCreateValue(target)[effectNumber] = new Note(strength, caster);
+        NoteEffect(target, effectNumber, strength);
         switch (effectNumber)
         {
             case SwellLife or IncreaseHealth:
@@ -188,9 +188,8 @@ public static class MuNormalBuffs
     /// <param name="target">The receiver.</param>
     /// <param name="effectNumber">The number of the magic effect.</param>
     /// <param name="strength">The strength.</param>
-    /// <param name="caster">The caster.</param>
-    public static void NoteEffect(IAttackable target, short effectNumber, double strength, IAttacker caster)
-        => Notes.GetOrCreateValue(target)[effectNumber] = new Note(strength, caster);
+    public static void NoteEffect(IAttackable target, short effectNumber, double strength)
+        => Notes.GetOrCreateValue(target)[effectNumber] = strength;
 
     /// <summary>
     /// Gets the strength of an effect which is active on the target right now.
@@ -199,33 +198,9 @@ public static class MuNormalBuffs
     /// <param name="effectNumber">The number of the magic effect.</param>
     /// <returns>The strength, or 0 if the effect is not active.</returns>
     public static double ValueOn(IAttackable target, short effectNumber)
-        => Notes.TryGetValue(target, out var notes) && notes.TryGetValue(effectNumber, out var note) && IsActive(target, effectNumber)
-            ? note.Strength
+        => Notes.TryGetValue(target, out var notes) && notes.TryGetValue(effectNumber, out var strength) && IsActive(target, effectNumber)
+            ? strength
             : 0;
-
-    /// <summary>
-    /// Determines whether the target has a curse of this caster.
-    /// </summary>
-    /// <param name="target">The target.</param>
-    /// <param name="caster">The caster.</param>
-    /// <returns><c>true</c>, if a curse of the caster is active.</returns>
-    public static bool IsCursedBy(IAttackable target, IAttacker caster)
-    {
-        if (!Notes.TryGetValue(target, out var notes))
-        {
-            return Sleeps.TryGetValue(target, out var sleepOnly) && sleepOnly.ContainsKey(caster) && IsActive(target, Sleep);
-        }
-
-        foreach (var number in new[] { WeaknessSummoner, Weakness, Innovation })
-        {
-            if (notes.TryGetValue(number, out var note) && ReferenceEquals(note.Caster, caster) && IsActive(target, number))
-            {
-                return true;
-            }
-        }
-
-        return Sleeps.TryGetValue(target, out var sleeps) && sleeps.ContainsKey(caster) && IsActive(target, Sleep);
-    }
 
     /// <summary>
     /// Takes the right to heal the target, which is given once in two seconds.
@@ -286,8 +261,6 @@ public static class MuNormalBuffs
 
         return result;
     }
-
-    private sealed record Note(double Strength, IAttacker Caster);
 
     private sealed class HealTime
     {

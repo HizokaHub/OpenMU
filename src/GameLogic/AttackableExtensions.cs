@@ -973,8 +973,7 @@ public static class AttackableExtensions
             }
         }
 
-        // Buffs and curses on the attacker, the factor of the class and its mechanic.
-        MuNormal.SpellElement? chainElement = null;
+        // Buffs and curses on the attacker.
         if (attacker is IAttackable weakened)
         {
             damage *= 1 - Math.Max(
@@ -992,18 +991,6 @@ public static class AttackableExtensions
                 damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.Expansion);
             }
 
-            damage *= MuNormal.MuNormalMechanics.GetClassFactor(rules, classNumber, attackerPlayer.Attributes![Stats.TotalStrength], attackerPlayer.Attributes![Stats.TotalEnergy]);
-            if (classNumber / 4 == 5 && MuNormal.MuNormalBuffs.IsCursedBy(defender, attackerPlayer))
-            {
-                damage *= rules.CurseDamageFactor;
-            }
-
-            if (raven is null)
-            {
-                var (factor, element) = MuNormal.MuNormalMechanics.Apply(rules, attackerPlayer, defender, skill);
-                damage *= factor;
-                chainElement = element;
-            }
         }
 
         double defense = 0;
@@ -1017,7 +1004,7 @@ public static class AttackableExtensions
         }
 
         defense *= 1 - MuNormal.MuNormalBuffs.ValueOn(defender, MuNormal.MuNormalBuffs.Innovation);
-        defense *= MuNormal.MuNormalMechanics.GetDefenseFactor(defender);
+        defense *= MuNormal.MuNormalCombo.GetDefenseFactor(defender);
 
         // Wizards and summoners: the strength ignores a part of the defense.
         if (attackerPlayer?.SelectedCharacter?.CharacterClass?.Number / 4 is 0 or 5)
@@ -1025,7 +1012,7 @@ public static class AttackableExtensions
             defense *= 1 - (rules.StrengthDefenseIgnoreMaximum * MuNormal.MuNormalCombat.Curve(rules, attackerPlayer!.Attributes![Stats.TotalStrength]));
         }
 
-        if (MuNormal.MuNormalMechanics.IgnoresDefense(skill, isCombo) || Rand.NextRandomBool(attacker.Attributes[Stats.DefenseIgnoreChance]))
+        if (MuNormal.MuNormalCombo.IgnoresDefense(skill, isCombo) || Rand.NextRandomBool(attacker.Attributes[Stats.DefenseIgnoreChance]))
         {
             defense = 0;
             attributes |= DamageAttributes.IgnoreDefense;
@@ -1073,9 +1060,9 @@ public static class AttackableExtensions
             damage /= 2;
         }
 
-        if (attackerPlayer is not null && raven is null)
+        if (attackerPlayer is not null && raven is null && isCombo)
         {
-            MuNormal.MuNormalMechanics.AfterHit(attackerPlayer, defender, skill, isCombo, chainElement, damage);
+            MuNormal.MuNormalCombo.AfterFinisher(attackerPlayer, defender, skill, damage);
         }
 
         return defender.GetHitInfo((uint)Math.Clamp(damage, 1, int.MaxValue), attributes, attacker, (uint)manaToll);

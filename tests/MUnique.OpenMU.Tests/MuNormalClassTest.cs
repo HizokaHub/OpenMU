@@ -8,7 +8,7 @@ using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.MuNormal;
 
 /// <summary>
-/// Tests for the buffs and class mechanics of the "MU normal" game.
+/// Tests for the buffs and the combo of the "MU normal" game.
 /// </summary>
 [TestFixture]
 public class MuNormalClassTest
@@ -54,61 +54,12 @@ public class MuNormalClassTest
     }
 
     /// <summary>
-    /// The third different element in a row is powered, and the hits of one area spell count once.
+    /// The finisher of the combo makes a Blade Master about a quarter stronger than with one skill.
     /// </summary>
     [Test]
-    public void ElementalChain()
+    public void ComboGivesAQuarterMore()
     {
-        var chain = new MuNormalMechanics.ElementChain();
-
-        Assert.That(chain.Register(SpellElement.Fire, Start), Is.False);
-        Assert.That(chain.Register(SpellElement.Ice, Start.AddSeconds(1)), Is.False);
-        Assert.That(chain.Register(SpellElement.Lightning, Start.AddSeconds(2)), Is.True);
-        Assert.That(chain.Register(SpellElement.Lightning, Start.AddSeconds(2.05)), Is.True, "second target of the same cast");
-        Assert.That(chain.Register(SpellElement.Fire, Start.AddSeconds(3)), Is.False);
-        Assert.That(chain.Register(SpellElement.Fire, Start.AddSeconds(4)), Is.False, "the same element again");
-    }
-
-    /// <summary>
-    /// Three alternations give a powered attack; repeating one kind gives nothing.
-    /// </summary>
-    [Test]
-    public void ArcaneEdge()
-    {
-        var edge = new MuNormalMechanics.ArcaneEdge();
-        var powered = Enumerable.Range(0, 9).Select(i => edge.Register(i % 2 == 1, (short)(i % 2), Start.AddSeconds(i))).ToList();
-        Assert.That(powered, Is.EqualTo(new[] { false, false, false, false, true, false, false, false, true }));
-
-        var same = new MuNormalMechanics.ArcaneEdge();
-        Assert.That(Enumerable.Range(0, 9).Any(i => same.Register(false, 1, Start.AddSeconds(i))), Is.False);
-    }
-
-    /// <summary>
-    /// Only the classes and styles without a mechanic get the factor.
-    /// </summary>
-    [TestCase((byte)0, 100, 100, 1.0)]
-    [TestCase((byte)4, 100, 100, 1.0)]
-    [TestCase((byte)12, 1000, 100, 1.12)]
-    [TestCase((byte)12, 1000, 900, 1.0)]
-    [TestCase((byte)16, 100, 100, 1.12)]
-    [TestCase((byte)24, 100, 100, 1.12)]
-    public void ClassFactor(byte classNumber, double strength, double energy, double expected)
-    {
-        Assert.That(MuNormalMechanics.GetClassFactor(new MuNormalConfiguration(), classNumber, strength, energy), Is.EqualTo(expected));
-    }
-
-    /// <summary>
-    /// Every mechanic done well gives about a quarter more damage per second (the mixed Duel Master: 12 %).
-    /// </summary>
-    [Test]
-    public void MechanicsGiveAQuarterMore()
-    {
-        var rules = new MuNormalConfiguration();
-
-        Assert.That((2 + rules.ComboDamageFactor) / 3, Is.EqualTo(1.25).Within(0.01), "combo of 3 hits");
-        Assert.That((2 + rules.ChainDamageFactor) / 3, Is.EqualTo(1.25).Within(0.01), "chain of 3 spells");
-        Assert.That((5 + 1 + (5 * rules.MarkDamageFactor)) / 6, Is.EqualTo(1.25).Within(0.01), "5 marks and the finisher");
-        Assert.That((3 + rules.ArcaneEdgeFactor) / 4, Is.EqualTo(1.125).Within(0.01), "3 charges and the powered attack");
+        Assert.That((2 + new MuNormalConfiguration().ComboDamageFactor) / 3, Is.EqualTo(1.25).Within(0.01));
     }
 
     /// <summary>
@@ -119,10 +70,10 @@ public class MuNormalClassTest
     {
         var target = new Moq.Mock<IAttackable>().Object;
 
-        MuNormalMechanics.BreakArmor(target, Start);
+        MuNormalCombo.BreakArmor(target, Start);
 
-        Assert.That(MuNormalMechanics.GetDefenseFactor(target, Start.AddSeconds(3)), Is.EqualTo(0.85));
-        Assert.That(MuNormalMechanics.GetDefenseFactor(target, Start.AddSeconds(5)), Is.EqualTo(1));
+        Assert.That(MuNormalCombo.GetDefenseFactor(target, Start.AddSeconds(3)), Is.EqualTo(0.85));
+        Assert.That(MuNormalCombo.GetDefenseFactor(target, Start.AddSeconds(5)), Is.EqualTo(1));
     }
 
     /// <summary>
