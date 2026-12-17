@@ -66,6 +66,12 @@ if (args.ElementAtOrDefault(0) == "combate")
     return 0;
 }
 
+if (args.ElementAtOrDefault(0) == "buffs")
+{
+    await Buffs.MeasureAsync(configuration, gameContext, realInitializer, (await context.GetAsync<Account>()).ToList());
+    return 0;
+}
+
 var map = await gameContext.GetMapAsync((ushort)MapNumber) ?? throw new InvalidOperationException("sin mapa");
 
 // Personajes de la cuenta de prueba nivel 400 (equipados), puestos en el centro de la zona.
@@ -425,6 +431,102 @@ internal static class Combat
                 monster.Dispose();
                 await bot.DisposeAsync();
             }
+        }
+    }
+}
+
+/// <summary>Lanza cada buff y maldicion de verdad y compara antes y despues.</summary>
+internal static class Buffs
+{
+    public static async Task MeasureAsync(GameConfiguration configuration, GameContext gameContext, MapInitializer initializer, List<Account> accounts)
+    {
+        gameContext.PlugInManager.ActivatePlugIn(typeof(MuNormalFeaturePlugIn));
+        var feature = gameContext.FeaturePlugIns.GetPlugIn<MuNormalFeaturePlugIn>() ?? throw new InvalidOperationException("sin reglas del MU normal");
+        feature.Configuration = new MuNormalConfiguration { UseStatCurve = true };
+        var families = new Dictionary<string, int> { ["Dw"] = 0, ["Dk"] = 1, ["Elf"] = 2, ["Mg"] = 3, ["Dl"] = 4, ["Sum"] = 5, ["Rf"] = 6 };
+        Console.WriteLine("buff;lanza;recibe;vida antes;vida despues;hago antes;hago despues;recibo antes;recibo despues;otros");
+        var casts = new (string Label, string Caster, int Skill, bool OnMonster)[]
+        {
+            ("Swell Life", "Dk", 48, false), ("Barrera del alma", "Dw", 16, false), ("Expansion", "Dw", 233, false),
+            ("Greater Damage", "Elf", 28, false), ("Greater Defense", "Elf", 27, false), ("Critico", "Dl", 64, false),
+            ("Berserker", "Sum", 218, false), ("Reflexion", "Sum", 217, false), ("Weakness", "Sum", 221, true), ("Innovation", "Sum", 222, true),
+            ("Vida RF", "Rf", 267, false), ("Bloqueo RF", "Rf", 268, false), ("Ignorar defensa", "Rf", 266, false),
+        };
+        var spawnIndex = 0;
+        var map = await gameContext.GetMapAsync(33) ?? throw new InvalidOperationException("sin mapa");
+        foreach (var cast in casts)
+        {
+            var skill = configuration.Skills.FirstOrDefault(sk => sk.Number == cast.Skill);
+            var owner = accounts
+                .SelectMany(a => a.Characters.Select(c => (a.LoginName, Character: c)))
+                .Where(x => x.Character.CharacterClass!.Number / 4 == families[cast.Caster])
+                .OrderByDescending(x => x.LoginName == "test400")
+                .ThenBy(x => x.LoginName, StringComparer.Ordinal)
+                .FirstOrDefault();
+            if (skill is null || owner.Character is null)
+            {
+                Console.WriteLine($"{cast.Label};sin {(skill is null ? "habilidad" : "personaje")}");
+                continue;
+            }
+
+            var bot = new OfflinePlayer(gameContext) { MuHelperSettings = new Settings(0) };
+            if (!await bot.InitializeAsync(owner.LoginName, owner.Character.Name))
+            {
+                throw new InvalidOperationException("no parte " + owner.Character.Name);
+            }
+
+            var stats = bot.Attributes!;
+            foreach (var stat in new[] { Stats.BaseStrength, Stats.BaseAgility, Stats.BaseVitality, Stats.BaseEnergy, Stats.BaseLeadership })
+            {
+                if (bot.SelectedCharacter!.Attributes.Any(a => a.Definition == stat))
+                {
+                    stats[stat] = 65500;
+                }
+            }
+
+            var definition = map.Definition.MonsterSpawns.Select(sp => sp.MonsterDefinition!)
+                .Where(d => d.ObjectKind == NpcObjectKind.Monster && d.RespawnDelay < TimeSpan.FromMinutes(1))
+                .OrderByDescending(d => d[Stats.Level]).First();
+            var area = new BasicModel.MonsterSpawnArea
+            {
+                MonsterDefinition = definition, GameMap = map.Definition, X1 = 100, X2 = 200, Y1 = 100, Y2 = 200, Quantity = 1, SpawnTrigger = SpawnTrigger.Automatic,
+            };
+            var monster = (Monster)(await initializer.InitializeSpawnAsync(spawnIndex++, map, area))!;
+
+            async Task<(double Given, double Taken)> HitsAsync()
+            {
+                var given = 0.0;
+                var taken = 0.0;
+                const int Count = 4000;
+                for (var i = 0; i < Count; i++)
+                {
+                    var hit = await bot.CalculateDamageAsync(monster, null, false);
+                    given += hit.HealthDamage + hit.ShieldDamage;
+                    stats[Stats.CurrentMana] = stats[Stats.MaximumMana];
+                    var counter = await monster.CalculateDamageAsync(bot, null, false);
+                    taken += counter.HealthDamage + counter.ShieldDamage;
+                }
+
+                return (given / Count, taken / Count);
+            }
+
+            var lifeBefore = stats[Stats.MaximumHealth];
+            var before = await HitsAsync();
+            var entry = new SkillEntry { Skill = skill, Level = 0 };
+            IAttackable target = cast.OnMonster ? monster : bot;
+            var number = skill.MagicEffectDef!.Number;
+            for (var i = 0; i < 50 && !target.MagicEffectList.ActiveEffects.ContainsKey(number); i++)
+            {
+                await target.ApplyMagicEffectAsync(bot, entry);
+            }
+
+            var after = await HitsAsync();
+            var other = $"activo={target.MagicEffectList.ActiveEffects.ContainsKey(number)} valor={MuNormalBuffs.ValueOn(target, number):0.000} barrera={stats[Stats.SoulBarrierReceiveDecrement]:0.000} ignora={stats[Stats.DefenseIgnoreChance]:0.000} refleja={stats[Stats.DamageReflection]:0.000}";
+            Console.WriteLine(string.Join(';', cast.Label, cast.Caster, cast.OnMonster ? "monstruo" : "si mismo",
+                (long)lifeBefore, (long)stats[Stats.MaximumHealth], (long)before.Given, (long)after.Given, (long)before.Taken, (long)after.Taken, other));
+            await map.RemoveAsync(monster);
+            monster.Dispose();
+            await bot.DisposeAsync();
         }
     }
 }
