@@ -908,7 +908,8 @@ public static class AttackableExtensions
             MuNormal.MuNormalCombat.EnsureMonsterLife(rules, defendingMonster);
         }
 
-        var attackerPlayer = attacker as Player;
+        var raven = attacker as AttackerSurrogate;
+        var attackerPlayer = attacker as Player ?? raven?.Owner;
         var defenderPlayer = defender as Player;
         var attributes = DamageAttributes.Undefined;
 
@@ -931,18 +932,22 @@ public static class AttackableExtensions
         else
         {
             var stats = attackerPlayer.Attributes!;
+            var classNumber = attackerPlayer.SelectedCharacter!.CharacterClass!.Number;
             damage = MuNormal.MuNormalCombat.GetStatDamage(
                 rules,
-                attackerPlayer.SelectedCharacter!.CharacterClass!.Number,
+                classNumber,
                 new MuNormal.StatPoints(stats[Stats.TotalStrength], stats[Stats.TotalAgility], stats[Stats.TotalVitality], stats[Stats.TotalEnergy], stats[Stats.TotalLeadership]));
             damage *= 1 + MuNormal.MuNormalCombat.GetWeaponQuality(rules, attackerPlayer);
+            damage = raven is null
+                ? damage * MuNormal.MuNormalCombat.GetOwnDamageShare(rules, classNumber, stats[Stats.IsHorseEquipped] > 0)
+                : MuNormal.MuNormalCombat.GetRavenDamage(rules, damage, Pet.RavenCommandManager.GetAttackDelay(raven.Attributes[Stats.AttackSpeed]));
 
-            if (Rand.NextRandomBool(stats[Stats.ExcellentDamageChance]))
+            if (Rand.NextRandomBool(attacker.Attributes[Stats.ExcellentDamageChance]))
             {
                 damage *= 1.2;
                 attributes |= DamageAttributes.Excellent;
             }
-            else if (Rand.NextRandomBool(stats[Stats.CriticalDamageChance]))
+            else if (Rand.NextRandomBool(attacker.Attributes[Stats.CriticalDamageChance]))
             {
                 damage *= 1.1;
                 attributes |= DamageAttributes.Critical;
@@ -980,7 +985,7 @@ public static class AttackableExtensions
         damage *= Math.Max(remaining, 1 - rules.MaximumDamageReduction);
         if (attackerPlayer is not null)
         {
-            damage *= attacker.Attributes[Stats.AttackDamageIncrease] * damageFactor;
+            damage *= attackerPlayer.Attributes![Stats.AttackDamageIncrease] * damageFactor;
         }
 
         if (isCombo)

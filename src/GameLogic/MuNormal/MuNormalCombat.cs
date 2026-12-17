@@ -10,6 +10,7 @@ using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.Pet;
 using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 
 /// <summary>
@@ -65,6 +66,28 @@ public static class MuNormalCombat
 
         return rules.DamageScale * Curve(rules, main) * (1 + Curve(rules, second));
     }
+
+    /// <summary>
+    /// Gets the share of his full damage which a character does with his own hits. A Dark Lord shares it with
+    /// his pets: he keeps one part, the Dark Horse adds its part while he rides it, the Dark Raven does the rest.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="classNumber">The number of the character class.</param>
+    /// <param name="isRidingDarkHorse">If he rides a Dark Horse.</param>
+    /// <returns>The share.</returns>
+    public static double GetOwnDamageShare(MuNormalConfiguration rules, byte classNumber, bool isRidingDarkHorse)
+        => GetFamily(classNumber) != ClassFamily.DarkLord ? 1 : rules.DarkLordOwnShare + (isRidingDarkHorse ? rules.DarkHorseShare : 0);
+
+    /// <summary>
+    /// Gets the damage of one hit of the Dark Raven. It is a share of the damage of its master, per second, so it
+    /// stays worth it with every level of master and raven: a faster raven hits more often and weaker.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="masterDamage">The full damage of one hit of the master.</param>
+    /// <param name="ravenDelay">The time between two attacks of the raven.</param>
+    /// <returns>The damage.</returns>
+    public static double GetRavenDamage(MuNormalConfiguration rules, double masterDamage, TimeSpan ravenDelay)
+        => masterDamage * rules.DarkRavenShare * rules.ReferenceHitsPerSecond * ravenDelay.TotalSeconds;
 
     /// <summary>
     /// Gets the quality of one piece of equipment, relative to the best one.
@@ -191,7 +214,8 @@ public static class MuNormalCombat
     /// <returns>The rules, or <c>null</c> if the original formulas apply.</returns>
     public static MuNormalConfiguration? GetCombatRules(IAttacker attacker, IAttackable defender)
     {
-        var player = attacker as Player ?? defender as Player;
+        // A Dark Raven fights for its master.
+        var player = attacker as Player ?? (attacker as AttackerSurrogate)?.Owner ?? defender as Player;
         if (player is null
             || player.IsMobaClone
             || player.GameContext.GetMuNormalRules() is not { UseStatCurve: true } rules)
@@ -258,6 +282,11 @@ public static class MuNormalCombat
         if (fighter is Player player)
         {
             return !player.IsMobaClone;
+        }
+
+        if (fighter is AttackerSurrogate surrogate)
+        {
+            return !surrogate.Owner.IsMobaClone;
         }
 
         // Only the normal hunting monsters follow the table. Bosses (long respawn), event monsters,

@@ -16,6 +16,7 @@ using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Offline;
+using MUnique.OpenMU.GameLogic.Pet;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.Persistence.Initialization;
@@ -327,7 +328,7 @@ internal static class Combat
             ("Raklion 1 reset", 57, 4000), ("Raklion 10 resets", 57, 22000), ("Raklion lleno", 57, 262000),
         };
 
-        Console.WriteLine("equipo;clase;etapa;golpe;vida del personaje;vida del monstruo;golpe del monstruo;segundos por monstruo;segundos para morir contra 8");
+        Console.WriteLine("equipo;clase;etapa;golpe;vida del personaje;vida del monstruo;golpe del monstruo;segundos por monstruo;segundos para morir contra 8;cuervo % del total;caballo puesto");
         var spawnIndex = 0;
         foreach (var (equipped, name) in new[] { true, false }.SelectMany(e => new[] { "test400Dk", "test400Dw", "test400Elf", "test400Dl", "test400Mg" }.Select(n => (e, n))))
         {
@@ -387,13 +388,29 @@ internal static class Combat
                 }
 
                 var perHit = given / Hits;
+                var ravenShare = string.Empty;
+                if (name.EndsWith("Dl", StringComparison.Ordinal))
+                {
+                    var raven = new AttackerSurrogate(bot, new RavenAttributeSystem(bot));
+                    var byRaven = 0.0;
+                    for (var i = 0; i < Hits; i++)
+                    {
+                        var hit = await raven.CalculateDamageAsync(monster, null, false);
+                        byRaven += hit.HealthDamage + hit.ShieldDamage;
+                    }
+
+                    var ravenPerSecond = byRaven / Hits / Math.Max(100, 1500 - (raven.Attributes[Stats.AttackSpeed] * 10)) * 1000;
+                    ravenShare = (100 * ravenPerSecond / (ravenPerSecond + (perHit * 1.2))).ToString("0");
+                }
                 var monsterHit = taken / Hits;
                 var monsterLife = monster.Attributes[Stats.MaximumHealth];
                 var life = stats[Stats.MaximumHealth];
                 Console.WriteLine(string.Join(';',
                     equipped ? "con" : "sin", name["test400".Length..], stage.Name, (long)perHit, (long)life, (long)monsterLife, (long)monsterHit,
-                    (monsterLife / perHit / 1.2).ToString("0.0"),
-                    (life / Math.Max(1, monsterHit * 8 / 1.8)).ToString("0")));
+                    (monsterLife / (perHit * 1.2 / (ravenShare.Length == 0 ? 1 : 1 - (double.Parse(ravenShare) / 100)))).ToString("0.0"),
+                    (life / Math.Max(1, monsterHit * 8 / 1.8)).ToString("0"),
+                    ravenShare,
+                    name.EndsWith("Dl", StringComparison.Ordinal) ? (stats[Stats.IsHorseEquipped] > 0 ? "si" : "no") : string.Empty));
                 await map.RemoveAsync(monster);
                 monster.Dispose();
                 await bot.DisposeAsync();

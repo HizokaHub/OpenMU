@@ -257,6 +257,36 @@ public class MuNormalRulesTest
     }
 
     /// <summary>
+    /// Verifies that the damage of a Dark Lord is shared with his pets, and that others keep all of it.
+    /// </summary>
+    [TestCase(16, false, 0.75)]
+    [TestCase(17, true, 0.85)]
+    [TestCase(4, false, 1.0)]
+    [TestCase(4, true, 1.0)]
+    public void DarkLordSharesHisDamageWithHisPets(byte classNumber, bool isRidingDarkHorse, double expected)
+    {
+        var share = MuNormalCombat.GetOwnDamageShare(new MuNormalConfiguration(), classNumber, isRidingDarkHorse);
+
+        Assert.That(share, Is.EqualTo(expected).Within(0.001));
+    }
+
+    /// <summary>
+    /// Verifies that the raven does 15 % of the damage of its master per second, however fast it is.
+    /// </summary>
+    [TestCase(100)]
+    [TestCase(700)]
+    [TestCase(1500)]
+    public void RavenDoesItsShareAtEverySpeed(int delayMilliseconds)
+    {
+        var rules = new MuNormalConfiguration();
+        var delay = TimeSpan.FromMilliseconds(delayMilliseconds);
+
+        var ravenPerSecond = MuNormalCombat.GetRavenDamage(rules, 10000, delay) / delay.TotalSeconds;
+
+        Assert.That(ravenPerSecond / (10000 * rules.ReferenceHitsPerSecond), Is.EqualTo(0.15).Within(0.001));
+    }
+
+    /// <summary>
     /// Verifies the interpolation of the monster table.
     /// </summary>
     [TestCase(1, 100, 0.02, 5)]

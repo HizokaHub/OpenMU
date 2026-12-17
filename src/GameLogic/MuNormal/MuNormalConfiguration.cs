@@ -242,6 +242,30 @@ public class MuNormalConfiguration
     public float ComboDamageFactor { get; set; } = 1.25f;
 
     /// <summary>
+    /// Gets or sets the share of his damage which a Dark Lord does with his own hits.
+    /// </summary>
+    [Display(Name = "Dark Lord: own share")]
+    public float DarkLordOwnShare { get; set; } = 0.75f;
+
+    /// <summary>
+    /// Gets or sets the share which the Dark Horse adds while the Dark Lord rides it.
+    /// </summary>
+    [Display(Name = "Dark Lord: share of the Dark Horse")]
+    public float DarkHorseShare { get; set; } = 0.1f;
+
+    /// <summary>
+    /// Gets or sets the share of the damage of the Dark Lord which his Dark Raven does on its own.
+    /// </summary>
+    [Display(Name = "Dark Lord: share of the Dark Raven")]
+    public float DarkRavenShare { get; set; } = 0.15f;
+
+    /// <summary>
+    /// Gets or sets the hits per second of a character which the share of the raven is calculated with.
+    /// </summary>
+    [Display(Name = "Reference hits per second")]
+    public float ReferenceHitsPerSecond { get; set; } = 1.2f;
+
+    /// <summary>
     /// Gets or sets the values of the hunting monsters by their level, as "level:life:defense %:damage per hit" rows.
     /// </summary>
     [Display(Name = "Monster table", Description = "level:life:defense %:damage per hit, separated by ';'. Values between two levels are interpolated.")]
