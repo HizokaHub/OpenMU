@@ -22,7 +22,7 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 if (-not (Test-Path (Join-Path $ClientDir 'Main.exe'))) { throw "No encuentro Main.exe en $ClientDir" }
-if ($ServerIP -notmatch '^\d{1,3}(\.\d{1,3}){3}$') { throw "ServerIP no parece una IP: $ServerIP" }
+if ($ServerIP -notmatch '^[A-Za-z0-9.-]+$') { throw "ServerIP no parece una direccion: $ServerIP" }
 
 $Output = [System.IO.Path]::GetFullPath($Output)
 New-Item -ItemType Directory -Force (Split-Path $Output) | Out-Null
@@ -41,7 +41,7 @@ $readme = @"
 ECLIPSE ARENA - MU MOBA ONLINE
 Servidor privado de MU Online hecho por fans, sin fines de lucro y sin afiliacion con Webzen.
 
-1. Instala la VPN que te indico el administrador y unete a su red (sin eso el juego no encuentra el servidor).
+1. Necesitas internet; no hay que instalar ninguna red privada.
 2. Descomprime esta carpeta donde quieras (ocupa ~1,1 GB). Solo Windows.
 3. Crea tu cuenta en la web del servidor (te dara usuario y codigo de seguridad).
 4. Abre Main.exe, entra con tu usuario y elige el servidor de la lista.

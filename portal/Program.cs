@@ -12,6 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 var options = builder.Configuration.GetSection("Portal").Get<PortalOptions>() ?? new PortalOptions();
 builder.Services.AddSingleton(options);
 builder.Services.AddSingleton(NpgsqlDataSource.Create(options.ConnectionString));
+builder.Services.AddHostedService<GameDnsUpdater>();
 
 // The only request with a body is the registration form.
 builder.WebHost.ConfigureKestrel(kestrel => kestrel.Limits.MaxRequestBodySize = 16 * 1024);
@@ -54,7 +55,7 @@ app.Use(async (context, next) =>
             return;
         }
 
-        // The installer joins the private network of the server: it is not offered to the whole internet.
+        // The downloads can be kept out of the public web.
         if (!options.PublicDownloads
             && (context.Request.Path.StartsWithSegments("/download") || context.Request.Path.StartsWithSegments("/updates")))
         {
@@ -106,6 +107,7 @@ api.MapGet("/config", (PortalOptions o, HttpContext context) => new
     serverHost = o.ServerHost,
     serverPort = o.ServerPort,
     registrationEnabled = o.RegistrationEnabled,
+    turnstileSiteKey = IsPublic(context) && CloudflareKeys.Load(o, app.Logger) is { HasCaptcha: true } keys ? keys.TurnstileSiteKey : null,
     downloadAvailable = (o.PublicDownloads || !IsPublic(context)) && File.Exists(Path.Combine(app.Environment.ContentRootPath, o.DownloadFile)),
 });
 
@@ -149,7 +151,7 @@ api.MapGet("/check", async (string? login, NpgsqlDataSource db) =>
     return Results.Ok(new { available = !exists, reason = exists ? "Ese usuario ya existe." : null });
 });
 
-app.MapPost("/api/register", async (RegisterRequest request, PortalOptions o, NpgsqlDataSource db) =>
+app.MapPost("/api/register", async (RegisterRequest request, PortalOptions o, NpgsqlDataSource db, HttpContext context) =>
 {
     if (!o.RegistrationEnabled)
     {
@@ -172,6 +174,12 @@ app.MapPost("/api/register", async (RegisterRequest request, PortalOptions o, Np
     if (email.Length > 60 || (email.Length > 0 && !EmailPattern.IsMatch(email)))
     {
         return Results.BadRequest(new { error = "El correo no parece válido (puedes dejarlo vacío)." });
+    }
+
+    if (IsPublic(context) && CloudflareKeys.Load(o, app.Logger) is { HasCaptcha: true } keys
+        && !await Turnstile.VerifyAsync(o, keys.TurnstileSecret!, request.Captcha, context.Connection.RemoteIpAddress, app.Logger).ConfigureAwait(false))
+    {
+        return Results.BadRequest(new { error = "No pudimos comprobar que eres una persona. Recarga la página e inténtalo de nuevo." });
     }
 
     await using var check = db.CreateCommand("select 1 from data.\"Account\" where lower(\"LoginName\") = lower($1)");
@@ -348,7 +356,7 @@ static async Task<bool> ProbeAsync(string host, int port)
     }
 }
 
-internal sealed record RegisterRequest(string? Login, string? Password, string? Email);
+internal sealed record RegisterRequest(string? Login, string? Password, string? Email, string? Captcha);
 
 internal sealed partial class PortalOptions
 {
@@ -384,6 +392,20 @@ internal sealed partial class PortalOptions
     public bool PublicDownloads { get; set; }
 
     public int PublicRegistrationsPerHour { get; set; } = 30;
+
+    // Keys of Cloudflare (captcha and DNS), outside the repository. See Cloudflare.cs.
+    public string CloudflareKeysFile { get; set; } = @"%USERPROFILE%\.mumobax\cloudflare.json";
+
+    // The A record which the game client resolves; empty to never touch the DNS.
+    public string GameDnsRecord { get; set; } = string.Empty;
+
+    public double GameDnsCheckMinutes { get; set; } = 5;
+
+    public string CloudflareApiUrl { get; set; } = "https://api.cloudflare.com/client/v4/";
+
+    public string PublicAddressUrl { get; set; } = "https://1.1.1.1/cdn-cgi/trace";
+
+    public string TurnstileVerifyUrl { get; set; } = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 }
 
 internal static partial class Patterns

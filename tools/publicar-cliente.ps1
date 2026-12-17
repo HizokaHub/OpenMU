@@ -27,7 +27,7 @@ param(
     [string]$GuardarEstadoEn = '',
     [switch]$Limpiar,
     [switch]$SinPreparar,
-    # Web publica de la que el actualizador baja el juego; vacia = http://<ServerIP>:8080 (red ZeroTier o local).
+    # Web publica de la que el actualizador baja el juego; vacia = http://<ServerIP>:8080 (red local).
     [string]$PortalUrl = ''
 )
 

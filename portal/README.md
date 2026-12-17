@@ -17,7 +17,7 @@ Escucha en `http://0.0.0.0:8080` (cambiar en `appsettings.json` → `Urls`). Deb
 | `Name`, `Subtitle`, `Tagline`, `Notice` | Marca. `Notice` debe decir que es un servidor privado de MU Online hecho por fans. |
 | `Theme` | `eclipse` (principal), `gold` (Arena Dorada), `kalima` (Kalima Clash). También `?theme=` en la URL. |
 | `ConnectionString` | Base de datos `openmu`. |
-| `ServerHost`, `ServerPort` | Dirección que se muestra a los jugadores y que se sondea para el estado (en VPN: la IP de la VPN). |
+| `ServerHost`, `ServerPort` | Dirección que se muestra a los jugadores y que se sondea para el estado (publicado: `juego.mumobax.com`). |
 | `RegistrationEnabled`, `RegistrationsPerHourPerIp` | Registro abierto y límite por IP. |
 | `DownloadFile` | Instalador del cliente servido en `/download` (`tools/build-installer.ps1`; si no existe, la web lo avisa). |
 | `PublicPort`, `PublicDownloads`, `PublicRegistrationsPerHour` | Entrada pública (mumobax.com): puerto local al que apunta el túnel de Cloudflare, si ofrece el instalador y las actualizaciones, y tope de cuentas por hora entre todos los visitantes. |

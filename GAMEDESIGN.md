@@ -1930,6 +1930,8 @@ Decisiones nuevas del usuario y cómo quedaron:
 
 ### Alojamiento para más jugadores (decidido: **tu PC + VPN**, gratis, no es web pública)
 
+> **Obsoleto (2026-12-17):** ZeroTier se quitó del proyecto. Vale la sección «Publicación en internet (2026-12-17)».
+
 - VPN tipo Tailscale/ZeroTier; cada amigo instala la VPN y el cliente. El servidor debe arrancar con `-resolveIp:<IP de la VPN>` (no `loopback`).
 - Puertos del juego 44405/44406 y 55901–55906 (chat 55980). **Nunca** exponer el 5000 (admin) ni PostgreSQL. Riesgo de CGNAT si se abriera a internet sin VPN.
 - Todos los amigos eligen el **mismo** game server de la lista. En el cliente: `config.ini` con `ServerIP` cambiado y sin credenciales guardadas (carpeta ~1,1 GB; zip sin `MuError.log` en `portal/downloads/EclipseArena-cliente.zip`).
@@ -1967,6 +1969,8 @@ Decisiones nuevas del usuario y cómo quedaron:
 **Lanzamiento público (opción B, después de la beta):** VPS, backups y monitoreo; repos privados nuevos (aún NO hecho; pedir confirmación antes); HTTPS y CAPTCHA en el registro; anti-trampa (niebla en servidor, validar paquetes `D5`, quitar `/moba*` a jugadores); moderación; cobros solo por cosméticos o donaciones; firmar el instalador.
 
 ## Sesión 2026-10-25 (noche): script único «iniciar todo» (hecho; ciclo completo del servidor pendiente de probar)
+
+> **Obsoleto (2026-12-17):** ZeroTier se quitó del proyecto. Vale la sección «Publicación en internet (2026-12-17)».
 
 - **`tools/iniciar-todo.ps1`** (no pide administrador): sin parámetros comprueba y arranca todo; lo que ya corre no se reinicia.
   1. ZeroTier: servicio activo, red `3efa5cb78ac86a4b` en `OK` y con la IP `172.27.71.8` (si no, se niega a seguir).
@@ -4616,6 +4620,8 @@ Cambios pedidos por el usuario (valen para ambos presets salvo que se diga):
 - Para publicar nuevas versiones: `gh release create vX.Y.Z-beta MuMoba-Setup.exe SHA256SUMS.txt --repo HizokaHub/mumoba-releases`.
 
 ### Decisión 2026-12-11: beta abierta con red ZeroTier pública
+
+> **Obsoleto (2026-12-17):** ZeroTier se quitó del proyecto. Vale la sección «Publicación en internet (2026-12-17)».
 - El usuario decidió **dejar la red «Eclipse Arena» pública** y abrir el juego a cualquiera. Release `v0.1.0-beta` **publicado** (ya no es borrador; sigue marcado pre-lanzamiento): `https://github.com/HizokaHub/mumoba-releases/releases/download/v0.1.0-beta/MuMoba-Setup.exe` (descarga sin sesión verificada). README del repo actualizado a «beta abierta».
 - **Límite del plan gratis de ZeroTier: 10 dispositivos** (anotado el 2026-10-25; confirmar en my.zerotier.com → Billing, el plan pudo cambiar). Hoy hay 2 miembros (servidor + otro): caben ~8 jugadores y, con la red pública, cualquiera puede ocupar cupos.
 - **Revisión de exposición (solo lectura, 2026-12-11):** el adaptador ZeroTier está en perfil de red **Privado** («Red 5»). Escuchan en todas las interfaces: 135/445 (RPC/SMB), 5432 (PostgreSQL, en `::`), 5357, 7680 y puertos del juego/portal. No hay regla de entrada habilitada para 445/139/5432, RDP (3389) no escucha y el admin (5000) no aparece (solo localhost). Sí hay reglas de «Detección de redes» UDP 137/138 (LocalSubnet, que incluye la subred ZeroTier) y reglas por programa abiertas a cualquier remoto (Steam, juegos, Claude, Asistencia remota, Plataforma de dispositivos conectados…). La regla «Eclipse Arena (ZeroTier)» sí está acotada a 172.27.0.0/16 y a 44405/44406/55901-55906/55980/8080.
@@ -4646,7 +4652,11 @@ Decisión del usuario: hasta el lanzamiento se aloja en su PC (aceptó el riesgo
 
 - **Web:** https://mumobax.com (y www) por túnel de Cloudflare `mumobax` → `127.0.0.1:8081` (entrada pública del portal). Configuración en `%USERPROFILE%\.cloudflared\config.yml`; lo arranca y detiene `tools/iniciar-todo.ps1`.
 - **Juego:** `juego.mumobax.com` (registro A «solo DNS» a la IP de la casa). Router Movistar: TCP 44406, 55901-55906 y 55980 hacia 192.168.1.84. Windows: `tools/open-firewall-internet.ps1`.
-- **Servidor:** `-resolveIp:public` (`-SoloVpn` vuelve al modo anterior). El router no permite entrar por la IP pública desde la casa: el connect server entrega a clientes privados (PC, LAN, ZeroTier) la dirección por la que se conectaron.
-- **Instalador público:** `tools/build-installer.ps1 -ServerIP juego.mumobax.com -PortalUrl https://mumobax.com` (sin ZeroTier; el actualizador baja de la web por `portal-url.txt`).
+- **Servidor:** `-resolveIp:public`. El router no permite entrar por la IP pública desde la casa: el connect server entrega a clientes privados (PC o red de la casa) la dirección por la que se conectaron. Desde **otro equipo de la casa** hay que apuntar el cliente a 192.168.1.84, no a `juego.mumobax.com`.
+- **Instalador público:** `tools/build-installer.ps1` (por defecto `juego.mumobax.com` y `https://mumobax.com`; el actualizador baja de la web por `portal-url.txt`).
+- **ZeroTier quitado (2026-12-17, decisión del usuario):** fuera de scripts, instalador y arranque; borrados `open-firewall-zerotier.ps1` y `zt-auto-approve.ps1`. Quien instaló con el instalador anterior debe instalar de nuevo desde la web.
+- **Cambio de IP (2026-12-17):** el servidor vuelve a consultar su IP pública cada 5 min y se registra de nuevo si cambió (`DefaultTcpGameServerListener`, prueba `GameServerAddressCheckTests`); el portal cambia el registro `juego` en Cloudflare (`portal/Cloudflare.cs`, `GameDnsRecord`). El DNS necesita el token del usuario.
+- **CAPTCHA (2026-12-17):** Turnstile de Cloudflare en el registro, solo por la entrada pública (8081). Sin claves está apagado. Probado con las claves de prueba de Cloudflare.
+- **Claves:** `tools/guardar-claves-cloudflare.ps1` las guarda en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git); el portal las lee sin reiniciar.
 - **Seguridad:** las 20 cuentas de prueba tenían clave igual al usuario (3 de ellas GM); se cambió (la nueva en `tools/bot-pruebas/cuenta.local.json`, fuera de git).
-- **Pendiente:** probar desde una conexión externa; actualizar solo `juego` cuando cambie la IP (DDNS); fijar 192.168.1.84 en el router; CAPTCHA en el registro; no hay ninguna defensa contra ataques de saturación en casa.
+- **Pendiente:** probar desde una conexión externa; fijar 192.168.1.84 en el router; que el usuario cree las claves de Cloudflare; no hay ninguna defensa contra ataques de saturación en casa.

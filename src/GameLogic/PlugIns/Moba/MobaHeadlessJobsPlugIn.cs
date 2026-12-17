@@ -28,8 +28,8 @@ public class MobaHeadlessJobsPlugIn : IPeriodicTaskPlugIn
     /// <summary>The environment variable which names the folder of the jobs.</summary>
     public const string FolderVariable = "MOBA_DUEL_JOBS";
 
-    /// <summary>The only commands a job may run: the balance ones.</summary>
-    private static readonly string[] AllowedCommands = { "/mobaduel", "/mobaf10" };
+    /// <summary>The only commands a job may run: the balance ones and the load test.</summary>
+    private static readonly string[] AllowedCommands = { "/mobaduel", "/mobaf10", "/mobacarga" };
 
     private static int _busy;
     private static MobaBotPlayer? _host;
