@@ -608,6 +608,31 @@ internal static class Duels
         }
 
         var summoner = fighters.First(f => f.Name == "Sum");
+
+        // Cada uno se pone sus propios buffs. Barrera y mana: el mana se rellena antes de cada golpe.
+        if (Environment.GetCommandLineArgs().Contains("buffs-puestos"))
+        {
+            var own = new Dictionary<string, int[]> { ["Dk"] = [48], ["Dw"] = [16, 233], ["Elf"] = [28, 27], ["Dl"] = [64], ["Sum"] = [218], ["Rf"] = [267, 268, 266] };
+            foreach (var fighter in fighters)
+            {
+                foreach (var number in own.GetValueOrDefault(fighter.Name, []))
+                {
+                    await fighter.Bot.ApplyMagicEffectAsync(fighter.Bot, new SkillEntry { Skill = configuration.Skills.First(sk => sk.Number == number), Level = 0 });
+                }
+
+                fighter.Bot.Attributes![Stats.CurrentHealth] = fighter.Bot.Attributes[Stats.MaximumHealth];
+                Console.WriteLine($"buffs de {fighter.Name}: {fighter.Bot.MagicEffectList.ActiveEffects.Count}");
+            }
+        }
+
+        // Segundos con pocion: cada segundo recupera una parte de su vida y escudo maximos.
+        string WithPotion(double seconds, OfflinePlayer defender, double share)
+        {
+            var life = defender.Attributes![Stats.MaximumHealth] + defender.Attributes[Stats.MaximumShield];
+            var net = (life / seconds) - (life * share);
+            return net <= 0 ? "nunca" : (life / net).ToString("0");
+        }
+
         Console.WriteLine("clase;vida+escudo;contra;segundos que tarda en matar;segundos que tarda en morir;con maldiciones: mata en;muere en");
         foreach (var fighter in fighters)
         {
@@ -630,7 +655,8 @@ internal static class Duels
                 }
 
                 Console.WriteLine(string.Join(';', fighter.Name, (long)(fighter.Bot.Attributes![Stats.MaximumHealth] + fighter.Bot.Attributes[Stats.MaximumShield]), rival.Name,
-                    kill.ToString("0.0"), die.ToString("0.0"), cursedKill, cursedDie));
+                    kill.ToString("0.0"), die.ToString("0.0"), cursedKill, cursedDie,
+                    "con pocion 1%: mata en " + WithPotion(kill, rival.Bot, 0.01), "muere en " + WithPotion(die, fighter.Bot, 0.01)));
             }
         }
     }

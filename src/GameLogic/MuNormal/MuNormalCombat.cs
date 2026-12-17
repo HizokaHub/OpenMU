@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.MuNormal;
 
 using System.Collections.Concurrent;
+using System.Runtime.CompilerServices;
 using System.Globalization;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
@@ -27,6 +28,8 @@ public static class MuNormalCombat
     private static readonly ConcurrentDictionary<string, MonsterTableRow[]> MonsterTables = new();
 
     private static readonly ConcurrentDictionary<string, Dictionary<short, double>> SkillTables = new();
+
+    private static readonly ConditionalWeakTable<Player, StrongBox<DateTime>> PlayerFights = new();
 
     private enum ClassFamily
     {
@@ -127,6 +130,38 @@ public static class MuNormalCombat
 
         return best;
     }
+
+    /// <summary>
+    /// Remembers that two players are fighting each other.
+    /// </summary>
+    /// <param name="attacker">The attacker.</param>
+    /// <param name="defender">The attacked player.</param>
+    /// <param name="now">The current time.</param>
+    public static void NotePlayerFight(Player attacker, Player defender, DateTime? now = null)
+    {
+        var time = now ?? DateTime.UtcNow;
+        PlayerFights.GetOrCreateValue(attacker).Value = time;
+        PlayerFights.GetOrCreateValue(defender).Value = time;
+    }
+
+    /// <summary>
+    /// Determines whether the player hit or was hit by another player within the last ten seconds.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="now">The current time.</param>
+    /// <returns><c>true</c> while fighting a player.</returns>
+    public static bool IsFightingPlayer(Player player, DateTime? now = null)
+        => PlayerFights.TryGetValue(player, out var last) && (now ?? DateTime.UtcNow) - last.Value < TimeSpan.FromSeconds(10);
+
+    /// <summary>
+    /// Gets the share of the maximum which a potion of life or shield gives back.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="size">The size of the potion: 1 for the large one.</param>
+    /// <param name="isFightingPlayer">If the drinker fights against a player.</param>
+    /// <returns>The share.</returns>
+    public static double GetPotionShare(MuNormalConfiguration rules, double size, bool isFightingPlayer)
+        => rules.PotionHealPercent / 100 * size * (isFightingPlayer ? rules.PlayerFightHealFactor : 1);
 
     /// <summary>
     /// Gets the factor of the damage of a skill: the skills of a class are in steps of 10 %.

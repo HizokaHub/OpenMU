@@ -133,4 +133,31 @@ public class MuNormalClassTest
         Assert.That(MuNormalBuffs.TryTakeHeal(target, Start.AddSeconds(1)), Is.False);
         Assert.That(MuNormalBuffs.TryTakeHeal(target, Start.AddSeconds(2.1)), Is.True);
     }
+
+    /// <summary>
+    /// A large potion gives back 10 % of the life against monsters and 1 % while fighting players.
+    /// </summary>
+    [TestCase(1.0, false, 0.1)]
+    [TestCase(1.0, true, 0.01)]
+    [TestCase(0.4, false, 0.04)]
+    public void PotionShare(double size, bool isFighting, double expected)
+    {
+        Assert.That(MuNormalCombat.GetPotionShare(new MuNormalConfiguration(), size, isFighting), Is.EqualTo(expected).Within(0.0001));
+    }
+
+    /// <summary>
+    /// The fight between two players is remembered for ten seconds.
+    /// </summary>
+    [Test]
+    public async ValueTask PlayerFightIsRememberedAsync()
+    {
+        var first = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var second = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        Assert.That(MuNormalCombat.IsFightingPlayer(first, Start), Is.False);
+
+        MuNormalCombat.NotePlayerFight(first, second, Start);
+
+        Assert.That(MuNormalCombat.IsFightingPlayer(second, Start.AddSeconds(9)), Is.True);
+        Assert.That(MuNormalCombat.IsFightingPlayer(first, Start.AddSeconds(11)), Is.False);
+    }
 }

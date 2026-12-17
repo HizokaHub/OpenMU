@@ -272,6 +272,18 @@ public class MuNormalConfiguration
     public double SummonerDuelFactor { get; set; } = 0.85;
 
     /// <summary>
+    /// Gets or sets the share of the maximum life in percent which a large healing potion gives back; medium and small ones give two thirds and one third.
+    /// </summary>
+    [Display(Name = "Large potion (percent of life)")]
+    public double PotionHealPercent { get; set; } = 10;
+
+    /// <summary>
+    /// Gets or sets the factor of all healing (potions and Heal) while a player fights against another player.
+    /// </summary>
+    [Display(Name = "Healing while fighting players")]
+    public double PlayerFightHealFactor { get; set; } = 0.1;
+
+    /// <summary>
     /// Gets or sets a value indicating whether a new Dark Lord starts with a Dark Raven.
     /// </summary>
     [Display(Name = "Dark Raven for new Dark Lords")]

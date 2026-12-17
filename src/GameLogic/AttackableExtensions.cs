@@ -525,7 +525,8 @@ public static class AttackableExtensions
                 {
                     // MU normal with the new formulas: a share of the maximum life of the target, once in two seconds.
                     value = MuNormal.MuNormalBuffs.TryTakeHeal(target)
-                        ? (float)(target.Attributes[Stats.MaximumHealth] * MuNormal.MuNormalBuffs.GetHealShare(rules, player.Attributes[Stats.TotalEnergy]))
+                        ? (float)(target.Attributes[Stats.MaximumHealth] * MuNormal.MuNormalBuffs.GetHealShare(rules, player.Attributes[Stats.TotalEnergy])
+                            * (target is Player healed && MuNormal.MuNormalCombat.IsFightingPlayer(healed) ? rules.PlayerFightHealFactor : 1))
                         : 0;
                 }
                 else if (regeneration.CurrentAttribute == Stats.CurrentHealth && player.IsMobaClone && skill.Number == PlugIns.Moba.MobaBuffPower.HealSkill)
@@ -925,6 +926,10 @@ public static class AttackableExtensions
         var attackerPlayer = attacker as Player ?? raven?.Owner;
         var defenderPlayer = defender as Player;
         var attributes = DamageAttributes.Undefined;
+        if (attackerPlayer is not null && defenderPlayer is not null)
+        {
+            MuNormal.MuNormalCombat.NotePlayerFight(attackerPlayer, defenderPlayer);
+        }
 
         double hitChance = attackerPlayer is null ? rules.MonsterHitChance : MuNormal.MuNormalCombat.GetPlayerHitChance(rules, attackerPlayer.Attributes![Stats.TotalAgility]);
         if (defenderPlayer is not null)
