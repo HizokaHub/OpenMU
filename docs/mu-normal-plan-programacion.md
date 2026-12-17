@@ -116,7 +116,7 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 |---|---|---|
 | B0 | Medidor de caza, cálculo de reset y de duelos, mediciones de la §6 | Peleas de clases con bots (necesita B2) |
 | B1 | Reset (400 → 10, costo por tramos, tope 1.000, sin desconectar, a la ciudad), EXP ×1000 con la tabla al doble, tope ×3.000, fin de semana, Happy Hour, master desde el reset 130 con ×100, zen aparte, clases libres, grupo | Grand reset (apagado), hitos (necesita Baúl), reserva de EXP de premios, VIP |
-| B2 | Fórmulas de daño, defensa, esquiva, acierto y vida con la curva, buffs y combo del BM (todo apagado: opción «Use the new combat formulas») | Pociones, duelo con apuesta, daño entre jugadores, invocaciones, iconos y ventana del personaje en el cliente |
+| B2 | Fórmulas de daño, defensa, esquiva, acierto y vida con la curva, buffs, combo del BM y pociones (todo apagado: opción «Use the new combat formulas») | Duelo con apuesta, daño entre jugadores, invocaciones, iconos y ventana del personaje en el cliente |
 | B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Jaulas, mapas fuertes, Kalima, jefes (la tabla de vida y daño ya está, con las fórmulas de B2) |
 | B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
 | B5 | Comerciantes pagan la décima parte | Tiendas del primer escalón, habilidades en tiendas, pociones, entradas a 200.000, kit de bienvenida, mercado global |
@@ -284,4 +284,17 @@ Nova: 250 % (hay que cargarla). Las de varios golpes reparten ese porcentaje ent
 **Para que no cambien los tiempos:** como la mejor habilidad pega 40 % más, subí la vida de los monstruos altos (nv 30: 2.100; 52: 3.500; 70: 5.900; 90: 14.000; 120: 26.600; 150: 39.000; mapas fuertes: 390.000) y entre jugadores todo daño va ×0,7.
 
 **Medido** (`mu_medicion combate` y `duelos`): caza 2,9 s por monstruo a nv 10, 4,7–5,4 s en Aida 400, 3,4–4,1 s en los mapas fuertes. Duelos con stats llenos, sin equipo ni pociones: 30–45 s. La Summoner sin maldiciones pierde contra BK, mago, elfa, MG y RF; con las dos gana a las seis. El Dark Lord se midió sin cuervo ni caballo. Sin probar en juego.
+
+### 6.11 Pociones (2026-12-17, mapa §74)
+
+Con las fórmulas nuevas:
+
+- Una poción por segundo.
+- De vida: grande 10 % de la vida máxima, mediana 6,7 %, chica 3,3 %, manzana 1,7 %.
+- **Peleando contra un jugador** (10 s desde el último golpe dado o recibido), todo lo que cura va a un décimo: poción grande de vida 1 %, poción de escudo grande 1 % (fuera de eso recupera 100 %, como antes) y Heal de la elfa 0,8–1,5 %.
+- El maná no cambia.
+
+**Medido** (`mu_medicion duelos buffs-puestos`, stats llenos, sin equipo): sin poción los duelos duran 25–90 s; bebiendo el rival, 34–270 s, y todos terminan. Los dos cruces de 800–900 s son del Dark Lord medido sin cuervo ni caballo. La cura de la elfa al 15 % cada 2 s la habría hecho inmortal.
+
+**Falta:** auto-poción en el cliente, precio, caída en montones de 5 y el máximo por casilla (§12).
 
