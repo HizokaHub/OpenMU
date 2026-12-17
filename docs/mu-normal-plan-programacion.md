@@ -116,7 +116,7 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 |---|---|---|
 | B0 | Medidor de caza, cálculo de reset y de duelos, mediciones de la §6 | Peleas de clases con bots (necesita B2) |
 | B1 | Reset (400 → 10, costo por tramos, tope 1.000, sin desconectar, a la ciudad), EXP ×1000 con la tabla al doble, tope ×3.000, fin de semana, Happy Hour, master desde el reset 130 con ×100, zen aparte, clases libres, grupo | Grand reset (apagado), hitos (necesita Baúl), reserva de EXP de premios, VIP |
-| B2 | Fórmulas de daño, defensa, esquiva, acierto y vida con la curva (apagadas: opción «Use the new combat formulas») | Kits de las 7 clases y buffs, pociones, duelo con apuesta, daño entre jugadores, invocaciones y cuervo, ventana del personaje en el cliente |
+| B2 | Fórmulas de daño, defensa, esquiva, acierto y vida con la curva, buffs y mecánicas de clase (todo apagado: opción «Use the new combat formulas») | Arma encantada (habilidad nueva), pociones, duelo con apuesta, daño entre jugadores, invocaciones, iconos y ventana del personaje en el cliente |
 | B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Jaulas, mapas fuertes, Kalima, jefes (la tabla de vida y daño ya está, con las fórmulas de B2) |
 | B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
 | B5 | Comerciantes pagan la décima parte | Tiendas del primer escalón, habilidades en tiendas, pociones, entradas a 200.000, kit de bienvenida, mercado global |
@@ -234,3 +234,36 @@ Programado en `MuNormalCombat`, **apagado**: se enciende en el panel (regla del 
 | Vulcanus | 13-15 · 3,4-3,9 | 3-5 · 6-9 |
 
 Los monstruos de Raklion pegan más lento que los de Vulcanus, por eso se aguanta más. En Aida un personaje lleno mata de un golpe y no muere: ahí se resetea rápido; los fuertes son para el botín. Las pociones todavía no están programadas.
+
+### 6.9 Buffs y mecánicas de clase (2026-12-17)
+
+Programado en `MuNormalBuffs` y `MuNormalMechanics`; solo corre con «Use the new combat formulas». No toca el MOBA. Sin probar en juego.
+
+**Buffs** (lanzados de verdad en el medidor, `mu_medicion buffs`, con los stats llenos):
+
+| Buff | Medido |
+|---|---|
+| Swell Life (BM) | vida ×2 |
+| Barrera del alma | recibe la mitad |
+| Expansion of Wizardry, Greater Damage | +20 % de daño |
+| Greater Defense | recibe 15 % menos (va fuera del tope de 60 %; si no, con el equipo al máximo no hacía nada) |
+| Increase Critical Damage | críticos y excelentes +20 % (+8 % de daño promedio) |
+| Berserker | +30 % de daño, −10 % de vida |
+| Reflexión | 20 % (más el 5 % que ya tenía el personaje) |
+| Weakness / Innovation | el objetivo pega 20 % menos / pierde 20 % de defensa |
+| Rage Fighter: vida, bloqueo, ignorar defensa | +20 % de vida (se suma al del BM), +20 % de esquiva, 10 % |
+
+Heal: 8–15 % de la vida del objetivo, una vez cada 2 s. Sleep entre jugadores: máximo 3 s y 15 s sin repetir sobre el mismo. (Estos dos, sin medir en el medidor.)
+
+**Mecánicas:**
+
+| Clase | Cómo quedó |
+|---|---|
+| Blade Master | 3.er golpe del combo ×1,75 (≈ +25 %). Twisting roba vida, Rageful rompe armadura (−15 % por 4 s), Death Stab ignora defensa |
+| Grand Master | 3 hechizos de elementos distintos seguidos: el 3.º ×1,75; fuego quema (30 % más en 3 s), hielo rompe armadura, rayo salta a 2 monstruos (50 %) |
+| High Elf | cada golpe marca (máx. 5); **Penetration** consume las marcas (+30 % por marca); si tiene más Energía que Agilidad, cura al grupo 2 % por marca |
+| DM mixto | alternar espada y hechizo: tras 3 cambios, el siguiente ×1,5 (≈ +12 %, parejo con los otros DM) |
+| Summoner | +25 % contra quien tenga una maldición suya |
+| DL, Rage Fighter, DM puro | sin mecánica: ×1,12 |
+
+**Falta:** el «arma encantada» del DM (es una habilidad nueva; necesita cliente); el cliente no muestra marcas, cargas ni cadena, y sus descripciones siguen con los números viejos.
