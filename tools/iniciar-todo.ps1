@@ -31,6 +31,7 @@ param(
     [switch]$Estado,
     [switch]$Forzar,
     [switch]$SinPortal,
+    [switch]$SoloVpn,
     [int]$AprobarAmigos = 0,
     [string]$VpnIp = '172.27.71.8',
     [string]$NetworkId = '3efa5cb78ac86a4b'
@@ -214,8 +215,10 @@ if ($Parar) {
 # --- Arrancar ---------------------------------------------------------------------------------
 
 Paso '1/3  Comprobaciones'
-$resolverIp = $VpnIp
-if (-not (Test-ZeroTier)) {
+# El servidor anuncia la IP publica (jugadores de internet). A los de este PC, la casa o ZeroTier el connect server
+# les devuelve la direccion por la que se conectaron. -SoloVpn vuelve al modo anterior (nadie de internet).
+$resolverIp = if ($SoloVpn) { $VpnIp } else { 'public' }
+if (-not (Test-ZeroTier) -and ($SoloVpn -or $env:MOBA_DUEL_JOBS)) {
     # En modo de pedidos (calibracion y mediciones, sin cliente) no hace falta la VPN: un corte de internet no debe frenarlas.
     if (-not $env:MOBA_DUEL_JOBS) { exit 1 }
     Aviso 'Modo de pedidos: sigo sin ZeroTier, con el servidor solo en este PC.'

@@ -48,8 +48,14 @@ internal class ServerInfoRequestHandler : IPacketHandler<Client>
         var isClientConnectedOnNonRegisteredAddress = !object.Equals(serverItem?.EndPoint.Address, localIpEndPoint?.Address);
         bool.TryParse(Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER"), out var isRunningOnDocker);
 
+        // A player of the LAN or VPN of a server which announces its public address can't reach it through the router
+        // (no NAT loopback): it gets the address by which it reached this connect server.
+        var isPrivateClientOfPublicServer = client.Address.IsOnPrivateNetwork()
+            && serverItem is not null
+            && !serverItem.EndPoint.Address.IsOnPrivateNetwork();
+
         // Only if we can't use the cached data.
-        if (isGameServerOnSameMachineAsConnectServer
+        if ((isGameServerOnSameMachineAsConnectServer || isPrivateClientOfPublicServer)
             && !isRunningOnDocker
             && isClientConnectedOnNonRegisteredAddress)
         {

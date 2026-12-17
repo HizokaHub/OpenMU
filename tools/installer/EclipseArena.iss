@@ -24,6 +24,10 @@
 #ifndef NetworkId
   #define NetworkId "3efa5cb78ac86a4b"
 #endif
+; Sin red privada (NetworkId vacio) el instalador no instala ZeroTier: el juego va directo por internet.
+#ifndef PortalUrl
+  #define PortalUrl "http://" + ServerIP + ":8080"
+#endif
 #ifndef AppVersion
   #define AppVersion "1.0"
 #endif
@@ -65,7 +69,7 @@ Name: "desktopicon"; Description: "Crear un acceso directo en el escritorio"; Gr
 Name: "{app}"; Permissions: users-modify
 
 [Files]
-Source: "{#ClientDir}\*"; DestDir: "{app}"; Excludes: "MuError.log,MuClient.lib,config.ini,config.ini.template"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#ClientDir}\*"; DestDir: "{app}"; Excludes: "MuError.log,MuClient.lib,config.ini,config.ini.template,*.dmp,*.pdb,bench_*.txt"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#ConfigFile}"; DestDir: "{app}"; DestName: "config.ini"; Flags: ignoreversion
 ; lo que queda instalado, para que el actualizador solo baje lo que cambie en las versiones siguientes
 Source: "{#StateFile}"; DestDir: "{app}\actualizador"; DestName: "instalado.json"; Flags: ignoreversion
@@ -86,10 +90,13 @@ Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "{#Launcher
 ; los archivos que baja el actualizador no estan en el registro del instalador
 Type: filesandordirs; Name: "{app}"
 
+#if NetworkId != ""
 [UninstallRun]
 Filename: "{commonpf32}\ZeroTier\One\zerotier-cli.bat"; Parameters: "leave {#NetworkId}"; Flags: runhidden; RunOnceId: "LeaveEclipseNetwork"
+#endif
 
 [Code]
+#if NetworkId != ""
 var
   DownloadPage: TDownloadWizardPage;
   NodeId: String;
@@ -232,7 +239,7 @@ begin
     if ZeroTierOk then
       Text := 'MU MOBA quedo instalado y tu PC ya esta conectado a la red del servidor.' + #13#10 + #13#10 +
         'Pasos para jugar:' + #13#10 +
-        '  1. Crea tu cuenta en http://{#ServerIP}:8080' + #13#10 +
+        '  1. Crea tu cuenta en {#PortalUrl}' + #13#10 +
         '  2. Abre MU MOBA desde el acceso directo (el lanzador actualiza el juego solo).' + #13#10 + #13#10 +
         'El servidor funciona cuando el PC del administrador esta encendido. Si no conecta, pregunta si esta en linea.'
     else
@@ -241,3 +248,17 @@ begin
     WizardForm.FinishedLabel.AutoSize := True;
   end;
 end;
+#else
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpFinished then
+  begin
+    WizardForm.FinishedLabel.Caption := 'MU MOBA quedo instalado.' + #13#10 + #13#10 +
+      'Pasos para jugar:' + #13#10 +
+      '  1. Crea tu cuenta en {#PortalUrl}' + #13#10 +
+      '  2. Abre MU MOBA desde el acceso directo (el lanzador actualiza el juego solo).' + #13#10 + #13#10 +
+      'Si no conecta, puede que el servidor este apagado.';
+    WizardForm.FinishedLabel.AutoSize := True;
+  end;
+end;
+#endif

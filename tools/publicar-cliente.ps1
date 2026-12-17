@@ -26,7 +26,9 @@ param(
     [string]$ServidorDir = (Join-Path $PSScriptRoot '..\src\Startup\bin\Release'),
     [string]$GuardarEstadoEn = '',
     [switch]$Limpiar,
-    [switch]$SinPreparar
+    [switch]$SinPreparar,
+    # Web publica de la que el actualizador baja el juego; vacia = http://<ServerIP>:8080 (red ZeroTier o local).
+    [string]$PortalUrl = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -82,7 +84,7 @@ function Json-Estado([long]$build, $archivos) {
 # Lo que NO forma parte del juego instalado (ajustes del usuario, registros, restos de la compilacion).
 $excluir = @(
     '^config\.ini$', '^config\.ini\.template$', '^MuError\.log$', '^MuClient\.lib$', '^actualizador/', '\.pdb$', '\.ilk$', '\.exp$', '\.dmp$',
-    '^logs?/', '^Screenshot', '(^|/)Thumbs\.db$'
+    '^logs?/', '^Screenshot', '(^|/)Thumbs\.db$', '^bench_.*\.txt$'
 )
 
 # ------------------------------------------------------------------ 1. preparar el cliente
@@ -97,6 +99,9 @@ if (-not $SinPreparar) {
             if (Test-Path $origen) { Copy-Item -LiteralPath $origen -Destination (Join-Path $ClientDir $dll) -Force }
         }
     }
+    $archivoPortal = Join-Path $ClientDir 'portal-url.txt'
+    if ($PortalUrl) { [System.IO.File]::WriteAllText($archivoPortal, $PortalUrl, (New-Object System.Text.ASCIIEncoding)) }
+    elseif (Test-Path $archivoPortal) { Remove-Item -LiteralPath $archivoPortal }
     [System.IO.File]::WriteAllText((Join-Path $ClientDir 'eclipse-build.txt'), [string]$Build, (New-Object System.Text.ASCIIEncoding))
 }
 

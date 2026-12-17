@@ -111,7 +111,7 @@ api.MapGet("/config", (PortalOptions o, HttpContext context) => new
 
 api.MapGet("/status", async (PortalOptions o, NpgsqlDataSource db) =>
 {
-    var online = await ProbeAsync(o.ServerHost, o.ServerPort).ConfigureAwait(false);
+    var online = await ProbeAsync(o.ProbeHost ?? o.ServerHost, o.ServerPort).ConfigureAwait(false);
     int? players = null;
     int? inMatch = null;
     try
@@ -367,6 +367,9 @@ internal sealed partial class PortalOptions
     public string ServerHost { get; set; } = "127.0.0.1";
 
     public int ServerPort { get; set; } = 44406;
+
+    // Address used to check whether the server is up, when ServerHost can't be reached from this PC (router without NAT loopback).
+    public string? ProbeHost { get; set; }
 
     public bool RegistrationEnabled { get; set; } = true;
 
