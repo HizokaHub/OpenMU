@@ -290,11 +290,15 @@ Nova: 250 % (hay que cargarla). Las de varios golpes reparten ese porcentaje ent
 Con las fórmulas nuevas:
 
 - Una poción por segundo.
-- De vida: grande 10 % de la vida máxima, mediana 6,7 %, chica 3,3 %, manzana 1,7 %.
-- **Peleando contra un jugador** (10 s desde el último golpe dado o recibido), todo lo que cura va a un décimo: poción grande de vida 1 %, poción de escudo grande 1 % (fuera de eso recupera 100 %, como antes) y Heal de la elfa 0,8–1,5 %.
-- El maná no cambia.
+- Solo dos pociones: **Large Complex** (vida y SD, la misma parte: 10 % contra monstruos) y **maná grande** (como estaba).
+- **Peleando contra un jugador** (10 s desde el último golpe dado o recibido), lo que cura va a un décimo: poción 1 % de vida y 1 % de SD, y Heal de la elfa 0,8–1,5 %.
+- Pila de 255, caen en montones de 5 (2 % por monstruo la de vida, 1 % la de maná, números de partida), 5.000 cada una en la tienda, que no vende otras pociones.
+- **Auto-poción (cliente):** tecla N la enciende y apaga; Shift+N cambia el umbral 70 → 90 → 50 %. Bebe la Complex con vida o SD bajo el umbral y maná bajo 30 %, una por segundo. Fuera del MOBA.
+- Los datos van en la actualización opcional del panel **«MU normal: potions»** (después de «base rules»).
 
 **Medido** (`mu_medicion duelos buffs-puestos`, stats llenos, sin equipo): sin poción los duelos duran 25–90 s; bebiendo el rival, 34–270 s, y todos terminan. Los dos cruces de 800–900 s son del Dark Lord medido sin cuervo ni caballo. La cura de la elfa al 15 % cada 2 s la habría hecho inmortal.
 
-**Falta:** auto-poción en el cliente, precio, caída en montones de 5 y el máximo por casilla (§12).
+**Medido con las mascotas del Dark Lord** (el medidor de duelos no las ponía): con caballo y cuervo mata al BK en 55 s y muere en 42; al mago en 70 y muere en 30; a la elfa en 41 y muere en 32; con el MG gana (34 a 39) y con el RF queda parejo (40 a 38). Sigue siendo el más flojo en duelo: falta el ajuste entre clases (§64).
+
+**Sin probar en juego:** auto-poción, pilas, tiendas y caídas.
 

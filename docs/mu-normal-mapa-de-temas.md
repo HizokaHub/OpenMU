@@ -2298,3 +2298,7 @@ Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Gra
 
 **DECIDIDO por el usuario:** las pociones tienen que servir; contra jugadores, 1 % por segundo (reemplaza el 5 % de §12). Detalle en el plan §6.11.
 
+## 75. Solo dos pociones (2026-12-17)
+
+**DECIDIDO por el usuario:** una sola poción de vida, la Large Complex, y las de maná; nada más (reemplaza «pociones chicas y medianas como hoy» de §64, 7). Entendido como: maná solo la grande. Programado, plan §6.11.
+
