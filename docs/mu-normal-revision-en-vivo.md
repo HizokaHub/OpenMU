@@ -45,4 +45,4 @@ Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partid
 | Grupo (plan §6.2) | EXP por hora en grupo contra solo, del mismo rango | Más del doble, o nadie usa grupo |
 | Duelos (plan §6.5) | Duración y ganador por cruce de clases | Nadie muere en 60 s; una clase gana más de 6 de 10 |
 | Aguante con las fórmulas nuevas (plan §6.7) | Muertes por hora de caza y gasto de pociones por mapa, con el equipo que de verdad lleva la gente | Nadie muere nunca (subir daño de monstruos) o mueren más de 3 veces por hora (bajarlo) |
-| Mecánicas de clase (plan §6.9) | Daño por segundo por clase, usando y sin usar la mecánica | Usarla da menos de +15 % o más de +35 %, o casi nadie la usa |
+| Combo del BM (plan §6.9) | Daño por segundo del BM con y sin combo, y las otras clases | El combo da menos de +15 % o más de +35 %, o casi nadie lo usa |

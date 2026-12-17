@@ -2283,3 +2283,10 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 ## 71. Rate que se anuncia (DECIDIDO 2026-12-16)
 
 **Se anuncia ×1000** (VIP ×1200, Premium ×1400) **y la tabla de niveles pide el doble de EXP**, así que se sube igual de rápido que con el ×500 de §42. El usuario rechazó bajar la velocidad: en la comunidad un ×500 ya se ve lento. Los VIP, con la misma ventaja de antes y no el doble (interpretado, a confirmar). Programado en el servidor; falta la barra de EXP del cliente y el VIP.
+
+## 72. Sin mecánicas por clase (2026-12-17)
+
+**DECIDIDO por el usuario:** «no habrá mecánica, solo usar el skill que más daño haga o los que quiera, todos sirven; solo el BM tiene su mecánica de combo».
+
+Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Grand Master, las marcas de la High Elf, el Filo arcano del Duel Master mixto, el +25 % de la Summoner contra malditos y el ~112 % de las clases sin mecánica (DL, Rage Fighter, DM). Los buffs y maldiciones de cada clase siguen como estaban decididos. El «arma encantada» del DM era su mecánica: no se hace.
+
