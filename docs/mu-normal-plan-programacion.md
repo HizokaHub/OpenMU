@@ -293,7 +293,7 @@ Con las fórmulas nuevas:
 - Solo dos pociones: **Large Complex** (vida y SD, la misma parte: 10 % contra monstruos) y **maná grande** (como estaba).
 - **Peleando contra un jugador** (10 s desde el último golpe dado o recibido), lo que cura va a un décimo: poción 1 % de vida y 1 % de SD, y Heal de la elfa 0,8–1,5 %.
 - Pila de 255, caen en montones de 5 (2 % por monstruo la de vida, 1 % la de maná, números de partida), 5.000 cada una en la tienda, que no vende otras pociones.
-- **Auto-poción (cliente):** tecla N la enciende y apaga; Shift+N cambia el umbral 70 → 90 → 50 %. Bebe la Complex con vida o SD bajo el umbral y maná bajo 30 %, una por segundo. Fuera del MOBA.
+- **Auto-poción (cliente), decidido por el usuario el 2026-12-17:** la tecla N solo la enciende y apaga; encendida bebe una Large Complex por segundo, sin mirar la vida: el jugador decide cuándo (reemplaza el umbral 50/70/90 de §12). Si el maná baja de 30 %, ese segundo toma maná. Fuera del MOBA.
 - Los datos van en la actualización opcional del panel **«MU normal: potions»** (después de «base rules»).
 
 **Medido** (`mu_medicion duelos buffs-puestos`, stats llenos, sin equipo): sin poción los duelos duran 25–90 s; bebiendo el rival, 34–270 s, y todos terminan. Los dos cruces de 800–900 s son del Dark Lord medido sin cuervo ni caballo. La cura de la elfa al 15 % cada 2 s la habría hecho inmortal.
