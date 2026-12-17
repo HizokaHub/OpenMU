@@ -116,8 +116,8 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 |---|---|---|
 | B0 | Medidor de caza, cálculo de reset y de duelos, mediciones de la §6 | Peleas de clases con bots (necesita B2) |
 | B1 | Reset (400 → 10, costo por tramos, tope 1.000, sin desconectar, a la ciudad), EXP ×1000 con la tabla al doble, tope ×3.000, fin de semana, Happy Hour, master desde el reset 130 con ×100, zen aparte, clases libres, grupo | Grand reset (apagado), hitos (necesita Baúl), reserva de EXP de premios, VIP |
-| B2 | — | Todo (fórmulas, kits, pociones, duelo con apuesta); necesita cambios en el cliente |
-| B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Tabla de vida y daño (va con B2), jaulas, mapas fuertes, Kalima |
+| B2 | Fórmulas de daño, defensa, esquiva, acierto y vida con la curva (apagadas: opción «Use the new combat formulas») | Kits de las 7 clases y buffs, pociones, duelo con apuesta, daño entre jugadores, invocaciones y cuervo, ventana del personaje en el cliente |
+| B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Jaulas, mapas fuertes, Kalima, jefes (la tabla de vida y daño ya está, con las fórmulas de B2) |
 | B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
 | B5 | Comerciantes pagan la décima parte | Tiendas del primer escalón, habilidades en tiendas, pociones, entradas a 200.000, kit de bienvenida, mercado global |
 | B6 | Gremio 25, alianza 3, `/post` respeta el silencio, freno de chat, `/reportar`, `/sugerencia`, `/bloquear`, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás, PK libre (zen 3/6/10 %, límite del 70 %, +2 % EXP al PK, sin guardias) | Cargos de gremio, `/horas` y tope de 10 h, moderación |
@@ -193,3 +193,30 @@ Con lo decidido (poción 5 % por segundo, cura y buffs completos), en 11 de 49 c
 - El límite del 70 % no corre en duelos, Chaos Castle, guerra de gremios, gremios rivales ni Valley of Loren.
 - Freno de chat: 5 mensajes en 10 s y el mismo texto 2 veces en 30 s.
 - `/bloquear` corta los susurros y se olvida al reiniciar el servidor.
+
+### 6.7 Fórmulas de combate y tabla de monstruos (2026-12-17)
+
+Programado en `MuNormalCombat`, **apagado**: se enciende en el panel (regla del MU normal, «Use the new combat formulas») y reiniciando. No cambia el MOBA. Sin probar en juego.
+
+**Lo que decidí (se puede cambiar, casi todo en el panel):**
+- Daño = 12.500 × curva(stat principal) × (1 + curva(segundo)) × (1 + calidad del arma). Calidad = (nivel de caída + 4 × nivel +N, + 10 si es excelente) / 200.
+- Todas las habilidades pegan igual que el golpe básico (cambia el área y el alcance) hasta hacer los kits. El combo pega ×1,25.
+- DM toma el mayor entre Fuerza y Energía; Elfa y DL usan el estilo del stat con más puntos.
+- **Vida:** se suma una curva de Vitalidad que no agrega nada con la Vitalidad llena. Sin ella, con la vida de hoy un personaje sin resets moriría en segundos.
+- **Tope de 60 %** de reducción sumando defensa, alas, mascota y opciones (§21 ya decía 60 %). Los buffs van aparte.
+- Tabla de monstruos por nivel del monstruo (ancladas en §39). Solo monstruos normales: jefes (reaparición de 1 min o más), eventos e invocaciones quedan como están.
+
+**Medido con el cálculo real** (`tools/mu_medicion -- combate`, `resultados_combate.csv`):
+
+| Etapa | Segundos por monstruo (con equipo · diseño) | Segundos para morir contra 8, sin poción (sin equipo · con el mejor · diseño) |
+|---|---|---|
+| Lorencia, nivel 10 | 2,7 · 3 | 19 · 51 · 12 |
+| Lost Tower, nivel 100 | 2,9 · 3 | 16 · 39 · 12 |
+| Aida, nivel 300 | 5,5 · 5 | 11 · 28 · 9 |
+| Raklion, nivel 400 | 10,8 · 8 | 7 · 17 · 6 |
+| Raklion, 1 reset | 6,8 · 6 | 10 · 24 · — |
+| Raklion, 10 resets | 2,2 · 2 | 27 · 65 · — |
+
+(Caballero; las otras clases quedan casi iguales.) El «mejor equipo» es el de las cuentas de prueba de nivel 400, muy por encima de lo que tendría alguien nuevo.
+
+**Falta:** la ventana del personaje del cliente sigue mostrando los números antiguos; las invocaciones y el cuervo pegan con las fórmulas antiguas (pegarán muy poco); el daño entre jugadores no está ajustado (sigue pendiente tu OK de §6.5).

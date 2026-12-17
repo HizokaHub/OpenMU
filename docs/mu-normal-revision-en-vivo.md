@@ -44,3 +44,4 @@ Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partid
 | Zen por reset (plan §6.3) | Zen recogido entre un reset y el siguiente | Fuera de 4 a 7 millones |
 | Grupo (plan §6.2) | EXP por hora en grupo contra solo, del mismo rango | Más del doble, o nadie usa grupo |
 | Duelos (plan §6.5) | Duración y ganador por cruce de clases | Nadie muere en 60 s; una clase gana más de 6 de 10 |
+| Aguante con las fórmulas nuevas (plan §6.7) | Muertes por hora de caza y gasto de pociones por mapa, con el equipo que de verdad lleva la gente | Nadie muere nunca (subir daño de monstruos) o mueren más de 3 veces por hora (bajarlo) |
