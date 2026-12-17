@@ -255,6 +255,33 @@ Programado en `MuNormalBuffs` y `MuNormalCombo`; solo corre con «Use the new co
 
 Heal: 8–15 % de la vida del objetivo, una vez cada 2 s. Sleep entre jugadores: máximo 3 s y 15 s sin repetir sobre el mismo. (Estos dos, sin medir en el medidor.)
 
-**Mecánicas (cambiado el 2026-12-17, mapa §72): solo el combo del Blade Master.** 3.er golpe ×1,75 (≈ +25 %); Twisting roba vida, Rageful rompe armadura (−15 % por 4 s), Death Stab ignora defensa. Las demás clases usan la habilidad que quieran: no hay cadena del GM, marcas de la elfa, filo arcano, +25 % de la Summoner ni el ×1,12 de DL, RF y DM. Medido: las cinco clases con personaje de prueba matan en 3,4 a 4,5 s (Aida nv 400 y Raklion; la elfa a nv 10 sigue más rápida, 1,0 s).
+**Mecánicas (cambiado el 2026-12-17, mapa §72): solo el combo del Blade Master.** 3.er golpe ×2 (§6.10); Twisting roba vida, Rageful rompe armadura (−15 % por 4 s), Death Stab ignora defensa. Las demás clases usan la habilidad que quieran: no hay cadena del GM, marcas de la elfa, filo arcano, +25 % de la Summoner ni el ×1,12 de DL, RF y DM. Medido: las cinco clases con personaje de prueba matan en 3,4 a 4,5 s (Aida nv 400 y Raklion; la elfa a nv 10 sigue más rápida, 1,0 s).
 
 **Falta:** en el cliente, las descripciones de las habilidades siguen con los números viejos.
+
+### 6.10 Habilidades por escalones, Duel Master y maldiciones (2026-12-17, mapa §73)
+
+**Daño de cada habilidad** (opción «Damage of the skills» del panel, `número:porcentaje`). Golpe sin habilidad: 90 %.
+
+| | 100 % | 110 % | 120 % | 130 % | 140 % |
+|---|---|---|---|---|---|
+| Blade Knight | Slash y demás de arma, Impale | Fire Breath, Twisting | Rageful, Crescent Moon | Death Stab | Strike of Destruction |
+| Dark Wizard | Energy Ball, Fire Ball, Power Wave | Lightning, Ice, Meteorite, Poison | Flame, Twister, Cometfall | Evil Spirit, Aqua Beam, Hellfire, Lance | Inferno, Ice Storm, Decay |
+| Elf | Triple Shot | | Multi-Shot, Ice Arrow | Penetration | Starfall |
+| Magic Gladiator (espada) | golpes de arma | Twisting | Fire Slash, Power Slash | Spiral Slash, Mana Rays | Flame Strike, Gigantic Storm |
+| Dark Lord | Force | Force Wave | Fire Burst, Earthshake | Fire Scream, Fire Blast | Electric Spike, Chaotic Diseier |
+| Summoner | | Drain Life | Chain Lightning, Explosion, Requiem | Pollution | Lightning Shock |
+| Rage Fighter | Killing Blow | Beast Uppercut, Charge | Chain Drive, Dragon Roar, Dark Side | Dragon Slasher | Phoenix Shot |
+
+Nova: 250 % (hay que cargarla). Las de varios golpes reparten ese porcentaje entre sus golpes, y en las de área cada lanzamiento cuenta una vez por objetivo (antes Triple Shot, Evil Spirit, Flame y Twister podían pegar 2 o 3 veces completas).
+
+**Combo del BM:** 3.er golpe ×2. Con Rageful y Death Stab da ≈ +23 % sobre pegar solo Death Stab; el combo más flojo sigue ≈ +10 % arriba.
+
+**Duel Master:** las habilidades de espada usan Fuerza y el arma de fuerza; los hechizos, Energía y el bastón (o espada mágica). Con el arma del tipo de la habilidad, +10 %; con la del otro tipo no suma ni el arma.
+
+**Summoner:** Weakness (pega 10–20 % menos) e Innovation (recibe 10–20 % más, fuera del tope de 60 %) siempre aciertan y duran al menos 15 s entre jugadores. Entre jugadores, sin maldiciones pega ×0,85. Sleep: 3 s, cada 15 s.
+
+**Para que no cambien los tiempos:** como la mejor habilidad pega 40 % más, subí la vida de los monstruos altos (nv 30: 2.100; 52: 3.500; 70: 5.900; 90: 14.000; 120: 26.600; 150: 39.000; mapas fuertes: 390.000) y entre jugadores todo daño va ×0,7.
+
+**Medido** (`mu_medicion combate` y `duelos`): caza 2,9 s por monstruo a nv 10, 4,7–5,4 s en Aida 400, 3,4–4,1 s en los mapas fuertes. Duelos con stats llenos, sin equipo ni pociones: 30–45 s. La Summoner sin maldiciones pierde contra BK, mago, elfa, MG y RF; con las dos gana a las seis. El Dark Lord se midió sin cuervo ni caballo. Sin probar en juego.
+

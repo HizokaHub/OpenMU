@@ -2290,3 +2290,7 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 
 Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Grand Master, las marcas de la High Elf, el Filo arcano del Duel Master mixto, el +25 % de la Summoner contra malditos y el ~112 % de las clases sin mecánica (DL, Rage Fighter, DM). Los buffs y maldiciones de cada clase siguen como estaban decididos. El «arma encantada» del DM era su mecánica: no se hace.
 
+## 73. Habilidades, Duel Master y maldiciones (2026-12-17)
+
+**DECIDIDO por el usuario:** (1) el MG es de energía o de fuerza, no mixto; con arma de fuerza +10 % y con arma de energía +10 %, y cada arma sube sus poderes. (2) Las maldiciones de la Summoner tienen que servir: debe lanzarlas si quiere ganar el duelo. (3) Las habilidades no pegan todas igual, pero todas sirven; separadas por 10 %; el Death Stab pegando fijo no puede ser mejor que el combo. Cómo quedó, con las medidas, en el plan §6.10.
+
