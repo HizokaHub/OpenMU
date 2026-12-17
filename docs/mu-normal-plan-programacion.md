@@ -224,7 +224,7 @@ Programado en `MuNormalCombat`, **apagado**: se enciende en el panel (regla del 
 ### 6.8 Dark Lord con mascotas y mapas fuertes (2026-12-17)
 
 **Dark Lord (pedido del usuario): él 75 %, caballo 10 %, cuervo 15 %.** El cuervo pega esa parte por segundo del daño de su dueño, sea cual sea su velocidad, así que sirve en todos los niveles. El 10 % del caballo se suma a los golpes del DL mientras va montado. Medido: con los dos hace lo mismo que las otras clases; el cuervo aporta 14-18 %. Vale para los dos estilos (Guerrero y Criador; falta ver si el Criador lleva otro reparto).
-- **Consecuencia:** el caballo pide nivel 218 y el cuervo materiales de monstruos de nivel 96 o más; mientras no los tenga, el DL hace 75 % (con solo cuervo, 90 %). El cuervo solo pega si se le ordena atacar.
+- **Decidido y programado (2026-12-17):** el DL nuevo parte con un cuervo nivel 0 (opción en el panel) y el caballo ya no pide nivel (el cuervo tampoco pide Mando en el cliente). El caballo se sigue consiguiendo como hoy (espíritu de monstruos de nivel 102 o más y Chaos Machine, o a otro jugador): hasta tenerlo el DL hace 90 %. El cuervo solo pega si se le ordena atacar. Los DL creados antes no reciben el cuervo. Sin probar en juego.
 
 **Mapas fuertes (§ decidido el 2026-12-16; la primera tabla no lo respetó):** Karutan, Swamp, Raklion y Vulcanus usan sus propios números: vida 280.000 (se subió de 200.000 para que dé ≈4 s), defensa 30 %, golpe 30.000 antes de defensa (12.000 a un personaje lleno). Las filas «Raklion» de §6.7 quedan reemplazadas por estas:
 
