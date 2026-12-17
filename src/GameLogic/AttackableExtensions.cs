@@ -927,7 +927,8 @@ public static class AttackableExtensions
         double damage;
         if (attackerPlayer is null)
         {
-            damage = MuNormal.MuNormalCombat.GetMonsterValues(rules, attacker.Attributes[Stats.Level]).Damage * (Rand.NextInt(85, 116) / 100.0);
+            damage = attacker is NPC.Monster hitter ? MuNormal.MuNormalCombat.GetMonsterValues(rules, hitter).Damage : 0;
+            damage *= Rand.NextInt(85, 116) / 100.0;
         }
         else
         {
@@ -958,9 +959,15 @@ public static class AttackableExtensions
             }
         }
 
-        double defense = defenderPlayer is null
-            ? MuNormal.MuNormalCombat.GetMonsterValues(rules, defender.Attributes[Stats.Level]).Defense
-            : MuNormal.MuNormalCombat.GetPlayerDefense(rules, defenderPlayer.Attributes![Stats.TotalAgility], MuNormal.MuNormalCombat.GetArmorQuality(rules, defenderPlayer));
+        double defense = 0;
+        if (defenderPlayer is not null)
+        {
+            defense = MuNormal.MuNormalCombat.GetPlayerDefense(rules, defenderPlayer.Attributes![Stats.TotalAgility], MuNormal.MuNormalCombat.GetArmorQuality(rules, defenderPlayer));
+        }
+        else if (defender is NPC.Monster target)
+        {
+            defense = MuNormal.MuNormalCombat.GetMonsterValues(rules, target).Defense;
+        }
 
         // Wizards and summoners: the strength ignores a part of the defense.
         if (attackerPlayer?.SelectedCharacter?.CharacterClass?.Number / 4 is 0 or 5)

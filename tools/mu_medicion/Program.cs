@@ -324,11 +324,12 @@ internal static class Combat
         // Avance: puntos repartidos 40 % al stat principal, 30 % al segundo y 30 % a vitalidad.
         var stages = new (string Name, short Map, int Points)[]
         {
-            ("Lorencia nv 10", 0, 50), ("Lost Tower nv 100", 4, 500), ("Aida nv 300", 33, 1500), ("Raklion nv 400", 57, 2000),
-            ("Raklion 1 reset", 57, 4000), ("Raklion 10 resets", 57, 22000), ("Raklion lleno", 57, 262000),
+            ("Lorencia nv 10", 0, 50), ("Lost Tower nv 100", 4, 500), ("Aida nv 300", 33, 1500), ("Aida nv 400", 33, 2000),
+            ("Aida 1 reset", 33, 4000), ("Aida 10 resets", 33, 22000), ("Aida 132 resets", 33, 262000),
+            ("Raklion 132 resets", 57, 262000), ("Vulcanus 132 resets", 63, 262000), ("Karutan 132 resets", 80, 262000), ("Swamp 132 resets", 56, 262000),
         };
 
-        Console.WriteLine("equipo;clase;etapa;golpe;vida del personaje;vida del monstruo;golpe del monstruo;segundos por monstruo;segundos para morir contra 8;cuervo % del total;caballo puesto");
+        Console.WriteLine("equipo;clase;etapa;golpe;vida del personaje;vida del monstruo;golpe del monstruo;segundos por monstruo;segundos para morir contra 8;segundos para morir contra 4 (con su ritmo de golpe);cuervo % del total;caballo puesto");
         var spawnIndex = 0;
         foreach (var (equipped, name) in new[] { true, false }.SelectMany(e => new[] { "test400Dk", "test400Dw", "test400Elf", "test400Dl", "test400Mg" }.Select(n => (e, n))))
         {
@@ -361,6 +362,14 @@ internal static class Combat
                 stats[main] = Math.Min(65500, stage.Points * 0.4f);
                 stats[second] = Math.Min(65500, stage.Points * 0.3f);
                 stats[Stats.BaseVitality] = Math.Min(65500, stage.Points * 0.3f);
+                if (stage.Points >= 262000)
+                {
+                    // Con 132 resets quedan llenos todos los stats.
+                    foreach (var stat in new[] { Stats.BaseStrength, Stats.BaseAgility, Stats.BaseVitality, Stats.BaseEnergy, Stats.BaseLeadership })
+                    {
+                        stats[stat] = 65500;
+                    }
+                }
 
                 // El monstruo normal mas comun del mapa (el de nivel del medio).
                 var definitions = map.Definition.MonsterSpawns
@@ -409,6 +418,7 @@ internal static class Combat
                     equipped ? "con" : "sin", name["test400".Length..], stage.Name, (long)perHit, (long)life, (long)monsterLife, (long)monsterHit,
                     (monsterLife / (perHit * 1.2 / (ravenShare.Length == 0 ? 1 : 1 - (double.Parse(ravenShare) / 100)))).ToString("0.0"),
                     (life / Math.Max(1, monsterHit * 8 / 1.8)).ToString("0"),
+                    (life / Math.Max(1, monsterHit * 4 / definition.AttackDelay.TotalSeconds)).ToString("0"),
                     ravenShare,
                     name.EndsWith("Dl", StringComparison.Ordinal) ? (stats[Stats.IsHorseEquipped] > 0 ? "si" : "no") : string.Empty));
                 await map.RemoveAsync(monster);

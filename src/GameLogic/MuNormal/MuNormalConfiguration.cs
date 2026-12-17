@@ -270,4 +270,29 @@ public class MuNormalConfiguration
     /// </summary>
     [Display(Name = "Monster table", Description = "level:life:defense %:damage per hit, separated by ';'. Values between two levels are interpolated.")]
     public string MonsterTable { get; set; } = "1:100:2:5;8:700:5:26;30:1900:10:65;52:2900:15:100;70:4500:20:150;90:10000:25:260;120:19000:30:460;150:28000:32:600";
+
+    /// <summary>
+    /// Gets or sets the numbers of the strong maps, separated by commas.
+    /// </summary>
+    [Display(Name = "Strong maps", Description = "Their monsters are made for full characters (Swamp 56, Raklion 57/58, Vulcanus 63, Karutan 80/81).")]
+    public string StrongMaps { get; set; } = "56,57,58,63,80,81";
+
+    /// <summary>
+    /// Gets or sets the life of the monsters of the strong maps.
+    /// </summary>
+    [Display(Name = "Strong maps: monster life")]
+    public float StrongMonsterLife { get; set; } = 280000;
+
+    /// <summary>
+    /// Gets or sets the defense share of the monsters of the strong maps.
+    /// </summary>
+    [Display(Name = "Strong maps: monster defense")]
+    public float StrongMonsterDefense { get; set; } = 0.3f;
+
+    /// <summary>
+    /// Gets or sets the damage per hit of the monsters of the strong maps, before defense. A full character
+    /// takes 40 % of it, which is 12.000.
+    /// </summary>
+    [Display(Name = "Strong maps: monster damage")]
+    public float StrongMonsterDamage { get; set; } = 30000;
 }

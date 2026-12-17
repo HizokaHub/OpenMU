@@ -1,71 +1,111 @@
-equipo;clase;etapa;golpe;vida del personaje;vida del monstruo;golpe del monstruo;segundos por monstruo;segundos para morir contra 8;cuervo % del total;caballo puesto
-con;Dk;Lorencia nv 10;269;2343;918;10;2.8;52;;
-con;Dk;Lost Tower nv 100;1002;6238;3344;36;2.8;38;;
-con;Dk;Aida nv 300;1764;11085;11200;88;5.3;28;;
-con;Dk;Raklion nv 400;1944;12975;25000;177;10.7;16;;
-con;Dk;Raklion 1 reset;3094;19117;25000;175;6.7;25;;
-con;Dk;Raklion 10 resets;9659;51149;25000;170;2.2;68;;
-con;Dk;Raklion lleno;52674;197535;25000;172;0.4;258;;
-con;Dw;Lorencia nv 10;272;1723;918;10;2.8;38;;
-con;Dw;Lost Tower nv 100;1020;5483;3344;36;2.7;34;;
-con;Dw;Aida nv 300;1804;10030;11200;89;5.2;25;;
-con;Dw;Raklion nv 400;1976;11770;25000;169;10.5;16;;
-con;Dw;Raklion 1 reset;3173;17312;25000;171;6.6;23;;
-con;Dw;Raklion 10 resets;10201;43944;25000;157;2.0;63;;
-con;Dw;Raklion lleno;62143;131430;25000;127;0.3;232;;
-con;Elf;Lorencia nv 10;785;1732;918;10;1.0;38;;
-con;Elf;Lost Tower nv 100;964;5492;3344;35;2.9;35;;
-con;Elf;Aida nv 300;1724;10039;11200;88;5.4;25;;
-con;Elf;Raklion nv 400;1907;11779;25000;174;10.9;15;;
-con;Elf;Raklion 1 reset;2972;17321;25000;176;7.0;22;;
-con;Elf;Raklion 10 resets;9694;43953;25000;166;2.1;59;;
-con;Elf;Raklion lleno;58489;131439;25000;128;0.4;230;;
-con;Dl;Lorencia nv 10;227;1941;918;10;2.9;43;14;si
-con;Dl;Lost Tower nv 100;839;5701;3344;35;2.8;36;15;si
-con;Dl;Aida nv 300;1496;10248;11200;87;5.4;26;14;si
-con;Dl;Raklion nv 400;1644;11988;25000;181;10.8;15;15;si
-con;Dl;Raklion 1 reset;2590;17530;25000;173;6.8;23;15;si
-con;Dl;Raklion 10 resets;8143;44163;25000;174;2.2;57;15;si
-con;Dl;Raklion lleno;42942;131648;25000;175;0.4;169;15;si
-con;Mg;Lorencia nv 10;311;1950;918;9;2.5;44;;
-con;Mg;Lost Tower nv 100;968;5710;3344;36;2.9;35;;
-con;Mg;Aida nv 300;1698;10257;11200;91;5.5;25;;
-con;Mg;Raklion nv 400;1885;11997;25000;175;11.0;15;;
-con;Mg;Raklion 1 reset;3032;17539;25000;170;6.9;23;;
-con;Mg;Raklion 10 resets;9699;44171;25000;161;2.1;61;;
-con;Mg;Raklion lleno;58566;131657;25000;123;0.4;240;;
-sin;Dk;Lorencia nv 10;74;2143;918;24;10.2;20;;
-sin;Dk;Lost Tower nv 100;262;6038;3344;90;10.6;15;;
-sin;Dk;Aida nv 300;474;10885;11200;214;19.7;11;;
-sin;Dk;Raklion nv 400;536;12775;25000;419;38.8;7;;
-sin;Dk;Raklion 1 reset;798;18917;25000;431;26.1;10;;
-sin;Dk;Raklion 10 resets;2618;50949;25000;436;8.0;26;;
-sin;Dk;Raklion lleno;14131;197335;25000;438;1.5;101;;
-sin;Dw;Lorencia nv 10;75;1723;918;26;10.2;15;;
-sin;Dw;Lost Tower nv 100;270;5483;3344;90;10.3;14;;
-sin;Dw;Aida nv 300;477;10030;11200;219;19.6;10;;
-sin;Dw;Raklion nv 400;520;11770;25000;428;40.0;6;;
-sin;Dw;Raklion 1 reset;845;17312;25000;418;24.6;9;;
-sin;Dw;Raklion 10 resets;2707;43944;25000;381;7.7;26;;
-sin;Dw;Raklion lleno;16369;131430;25000;218;1.3;135;;
-sin;Elf;Lorencia nv 10;215;1732;918;25;3.6;15;;
-sin;Elf;Lost Tower nv 100;266;5492;3344;86;10.4;14;;
-sin;Elf;Aida nv 300;472;10039;11200;218;19.8;10;;
-sin;Elf;Raklion nv 400;534;11779;25000;422;39.0;6;;
-sin;Elf;Raklion 1 reset;825;17321;25000;426;25.2;9;;
-sin;Elf;Raklion 10 resets;2771;43953;25000;351;7.5;28;;
-sin;Elf;Raklion lleno;16297;131439;25000;209;1.3;141;;
-sin;Dl;Lorencia nv 10;55;1941;918;24;11.5;18;17;no
-sin;Dl;Lost Tower nv 100;205;5701;3344;87;11.2;15;17;no
-sin;Dl;Aida nv 300;350;10248;11200;214;21.8;11;18;no
-sin;Dl;Raklion nv 400;390;11988;25000;435;44.3;6;17;no
-sin;Dl;Raklion 1 reset;614;17530;25000;428;28.1;9;17;no
-sin;Dl;Raklion 10 resets;1951;44163;25000;426;8.8;23;18;no
-sin;Dl;Raklion lleno;10594;131648;25000;420;1.6;71;17;no
-sin;Mg;Lorencia nv 10;86;1750;918;25;8.9;15;;
-sin;Mg;Lost Tower nv 100;272;5510;3344;89;10.2;14;;
-sin;Mg;Aida nv 300;483;10057;11200;224;19.3;10;;
-sin;Mg;Raklion nv 400;518;11797;25000;423;40.2;6;;
-sin;Mg;Raklion 1 reset;816;17339;25000;415;25.5;9;;
-sin;Mg;Raklion 10 resets;2703;43971;25000;385;7.7;26;;
-sin;Mg;Raklion lleno;16331;131457;25000;217;1.3;136;;
+equipo;clase;etapa;golpe;vida del personaje;vida del monstruo;golpe del monstruo;segundos por monstruo;segundos para morir contra 8;segundos para morir contra 4 (con su ritmo de golpe);cuervo % del total;caballo puesto
+con;Dk;Lorencia nv 10;273;2343;918;10;2.8;52;81;;
+con;Dk;Lost Tower nv 100;989;6238;3344;34;2.8;41;72;;
+con;Dk;Aida nv 300;1696;11085;11200;90;5.5;28;52;;
+con;Dk;Aida nv 400;2049;12975;11200;91;4.6;32;60;;
+con;Dk;Aida 1 reset;3176;19117;11200;87;2.9;49;93;;
+con;Dk;Aida 10 resets;10341;51149;11200;91;0.9;126;239;;
+con;Dk;Aida 132 resets;64497;197535;11200;62;0.1;714;1348;;
+con;Dk;Raklion 132 resets;60375;197535;280000;6592;3.9;7;19;;
+con;Dk;Vulcanus 132 resets;60675;197535;280000;6709;3.8;7;9;;
+con;Dk;Karutan 132 resets;60563;197535;280000;7146;3.9;6;10;;
+con;Dk;Swamp 132 resets;60261;197535;280000;6615;3.9;7;13;;
+con;Dw;Lorencia nv 10;277;1723;918;10;2.8;38;59;;
+con;Dw;Lost Tower nv 100;991;5483;3344;35;2.8;35;62;;
+con;Dw;Aida nv 300;1796;10030;11200;92;5.2;24;46;;
+con;Dw;Aida nv 400;2168;11770;11200;89;4.3;29;56;;
+con;Dw;Aida 1 reset;3316;17312;11200;88;2.8;44;83;;
+con;Dw;Aida 10 resets;10972;43944;11200;84;0.9;117;221;;
+con;Dw;Aida 132 resets;70812;131430;11200;64;0.1;459;867;;
+con;Dw;Raklion 132 resets;68213;131430;280000;6900;3.4;4;12;;
+con;Dw;Vulcanus 132 resets;68255;131430;280000;6742;3.4;4;6;;
+con;Dw;Karutan 132 resets;67988;131430;280000;6848;3.4;4;7;;
+con;Dw;Swamp 132 resets;68284;131430;280000;6953;3.4;4;8;;
+con;Elf;Lorencia nv 10;763;1732;918;10;1.0;39;60;;
+con;Elf;Lost Tower nv 100;974;5492;3344;36;2.9;34;61;;
+con;Elf;Aida nv 300;1752;10039;11200;88;5.3;26;48;;
+con;Elf;Aida nv 400;2068;11779;11200;90;4.5;29;55;;
+con;Elf;Aida 1 reset;3202;17321;11200;87;2.9;44;84;;
+con;Elf;Aida 10 resets;10714;43953;11200;84;0.9;117;222;;
+con;Elf;Aida 132 resets;64359;131439;11200;67;0.1;440;830;;
+con;Elf;Raklion 132 resets;61081;131439;280000;6865;3.8;4;12;;
+con;Elf;Vulcanus 132 resets;60875;131439;280000;6797;3.8;4;6;;
+con;Elf;Karutan 132 resets;61091;131439;280000;7002;3.8;4;7;;
+con;Elf;Swamp 132 resets;60811;131439;280000;6570;3.8;5;9;;
+con;Dl;Lorencia nv 10;232;1941;918;9;2.8;45;69;15;si
+con;Dl;Lost Tower nv 100;822;5701;3344;35;2.9;36;64;15;si
+con;Dl;Aida nv 300;1454;10248;11200;90;5.5;25;48;15;si
+con;Dl;Aida nv 400;1723;11988;11200;90;4.6;30;56;15;si
+con;Dl;Aida 1 reset;2655;17530;11200;87;3.0;45;85;15;si
+con;Dl;Aida 10 resets;8589;44163;11200;93;0.9;107;202;15;si
+con;Dl;Aida 132 resets;54107;131648;11200;64;0.1;457;864;15;si
+con;Dl;Raklion 132 resets;50963;131648;280000;6669;3.9;4;12;15;si
+con;Dl;Vulcanus 132 resets;51208;131648;280000;6770;3.9;4;6;15;si
+con;Dl;Karutan 132 resets;51027;131648;280000;6683;3.9;4;7;15;si
+con;Dl;Swamp 132 resets;50972;131648;280000;6823;3.9;4;8;15;si
+con;Mg;Lorencia nv 10;317;1950;918;10;2.4;43;67;;
+con;Mg;Lost Tower nv 100;983;5710;3344;35;2.8;36;64;;
+con;Mg;Aida nv 300;1737;10257;11200;91;5.4;25;48;;
+con;Mg;Aida nv 400;2068;11997;11200;90;4.5;30;56;;
+con;Mg;Aida 1 reset;3281;17539;11200;90;2.8;44;82;;
+con;Mg;Aida 10 resets;10919;44171;11200;85;0.9;116;220;;
+con;Mg;Aida 132 resets;64729;131657;11200;64;0.1;459;867;;
+con;Mg;Raklion 132 resets;60908;131657;280000;6963;3.8;4;12;;
+con;Mg;Vulcanus 132 resets;61058;131657;280000;6510;3.8;5;6;;
+con;Mg;Karutan 132 resets;61167;131657;280000;6870;3.8;4;7;;
+con;Mg;Swamp 132 resets;60952;131657;280000;6974;3.8;4;8;;
+sin;Dk;Lorencia nv 10;87;2143;918;13;8.8;36;56;;
+sin;Dk;Lost Tower nv 100;314;6038;3344;43;8.9;31;55;;
+sin;Dk;Aida nv 300;554;10885;11200;114;16.8;21;40;;
+sin;Dk;Aida nv 400;664;12775;11200;115;14.0;25;47;;
+sin;Dk;Aida 1 reset;1038;18917;11200;111;9.0;38;72;;
+sin;Dk;Aida 10 resets;3317;50949;11200;111;2.8;103;194;;
+sin;Dk;Aida 132 resets;17661;197335;11200;111;0.5;399;753;;
+sin;Dk;Raklion 132 resets;16623;197335;280000;11640;14.0;4;11;;
+sin;Dk;Vulcanus 132 resets;16630;197335;280000;11793;14.0;4;5;;
+sin;Dk;Karutan 132 resets;16659;197335;280000;11471;14.0;4;6;;
+sin;Dk;Swamp 132 resets;16645;197335;280000;12101;14.0;4;7;;
+sin;Dw;Lorencia nv 10;76;1723;918;26;10.0;15;23;;
+sin;Dw;Lost Tower nv 100;281;5483;3344;87;9.9;14;25;;
+sin;Dw;Aida nv 300;526;10030;11200;220;17.7;10;19;;
+sin;Dw;Aida nv 400;624;11770;11200;224;14.9;12;22;;
+sin;Dw;Aida 1 reset;982;17312;11200;220;9.5;18;33;;
+sin;Dw;Aida 10 resets;3247;43944;11200;188;2.9;52;99;;
+sin;Dw;Aida 132 resets;19132;131430;11200;117;0.5;252;477;;
+sin;Dw;Raklion 132 resets;18412;131430;280000;12225;12.7;2;7;;
+sin;Dw;Vulcanus 132 resets;18383;131430;280000;11631;12.7;3;3;;
+sin;Dw;Karutan 132 resets;18427;131430;280000;11615;12.7;3;4;;
+sin;Dw;Swamp 132 resets;18397;131430;280000;11974;12.7;2;5;;
+sin;Elf;Lorencia nv 10;9494;1732;918;25;0.1;15;24;;
+sin;Elf;Lost Tower nv 100;8724;5492;3344;87;0.3;14;25;;
+sin;Elf;Aida nv 300;8123;10039;11200;217;1.1;10;20;;
+sin;Elf;Aida nv 400;7966;11779;11200;218;1.2;12;23;;
+sin;Elf;Aida 1 reset;8486;17321;11200;208;1.1;19;35;;
+sin;Elf;Aida 10 resets;10423;43953;11200;190;0.9;52;98;;
+sin;Elf;Aida 132 resets;17644;131439;11200;114;0.5;258;488;;
+sin;Elf;Raklion 132 resets;16639;131439;280000;11290;14.0;3;7;;
+sin;Elf;Vulcanus 132 resets;16632;131439;280000;11745;14.0;3;3;;
+sin;Elf;Karutan 132 resets;16619;131439;280000;11759;14.0;3;4;;
+sin;Elf;Swamp 132 resets;16651;131439;280000;11665;14.0;3;5;;
+sin;Dl;Lorencia nv 10;65;1941;918;13;9.8;33;52;17;no
+sin;Dl;Lost Tower nv 100;236;5701;3344;45;9.8;28;50;17;no
+sin;Dl;Aida nv 300;416;10248;11200;112;18.6;20;39;17;no
+sin;Dl;Aida nv 400;498;11988;11200;112;15.5;24;45;17;no
+sin;Dl;Aida 1 reset;777;17530;11200;111;10.0;35;67;17;no
+sin;Dl;Aida 10 resets;2484;44163;11200;110;3.1;90;169;17;no
+sin;Dl;Aida 132 resets;13242;131648;11200;117;0.6;252;476;17;no
+sin;Dl;Raklion 132 resets;12486;131648;280000;12080;15.5;2;7;17;no
+sin;Dl;Vulcanus 132 resets;12476;131648;280000;12381;15.5;2;3;17;no
+sin;Dl;Karutan 132 resets;12478;131648;280000;11338;15.5;3;4;17;no
+sin;Dl;Swamp 132 resets;12451;131648;280000;11954;15.6;2;5;17;no
+sin;Mg;Lorencia nv 10;9562;1750;918;25;0.1;15;24;;
+sin;Mg;Lost Tower nv 100;8757;5510;3344;89;0.3;14;25;;
+sin;Mg;Aida nv 300;8043;10057;11200;218;1.2;10;20;;
+sin;Mg;Aida nv 400;7875;11797;11200;222;1.2;12;23;;
+sin;Mg;Aida 1 reset;8318;17339;11200;218;1.1;18;34;;
+sin;Mg;Aida 10 resets;9878;43971;11200;195;0.9;51;96;;
+sin;Mg;Aida 132 resets;17628;131457;11200;114;0.5;258;487;;
+sin;Mg;Raklion 132 resets;16646;131457;280000;11529;14.0;3;7;;
+sin;Mg;Vulcanus 132 resets;16628;131457;280000;12008;14.0;2;3;;
+sin;Mg;Karutan 132 resets;16632;131457;280000;11188;14.0;3;4;;
+sin;Mg;Swamp 132 resets;16599;131457;280000;11918;14.1;2;5;;

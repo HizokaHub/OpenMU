@@ -207,6 +207,29 @@ public static class MuNormalCombat
     }
 
     /// <summary>
+    /// Gets the values of a monster. Monsters of the strong maps (Karutan, Swamp, Raklion, Vulcanus) are made
+    /// for full characters, whatever their level; all others follow the table.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="monster">The monster.</param>
+    /// <returns>Life, defense share and damage per hit.</returns>
+    public static (double Life, double Defense, double Damage) GetMonsterValues(MuNormalConfiguration rules, Monster monster)
+        => IsStrongMap(rules, monster.CurrentMap.MapId)
+            ? (rules.StrongMonsterLife, rules.StrongMonsterDefense, rules.StrongMonsterDamage)
+            : GetMonsterValues(rules, monster.Attributes[Stats.Level]);
+
+    /// <summary>
+    /// Determines whether a map is one of the strong maps for full characters.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="mapNumber">The map number.</param>
+    /// <returns><c>true</c> for a strong map.</returns>
+    public static bool IsStrongMap(MuNormalConfiguration rules, ushort mapNumber)
+        => (rules.StrongMaps ?? string.Empty)
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Any(number => ushort.TryParse(number, CultureInfo.InvariantCulture, out var strong) && strong == mapNumber);
+
+    /// <summary>
     /// Gets the rules, if the new formulas apply to this pair of attacker and target.
     /// </summary>
     /// <param name="attacker">The attacker.</param>
@@ -241,7 +264,7 @@ public static class MuNormalCombat
             }
 
             monster.HasMuNormalLife = true;
-            var life = (float)Math.Round(GetMonsterValues(rules, monster.Attributes[Stats.Level]).Life);
+            var life = (float)Math.Round(GetMonsterValues(rules, monster).Life);
             var original = monster.Attributes[Stats.MaximumHealth];
             if (life <= 0 || original <= 0)
             {

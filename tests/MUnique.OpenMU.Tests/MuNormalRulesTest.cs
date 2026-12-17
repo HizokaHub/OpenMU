@@ -287,6 +287,20 @@ public class MuNormalRulesTest
     }
 
     /// <summary>
+    /// Verifies which maps are made for full characters.
+    /// </summary>
+    [TestCase((ushort)56, true)]
+    [TestCase((ushort)57, true)]
+    [TestCase((ushort)63, true)]
+    [TestCase((ushort)81, true)]
+    [TestCase((ushort)33, false)]
+    [TestCase((ushort)0, false)]
+    public void StrongMapsAreForFullCharacters(ushort mapNumber, bool expected)
+    {
+        Assert.That(MuNormalCombat.IsStrongMap(new MuNormalConfiguration(), mapNumber), Is.EqualTo(expected));
+    }
+
+    /// <summary>
     /// Verifies the interpolation of the monster table.
     /// </summary>
     [TestCase(1, 100, 0.02, 5)]
