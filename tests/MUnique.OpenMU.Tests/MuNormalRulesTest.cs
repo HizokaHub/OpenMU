@@ -241,7 +241,7 @@ public class MuNormalRulesTest
 
     /// <summary>
     /// Verifies the time to kill a monster of the highest tier: about 10 seconds without reset and about
-    /// 2 seconds with 10 resets (1.2 hits per second, a Dark Knight with 60/40 points and fitting equipment).
+    /// 2 seconds with 10 resets (1.2 hits per second, a Dark Knight with 60/40 points and fitting equipment, using Death Stab).
     /// </summary>
     [TestCase(1197, 798, 8, 14)]
     [TestCase(13167, 8778, 1.5, 3)]
@@ -249,7 +249,7 @@ public class MuNormalRulesTest
     {
         var rules = new MuNormalConfiguration();
         var monster = MuNormalCombat.GetMonsterValues(rules, 120);
-        var hit = MuNormalCombat.GetStatDamage(rules, 4, new StatPoints(strength, 0, 0, energy, 0)) * 2 * 0.95 * (1 - monster.Defense);
+        var hit = MuNormalCombat.GetStatDamage(rules, 4, new StatPoints(strength, 0, 0, energy, 0)) * 2 * 0.95 * 1.3 * (1 - monster.Defense);
 
         var seconds = monster.Life / (hit * 1.2 * MuNormalCombat.GetPlayerHitChance(rules, 0));
 
@@ -305,8 +305,8 @@ public class MuNormalRulesTest
     /// </summary>
     [TestCase(1, 100, 0.02, 5)]
     [TestCase(8, 700, 0.05, 26)]
-    [TestCase(41, 2400, 0.125, 82.5)]
-    [TestCase(200, 28000, 0.32, 600)]
+    [TestCase(41, 2800, 0.125, 82.5)]
+    [TestCase(200, 39000, 0.32, 600)]
     public void MonsterValuesFollowTheTable(int level, double life, double defense, double damage)
     {
         var values = MuNormalCombat.GetMonsterValues(new MuNormalConfiguration(), level);

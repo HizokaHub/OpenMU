@@ -72,6 +72,12 @@ if (args.ElementAtOrDefault(0) == "buffs")
     return 0;
 }
 
+if (args.ElementAtOrDefault(0) == "duelos")
+{
+    await Duels.MeasureAsync(configuration, gameContext, (await context.GetAsync<Account>()).ToList());
+    return 0;
+}
+
 var map = await gameContext.GetMapAsync((ushort)MapNumber) ?? throw new InvalidOperationException("sin mapa");
 
 // Personajes de la cuenta de prueba nivel 400 (equipados), puestos en el centro de la zona.
@@ -391,12 +397,24 @@ internal static class Combat
                 };
                 var monster = (Monster)(await initializer.InitializeSpawnAsync(spawnIndex++, map, area))!;
 
+                // La habilidad de la etapa: la inicial, una intermedia en Aida y la mejor con los stats llenos.
+                var tier = stage.Points <= 500 ? 0 : stage.Points < 262000 ? 1 : 2;
+                var skillNumber = name["test400".Length..] switch
+                {
+                    "Dk" => new[] { 23, 42, 43 }[tier],
+                    "Dw" => new[] { 17, 9, 14 }[tier],
+                    "Elf" => new[] { 24, 235, 46 }[tier],
+                    "Dl" => new[] { 60, 61, 65 }[tier],
+                    _ => new[] { 23, 55, 236 }[tier],
+                };
+                var entry = new SkillEntry { Skill = configuration.Skills.First(sk => sk.Number == skillNumber), Level = 0 };
+
                 var given = 0.0;
                 var taken = 0.0;
                 const int Hits = 1000;
                 for (var i = 0; i < Hits; i++)
                 {
-                    var hit = await bot.CalculateDamageAsync(monster, null, false);
+                    var hit = await bot.CalculateDamageAsync(monster, entry, false);
                     given += hit.HealthDamage + hit.ShieldDamage;
                     var counter = await monster.CalculateDamageAsync(bot, null, false);
                     taken += counter.HealthDamage + counter.ShieldDamage;
@@ -527,6 +545,93 @@ internal static class Buffs
             await map.RemoveAsync(monster);
             monster.Dispose();
             await bot.DisposeAsync();
+        }
+    }
+}
+
+/// <summary>Cada clase con su mejor habilidad contra las demas: stats llenos, sin equipo, sin pociones ni cura.</summary>
+internal static class Duels
+{
+    public static async Task MeasureAsync(GameConfiguration configuration, GameContext gameContext, List<Account> accounts)
+    {
+        gameContext.PlugInManager.ActivatePlugIn(typeof(MuNormalFeaturePlugIn));
+        var feature = gameContext.FeaturePlugIns.GetPlugIn<MuNormalFeaturePlugIn>() ?? throw new InvalidOperationException("sin reglas del MU normal");
+        feature.Configuration = new MuNormalConfiguration { UseStatCurve = true };
+        var classes = new (string Name, int Family, int Skill)[]
+        {
+            ("Dk", 1, 43), ("Dw", 0, 14), ("Elf", 2, 46), ("Mg", 3, 236), ("Dl", 4, 65), ("Sum", 5, 230), ("Rf", 6, 270),
+        };
+        var fighters = new List<(string Name, OfflinePlayer Bot, SkillEntry Skill)>();
+        foreach (var (name, family, skillNumber) in classes)
+        {
+            var owner = accounts
+                .SelectMany(a => a.Characters.Select(c => (a.LoginName, Character: c)))
+                .Where(x => x.Character.CharacterClass!.Number / 4 == family)
+                .OrderByDescending(x => x.LoginName == "test400")
+                .ThenBy(x => x.LoginName, StringComparer.Ordinal)
+                .First();
+            var bot = new OfflinePlayer(gameContext) { MuHelperSettings = new Settings(0) };
+            if (!await bot.InitializeAsync(owner.LoginName, owner.Character.Name))
+            {
+                throw new InvalidOperationException("no parte " + name);
+            }
+
+            foreach (var item in bot.Inventory!.EquippedItems.ToList())
+            {
+                await bot.Inventory.RemoveItemAsync(item);
+            }
+
+            foreach (var stat in new[] { Stats.BaseStrength, Stats.BaseAgility, Stats.BaseVitality, Stats.BaseEnergy, Stats.BaseLeadership })
+            {
+                if (bot.SelectedCharacter!.Attributes.Any(a => a.Definition == stat))
+                {
+                    bot.Attributes![stat] = 65500;
+                }
+            }
+
+            fighters.Add((name, bot, new SkillEntry { Skill = configuration.Skills.First(sk => sk.Number == skillNumber), Level = 0 }));
+        }
+
+        async Task<double> SecondsToKillAsync((string Name, OfflinePlayer Bot, SkillEntry Skill) attacker, (string Name, OfflinePlayer Bot, SkillEntry Skill) defender)
+        {
+            var total = 0.0;
+            const int Count = 3000;
+            for (var i = 0; i < Count; i++)
+            {
+                defender.Bot.Attributes![Stats.CurrentMana] = defender.Bot.Attributes[Stats.MaximumMana];
+                var hit = await attacker.Bot.CalculateDamageAsync(defender.Bot, attacker.Skill, false);
+                total += hit.HealthDamage + hit.ShieldDamage;
+            }
+
+            var life = defender.Bot.Attributes![Stats.MaximumHealth] + defender.Bot.Attributes[Stats.MaximumShield];
+            return life / (total / Count * Math.Max(1, (int)attacker.Skill.Skill!.NumberOfHitsPerAttack) * 1.2);
+        }
+
+        var summoner = fighters.First(f => f.Name == "Sum");
+        Console.WriteLine("clase;vida+escudo;contra;segundos que tarda en matar;segundos que tarda en morir;con maldiciones: mata en;muere en");
+        foreach (var fighter in fighters)
+        {
+            foreach (var rival in fighters.Where(r => r.Name != fighter.Name && (fighter.Name == "Sum" || r.Name != "Sum")))
+            {
+                var kill = await SecondsToKillAsync(fighter, rival);
+                var die = await SecondsToKillAsync(rival, fighter);
+                var cursedKill = string.Empty;
+                var cursedDie = string.Empty;
+                if (fighter.Name == "Sum")
+                {
+                    foreach (var curse in new[] { 221, 222 })
+                    {
+                        await rival.Bot.ApplyMagicEffectAsync(summoner.Bot, new SkillEntry { Skill = configuration.Skills.First(sk => sk.Number == curse), Level = 0 });
+                    }
+
+                    cursedKill = (await SecondsToKillAsync(fighter, rival)).ToString("0.0");
+                    cursedDie = (await SecondsToKillAsync(rival, fighter)).ToString("0.0") + $" (maldiciones activas: {rival.Bot.MagicEffectList.ActiveEffects.Count})";
+                    await rival.Bot.MagicEffectList.ClearAllEffectsAsync();
+                }
+
+                Console.WriteLine(string.Join(';', fighter.Name, (long)(fighter.Bot.Attributes![Stats.MaximumHealth] + fighter.Bot.Attributes[Stats.MaximumShield]), rival.Name,
+                    kill.ToString("0.0"), die.ToString("0.0"), cursedKill, cursedDie));
+            }
         }
     }
 }

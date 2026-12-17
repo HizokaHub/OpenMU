@@ -8,6 +8,8 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Pet;
@@ -20,8 +22,11 @@ using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 public static class MuNormalCombat
 {
     private const byte LastWeaponGroup = 5;
+    private const byte StaffGroup = 5;
 
     private static readonly ConcurrentDictionary<string, MonsterTableRow[]> MonsterTables = new();
+
+    private static readonly ConcurrentDictionary<string, Dictionary<short, double>> SkillTables = new();
 
     private enum ClassFamily
     {
@@ -51,15 +56,16 @@ public static class MuNormalCombat
     /// <param name="rules">The rules.</param>
     /// <param name="classNumber">The number of the character class.</param>
     /// <param name="stats">The stats.</param>
+    /// <param name="isSpell">For a Magic Gladiator: if the skill is a spell (energy) or a sword hit (strength).</param>
     /// <returns>The damage.</returns>
-    public static double GetStatDamage(MuNormalConfiguration rules, byte classNumber, StatPoints stats)
+    public static double GetStatDamage(MuNormalConfiguration rules, byte classNumber, StatPoints stats, bool? isSpell = null)
     {
         var (main, second) = GetFamily(classNumber) switch
         {
             ClassFamily.DarkKnight => (stats.Strength, stats.Energy),
             ClassFamily.DarkWizard or ClassFamily.Summoner => (stats.Energy, stats.Agility),
             ClassFamily.FairyElf => stats.Agility >= stats.Energy ? (stats.Agility, stats.Strength) : (stats.Energy, stats.Agility),
-            ClassFamily.MagicGladiator => (Math.Max(stats.Strength, stats.Energy), stats.Agility),
+            ClassFamily.MagicGladiator => (isSpell switch { true => stats.Energy, false => stats.Strength, null => Math.Max(stats.Strength, stats.Energy) }, stats.Agility),
             ClassFamily.DarkLord => stats.Strength >= stats.Leadership ? (stats.Strength, stats.Leadership) : (stats.Leadership, stats.Vitality),
             _ => (stats.Strength, Math.Max(stats.Vitality, stats.Energy)),
         };
@@ -106,13 +112,14 @@ public static class MuNormalCombat
     /// <param name="rules">The rules.</param>
     /// <param name="player">The player.</param>
     /// <returns>A value between 0 and 1.</returns>
-    public static double GetWeaponQuality(MuNormalConfiguration rules, Player player)
+    public static double GetWeaponQuality(MuNormalConfiguration rules, Player player, bool? forSpell = null)
     {
         var best = 0.0;
         foreach (var item in player.Inventory?.EquippedItems ?? [])
         {
-            if ((item.ItemSlot == InventoryConstants.LeftHandSlot || item.ItemSlot == InventoryConstants.RightHandSlot)
-                && item.Definition is { } definition && definition.Group <= LastWeaponGroup && !definition.IsAmmunition)
+            if (IsHandWeapon(item)
+                && item.Definition is { } definition
+                && (forSpell is null || IsWeaponFor(definition, forSpell.Value)))
             {
                 best = Math.Max(best, GetItemQuality(rules, definition.DropLevel, item.Level, item.IsExcellent()));
             }
@@ -120,6 +127,49 @@ public static class MuNormalCombat
 
         return best;
     }
+
+    /// <summary>
+    /// Gets the factor of the damage of a skill: the skills of a class are in steps of 10 %.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="skill">The skill, or <c>null</c> for the attack without a skill.</param>
+    /// <returns>The factor.</returns>
+    public static double GetSkillFactor(MuNormalConfiguration rules, SkillEntry? skill)
+    {
+        if (skill?.Skill is not { } used)
+        {
+            return rules.BasicAttackDamageFactor;
+        }
+
+        var table = SkillTables.GetOrAdd(rules.SkillDamage ?? string.Empty, ParseSkillTable);
+        if (table.TryGetValue((short)used.Number, out var factor))
+        {
+            return factor;
+        }
+
+        // A master skill counts like the skill which it strengthens.
+        if (used.MasterDefinition is not null)
+        {
+            foreach (var baseSkill in used.GetBaseSkills(true))
+            {
+                if (table.TryGetValue((short)baseSkill.Number, out var baseFactor))
+                {
+                    return baseFactor;
+                }
+            }
+        }
+
+        return 1;
+    }
+
+    /// <summary>
+    /// Determines whether the player has a weapon which powers spells: a staff, or a magic sword.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="forSpell">If a weapon for spells is wanted, otherwise a weapon of strength.</param>
+    /// <returns><c>true</c>, if the player wears such a weapon.</returns>
+    public static bool HasWeaponFor(Player player, bool forSpell)
+        => (player.Inventory?.EquippedItems ?? []).Any(item => IsHandWeapon(item) && IsWeaponFor(item.Definition!, forSpell));
 
     /// <summary>
     /// Gets the quality of the armor of a player, over all pieces which the class can wear.
@@ -298,6 +348,32 @@ public static class MuNormalCombat
         {
             attributes.AddElement(new CurveLifeElement(rules, player, attributes.GetOrCreateAttribute(Stats.TotalVitality)), Stats.MaximumHealth);
         }
+    }
+
+    private static bool IsHandWeapon(Item item)
+        => (item.ItemSlot == InventoryConstants.LeftHandSlot || item.ItemSlot == InventoryConstants.RightHandSlot)
+           && item.Definition is { } definition && definition.Group <= LastWeaponGroup && !definition.IsAmmunition;
+
+    private static bool IsWeaponFor(ItemDefinition definition, bool forSpell)
+        => forSpell
+            ? definition.BasePowerUpAttributes.Any(a => Equals(a.TargetAttribute, Stats.StaffRise))
+            : definition.Group != StaffGroup;
+
+    private static Dictionary<short, double> ParseSkillTable(string text)
+    {
+        var table = new Dictionary<short, double>();
+        foreach (var part in text.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var values = part.Split(':');
+            if (values.Length == 2
+                && short.TryParse(values[0], CultureInfo.InvariantCulture, out var number)
+                && double.TryParse(values[1], CultureInfo.InvariantCulture, out var percent))
+            {
+                table[number] = percent / 100;
+            }
+        }
+
+        return table;
     }
 
     private static bool IsCovered(object fighter)

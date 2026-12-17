@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Tests;
 
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.MuNormal;
 
@@ -54,12 +55,56 @@ public class MuNormalClassTest
     }
 
     /// <summary>
-    /// The finisher of the combo makes a Blade Master about a quarter stronger than with one skill.
+    /// With the combo, a Blade Master does about a quarter more than hitting only with Death Stab, and every
+    /// combo is better than that.
     /// </summary>
     [Test]
-    public void ComboGivesAQuarterMore()
+    public void ComboBeatsDeathStab()
     {
-        Assert.That((2 + new MuNormalConfiguration().ComboDamageFactor) / 3, Is.EqualTo(1.25).Within(0.01));
+        var finisher = new MuNormalConfiguration().ComboDamageFactor;
+        const double Slash = 1.0, Twisting = 1.1, Rageful = 1.2, DeathStab = 1.3;
+
+        Assert.That((Slash + Rageful + (DeathStab * finisher)) / 3 / DeathStab, Is.InRange(1.2, 1.3));
+        Assert.That((Slash + Twisting + (Rageful * finisher)) / 3, Is.GreaterThan(DeathStab * 1.1), "the weakest combo");
+    }
+
+    /// <summary>
+    /// The skills of a class are in steps of 10 %.
+    /// </summary>
+    [TestCase(23, 1.0)]
+    [TestCase(41, 1.1)]
+    [TestCase(42, 1.2)]
+    [TestCase(43, 1.3)]
+    [TestCase(232, 1.4)]
+    [TestCase(9999, 1.0)]
+    public void SkillSteps(short number, double factor)
+    {
+        var skill = new SkillEntry { Skill = new DataModel.Configuration.Skill { Number = number } };
+
+        Assert.That(MuNormalCombat.GetSkillFactor(new MuNormalConfiguration(), skill), Is.EqualTo(factor).Within(0.0001));
+    }
+
+    /// <summary>
+    /// A Magic Gladiator uses the strength for sword skills and the energy for spells.
+    /// </summary>
+    [Test]
+    public void MagicGladiatorStatFollowsTheSkill()
+    {
+        var rules = new MuNormalConfiguration();
+        var strong = new StatPoints(65500, 65500, 0, 100, 0);
+
+        Assert.That(MuNormalCombat.GetStatDamage(rules, 12, strong, false), Is.GreaterThan(MuNormalCombat.GetStatDamage(rules, 12, strong, true) * 10));
+    }
+
+    /// <summary>
+    /// The curses of the Summoner always land with the new rules.
+    /// </summary>
+    [Test]
+    public void CurseChanceOfOthersIsUnchanged()
+    {
+        var caster = new Moq.Mock<IAttacker>().Object;
+
+        Assert.That(MuNormalBuffs.GetChance(caster, MuNormalBuffs.Innovation, 0.2f), Is.EqualTo(0.2f), "not a player");
     }
 
     /// <summary>

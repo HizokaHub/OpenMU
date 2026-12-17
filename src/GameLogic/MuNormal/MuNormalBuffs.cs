@@ -115,6 +115,16 @@ public static class MuNormalBuffs
             : null;
 
     /// <summary>
+    /// Gets the chance that an effect lands: the curses of the Summoner always do, because she needs them in a duel.
+    /// </summary>
+    /// <param name="caster">The caster.</param>
+    /// <param name="effectNumber">The number of the magic effect.</param>
+    /// <param name="chance">The chance of the original effect.</param>
+    /// <returns>The chance.</returns>
+    public static float GetChance(IAttacker caster, short effectNumber, float chance)
+        => effectNumber is Weakness or WeaknessSummoner or Innovation && GetRules(caster) is not null ? 1 : chance;
+
+    /// <summary>
     /// Is called when a buff or curse is applied: it gives the values of the new rules.
     /// </summary>
     /// <param name="caster">The caster.</param>
@@ -157,6 +167,12 @@ public static class MuNormalBuffs
         }
 
         NoteEffect(target, effectNumber, strength);
+        if (effectNumber is Weakness or WeaknessSummoner or Innovation && target is Player)
+        {
+            // In a duel a curse lasts long enough to be worth casting.
+            duration = new SimpleElement(Math.Max(duration.Value, 15), duration.AggregateType);
+        }
+
         switch (effectNumber)
         {
             case SwellLife or IncreaseHealth:

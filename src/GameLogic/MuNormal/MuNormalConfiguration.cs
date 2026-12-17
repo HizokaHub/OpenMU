@@ -239,7 +239,37 @@ public class MuNormalConfiguration
     /// Gets or sets the factor of the last hit of a combo.
     /// </summary>
     [Display(Name = "Combo damage factor")]
-    public float ComboDamageFactor { get; set; } = 1.75f;
+    public float ComboDamageFactor { get; set; } = 2.0f;
+
+    /// <summary>
+    /// Gets or sets the damage of each skill in percent, as number:percent separated by semicolons; skills which are not listed do 100 %.
+    /// </summary>
+    [Display(Name = "Damage of the skills (number:percent)")]
+    public string SkillDamage { get; set; } = "263:60;4:100;11:100;17:100;19:100;20:100;21:100;22:100;23:100;24:100;47:100;60:100;260:100;1:110;2:110;3:110;7:110;41:110;49:110;66:110;214:110;261:55;269:110;5:120;8:120;13:120;42:120;44:120;51:120;55:120;56:120;61:120;62:120;76:120;215:120;223:120;224:120;235:120;262:60;264:120;9:130;10:130;12:130;43:130;45:130;52:130;57:130;73:130;74:130;78:130;225:130;265:130;14:140;38:140;39:140;46:140;65:140;230:140;232:140;236:140;237:140;238:140;270:140;40:250";
+
+    /// <summary>
+    /// Gets or sets the damage of the attack without a skill.
+    /// </summary>
+    [Display(Name = "Damage factor without skill")]
+    public double BasicAttackDamageFactor { get; set; } = 0.9;
+
+    /// <summary>
+    /// Gets or sets the factor of a Magic Gladiator with a weapon of the kind of his skill (sword for physical, staff for wizardry).
+    /// </summary>
+    [Display(Name = "Magic Gladiator weapon factor")]
+    public double MagicGladiatorWeaponFactor { get; set; } = 1.1;
+
+    /// <summary>
+    /// Gets or sets the factor of all damage between players, so that duels keep their length with the stronger skills.
+    /// </summary>
+    [Display(Name = "Damage factor between players")]
+    public double PlayerDamageFactor { get; set; } = 0.7;
+
+    /// <summary>
+    /// Gets or sets the damage factor of a Summoner against players, without her curses.
+    /// </summary>
+    [Display(Name = "Summoner damage factor in duels")]
+    public double SummonerDuelFactor { get; set; } = 0.85;
 
     /// <summary>
     /// Gets or sets a value indicating whether a new Dark Lord starts with a Dark Raven.
@@ -275,7 +305,7 @@ public class MuNormalConfiguration
     /// Gets or sets the values of the hunting monsters by their level, as "level:life:defense %:damage per hit" rows.
     /// </summary>
     [Display(Name = "Monster table", Description = "level:life:defense %:damage per hit, separated by ';'. Values between two levels are interpolated.")]
-    public string MonsterTable { get; set; } = "1:100:2:5;8:700:5:26;30:1900:10:65;52:2900:15:100;70:4500:20:150;90:10000:25:260;120:19000:30:460;150:28000:32:600";
+    public string MonsterTable { get; set; } = "1:100:2:5;8:700:5:26;30:2100:10:65;52:3500:15:100;70:5900:20:150;90:14000:25:260;120:26600:30:460;150:39000:32:600";
 
     /// <summary>
     /// Gets or sets the numbers of the strong maps, separated by commas.
@@ -287,7 +317,7 @@ public class MuNormalConfiguration
     /// Gets or sets the life of the monsters of the strong maps.
     /// </summary>
     [Display(Name = "Strong maps: monster life")]
-    public float StrongMonsterLife { get; set; } = 280000;
+    public float StrongMonsterLife { get; set; } = 390000;
 
     /// <summary>
     /// Gets or sets the defense share of the monsters of the strong maps.

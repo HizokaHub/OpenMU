@@ -482,6 +482,7 @@ public static class AttackableExtensions
         }
 
         float chance = target is Player ? skillEntry.PowerUpChancePvp!.Value : skillEntry.PowerUpChance!.Value;
+        chance = MuNormal.MuNormalBuffs.GetChance(attacker, skillEntry.Skill!.MagicEffectDef!.Number, chance);
         if (!Rand.NextRandomBool(chance))
         {
             return;
@@ -947,11 +948,24 @@ public static class AttackableExtensions
         {
             var stats = attackerPlayer.Attributes!;
             var classNumber = attackerPlayer.SelectedCharacter!.CharacterClass!.Number;
+            // A Magic Gladiator is of strength or of energy: the skill decides the stat and the weapon which counts.
+            bool? isSpell = classNumber / 4 == 3 ? skill?.Skill?.DamageType == DamageType.Wizardry : null;
             damage = MuNormal.MuNormalCombat.GetStatDamage(
                 rules,
                 classNumber,
-                new MuNormal.StatPoints(stats[Stats.TotalStrength], stats[Stats.TotalAgility], stats[Stats.TotalVitality], stats[Stats.TotalEnergy], stats[Stats.TotalLeadership]));
-            damage *= 1 + MuNormal.MuNormalCombat.GetWeaponQuality(rules, attackerPlayer);
+                new MuNormal.StatPoints(stats[Stats.TotalStrength], stats[Stats.TotalAgility], stats[Stats.TotalVitality], stats[Stats.TotalEnergy], stats[Stats.TotalLeadership]),
+                isSpell);
+            damage *= 1 + MuNormal.MuNormalCombat.GetWeaponQuality(rules, attackerPlayer, isSpell);
+            if (isSpell is { } forSpell && MuNormal.MuNormalCombat.HasWeaponFor(attackerPlayer, forSpell))
+            {
+                damage *= rules.MagicGladiatorWeaponFactor;
+            }
+
+            if (raven is null)
+            {
+                // Skills with several hits do the damage of one skill, split over the hits.
+                damage *= MuNormal.MuNormalCombat.GetSkillFactor(rules, skill) / Math.Max(1, (int)(skill?.Skill?.NumberOfHitsPerAttack ?? 1));
+            }
             damage = raven is null
                 ? damage * MuNormal.MuNormalCombat.GetOwnDamageShare(rules, classNumber, stats[Stats.IsHorseEquipped] > 0)
                 : MuNormal.MuNormalCombat.GetRavenDamage(rules, damage, Pet.RavenCommandManager.GetAttackDelay(raven.Attributes[Stats.AttackSpeed]));
@@ -993,6 +1007,15 @@ public static class AttackableExtensions
 
         }
 
+        if (attackerPlayer is not null && defenderPlayer is not null)
+        {
+            damage *= rules.PlayerDamageFactor;
+            if (attackerPlayer.SelectedCharacter!.CharacterClass!.Number / 4 == 5)
+            {
+                damage *= rules.SummonerDuelFactor;
+            }
+        }
+
         double defense = 0;
         if (defenderPlayer is not null)
         {
@@ -1003,7 +1026,6 @@ public static class AttackableExtensions
             defense = MuNormal.MuNormalCombat.GetMonsterValues(rules, target).Defense;
         }
 
-        defense *= 1 - MuNormal.MuNormalBuffs.ValueOn(defender, MuNormal.MuNormalBuffs.Innovation);
         defense *= MuNormal.MuNormalCombo.GetDefenseFactor(defender);
 
         // Wizards and summoners: the strength ignores a part of the defense.
@@ -1030,6 +1052,7 @@ public static class AttackableExtensions
 
         // Buffs are not part of that maximum.
         damage /= 1 + MuNormal.MuNormalBuffs.ValueOn(defender, MuNormal.MuNormalBuffs.GreaterDefense);
+        damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(defender, MuNormal.MuNormalBuffs.Innovation);
         if (attackerPlayer is not null)
         {
             damage *= attackerPlayer.Attributes![Stats.AttackDamageIncrease] * damageFactor;
