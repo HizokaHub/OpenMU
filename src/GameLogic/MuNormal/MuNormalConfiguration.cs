@@ -304,6 +304,24 @@ public class MuNormalConfiguration
     public string DuelTable { get; set; } = MuNormalDuelTable.Default;
 
     /// <summary>
+    /// Gets or sets the most damage which all pets together add.
+    /// </summary>
+    [Display(Name = "Pets: most added damage")]
+    public double PetDamageCap { get; set; } = 0.3;
+
+    /// <summary>
+    /// Gets or sets the most damage which all pets together take away.
+    /// </summary>
+    [Display(Name = "Pets: most reduced damage")]
+    public double PetReductionCap { get; set; } = 0.3;
+
+    /// <summary>
+    /// Gets or sets the damage which the golden Fenrir adds.
+    /// </summary>
+    [Display(Name = "Golden Fenrir: added damage")]
+    public double GoldenFenrirDamage { get; set; } = 0.05;
+
+    /// <summary>
     /// Gets or sets a value indicating whether a new Dark Lord starts with a Dark Raven.
     /// </summary>
     [Display(Name = "Dark Raven for new Dark Lords")]

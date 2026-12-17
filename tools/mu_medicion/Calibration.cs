@@ -20,9 +20,10 @@ internal static class Calibration
     private const int Samples = 600;
     private const int Duels = 400;
 
-    // Pruebas aparte: "verificar sin-maldiciones" y "verificar mg-energia".
+    // Pruebas aparte: "verificar sin-maldiciones", "verificar mg-energia" y "verificar sin-mascotas".
     private static readonly bool NoCurses = Environment.GetCommandLineArgs().Contains("sin-maldiciones");
     private static readonly bool EnergyMg = Environment.GetCommandLineArgs().Contains("mg-energia");
+    private static readonly bool NoPets = Environment.GetCommandLineArgs().Contains("sin-mascotas");
 
     // Orden de las familias del juego (numero de clase / 4).
     private static readonly string[] Names = ["Dw", "Dk", "Elf", "Mg", "Dl", "Sum", "Rf"];
@@ -122,7 +123,7 @@ internal static class Calibration
             throw new InvalidOperationException("no parte " + Names[family]);
         }
 
-        foreach (var item in bot.Inventory!.EquippedItems.ToList())
+        foreach (var item in bot.Inventory!.Items.ToList())
         {
             await bot.Inventory.RemoveItemAsync(item);
         }
@@ -247,10 +248,26 @@ internal static class Calibration
             await WearAsync(configuration.Items.FirstOrDefault(d => d.Group == group && d.Number == number), InventoryConstants.WingsSlot, itemLevel);
         }
 
+        ItemDefinition Pet(int number) => configuration.Items.First(d => d.Group == 13 && d.Number == number);
+
+        // Mascotas: todas a la vez. Diablillo y Angel los vende el NPC; el DL monta su caballo y los lleva en la mochila.
         if (family == Dl)
         {
-            await WearAsync(configuration.Items.First(d => d.Group == 13 && d.Number == 4), InventoryConstants.PetSlot, 15);
-            await WearAsync(configuration.Items.First(d => d.Group == 13 && d.Number == 5), InventoryConstants.RightHandSlot, 15);
+            await WearAsync(Pet(4), InventoryConstants.PetSlot, 15);
+            await WearAsync(Pet(5), InventoryConstants.RightHandSlot, 15);
+        }
+        else if (!NoPets)
+        {
+            await WearAsync(Pet(1), InventoryConstants.PetSlot, 0);
+        }
+
+        if (!NoPets)
+        {
+            byte slot = InventoryConstants.EquippableSlotsCount;
+            foreach (var number in family == Dl ? new[] { 0, 1 } : new[] { 0 })
+            {
+                await WearAsync(Pet(number), slot++, 0);
+            }
         }
     }
 

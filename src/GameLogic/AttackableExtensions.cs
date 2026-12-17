@@ -1055,7 +1055,7 @@ public static class AttackableExtensions
         remaining *= 1 - defender.Attributes[Stats.ArmorDamageDecrease];
         if (defenderPlayer is not null)
         {
-            remaining *= defender.Attributes[Stats.DamageReceiveDecrement];
+            remaining *= defender.Attributes[Stats.DamageReceiveDecrement] * MuNormal.MuNormalPets.GetReceiveFactor(rules, defenderPlayer);
         }
 
         damage *= Math.Max(remaining, 1 - rules.MaximumDamageReduction);
@@ -1065,7 +1065,7 @@ public static class AttackableExtensions
         damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(defender, MuNormal.MuNormalBuffs.Innovation);
         if (attackerPlayer is not null)
         {
-            damage *= attackerPlayer.Attributes![Stats.AttackDamageIncrease] * damageFactor;
+            damage *= attackerPlayer.Attributes![Stats.AttackDamageIncrease] * MuNormal.MuNormalPets.GetDamageFactor(rules, attackerPlayer) * damageFactor;
         }
 
         if (isCombo)

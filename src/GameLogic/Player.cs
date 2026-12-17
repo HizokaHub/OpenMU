@@ -2106,6 +2106,19 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             }
         }
 
+        // MU normal: the pets carried in the inventory wear like the one in the pet slot.
+        if (MuNormal.MuNormalBuffs.GetRules(this) is not null)
+        {
+            foreach (var carried in MuNormal.MuNormalPets.GetCarriedPets(this))
+            {
+                await this.DecreaseDefenseItemDurabilityAsync(carried, hitInfo).ConfigureAwait(false);
+                if (carried.Durability == 0.0)
+                {
+                    await this.DestroyInventoryItemAsync(carried).ConfigureAwait(false);
+                }
+            }
+        }
+
         if (this.Inventory?.GetItem(InventoryConstants.PetSlot) is { Durability: > 0.0 } pet)
         {
             await this.DecreaseDefenseItemDurabilityAsync(pet, hitInfo).ConfigureAwait(false);
