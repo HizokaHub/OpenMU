@@ -39,8 +39,12 @@ public class MuNormalDataTest
         Assert.That(installed.Any(u => u.Version == (int)UpdateVersion.MuNormalRules), Is.False);
         Assert.That(configuration.ExperienceRate, Is.EqualTo(1));
 
+        var darkHorse = configuration.Items.First(i => i.Group == 13 && i.Number == 4);
+        Assert.That(darkHorse.Requirements, Is.Not.Empty);
+
         await new MuNormalRulesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
 
+        Assert.That(darkHorse.Requirements, Is.Empty);
         Assert.That(configuration.ExperienceRate, Is.EqualTo(1000));
         Assert.That(configuration.ExperienceFormula, Does.StartWith("2 * ("));
         var table = new org.mariuszgromada.math.mxparser.Argument("level", 400);

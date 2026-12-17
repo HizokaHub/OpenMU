@@ -242,6 +242,12 @@ public class MuNormalConfiguration
     public float ComboDamageFactor { get; set; } = 1.25f;
 
     /// <summary>
+    /// Gets or sets a value indicating whether a new Dark Lord starts with a Dark Raven.
+    /// </summary>
+    [Display(Name = "Dark Raven for new Dark Lords")]
+    public bool GiveDarkRavenToNewDarkLords { get; set; } = true;
+
+    /// <summary>
     /// Gets or sets the share of his damage which a Dark Lord does with his own hits.
     /// </summary>
     [Display(Name = "Dark Lord: own share")]

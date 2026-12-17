@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.Updates;
 
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.GameLogic.Resets;
@@ -52,6 +53,15 @@ public class MuNormalRulesUpdatePlugIn : UpdatePlugInBase, IOptionalConfiguratio
     {
         // The announced rate is 1000. The level table asks for twice the experience,
         // so characters level as fast as with a rate of 500 on the original table.
+        // The Dark Horse is part of the Dark Lord from the start: no minimum level.
+        if (gameConfiguration.Items.FirstOrDefault(item => item.Group == 13 && item.Number == 4) is { } darkHorse)
+        {
+            foreach (var requirement in darkHorse.Requirements.Where(r => Equals(r.Attribute, Stats.Level)).ToList())
+            {
+                darkHorse.Requirements.Remove(requirement);
+            }
+        }
+
         gameConfiguration.ExperienceRate = 1000;
         gameConfiguration.ExperienceFormula = $"2 * ({gameConfiguration.ExperienceFormula})";
         gameConfiguration.MasterExperienceRate = 100;

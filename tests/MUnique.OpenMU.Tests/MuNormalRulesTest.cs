@@ -336,4 +336,23 @@ public class MuNormalRulesTest
             player.Attributes[Stats.MaximumHealth],
             Is.EqualTo(linear + 3000 + MuNormalCombat.GetCurveLife(rules, 1025)).Within(1));
     }
+
+    /// <summary>
+    /// Verifies that a new Dark Lord gets a Dark Raven in his right hand, and others do not.
+    /// </summary>
+    [TestCase((byte)16, 1)]
+    [TestCase((byte)4, 0)]
+    public async ValueTask NewDarkLordStartsWithARavenAsync(byte classNumber, int expectedItems)
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        player.GameContext.FeaturePlugIns.AddPlugIn(new MuNormalFeaturePlugIn { Configuration = new MuNormalConfiguration() }, true);
+        var raven = new DataModel.Configuration.Items.ItemDefinition { Group = 13, Number = 5, Name = "Dark Raven" };
+        player.GameContext.Configuration.Items.Add(raven);
+        var character = player.SelectedCharacter!;
+        character.CharacterClass!.Number = classNumber;
+
+        new MuNormalDarkRavenPlugIn().CharacterCreated(player, character);
+
+        Assert.That(character.Inventory!.Items.Count(i => i.Definition == raven && i.ItemSlot == 1), Is.EqualTo(expectedItems));
+    }
 }
