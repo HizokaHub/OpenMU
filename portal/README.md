@@ -20,6 +20,7 @@ Escucha en `http://0.0.0.0:8080` (cambiar en `appsettings.json` → `Urls`). Deb
 | `ServerHost`, `ServerPort` | Dirección que se muestra a los jugadores y que se sondea para el estado (en VPN: la IP de la VPN). |
 | `RegistrationEnabled`, `RegistrationsPerHourPerIp` | Registro abierto y límite por IP. |
 | `DownloadFile` | Instalador del cliente servido en `/download` (`tools/build-installer.ps1`; si no existe, la web lo avisa). |
+| `PublicPort`, `PublicDownloads`, `PublicRegistrationsPerHour` | Entrada pública (mumobax.com): puerto local al que apunta el túnel de Cloudflare, si ofrece el instalador y las actualizaciones, y tope de cuentas por hora entre todos los visitantes. |
 | `NewsFile` | Noticias (`news.json`: `date`, `tag`, `title`, `text`). |
 
 ## Ranking
