@@ -148,6 +148,7 @@ function Show-Estado {
     if ($pidPortal) { Ok "Portal corriendo (PID $pidPortal, puerto $portalPort)" } else { Mal "Portal parado (nadie escucha en $portalPort)" }
     $st = if ($pidPortal) { Get-EstadoPortal } else { $null }
     $pidAprob = Get-PidAprobacion
+    if (Get-Process cloudflared -ErrorAction SilentlyContinue) { Ok 'Tunel de Cloudflare activo (https://mumobax.com)' } else { Write-Host '  [--]    Tunel de Cloudflare parado (mumobax.com no responde)' }
     if ($pidAprob) { Ok "Aprobacion automatica de amigos ACTIVA (PID $pidAprob)" } else { Write-Host '  [--]    Aprobacion automatica de amigos inactiva' }
     if ($st) { Write-Host ("  Jugadores: {0}   En partida: {1}   Servidor visible desde el portal: {2}" -f $st.players, $st.inMatch, $st.online) }
 }
@@ -188,6 +189,9 @@ if ($Parar) {
         if (Get-PidDelPuerto $portalPort) { Stop-Process -Id $pidPortal -Force -ErrorAction SilentlyContinue }
         Ok "Portal detenido (PID $pidPortal)"
     } else { Ok 'Portal ya estaba parado' }
+
+    $tunel = Get-Process cloudflared -ErrorAction SilentlyContinue
+    if ($tunel) { $tunel | Stop-Process -Force; Ok 'Tunel de Cloudflare detenido' }
 
     if ($pidJuego) {
         # 1) archivo-senal (funciona aunque el servidor no tenga consola o ignore Ctrl+C); 2) Ctrl+C + confirmacion; 3) a la fuerza.
@@ -255,6 +259,18 @@ elseif (Get-PidDelPuerto $portalPort) {
     else { Mal "El portal no abrio el puerto $portalPort en 30 s. Revisa logs\portal.log y logs\portal.err.log"; exit 1 }
 }
 
+# Web publica (https://mumobax.com): tunel de Cloudflare hacia el puerto publico del portal. Se configura en %USERPROFILE%\.cloudflared\config.yml.
+$cloudflared = 'C:\Program Files (x86)\cloudflared\cloudflared.exe'
+if (-not $SinPortal -and -not $SoloVpn -and (Test-Path $cloudflared) -and (Test-Path (Join-Path $env:USERPROFILE '.cloudflared\config.yml'))) {
+    if (Get-Process cloudflared -ErrorAction SilentlyContinue) { Ok 'Tunel de Cloudflare ya activo' }
+    else {
+        Rotar-Log 'tunel'
+        Start-Process -FilePath $cloudflared -ArgumentList 'tunnel', 'run' -WindowStyle Minimized `
+            -RedirectStandardOutput (Join-Path $logDir 'tunel.log') -RedirectStandardError (Join-Path $logDir 'tunel.err.log')
+        Ok 'Tunel de Cloudflare arrancado (https://mumobax.com)'
+    }
+}
+
 if ($AprobarAmigos -gt 0) {
     Paso 'Aprobacion automatica de amigos'
     $tokenFile = Join-Path $env:USERPROFILE '.zerotier-token'
@@ -272,5 +288,5 @@ if ($AprobarAmigos -gt 0) {
 
 Paso 'Resumen'
 Show-Estado
-Write-Host "`n  Web para los amigos (solo dentro de la VPN): http://${VpnIp}:$portalPort" -ForegroundColor Green
+Write-Host "`n  Web publica: https://mumobax.com   |   Web por la VPN: http://${VpnIp}:$portalPort" -ForegroundColor Green
 Write-Host '  Amigos nuevos: .\tools\iniciar-todo.ps1 -AprobarAmigos 60   |   Parar todo: .\tools\iniciar-todo.ps1 -Parar'
