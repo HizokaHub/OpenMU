@@ -219,4 +219,18 @@ Programado en `MuNormalCombat`, **apagado**: se enciende en el panel (regla del 
 
 (Caballero; las otras clases quedan casi iguales.) El «mejor equipo» es el de las cuentas de prueba de nivel 400, muy por encima de lo que tendría alguien nuevo.
 
-**Falta:** la ventana del personaje del cliente sigue mostrando los números antiguos; las invocaciones y el cuervo pegan con las fórmulas antiguas (pegarán muy poco); el daño entre jugadores no está ajustado (sigue pendiente tu OK de §6.5).
+**Falta:** la ventana del personaje del cliente sigue mostrando los números antiguos; las invocaciones pegan con las fórmulas antiguas (pegarán muy poco); el daño entre jugadores no está ajustado (sigue pendiente tu OK de §6.5).
+
+### 6.8 Dark Lord con mascotas y mapas fuertes (2026-12-17)
+
+**Dark Lord (pedido del usuario): él 75 %, caballo 10 %, cuervo 15 %.** El cuervo pega esa parte por segundo del daño de su dueño, sea cual sea su velocidad, así que sirve en todos los niveles. El 10 % del caballo se suma a los golpes del DL mientras va montado. Medido: con los dos hace lo mismo que las otras clases; el cuervo aporta 14-18 %. Vale para los dos estilos (Guerrero y Criador; falta ver si el Criador lleva otro reparto).
+- **Consecuencia:** el caballo pide nivel 218 y el cuervo materiales de monstruos de nivel 96 o más; mientras no los tenga, el DL hace 75 % (con solo cuervo, 90 %). El cuervo solo pega si se le ordena atacar.
+
+**Mapas fuertes (§ decidido el 2026-12-16; la primera tabla no lo respetó):** Karutan, Swamp, Raklion y Vulcanus usan sus propios números: vida 280.000 (se subió de 200.000 para que dé ≈4 s), defensa 30 %, golpe 30.000 antes de defensa (12.000 a un personaje lleno). Las filas «Raklion» de §6.7 quedan reemplazadas por estas:
+
+| Con 132 resets (todo lleno) | Segundos por monstruo (sin equipo · con el mejor) | Segundos para morir contra 4, sin poción (sin · con) |
+|---|---|---|
+| Raklion | 13-15 · 3,4-3,9 | 7-11 · 12-19 |
+| Vulcanus | 13-15 · 3,4-3,9 | 3-5 · 6-9 |
+
+Los monstruos de Raklion pegan más lento que los de Vulcanus, por eso se aguanta más. En Aida un personaje lleno mata de un golpe y no muere: ahí se resetea rápido; los fuertes son para el botín. Las pociones todavía no están programadas.
