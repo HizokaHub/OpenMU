@@ -22,6 +22,7 @@ using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 /// </summary>
 public static class MuNormalCombat
 {
+    private const int ClassCount = 7;
     private const byte LastWeaponGroup = 5;
     private const byte StaffGroup = 5;
 
@@ -30,6 +31,8 @@ public static class MuNormalCombat
     private static readonly ConcurrentDictionary<string, Dictionary<short, double>> SkillTables = new();
 
     private static readonly ConditionalWeakTable<Player, StrongBox<DateTime>> PlayerFights = new();
+
+    private static readonly ConcurrentDictionary<string, DuelRow[]> DuelTables = new();
 
     private enum ClassFamily
     {
@@ -129,6 +132,29 @@ public static class MuNormalCombat
         }
 
         return best;
+    }
+
+    /// <summary>
+    /// Gets the factor which balances the damage between two players. The pair of classes is taken at the progress of
+    /// the attacker; the length of the duel at the middle of both, so that the stronger one stays stronger.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="attackerClass">The class number of the attacker.</param>
+    /// <param name="defenderClass">The class number of the defender.</param>
+    /// <param name="attackerProgress">The progress of the attacker: resets * 400 + level.</param>
+    /// <param name="defenderProgress">The progress of the defender.</param>
+    /// <returns>The factor; 1 without a table.</returns>
+    public static double GetDuelFactor(MuNormalConfiguration rules, byte attackerClass, byte defenderClass, double attackerProgress, double defenderProgress)
+    {
+        var table = DuelTables.GetOrAdd(rules.DuelTable ?? string.Empty, ParseDuelTable);
+        if (table.Length == 0)
+        {
+            return 1;
+        }
+
+        var pair = ((int)GetFamily(attackerClass) * ClassCount) + (int)GetFamily(defenderClass);
+        return Interpolate(table, (attackerProgress + defenderProgress) / 2, row => row.Length)
+               * Interpolate(table, attackerProgress, row => row.Pairs[pair]);
     }
 
     /// <summary>
@@ -443,6 +469,50 @@ public static class MuNormalCombat
         _ => ClassFamily.DarkWizard,
     };
 
+    private static double Interpolate(DuelRow[] table, double progress, Func<DuelRow, double> value)
+    {
+        var upper = Array.FindIndex(table, row => row.Progress >= progress);
+        if (upper == 0)
+        {
+            return value(table[0]);
+        }
+
+        if (upper < 0)
+        {
+            return value(table[^1]);
+        }
+
+        var low = table[upper - 1];
+        var high = table[upper];
+        var part = (progress - low.Progress) / (high.Progress - low.Progress);
+        return value(low) + ((value(high) - value(low)) * part);
+    }
+
+    private static DuelRow[] ParseDuelTable(string text)
+    {
+        var rows = new List<DuelRow>();
+        foreach (var part in text.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var values = part.Split(':');
+            if (values.Length != 3
+                || !double.TryParse(values[0], CultureInfo.InvariantCulture, out var progress)
+                || !double.TryParse(values[1], CultureInfo.InvariantCulture, out var length))
+            {
+                continue;
+            }
+
+            var pairs = values[2].Split(',')
+                .Select(v => double.TryParse(v, CultureInfo.InvariantCulture, out var factor) ? factor : 1)
+                .ToArray();
+            if (pairs.Length == ClassCount * ClassCount)
+            {
+                rows.Add(new DuelRow(progress, length, pairs));
+            }
+        }
+
+        return rows.OrderBy(row => row.Progress).ToArray();
+    }
+
     private static MonsterTableRow[] ParseMonsterTable(string text)
     {
         var rows = new List<MonsterTableRow>();
@@ -461,6 +531,8 @@ public static class MuNormalCombat
 
         return rows.OrderBy(row => row.Level).ToArray();
     }
+
+    private sealed record DuelRow(double Progress, double Length, double[] Pairs);
 
     private sealed record MonsterTableRow(double Level, double Life, double Defense, double Damage);
 

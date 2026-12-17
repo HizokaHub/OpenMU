@@ -72,6 +72,12 @@ if (args.ElementAtOrDefault(0) == "buffs")
     return 0;
 }
 
+if (args.ElementAtOrDefault(0) is "calibrar" or "verificar")
+{
+    await Calibration.RunAsync(configuration, gameContext, (await context.GetAsync<Account>()).ToList(), args[0] == "verificar");
+    return 0;
+}
+
 if (args.ElementAtOrDefault(0) == "duelos")
 {
     await Duels.MeasureAsync(configuration, gameContext, (await context.GetAsync<Account>()).ToList());

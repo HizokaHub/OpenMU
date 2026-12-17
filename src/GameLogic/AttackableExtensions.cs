@@ -1014,7 +1014,12 @@ public static class AttackableExtensions
 
         if (attackerPlayer is not null && defenderPlayer is not null)
         {
-            damage *= rules.PlayerDamageFactor;
+            damage *= rules.PlayerDamageFactor * MuNormal.MuNormalCombat.GetDuelFactor(
+                rules,
+                (byte)attackerPlayer.SelectedCharacter!.CharacterClass!.Number,
+                (byte)defenderPlayer.SelectedCharacter!.CharacterClass!.Number,
+                (attackerPlayer.Attributes![Stats.Resets] * 400) + attackerPlayer.Attributes[Stats.Level],
+                (defenderPlayer.Attributes![Stats.Resets] * 400) + defenderPlayer.Attributes[Stats.Level]);
             if (attackerPlayer.SelectedCharacter!.CharacterClass!.Number / 4 == 5)
             {
                 damage *= rules.SummonerDuelFactor;

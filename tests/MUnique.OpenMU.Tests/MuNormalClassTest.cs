@@ -160,4 +160,38 @@ public class MuNormalClassTest
         Assert.That(MuNormalCombat.IsFightingPlayer(second, Start.AddSeconds(9)), Is.True);
         Assert.That(MuNormalCombat.IsFightingPlayer(first, Start.AddSeconds(11)), Is.False);
     }
+
+    /// <summary>
+    /// The duel balance takes the classes at the progress of the attacker and the length at the middle of both.
+    /// </summary>
+    [Test]
+    public void DuelFactorIsInterpolated()
+    {
+        static string Row(int progress, double length, double knightAgainstWizard)
+        {
+            var pairs = Enumerable.Repeat("1", 49).ToArray();
+            pairs[7] = knightAgainstWizard.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            return $"{progress}:{length.ToString(System.Globalization.CultureInfo.InvariantCulture)}:{string.Join(',', pairs)}";
+        }
+
+        var rules = new MuNormalConfiguration { DuelTable = Row(100, 1, 1) + ";" + Row(300, 2, 2) };
+
+        Assert.That(MuNormalCombat.GetDuelFactor(rules, 4, 0, 200, 200), Is.EqualTo(1.5 * 1.5).Within(0.0001));
+        Assert.That(MuNormalCombat.GetDuelFactor(rules, 4, 0, 50, 50), Is.EqualTo(1).Within(0.0001));
+        Assert.That(MuNormalCombat.GetDuelFactor(rules, 6, 0, 300, 100), Is.EqualTo(1.5 * 2).Within(0.0001), "the classes at 300, the length at 200");
+        Assert.That(MuNormalCombat.GetDuelFactor(new MuNormalConfiguration { DuelTable = string.Empty }, 4, 0, 200, 200), Is.EqualTo(1));
+    }
+
+    /// <summary>
+    /// The default table is complete, from a new character to a full one.
+    /// </summary>
+    [Test]
+    public void DefaultDuelTableIsComplete()
+    {
+        var rows = new MuNormalConfiguration().DuelTable.Split(';');
+
+        Assert.That(rows.Length, Is.GreaterThan(40));
+        Assert.That(rows.All(row => row.Split(':').Length == 3 && row.Split(':')[2].Split(',').Length == 49), Is.True);
+        Assert.That(rows[^1], Does.StartWith("53200:"));
+    }
 }
