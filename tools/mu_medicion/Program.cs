@@ -581,6 +581,24 @@ internal static class Duels
                 await bot.Inventory.RemoveItemAsync(item);
             }
 
+            // El Dark Lord pelea montado en su caballo y con su cuervo, como se disenaron sus partes (75 + 10 + 15 %).
+            if (name == "Dl")
+            {
+                foreach (var (number, slot) in new[] { (4, MUnique.OpenMU.DataModel.InventoryConstants.PetSlot), (5, MUnique.OpenMU.DataModel.InventoryConstants.RightHandSlot) })
+                {
+                    var pet = bot.PersistenceContext.CreateNew<Item>();
+                    pet.Definition = configuration.Items.First(d => d.Group == 13 && d.Number == number);
+                    pet.Durability = 255;
+                    pet.Level = 50;
+                    if (!await bot.Inventory.AddItemAsync(slot, pet))
+                    {
+                        throw new InvalidOperationException("no entra la mascota " + number);
+                    }
+                }
+
+                Console.WriteLine($"Dl con caballo: {bot.Attributes![Stats.IsHorseEquipped] > 0}, cuervo: {bot.Inventory.GetItem(MUnique.OpenMU.DataModel.InventoryConstants.RightHandSlot) is not null}");
+            }
+
             foreach (var stat in new[] { Stats.BaseStrength, Stats.BaseAgility, Stats.BaseVitality, Stats.BaseEnergy, Stats.BaseLeadership })
             {
                 if (bot.SelectedCharacter!.Attributes.Any(a => a.Definition == stat))
@@ -604,7 +622,24 @@ internal static class Duels
             }
 
             var life = defender.Bot.Attributes![Stats.MaximumHealth] + defender.Bot.Attributes[Stats.MaximumShield];
-            return life / (total / Count * Math.Max(1, (int)attacker.Skill.Skill!.NumberOfHitsPerAttack) * 1.2);
+            var perSecond = total / Count * Math.Max(1, (int)attacker.Skill.Skill!.NumberOfHitsPerAttack) * 1.2;
+
+            // El cuervo del Dark Lord pega por su cuenta, con su propio ritmo.
+            if (attacker.Name == "Dl")
+            {
+                var raven = new AttackerSurrogate(attacker.Bot, new RavenAttributeSystem(attacker.Bot));
+                var byRaven = 0.0;
+                for (var i = 0; i < Count; i++)
+                {
+                    defender.Bot.Attributes![Stats.CurrentMana] = defender.Bot.Attributes[Stats.MaximumMana];
+                    var hit = await raven.CalculateDamageAsync(defender.Bot, null, false);
+                    byRaven += hit.HealthDamage + hit.ShieldDamage;
+                }
+
+                perSecond += byRaven / Count / Math.Max(100, 1500 - (raven.Attributes[Stats.AttackSpeed] * 10)) * 1000;
+            }
+
+            return life / perSecond;
         }
 
         var summoner = fighters.First(f => f.Name == "Sum");
