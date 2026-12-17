@@ -48,3 +48,4 @@ Cada tema nuevo que se cierre agrega sus filas aquí. Los límites son de partid
 | Duelos (plan §6.5 y §6.11) | Duración y ganador por cruce de clases, con pociones | Nadie muere en 4 minutos; una clase gana más de 6 de 10 |
 | Aguante con las fórmulas nuevas (plan §6.7) | Muertes por hora de caza y gasto de pociones por mapa, con el equipo que de verdad lleva la gente | Nadie muere nunca (subir daño de monstruos) o mueren más de 3 veces por hora (bajarlo) |
 | Combo del BM (plan §6.9) | Daño por segundo del BM con y sin combo, y las otras clases | El combo da menos de +15 % o más de +35 %, o casi nadie lo usa |
+| Mascotas (plan §6.13) | Cuántas lleva cada jugador y cuánto pesan en duelos | Sin Diablillo se pierde casi siempre, o las mascotas de premio no le importan a nadie |

@@ -2306,3 +2306,8 @@ Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Gra
 
 **PEDIDO del usuario:** subir al Dark Lord si es necesario, y calibrar el balance nivel por nivel y por rangos de reset. Programado con la meta de §64 (ninguna clase gana más de 6 de cada 10; duelo de 17-20 s con pociones). Plan §6.12.
 
+## 77. Mascotas todas a la vez (2026-12-17)
+
+**DECIDIDO por el usuario:** se usan todas a la vez (ya en §27), con un tope conjunto de +30 % de daño y −30 % de daño recibido, propuesto y aprobado hoy. Programado, plan §6.13.
+
+**Por decidir:** con ese tope y los bonos completos, el Diablillo solo ya llena el daño: Demon, Skeleton, Dinorant y Fenrir negro no suman daño encima. Opción recomendada: bonos reducidos como en el MOBA (opción A de §27: Diablillo 5 %, Demon 8 %, Skeleton 4 %, Fenrir negro 10 % ≈ +30 % juntos).

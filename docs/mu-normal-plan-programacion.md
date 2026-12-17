@@ -310,5 +310,12 @@ Con las fórmulas nuevas:
 
 **Medido** (simulado, sin probar en juego): en los 30 puntos intermedios cada clase gana entre 40 y 60 % salvo dos casos (38 y 62 %); duelos de 17-20 s. Por cruce suelto, el 70 % queda entre 40 y 60, el 97 % entre 30 y 70, y el peor es 79. Summoner sin maldiciones: gana 16 % en promedio. MG de energía: 53 % en promedio, pero entre los niveles 212 y 262 llega a 86 %.
 
-**Supuestos:** todas las clases con equipo del mismo escalón; sin Fenrir, ángel ni imp en las demás (el caballo del DL ocupa ese lugar); un reparto de puntos por clase; sin movimiento, distancia ni Sleep. Al cambiar fórmulas, habilidades o buffs hay que volver a correr `calibrar`.
+**Supuestos:** todas las clases con equipo del mismo escalón; todas con Diablillo y Ángel (§6.13); sin Fenrir; un reparto de puntos por clase; sin movimiento, distancia ni Sleep. Al cambiar fórmulas, habilidades o buffs hay que volver a correr `calibrar`.
 
+### 6.13 Mascotas todas a la vez (2026-12-17, mapa §77)
+
+**Qué hace:** Ángel, Diablillo, Demon, Espíritu guardián, Rudolf, Panda, Unicornio y Skeleton funcionan con solo llevarlos en la mochila, uno de cada tipo y aparte del que va en el casillero. Las monturas solo al montarlas. Juntas suman como máximo +30 % de daño y −30 % de daño recibido (un caballo que solo ya quita más, conserva lo suyo). Las de la mochila se gastan con el daño y desaparecen como la equipada. Sin requisito de nivel, para que sigan sirviendo después de un reset. Demon y Skeleton ahora sí suben el daño (las fórmulas nuevas no leían su daño base); Fenrir dorado +5 % de daño (número mío, configurable).
+
+**Medido** (simulado): recalibrado con Diablillo y Ángel en todos; en los 30 puntos intermedios cada clase gana entre 36 y 63 % según la corrida; 97 % de los cruces entre 30 y 70. El Ángel casi no sirve a la mayoría después de las alas, porque ya llegan al tope de 60 % de reducción; lo aprovechan el Dark Lord y el Rage Fighter.
+
+**Sin probar en juego.** El cliente muestra solo la del casillero. Ojo: el MOBA cambia en memoria los números de las mascotas cuando se juega una partida; el daño del MU normal usa los suyos, pero la vida, EXP, zen y velocidad de la **equipada** quedan con los del MOBA hasta reiniciar el servidor (ya pasaba).
