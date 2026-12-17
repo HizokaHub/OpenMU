@@ -4660,3 +4660,17 @@ Decisión del usuario: hasta el lanzamiento se aloja en su PC (aceptó el riesgo
 - **Claves:** `tools/guardar-claves-cloudflare.ps1` las guarda en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git); el portal las lee sin reiniciar.
 - **Seguridad:** las 20 cuentas de prueba tenían clave igual al usuario (3 de ellas GM); se cambió (la nueva en `tools/bot-pruebas/cuenta.local.json`, fuera de git).
 - **Pendiente:** probar desde una conexión externa; fijar 192.168.1.84 en el router; que el usuario cree las claves de Cloudflare; no hay ninguna defensa contra ataques de saturación en casa.
+
+### Capacidad medida (2026-12-17): partidas 5v5 de bots a la vez
+
+`/mobacarga <n> | stop` (GM, o por pedido con `MOBA_DUEL_JOBS`) abre n instancias de la arena con 5 bots contra 5 y registra `[MOBA-CARGA]` cada 10 s. PC: i5-6600K, servidor Release, sin clientes, ~100 s por escalón, partidas en fase temprana.
+
+| Partidas | Bots | CPU del servidor (promedio / máximo) | RAM | Retraso medio de las criaturas |
+|---|---|---|---|---|
+| 1-10 | 10-100 | 1-2 % / 8 % | 0,7-0,9 GB | 4-6 ms |
+| 16 | 160 | 12 % / 17 % | 1,0 GB | 4 ms |
+| 24 | 240 | 17 % / 22 % | 0,8 GB | 4 ms |
+| 32 | 320 | 21 % / 26 % | 0,9 GB | 6 ms |
+| 40 | 400 | 23 % / 27 % | 1,0 GB | 7 ms |
+
+Sin descartes de turnos en ningún escalón. **No se llegó al límite** (40 es el máximo del comando). No está medido: el tráfico hacia jugadores reales (lo que gasta cada cliente y la subida de internet de la casa), las partidas avanzadas ni muchas horas seguidas. La diferencia entre la tanda de 1-10 y la de 16-40 (salto de 1 % a 12 %) no tiene explicación medida.
