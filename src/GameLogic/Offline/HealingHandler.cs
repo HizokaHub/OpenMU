@@ -25,6 +25,7 @@ public sealed class HealingHandler
     /// </summary>
     internal static readonly ItemIdentifier[] HealthPotionPriority =
     [
+        ItemConstants.LargeComplexPotion,
         ItemConstants.LargeHealingPotion,
         ItemConstants.MediumHealingPotion,
         ItemConstants.SmallHealingPotion,

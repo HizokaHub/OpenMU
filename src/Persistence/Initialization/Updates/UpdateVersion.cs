@@ -580,4 +580,9 @@ public enum UpdateVersion
     /// The version of the <see cref="MuNormalEventsUpdatePlugIn"/>.
     /// </summary>
     MuNormalEvents = 204,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalPotionsUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalPotions = 205,
 }

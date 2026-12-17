@@ -396,6 +396,12 @@ public class DefaultDropGenerator : IDropGenerator
             item.Durability = item.GetMaximumDurabilityOfOnePiece();
         }
 
+        // MU normal: the potions fall in small stacks.
+        if (this._muNormalRules is { } rules && MuNormalPotions.IsPotion(item.Definition) && item.Definition!.Durability >= rules.PotionsPerDrop)
+        {
+            item.Durability = rules.PotionsPerDrop;
+        }
+
         if (selectedGroup is ItemDropItemGroup itemDropItemGroup)
         {
             item.Level = (byte)this._randomizer.NextInt(itemDropItemGroup.MinimumLevel, itemDropItemGroup.MaximumLevel + 1);

@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Tests;
 
+using MUnique.OpenMU.DataModel.Entities;
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
@@ -92,6 +93,36 @@ public class MuNormalDataTest
         var kantata = configuration.ItemSetGroups.First(s => s.Name == "Kantata");
         var excellentChance = kantata.Options!.PossibleOptions.Single(o => o.PowerUpDefinition!.TargetAttribute == Stats.ExcellentDamageChance);
         Assert.That(excellentChance.PowerUpDefinition!.Boost!.ConstantValue.Value, Is.EqualTo(0.10f));
+    }
+
+    /// <summary>
+    /// Verifies the update of the potions: two potions, stacks of 255, own drop groups and stores.
+    /// </summary>
+    [Test]
+    public async Task PotionsUpdateAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+
+        await new MuNormalRulesUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+        await new MuNormalPotionsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var complex = configuration.Items.First(i => i.Group == 14 && i.Number == 40);
+        Assert.That(complex.Durability, Is.EqualTo(255));
+        Assert.That(configuration.Items.Where(i => i.Group == 14 && i.Number <= 6).Any(i => i.DropsFromMonsters), Is.False);
+
+        var lorencia = configuration.Maps.First(m => m.Number == 0 && m.Discriminator == 0);
+        Assert.That(lorencia.DropItemGroups.Any(g => g.PossibleItems.Contains(complex) && g.Chance == 0.02), Is.True);
+
+        var sold = configuration.Monsters
+            .SelectMany(m => m.MerchantStore?.Items ?? Enumerable.Empty<Item>())
+            .Where(i => i.Definition is { Group: 14 } d && d.Number is <= 6 or >= 35 and <= 40)
+            .ToList();
+        Assert.That(sold, Is.Not.Empty);
+        Assert.That(sold.All(i => i.Definition!.Number is 6 or 40), Is.True);
+        Assert.That(MuNormalPotions.GetPrice(new MuNormalConfiguration(), sold.First(i => i.Durability == 100)), Is.EqualTo(500_000));
     }
 
     /// <summary>

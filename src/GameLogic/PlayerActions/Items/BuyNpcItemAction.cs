@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 
@@ -110,7 +111,9 @@ public class BuyNpcItemAction
 
     private bool CheckMoney(Player player, Item item, long? priceOverride)
     {
-        var price = priceOverride ?? this._priceCalculator.CalculateFinalBuyingPrice(item);
+        var price = priceOverride
+            ?? MuNormal.MuNormalPotions.GetPrice(player.GameContext.GetMuNormalRules(), item)
+            ?? this._priceCalculator.CalculateFinalBuyingPrice(item);
         if (!player.TryRemoveMoney((int)price))
         {
             return false;

@@ -84,17 +84,14 @@ public abstract class RecoverConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn, IS
             totalRecoverAmount *= MobaHealthPotionScale;
         }
 
-        // MU normal with the new formulas: a life potion gives back a share of the maximum, one per second, and only
-        // a tenth of it (life and shield) while fighting against a player.
+        // MU normal with the new formulas: a potion gives back the same share of the maximum life and shield, one per
+        // second, and only a tenth of it while fighting against a player.
         if (MuNormal.MuNormalBuffs.GetRules(player) is { } rules && this.CurrentAttribute != Stats.CurrentMana)
         {
             var isFighting = MuNormal.MuNormalCombat.IsFightingPlayer(player);
-            if (isFighting || this.CurrentAttribute == Stats.CurrentHealth)
-            {
-                var size = this.MuNormalSize(configuration);
-                totalRecoverAmount = (player.Attributes[this.MaximumAttribute] * MuNormal.MuNormalCombat.GetPotionShare(rules, size, isFighting))
-                    + (isFighting ? 0 : additionalRecover);
-            }
+            var size = this.MuNormalSize(configuration);
+            totalRecoverAmount = (player.Attributes[this.MaximumAttribute] * MuNormal.MuNormalCombat.GetPotionShare(rules, size, isFighting))
+                + (isFighting ? 0 : additionalRecover);
 
             player.Attributes[this.CurrentAttribute] = (uint)Math.Min(player.Attributes[this.MaximumAttribute], player.Attributes[this.CurrentAttribute] + totalRecoverAmount);
             await this.OnAfterRecoverAsync(player).ConfigureAwait(false);

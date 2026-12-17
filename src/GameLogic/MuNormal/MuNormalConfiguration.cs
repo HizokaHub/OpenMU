@@ -284,6 +284,18 @@ public class MuNormalConfiguration
     public double PlayerFightHealFactor { get; set; } = 0.1;
 
     /// <summary>
+    /// Gets or sets the price of one large complex or large mana potion at a merchant.
+    /// </summary>
+    [Display(Name = "Price of a potion")]
+    public int PotionPrice { get; set; } = 5000;
+
+    /// <summary>
+    /// Gets or sets the number of potions of one dropped stack.
+    /// </summary>
+    [Display(Name = "Potions per drop")]
+    public byte PotionsPerDrop { get; set; } = 5;
+
+    /// <summary>
     /// Gets or sets a value indicating whether a new Dark Lord starts with a Dark Raven.
     /// </summary>
     [Display(Name = "Dark Raven for new Dark Lords")]
