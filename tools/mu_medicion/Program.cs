@@ -1,6 +1,7 @@
 // Medidor del MU normal. Un proceso = un escenario; los datos se crean en memoria (como "-demo").
 // Uso: mu_medicion zona <clase> <skill> <cantidad> <segundos_por_muerte> <segundos_de_medicion> [grupo]
 //      clase: Dk | Dw | Elf | Dl | Mg   skill: numero (0 = golpe basico)   grupo: 1 (solo) o 5
+//      mu_medicion combate   (formulas nuevas: segundos por monstruo y para morir, por clase y avance)
 using System.ComponentModel.Design;
 using System.Diagnostics;
 using System.Globalization;
@@ -12,6 +13,7 @@ using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuHelper;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Offline;
 using MUnique.OpenMU.Persistence;
@@ -56,6 +58,12 @@ var initializer = new EmptyMapInitializer(realInitializer);
 var gameContext = new GameContext(configuration, provider, initializer, loggerFactory, plugInManager, NullDropGenerator.Instance, new ConfigurationChangeMediator());
 realInitializer.PlugInManager = gameContext.PlugInManager;
 realInitializer.PathFinderPool = gameContext.PathFinderPool;
+
+if (args.ElementAtOrDefault(0) == "combate")
+{
+    await Combat.MeasureAsync(configuration, gameContext, realInitializer);
+    return 0;
+}
 
 var map = await gameContext.GetMapAsync((ushort)MapNumber) ?? throw new InvalidOperationException("sin mapa");
 
@@ -301,4 +309,95 @@ internal sealed class Settings(int skill) : IMuHelperSettings
     public bool OnlyHuntSafeMonsters => false;
     public bool UseDarkRaven => false;
     public int DarkRavenMode => 0;
+}
+
+/// <summary>Mide las formulas nuevas con el calculo de dano real del juego.</summary>
+internal static class Combat
+{
+    public static async Task MeasureAsync(GameConfiguration configuration, GameContext gameContext, MapInitializer initializer)
+    {
+        gameContext.PlugInManager.ActivatePlugIn(typeof(MuNormalFeaturePlugIn));
+        var feature = gameContext.FeaturePlugIns.GetPlugIn<MuNormalFeaturePlugIn>() ?? throw new InvalidOperationException("sin reglas del MU normal");
+        feature.Configuration = new MuNormalConfiguration { UseStatCurve = true };
+
+        // Avance: puntos repartidos 40 % al stat principal, 30 % al segundo y 30 % a vitalidad.
+        var stages = new (string Name, short Map, int Points)[]
+        {
+            ("Lorencia nv 10", 0, 50), ("Lost Tower nv 100", 4, 500), ("Aida nv 300", 33, 1500), ("Raklion nv 400", 57, 2000),
+            ("Raklion 1 reset", 57, 4000), ("Raklion 10 resets", 57, 22000), ("Raklion lleno", 57, 262000),
+        };
+
+        Console.WriteLine("equipo;clase;etapa;golpe;vida del personaje;vida del monstruo;golpe del monstruo;segundos por monstruo;segundos para morir contra 8");
+        var spawnIndex = 0;
+        foreach (var (equipped, name) in new[] { true, false }.SelectMany(e => new[] { "test400Dk", "test400Dw", "test400Elf", "test400Dl", "test400Mg" }.Select(n => (e, n))))
+        {
+            foreach (var stage in stages)
+            {
+                var map = await gameContext.GetMapAsync((ushort)stage.Map) ?? throw new InvalidOperationException("sin mapa");
+                var bot = new OfflinePlayer(gameContext) { MuHelperSettings = new Settings(0) };
+                if (!await bot.InitializeAsync("test400", name))
+                {
+                    throw new InvalidOperationException("no parte " + name);
+                }
+
+                if (!equipped)
+                {
+                    foreach (var item in bot.Inventory!.EquippedItems.ToList())
+                    {
+                        await bot.Inventory.RemoveItemAsync(item);
+                    }
+                }
+
+                var stats = bot.Attributes!;
+                var (main, second) = name["test400".Length..] switch
+                {
+                    "Dk" => (Stats.BaseStrength, Stats.BaseEnergy),
+                    "Dw" => (Stats.BaseEnergy, Stats.BaseAgility),
+                    "Elf" => (Stats.BaseAgility, Stats.BaseStrength),
+                    "Dl" => (Stats.BaseStrength, Stats.BaseLeadership),
+                    _ => (Stats.BaseStrength, Stats.BaseAgility),
+                };
+                stats[main] = Math.Min(65500, stage.Points * 0.4f);
+                stats[second] = Math.Min(65500, stage.Points * 0.3f);
+                stats[Stats.BaseVitality] = Math.Min(65500, stage.Points * 0.3f);
+
+                // El monstruo normal mas comun del mapa (el de nivel del medio).
+                var definitions = map.Definition.MonsterSpawns
+                    .Select(s => s.MonsterDefinition!)
+                    .Where(d => d.ObjectKind == NpcObjectKind.Monster && d.RespawnDelay < TimeSpan.FromMinutes(1))
+                    .Distinct()
+                    .OrderBy(d => d[Stats.Level])
+                    .ToList();
+                var definition = definitions[definitions.Count / 2];
+                var area = new BasicModel.MonsterSpawnArea
+                {
+                    MonsterDefinition = definition, GameMap = map.Definition, X1 = 100, X2 = 200, Y1 = 100, Y2 = 200, Quantity = 1, SpawnTrigger = SpawnTrigger.Automatic,
+                };
+                var monster = (Monster)(await initializer.InitializeSpawnAsync(spawnIndex++, map, area))!;
+
+                var given = 0.0;
+                var taken = 0.0;
+                const int Hits = 1000;
+                for (var i = 0; i < Hits; i++)
+                {
+                    var hit = await bot.CalculateDamageAsync(monster, null, false);
+                    given += hit.HealthDamage + hit.ShieldDamage;
+                    var counter = await monster.CalculateDamageAsync(bot, null, false);
+                    taken += counter.HealthDamage + counter.ShieldDamage;
+                }
+
+                var perHit = given / Hits;
+                var monsterHit = taken / Hits;
+                var monsterLife = monster.Attributes[Stats.MaximumHealth];
+                var life = stats[Stats.MaximumHealth];
+                Console.WriteLine(string.Join(';',
+                    equipped ? "con" : "sin", name["test400".Length..], stage.Name, (long)perHit, (long)life, (long)monsterLife, (long)monsterHit,
+                    (monsterLife / perHit / 1.2).ToString("0.0"),
+                    (life / Math.Max(1, monsterHit * 8 / 1.8)).ToString("0")));
+                await map.RemoveAsync(monster);
+                monster.Dispose();
+                await bot.DisposeAsync();
+            }
+        }
+    }
 }

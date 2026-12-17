@@ -156,4 +156,94 @@ public class MuNormalConfiguration
     /// </summary>
     [Display(Name = "Party rank gap for half experience")]
     public int PartyRankGapForHalfExperience { get; set; } = 3;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the new combat formulas and the monster table are used.
+    /// </summary>
+    [Display(Name = "Use the new combat formulas", Description = "Damage, defense, hit and monster values of the MU normal design. Switch on only together with a server restart.")]
+    public bool UseStatCurve { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of points of a stat which gives its full effect.
+    /// </summary>
+    [Display(Name = "Stat cap")]
+    public float StatCap { get; set; } = 65500;
+
+    /// <summary>
+    /// Gets or sets the exponent of the stat curve. Below 1, the first points give more.
+    /// </summary>
+    [Display(Name = "Stat curve exponent")]
+    public float StatCurveExponent { get; set; } = 0.6f;
+
+    /// <summary>
+    /// Gets or sets the damage which a full main stat gives, without second stat and equipment.
+    /// </summary>
+    [Display(Name = "Damage of a full main stat")]
+    public float DamageScale { get; set; } = 12500;
+
+    /// <summary>
+    /// Gets or sets the scale of the life which the curve adds for few vitality points.
+    /// </summary>
+    [Display(Name = "Life of the curve", Description = "Additional life = this value * (curve - linear share). It adds nothing with a full vitality.")]
+    public float CurveLifeScale { get; set; } = 200000;
+
+    /// <summary>
+    /// Gets or sets the item power (drop level + 4 per item level, + 10 if excellent) which counts as the best equipment.
+    /// </summary>
+    [Display(Name = "Power of the best item")]
+    public float BestItemPower { get; set; } = 200;
+
+    /// <summary>
+    /// Gets or sets the share of the damage which full agility takes away.
+    /// </summary>
+    [Display(Name = "Maximum defense of agility")]
+    public float StatDefenseMaximum { get; set; } = 0.3f;
+
+    /// <summary>
+    /// Gets or sets the share of the damage which the best armor takes away.
+    /// </summary>
+    [Display(Name = "Maximum defense of armor")]
+    public float ArmorDefenseMaximum { get; set; } = 0.3f;
+
+    /// <summary>
+    /// Gets or sets the most which defense, wings, pets and item options can take away together. Buffs come on top.
+    /// </summary>
+    [Display(Name = "Maximum damage reduction")]
+    public float MaximumDamageReduction { get; set; } = 0.6f;
+
+    /// <summary>
+    /// Gets or sets the chance to dodge with full agility.
+    /// </summary>
+    [Display(Name = "Maximum dodge chance")]
+    public float DodgeMaximum { get; set; } = 0.3f;
+
+    /// <summary>
+    /// Gets or sets the chance of a player to hit without any agility.
+    /// </summary>
+    [Display(Name = "Minimum hit chance")]
+    public float MinimumHitChance { get; set; } = 0.85f;
+
+    /// <summary>
+    /// Gets or sets the chance of a monster to hit.
+    /// </summary>
+    [Display(Name = "Monster hit chance")]
+    public float MonsterHitChance { get; set; } = 0.8f;
+
+    /// <summary>
+    /// Gets or sets the share of the defense which the full strength of a wizard or summoner ignores.
+    /// </summary>
+    [Display(Name = "Maximum defense ignore of strength")]
+    public float StrengthDefenseIgnoreMaximum { get; set; } = 0.25f;
+
+    /// <summary>
+    /// Gets or sets the factor of the last hit of a combo.
+    /// </summary>
+    [Display(Name = "Combo damage factor")]
+    public float ComboDamageFactor { get; set; } = 1.25f;
+
+    /// <summary>
+    /// Gets or sets the values of the hunting monsters by their level, as "level:life:defense %:damage per hit" rows.
+    /// </summary>
+    [Display(Name = "Monster table", Description = "level:life:defense %:damage per hit, separated by ';'. Values between two levels are interpolated.")]
+    public string MonsterTable { get; set; } = "1:100:2:5;8:700:5:26;30:1900:10:65;52:2900:15:100;70:4500:20:150;90:10000:25:260;120:19000:30:460;150:28000:32:600";
 }

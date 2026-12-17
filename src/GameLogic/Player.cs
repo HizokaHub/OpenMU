@@ -1946,6 +1946,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         this.Attributes = new ItemAwareAttributeSystem(this.Account!, selectedCharacter, this.GameContext.Configuration);
         this.Attributes[Stats.NearbyPartyMemberCount] = 0;
         this.Attributes[Stats.IsResting] = 0;
+        MuNormal.MuNormalCombat.AttachCurveLife(this);
         this.LogInvalidInventoryItems();
 
         this._storages.CreateForCharacter(selectedCharacter);

@@ -1,0 +1,334 @@
+// <copyright file="MuNormalCombat.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.MuNormal;
+
+using System.Collections.Concurrent;
+using System.Globalization;
+using MUnique.OpenMU.AttributeSystem;
+using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.NPC;
+using MUnique.OpenMU.GameLogic.PlugIns.Moba;
+
+/// <summary>
+/// The combat formulas of the "MU normal" game (design topic 1 and 2): every stat point counts on a curve,
+/// the equipment doubles what the stats give, defense is a percentage and monsters follow a table by their level.
+/// </summary>
+public static class MuNormalCombat
+{
+    private const byte LastWeaponGroup = 5;
+
+    private static readonly ConcurrentDictionary<string, MonsterTableRow[]> MonsterTables = new();
+
+    private enum ClassFamily
+    {
+        DarkWizard,
+        DarkKnight,
+        FairyElf,
+        MagicGladiator,
+        DarkLord,
+        Summoner,
+        RageFighter,
+    }
+
+    /// <summary>
+    /// Gets the share of the maximum effect which a number of stat points gives. The first points give more,
+    /// but every point adds something up to the cap.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="points">The stat points.</param>
+    /// <returns>A value between 0 and 1.</returns>
+    public static double Curve(MuNormalConfiguration rules, double points)
+        => rules.StatCap <= 0 ? 0 : Math.Pow(Math.Clamp(points / rules.StatCap, 0, 1), rules.StatCurveExponent);
+
+    /// <summary>
+    /// Gets the damage which the stats give, without equipment. Which stats count depends on the class; classes
+    /// with two styles use the one the character put more points into.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="classNumber">The number of the character class.</param>
+    /// <param name="stats">The stats.</param>
+    /// <returns>The damage.</returns>
+    public static double GetStatDamage(MuNormalConfiguration rules, byte classNumber, StatPoints stats)
+    {
+        var (main, second) = GetFamily(classNumber) switch
+        {
+            ClassFamily.DarkKnight => (stats.Strength, stats.Energy),
+            ClassFamily.DarkWizard or ClassFamily.Summoner => (stats.Energy, stats.Agility),
+            ClassFamily.FairyElf => stats.Agility >= stats.Energy ? (stats.Agility, stats.Strength) : (stats.Energy, stats.Agility),
+            ClassFamily.MagicGladiator => (Math.Max(stats.Strength, stats.Energy), stats.Agility),
+            ClassFamily.DarkLord => stats.Strength >= stats.Leadership ? (stats.Strength, stats.Leadership) : (stats.Leadership, stats.Vitality),
+            _ => (stats.Strength, Math.Max(stats.Vitality, stats.Energy)),
+        };
+
+        return rules.DamageScale * Curve(rules, main) * (1 + Curve(rules, second));
+    }
+
+    /// <summary>
+    /// Gets the quality of one piece of equipment, relative to the best one.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="dropLevel">The drop level of the item.</param>
+    /// <param name="itemLevel">The item level (+0 to +15).</param>
+    /// <param name="isExcellent">If the item is excellent.</param>
+    /// <returns>A value between 0 and 1.</returns>
+    public static double GetItemQuality(MuNormalConfiguration rules, int dropLevel, int itemLevel, bool isExcellent)
+        => rules.BestItemPower <= 0 ? 0 : Math.Clamp((dropLevel + (4.0 * itemLevel) + (isExcellent ? 10 : 0)) / rules.BestItemPower, 0, 1);
+
+    /// <summary>
+    /// Gets the quality of the weapon of a player, the better one of both hands.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="player">The player.</param>
+    /// <returns>A value between 0 and 1.</returns>
+    public static double GetWeaponQuality(MuNormalConfiguration rules, Player player)
+    {
+        var best = 0.0;
+        foreach (var item in player.Inventory?.EquippedItems ?? [])
+        {
+            if ((item.ItemSlot == InventoryConstants.LeftHandSlot || item.ItemSlot == InventoryConstants.RightHandSlot)
+                && item.Definition is { } definition && definition.Group <= LastWeaponGroup && !definition.IsAmmunition)
+            {
+                best = Math.Max(best, GetItemQuality(rules, definition.DropLevel, item.Level, item.IsExcellent()));
+            }
+        }
+
+        return best;
+    }
+
+    /// <summary>
+    /// Gets the quality of the armor of a player, over all pieces which the class can wear.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="player">The player.</param>
+    /// <returns>A value between 0 and 1.</returns>
+    public static double GetArmorQuality(MuNormalConfiguration rules, Player player)
+    {
+        var total = 0.0;
+        foreach (var item in player.Inventory?.EquippedItems ?? [])
+        {
+            if (item.ItemSlot >= InventoryConstants.HelmSlot && item.ItemSlot <= InventoryConstants.BootsSlot && item.Definition is { } definition)
+            {
+                total += GetItemQuality(rules, definition.DropLevel, item.Level, item.IsExcellent());
+            }
+        }
+
+        // Magic Gladiators wear no helm and Rage Fighters no gloves.
+        var family = GetFamily((byte)(player.SelectedCharacter?.CharacterClass?.Number ?? 0));
+        var pieces = family is ClassFamily.MagicGladiator or ClassFamily.RageFighter ? 4 : 5;
+        return Math.Clamp(total / pieces, 0, 1);
+    }
+
+    /// <summary>
+    /// Gets the share of the damage which the defense of a player takes away.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="agility">The agility.</param>
+    /// <param name="armorQuality">The quality of the armor.</param>
+    /// <returns>A value between 0 and 1.</returns>
+    public static double GetPlayerDefense(MuNormalConfiguration rules, double agility, double armorQuality)
+        => (rules.StatDefenseMaximum * Curve(rules, agility)) + (rules.ArmorDefenseMaximum * armorQuality);
+
+    /// <summary>
+    /// Gets the chance of a player to hit, before the target dodges.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="agility">The agility of the attacker.</param>
+    /// <returns>The chance.</returns>
+    public static double GetPlayerHitChance(MuNormalConfiguration rules, double agility)
+        => rules.MinimumHitChance + ((1 - rules.MinimumHitChance) * Curve(rules, agility));
+
+    /// <summary>
+    /// Gets the chance of a player to dodge a hit.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="agility">The agility of the defender.</param>
+    /// <returns>The chance.</returns>
+    public static double GetDodgeChance(MuNormalConfiguration rules, double agility)
+        => rules.DodgeMaximum * Curve(rules, agility);
+
+    /// <summary>
+    /// Gets the values of a monster of the given level, interpolated from <see cref="MuNormalConfiguration.MonsterTable"/>.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="monsterLevel">The level of the monster.</param>
+    /// <returns>Life, defense share and damage per hit.</returns>
+    public static (double Life, double Defense, double Damage) GetMonsterValues(MuNormalConfiguration rules, double monsterLevel)
+    {
+        var table = MonsterTables.GetOrAdd(rules.MonsterTable ?? string.Empty, ParseMonsterTable);
+        if (table.Length == 0)
+        {
+            return default;
+        }
+
+        var upper = Array.FindIndex(table, row => row.Level >= monsterLevel);
+        if (upper == 0)
+        {
+            return (table[0].Life, table[0].Defense, table[0].Damage);
+        }
+
+        if (upper < 0)
+        {
+            return (table[^1].Life, table[^1].Defense, table[^1].Damage);
+        }
+
+        var low = table[upper - 1];
+        var high = table[upper];
+        var part = (monsterLevel - low.Level) / (high.Level - low.Level);
+        return (
+            low.Life + ((high.Life - low.Life) * part),
+            low.Defense + ((high.Defense - low.Defense) * part),
+            low.Damage + ((high.Damage - low.Damage) * part));
+    }
+
+    /// <summary>
+    /// Gets the rules, if the new formulas apply to this pair of attacker and target.
+    /// </summary>
+    /// <param name="attacker">The attacker.</param>
+    /// <param name="defender">The target.</param>
+    /// <returns>The rules, or <c>null</c> if the original formulas apply.</returns>
+    public static MuNormalConfiguration? GetCombatRules(IAttacker attacker, IAttackable defender)
+    {
+        var player = attacker as Player ?? defender as Player;
+        if (player is null
+            || player.IsMobaClone
+            || player.GameContext.GetMuNormalRules() is not { UseStatCurve: true } rules)
+        {
+            return null;
+        }
+
+        return IsCovered(attacker) && IsCovered(defender) ? rules : null;
+    }
+
+    /// <summary>
+    /// Gives a monster the life of the table. It is done when the monster is in a fight for the first time.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="monster">The monster.</param>
+    public static void EnsureMonsterLife(MuNormalConfiguration rules, Monster monster)
+    {
+        lock (monster)
+        {
+            if (monster.HasMuNormalLife)
+            {
+                return;
+            }
+
+            monster.HasMuNormalLife = true;
+            var life = (float)Math.Round(GetMonsterValues(rules, monster.Attributes[Stats.Level]).Life);
+            var original = monster.Attributes[Stats.MaximumHealth];
+            if (life <= 0 || original <= 0)
+            {
+                return;
+            }
+
+            var healthShare = monster.Health / original;
+            monster.Attributes.AddElement(new SimpleElement(life - original, AggregateType.AddRaw), Stats.MaximumHealth);
+            monster.Attributes[Stats.CurrentHealth] = (float)Math.Round(life * Math.Min(1, healthShare));
+        }
+    }
+
+    /// <summary>
+    /// Gets the life which the curve adds on top of the linear life of the class. Without it, a character with
+    /// few points would die in seconds to the monsters of the table. With a full vitality it adds nothing.
+    /// </summary>
+    /// <param name="rules">The rules.</param>
+    /// <param name="vitality">The vitality.</param>
+    /// <returns>The additional life.</returns>
+    public static double GetCurveLife(MuNormalConfiguration rules, double vitality)
+        => rules.StatCap <= 0 ? 0 : rules.CurveLifeScale * Math.Max(0, Curve(rules, vitality) - Math.Min(1, vitality / rules.StatCap));
+
+    /// <summary>
+    /// Adds the life of the curve to a player, if the new formulas are switched on.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    public static void AttachCurveLife(Player player)
+    {
+        if (player.Attributes is { } attributes
+            && player.GameContext.GetMuNormalRules() is { UseStatCurve: true } rules)
+        {
+            attributes.AddElement(new CurveLifeElement(rules, player, attributes.GetOrCreateAttribute(Stats.TotalVitality)), Stats.MaximumHealth);
+        }
+    }
+
+    private static bool IsCovered(object fighter)
+    {
+        if (fighter is Player player)
+        {
+            return !player.IsMobaClone;
+        }
+
+        // Only the normal hunting monsters follow the table. Bosses (long respawn), event monsters,
+        // summons of players and everything of the MOBA keep their own values.
+        return fighter is Monster { SummonedBy: null } monster
+            && monster.Definition.ObjectKind == NpcObjectKind.Monster
+            && monster.SpawnArea.SpawnTrigger == SpawnTrigger.Automatic
+            && monster.Definition.RespawnDelay < TimeSpan.FromMinutes(1)
+            && monster.CurrentMap.MapId != MobaCloneFactory.ArenaMapNumber;
+    }
+
+    private static ClassFamily GetFamily(byte classNumber) => (classNumber / 4) switch
+    {
+        1 => ClassFamily.DarkKnight,
+        2 => ClassFamily.FairyElf,
+        3 => ClassFamily.MagicGladiator,
+        4 => ClassFamily.DarkLord,
+        5 => ClassFamily.Summoner,
+        6 => ClassFamily.RageFighter,
+        _ => ClassFamily.DarkWizard,
+    };
+
+    private static MonsterTableRow[] ParseMonsterTable(string text)
+    {
+        var rows = new List<MonsterTableRow>();
+        foreach (var part in text.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var values = part.Split(':');
+            if (values.Length == 4
+                && double.TryParse(values[0], CultureInfo.InvariantCulture, out var level)
+                && double.TryParse(values[1], CultureInfo.InvariantCulture, out var life)
+                && double.TryParse(values[2], CultureInfo.InvariantCulture, out var defense)
+                && double.TryParse(values[3], CultureInfo.InvariantCulture, out var damage))
+            {
+                rows.Add(new MonsterTableRow(level, life, defense / 100, damage));
+            }
+        }
+
+        return rows.OrderBy(row => row.Level).ToArray();
+    }
+
+    private sealed record MonsterTableRow(double Level, double Life, double Defense, double Damage);
+
+    private sealed class CurveLifeElement : IElement
+    {
+        private readonly MuNormalConfiguration _rules;
+        private readonly Player _player;
+        private readonly IElement _vitality;
+
+        public CurveLifeElement(MuNormalConfiguration rules, Player player, IElement vitality)
+        {
+            this._rules = rules;
+            this._player = player;
+            this._vitality = vitality;
+            vitality.ValueChanged += (_, _) => this.ValueChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public event EventHandler? ValueChanged;
+
+        public float Value => this._player.IsMobaClone ? 0 : (float)GetCurveLife(this._rules, this._vitality.Value);
+
+        public AggregateType AggregateType => AggregateType.AddRaw;
+    }
+}
+
+/// <summary>
+/// The stat points of a character.
+/// </summary>
+/// <param name="Strength">The strength.</param>
+/// <param name="Agility">The agility.</param>
+/// <param name="Vitality">The vitality.</param>
+/// <param name="Energy">The energy.</param>
+/// <param name="Leadership">The leadership.</param>
+public readonly record struct StatPoints(double Strength, double Agility, double Vitality, double Energy, double Leadership);

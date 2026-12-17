@@ -67,6 +67,12 @@ public static class AttackableExtensions
     /// </returns>
     public static async ValueTask<HitInfo> CalculateDamageAsync(this IAttacker attacker, IAttackable defender, SkillEntry? skill, bool isCombo, double damageFactor = 1.0)
     {
+        // MU normal: with its new formulas switched on, players and hunting monsters fight by their own rules.
+        if (MuNormal.MuNormalCombat.GetCombatRules(attacker, defender) is { } muNormalRules)
+        {
+            return CalculateMuNormalDamage(muNormalRules, attacker, defender, isCombo, damageFactor);
+        }
+
         if (!attacker.IsAttackSuccessfulTo(defender))
         {
             return new HitInfo(0, 0, DamageAttributes.Undefined);
@@ -888,6 +894,121 @@ public static class AttackableExtensions
         }
 
         return hitChance;
+    }
+
+    private static HitInfo CalculateMuNormalDamage(MuNormal.MuNormalConfiguration rules, IAttacker attacker, IAttackable defender, bool isCombo, double damageFactor)
+    {
+        if (attacker is NPC.Monster attackingMonster)
+        {
+            MuNormal.MuNormalCombat.EnsureMonsterLife(rules, attackingMonster);
+        }
+
+        if (defender is NPC.Monster defendingMonster)
+        {
+            MuNormal.MuNormalCombat.EnsureMonsterLife(rules, defendingMonster);
+        }
+
+        var attackerPlayer = attacker as Player;
+        var defenderPlayer = defender as Player;
+        var attributes = DamageAttributes.Undefined;
+
+        double hitChance = attackerPlayer is null ? rules.MonsterHitChance : MuNormal.MuNormalCombat.GetPlayerHitChance(rules, attackerPlayer.Attributes![Stats.TotalAgility]);
+        if (defenderPlayer is not null)
+        {
+            hitChance *= 1 - MuNormal.MuNormalCombat.GetDodgeChance(rules, defenderPlayer.Attributes![Stats.TotalAgility]);
+        }
+
+        if (!Rand.NextRandomBool(hitChance))
+        {
+            return new HitInfo(0, 0, DamageAttributes.Undefined);
+        }
+
+        double damage;
+        if (attackerPlayer is null)
+        {
+            damage = MuNormal.MuNormalCombat.GetMonsterValues(rules, attacker.Attributes[Stats.Level]).Damage * (Rand.NextInt(85, 116) / 100.0);
+        }
+        else
+        {
+            var stats = attackerPlayer.Attributes!;
+            damage = MuNormal.MuNormalCombat.GetStatDamage(
+                rules,
+                attackerPlayer.SelectedCharacter!.CharacterClass!.Number,
+                new MuNormal.StatPoints(stats[Stats.TotalStrength], stats[Stats.TotalAgility], stats[Stats.TotalVitality], stats[Stats.TotalEnergy], stats[Stats.TotalLeadership]));
+            damage *= 1 + MuNormal.MuNormalCombat.GetWeaponQuality(rules, attackerPlayer);
+
+            if (Rand.NextRandomBool(stats[Stats.ExcellentDamageChance]))
+            {
+                damage *= 1.2;
+                attributes |= DamageAttributes.Excellent;
+            }
+            else if (Rand.NextRandomBool(stats[Stats.CriticalDamageChance]))
+            {
+                damage *= 1.1;
+                attributes |= DamageAttributes.Critical;
+            }
+            else
+            {
+                damage *= Rand.NextInt(90, 101) / 100.0;
+            }
+        }
+
+        double defense = defenderPlayer is null
+            ? MuNormal.MuNormalCombat.GetMonsterValues(rules, defender.Attributes[Stats.Level]).Defense
+            : MuNormal.MuNormalCombat.GetPlayerDefense(rules, defenderPlayer.Attributes![Stats.TotalAgility], MuNormal.MuNormalCombat.GetArmorQuality(rules, defenderPlayer));
+
+        // Wizards and summoners: the strength ignores a part of the defense.
+        if (attackerPlayer?.SelectedCharacter?.CharacterClass?.Number / 4 is 0 or 5)
+        {
+            defense *= 1 - (rules.StrengthDefenseIgnoreMaximum * MuNormal.MuNormalCombat.Curve(rules, attackerPlayer!.Attributes![Stats.TotalStrength]));
+        }
+
+        if (Rand.NextRandomBool(attacker.Attributes[Stats.DefenseIgnoreChance]))
+        {
+            defense = 0;
+            attributes |= DamageAttributes.IgnoreDefense;
+        }
+
+        // Defense, wings, pets and item options together never take away more than the maximum of the design.
+        var remaining = 1 - Math.Clamp(defense, 0, 1);
+        remaining *= 1 - defender.Attributes[Stats.ArmorDamageDecrease];
+        if (defenderPlayer is not null)
+        {
+            remaining *= defender.Attributes[Stats.DamageReceiveDecrement];
+        }
+
+        damage *= Math.Max(remaining, 1 - rules.MaximumDamageReduction);
+        if (attackerPlayer is not null)
+        {
+            damage *= attacker.Attributes[Stats.AttackDamageIncrease] * damageFactor;
+        }
+
+        if (isCombo)
+        {
+            damage *= rules.ComboDamageFactor;
+            attributes |= DamageAttributes.Combo;
+        }
+
+        if (Rand.NextRandomBool(attacker.Attributes[Stats.DoubleDamageChance]))
+        {
+            damage *= 2;
+            attributes |= DamageAttributes.Double;
+        }
+
+        float manaToll = 0;
+        var soulBarrierManaToll = defender.Attributes[Stats.SoulBarrierManaTollPerHit];
+        if (soulBarrierManaToll > 0 && defender.Attributes[Stats.CurrentMana] > soulBarrierManaToll)
+        {
+            manaToll = soulBarrierManaToll;
+            damage *= 1 - Math.Clamp(defender.Attributes[Stats.SoulBarrierReceiveDecrement], 0f, 0.9f);
+        }
+
+        if (attackerPlayer is not null && defenderPlayer is not null && attackerPlayer.CurrentMiniGame?.Definition.Type == MiniGameType.ChaosCastle)
+        {
+            damage /= 2;
+        }
+
+        return defender.GetHitInfo((uint)Math.Clamp(damage, 1, int.MaxValue), attributes, attacker, (uint)manaToll);
     }
 
     private static float MobaProgressionDefense(Player champion)

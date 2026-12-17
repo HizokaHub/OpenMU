@@ -202,4 +202,94 @@ public class MuNormalRulesTest
         Assert.That(MuNormalChatGuard.Allow(player, "d", now), Is.False);
         Assert.That(MuNormalChatGuard.Allow(player, "d", now.AddSeconds(11)), Is.True);
     }
+
+    /// <summary>
+    /// Verifies the anchors of the design for the damage of the stats: full stats and equipment give 50.000,
+    /// a character of level 400 without reset about 2.400.
+    /// </summary>
+    [TestCase(65500, 65500, 2.0, 50000, 1)]
+    [TestCase(1197, 798, 2.0, 2432, 20)]
+    [TestCase(30, 20, 2.0, 250, 10)]
+    public void StatDamageOfTheDesign(int strength, int energy, double equipment, double expected, double tolerance)
+    {
+        var rules = new MuNormalConfiguration();
+        const byte darkKnight = 4;
+
+        var damage = MuNormalCombat.GetStatDamage(rules, darkKnight, new StatPoints(strength, 0, 0, energy, 0)) * equipment;
+
+        Assert.That(damage, Is.EqualTo(expected).Within(tolerance));
+    }
+
+    /// <summary>
+    /// Verifies that every point of a stat adds something, in damage and life.
+    /// </summary>
+    [Test]
+    public void EveryPointAddsSomething()
+    {
+        var rules = new MuNormalConfiguration();
+
+        foreach (var points in new[] { 0, 1, 500, 16000, 65000, 65499 })
+        {
+            Assert.That(MuNormalCombat.Curve(rules, points + 1), Is.GreaterThan(MuNormalCombat.Curve(rules, points)));
+            Assert.That(
+                MuNormalCombat.GetCurveLife(rules, points + 1) + (3 * (points + 1)),
+                Is.GreaterThan(MuNormalCombat.GetCurveLife(rules, points) + (3 * points)));
+        }
+
+        Assert.That(MuNormalCombat.GetCurveLife(rules, 65500), Is.EqualTo(0).Within(1));
+    }
+
+    /// <summary>
+    /// Verifies the time to kill a monster of the highest tier: about 10 seconds without reset and about
+    /// 2 seconds with 10 resets (1.2 hits per second, a Dark Knight with 60/40 points and fitting equipment).
+    /// </summary>
+    [TestCase(1197, 798, 8, 14)]
+    [TestCase(13167, 8778, 1.5, 3)]
+    public void SecondsToKillAMonsterOfTheHighestTier(int strength, int energy, double minimum, double maximum)
+    {
+        var rules = new MuNormalConfiguration();
+        var monster = MuNormalCombat.GetMonsterValues(rules, 120);
+        var hit = MuNormalCombat.GetStatDamage(rules, 4, new StatPoints(strength, 0, 0, energy, 0)) * 2 * 0.95 * (1 - monster.Defense);
+
+        var seconds = monster.Life / (hit * 1.2 * MuNormalCombat.GetPlayerHitChance(rules, 0));
+
+        Assert.That(seconds, Is.InRange(minimum, maximum));
+    }
+
+    /// <summary>
+    /// Verifies the interpolation of the monster table.
+    /// </summary>
+    [TestCase(1, 100, 0.02, 5)]
+    [TestCase(8, 700, 0.05, 26)]
+    [TestCase(41, 2400, 0.125, 82.5)]
+    [TestCase(200, 28000, 0.32, 600)]
+    public void MonsterValuesFollowTheTable(int level, double life, double defense, double damage)
+    {
+        var values = MuNormalCombat.GetMonsterValues(new MuNormalConfiguration(), level);
+
+        Assert.That(values.Life, Is.EqualTo(life).Within(0.1));
+        Assert.That(values.Defense, Is.EqualTo(defense).Within(0.0001));
+        Assert.That(values.Damage, Is.EqualTo(damage).Within(0.1));
+    }
+
+    /// <summary>
+    /// Verifies that the life of the curve is only added with the new formulas and follows the vitality.
+    /// </summary>
+    [Test]
+    public async ValueTask CurveLifeFollowsTheVitalityAsync()
+    {
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var rules = new MuNormalConfiguration { UseStatCurve = true };
+        player.GameContext.FeaturePlugIns.AddPlugIn(new MuNormalFeaturePlugIn { Configuration = rules }, true);
+        var linear = player.Attributes![Stats.MaximumHealth];
+
+        MuNormalCombat.AttachCurveLife(player);
+        var before = player.Attributes[Stats.MaximumHealth];
+        player.Attributes[Stats.BaseVitality] += 1000;
+
+        Assert.That(before, Is.EqualTo(linear + MuNormalCombat.GetCurveLife(rules, 25)).Within(1));
+        Assert.That(
+            player.Attributes[Stats.MaximumHealth],
+            Is.EqualTo(linear + 3000 + MuNormalCombat.GetCurveLife(rules, 1025)).Within(1));
+    }
 }

@@ -23,6 +23,11 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
     private readonly Walker _walker;
 
     /// <summary>
+    /// Gets or sets a value indicating whether this monster already got the life of the table of the "MU normal" game.
+    /// </summary>
+    internal bool HasMuNormalLife { get; set; }
+
+    /// <summary>
     /// The power up elements of the monster skill.
     /// These are "cached" elements which will be created on demand and can be applied multiple times.
     /// </summary>
