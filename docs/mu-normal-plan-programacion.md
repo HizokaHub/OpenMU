@@ -302,3 +302,13 @@ Con las fórmulas nuevas:
 
 **Sin probar en juego:** auto-poción, pilas, tiendas y caídas.
 
+### 6.12 Balance de duelos (2026-12-17, mapa §76)
+
+**Qué hace:** el daño entre jugadores se multiplica por una tabla de **clase contra clase** según el avance (resets × 400 + nivel), más un largo del duelo. Los cruces salen del avance del que pega; el largo, del promedio de los dos, así el más fuerte sigue siendo más fuerte. La tabla viene por defecto en `MuNormalDuelTable.cs` (opción «Duel balance table» del panel). Entre dos puntos calibrados el valor cambia de a poco, así cada nivel tiene el suyo.
+
+**Cómo se genera:** `mu_medicion calibrar` (48 puntos, ~2 min) y `mu_medicion verificar` (30 puntos intermedios). Cada clase con los puntos de su nivel y resets (40/30/30), un equipo del escalón correspondiente, alas, sus buffs, combo del BK la mitad de las veces, maldiciones de la Summoner y el Dark Lord con caballo y cuervo; pociones al 1 % por segundo.
+
+**Medido** (simulado, sin probar en juego): en los 30 puntos intermedios cada clase gana entre 40 y 60 % salvo dos casos (38 y 62 %); duelos de 17-20 s. Por cruce suelto, el 70 % queda entre 40 y 60, el 97 % entre 30 y 70, y el peor es 79. Summoner sin maldiciones: gana 16 % en promedio. MG de energía: 53 % en promedio, pero entre los niveles 212 y 262 llega a 86 %.
+
+**Supuestos:** todas las clases con equipo del mismo escalón; sin Fenrir, ángel ni imp en las demás (el caballo del DL ocupa ese lugar); un reparto de puntos por clase; sin movimiento, distancia ni Sleep. Al cambiar fórmulas, habilidades o buffs hay que volver a correr `calibrar`.
+

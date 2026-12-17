@@ -2302,3 +2302,7 @@ Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Gra
 
 **DECIDIDO por el usuario:** una sola poción de vida, la Large Complex, y las de maná; nada más (reemplaza «pociones chicas y medianas como hoy» de §64, 7). Entendido como: maná solo la grande. Programado, plan §6.11.
 
+## 76. Balance de duelos por nivel y reset (2026-12-17)
+
+**PEDIDO del usuario:** subir al Dark Lord si es necesario, y calibrar el balance nivel por nivel y por rangos de reset. Programado con la meta de §64 (ninguna clase gana más de 6 de cada 10; duelo de 17-20 s con pociones). Plan §6.12.
+
