@@ -2311,3 +2311,5 @@ Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Gra
 **DECIDIDO por el usuario:** se usan todas a la vez (ya en §27), con un tope conjunto de +30 % de daño y −30 % de daño recibido, propuesto y aprobado hoy. Programado, plan §6.13.
 
 **DECIDIDO por el usuario (2026-12-17):** bonos reducidos como en el MOBA (opción A de §27), con el tope de 30 %. Con los bonos completos el Diablillo solo llenaba el tope y las demás no sumaban daño. Números: Ángel −5 % daño recibido y +75 de vida; Diablillo +5 % daño; Dinorant +6 % daño y −5 % recibido; Demon +8 % daño y +5 de velocidad de ataque; Espíritu guardián −8 % y +75 de vida; Panda +8 % EXP y −3 %; Unicornio +8 % zen y −3 %; Skeleton +4 % daño y +5 % EXP; Fenrir negro +10 % daño y azul −10 % (de sus opciones); dorado +5 % de daño (número mío). Juntas llegan a ≈ +30 % de daño, así que cada una cuenta.
+
+**Programado (2026-12-18, a pedido del usuario):** plug-in de datos «MU normal: mascotas» para que la equipada dé lo mismo que la de la mochila. Plan §6.13.
