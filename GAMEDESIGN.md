@@ -4652,5 +4652,5 @@ Cambios pedidos por el usuario (valen para ambos presets salvo que se diga):
 
 - Hasta el lanzamiento el servidor es el PC del usuario (riesgo aceptado). Web en https://mumobax.com por túnel de Cloudflare; juego en `juego.mumobax.com` con puertos reenviados en el router Movistar a 192.168.1.84 (IP fija desde el 2026-12-18).
 - **ZeroTier se eliminó del proyecto y de este PC (2026-12-17/18, decisión del usuario).** Las secciones antiguas de ZeroTier más arriba quedan solo como historia.
-- Hecho el 2026-12-17: el servidor y el portal se adaptan solos a un cambio de IP pública, CAPTCHA Turnstile en el registro (ambos esperan las claves de Cloudflare del usuario) y prueba de carga `/mobacarga`: **40 partidas 5v5 de bots a la vez con ~23 % de CPU y ~1 GB de RAM, sin llegar al límite**.
-- Pendiente: prueba del juego desde una conexión externa; claves de Cloudflare; medir con jugadores reales.
+- Hecho el 2026-12-17: el servidor y el portal se adaptan solos a un cambio de IP pública, CAPTCHA Turnstile en el registro (activo desde el 2026-12-18 con las claves de Cloudflare ya guardadas) y prueba de carga `/mobacarga`: **40 partidas 5v5 de bots a la vez con ~23 % de CPU y ~1 GB de RAM, sin llegar al límite**.
+- Pendiente: prueba del juego desde una conexión externa; medir con jugadores reales.

@@ -32,21 +32,22 @@ La parte básica del router Movistar (`192.168.1.1`, `te_red_local.asp`) no rese
 ## 4. Si la IP pública cambia
 
 - El **servidor** vuelve a consultar su IP pública cada 5 minutos y se registra de nuevo en el connect server si cambió (`DefaultTcpGameServerListener`, prueba `GameServerAddressCheckTests`). No hay que reiniciarlo.
-- El **portal** (`portal/Cloudflare.cs`, servicio `GameDnsUpdater`) cambia el registro `juego` en Cloudflare. Revisa cada 5 minutos y solo escribe si la IP es distinta. Consulta su IP en `https://1.1.1.1/cdn-cgi/trace`. **Necesita el token de DNS (ver §6)**; sin él no hace nada.
+- El **portal** (`portal/Cloudflare.cs`, servicio `GameDnsUpdater`) cambia el registro `juego` en Cloudflare. Revisa cada 5 minutos y solo escribe si la IP es distinta. Consulta su IP en `https://1.1.1.1/cdn-cgi/trace`. Usa el token de DNS (§6); sin él no hace nada.
 
 ## 5. CAPTCHA del registro
 
 - Turnstile de Cloudflare, **solo por la entrada pública** (8081); en la red local no se pide.
-- Con claves, el formulario muestra la verificación y el servidor la valida contra Cloudflare; si Cloudflare no responde, **no se crea la cuenta**. Sin claves queda apagado y el registro funciona como antes.
+- Con claves (activas desde el 2026-12-18), el formulario muestra la verificación y el servidor la valida contra Cloudflare; si Cloudflare no responde, **no se crea la cuenta**. Sin claves quedaría apagado y el registro funcionaría como antes.
 - Límites previos que siguen: 3 registros por hora por IP y 30 por hora en total por la entrada pública.
 - Probado en una copia del portal con las claves de prueba públicas de Cloudflare: rechaza sin respuesta o con respuesta falsa y crea la cuenta con una válida.
 
-## 6. Claves de Cloudflare (pendiente del usuario)
+## 6. Claves de Cloudflare (hechas el 2026-12-18)
 
-`tools/guardar-claves-cloudflare.ps1` las pide y las guarda en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git). El portal las lee en cada uso: no hay que reiniciarlo.
+Guardadas en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git, permisos solo del usuario). El portal las lee en cada uso: no hay que reiniciarlo. `tools/guardar-claves-cloudflare.ps1` sirve para cambiarlas.
 
-1. **Turnstile:** dash.cloudflare.com → Turnstile → Add widget, dominio `mumobax.com`. Da «Site Key» y «Secret Key».
-2. **Token de DNS:** dash.cloudflare.com → My Profile → API Tokens → plantilla «Edit zone DNS», solo la zona `mumobax.com`.
+- **Turnstile:** widget «MU MOBA registro», modo Managed, hostname `mumobax.com` (dash.cloudflare.com → Turnstile). Verificado: el formulario público muestra la verificación y el registro sin ella da 400.
+- **Token de DNS:** «MU MOBA actualizar IP de juego» (My Profile → API Tokens), **solo la zona `mumobax.com`**, permisos «DNS: Edit» y «Zone: Read» (Zone Read lo necesita el portal para buscar el id de la zona), sin vencimiento. Verificado: ve `mumobax.com`, no ve `fixkai.com`, y el registro `juego` coincide con la IP pública.
+- **Si hay que revocarlo:** My Profile → API Tokens → «MU MOBA actualizar IP de juego» → Roll o Delete, y volver a correr `tools/guardar-claves-cloudflare.ps1`.
 
 ## 7. Levantar y parar
 
@@ -81,6 +82,6 @@ Sin descartes de turnos en ningún escalón. **No se llegó al límite** (40 es 
 ## 11. Pendientes
 
 1. **Prueba del juego desde una conexión externa** (amigo o celular con datos): nadie la ha hecho.
-2. Que el usuario cree las claves de Cloudflare (§6) para activar el CAPTCHA y el cambio automático de IP.
+2. Probar de verdad el cambio automático de IP: solo se verá cuando la IP pública cambie (el portal revisa cada 5 min y hoy coincide).
 3. Medir con jugadores reales el tráfico por cliente y la subida de internet.
 4. Borrar a mano la carpeta vacía `C:\Program Files (x86)\ZeroTier` (dos archivos `.bat` inofensivos que dejó el desinstalador) y, si quiere, la red «Eclipse Arena» en my.zerotier.com.
