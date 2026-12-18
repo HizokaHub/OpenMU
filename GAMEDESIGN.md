@@ -4648,30 +4648,9 @@ Cambios pedidos por el usuario (valen para ambos presets salvo que se diga):
 
 ## Publicación en internet (2026-12-17): mumobax.com, servidor en el PC del usuario
 
-Decisión del usuario: hasta el lanzamiento se aloja en su PC (aceptó el riesgo); el servidor arrendado, al lanzar. Reemplaza, para jugar, el esquema «PC + ZeroTier» (ZeroTier sigue funcionando para quien ya lo tiene).
+**El detalle vive en [`docs/PUBLICACION_INTERNET.md`](docs/PUBLICACION_INTERNET.md)** (arquitectura, puertos, IP fija, cambio de IP, CAPTCHA, claves, instalador, capacidad medida y pendientes). Aquí solo el resumen:
 
-- **Web:** https://mumobax.com (y www) por túnel de Cloudflare `mumobax` → `127.0.0.1:8081` (entrada pública del portal). Configuración en `%USERPROFILE%\.cloudflared\config.yml`; lo arranca y detiene `tools/iniciar-todo.ps1`.
-- **Juego:** `juego.mumobax.com` (registro A «solo DNS» a la IP de la casa). Router Movistar: TCP 44406, 55901-55906 y 55980 hacia 192.168.1.84. Windows: `tools/open-firewall-internet.ps1`.
-- **Servidor:** `-resolveIp:public`. El router no permite entrar por la IP pública desde la casa: el connect server entrega a clientes privados (PC o red de la casa) la dirección por la que se conectaron. Desde **otro equipo de la casa** hay que apuntar el cliente a 192.168.1.84, no a `juego.mumobax.com`.
-- **Instalador público:** `tools/build-installer.ps1` (por defecto `juego.mumobax.com` y `https://mumobax.com`; el actualizador baja de la web por `portal-url.txt`).
-- **ZeroTier quitado (2026-12-17, decisión del usuario):** fuera de scripts, instalador y arranque; borrados `open-firewall-zerotier.ps1` y `zt-auto-approve.ps1`. Quien instaló con el instalador anterior debe instalar de nuevo desde la web.
-- **Cambio de IP (2026-12-17):** el servidor vuelve a consultar su IP pública cada 5 min y se registra de nuevo si cambió (`DefaultTcpGameServerListener`, prueba `GameServerAddressCheckTests`); el portal cambia el registro `juego` en Cloudflare (`portal/Cloudflare.cs`, `GameDnsRecord`). El DNS necesita el token del usuario.
-- **CAPTCHA (2026-12-17):** Turnstile de Cloudflare en el registro, solo por la entrada pública (8081). Sin claves está apagado. Probado con las claves de prueba de Cloudflare.
-- **Claves:** `tools/guardar-claves-cloudflare.ps1` las guarda en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git); el portal las lee sin reiniciar.
-- **Seguridad:** las 20 cuentas de prueba tenían clave igual al usuario (3 de ellas GM); se cambió (la nueva en `tools/bot-pruebas/cuenta.local.json`, fuera de git).
-- **IP fija (2026-12-18):** el router Movistar no reserva por equipo en su parte básica: el rango DHCP pasó de 192.168.1.81-219 a **192.168.1.90-219** y el PC tiene IP estática 192.168.1.84 (puerta 192.168.1.1, DNS 1.1.1.1 y 8.8.8.8). Para deshacerlo: Windows → adaptador Ethernet → obtener IP automáticamente, y volver el inicio del rango a .81. Los reenvíos de puertos siguen apuntando a .84.
-- **Pendiente:** probar desde una conexión externa; que el usuario cree las claves de Cloudflare; no hay ninguna defensa contra ataques de saturación en casa.
-
-### Capacidad medida (2026-12-17): partidas 5v5 de bots a la vez
-
-`/mobacarga <n> | stop` (GM, o por pedido con `MOBA_DUEL_JOBS`) abre n instancias de la arena con 5 bots contra 5 y registra `[MOBA-CARGA]` cada 10 s. PC: i5-6600K, servidor Release, sin clientes, ~100 s por escalón, partidas en fase temprana.
-
-| Partidas | Bots | CPU del servidor (promedio / máximo) | RAM | Retraso medio de las criaturas |
-|---|---|---|---|---|
-| 1-10 | 10-100 | 1-2 % / 8 % | 0,7-0,9 GB | 4-6 ms |
-| 16 | 160 | 12 % / 17 % | 1,0 GB | 4 ms |
-| 24 | 240 | 17 % / 22 % | 0,8 GB | 4 ms |
-| 32 | 320 | 21 % / 26 % | 0,9 GB | 6 ms |
-| 40 | 400 | 23 % / 27 % | 1,0 GB | 7 ms |
-
-Sin descartes de turnos en ningún escalón. **No se llegó al límite** (40 es el máximo del comando). No está medido: el tráfico hacia jugadores reales (lo que gasta cada cliente y la subida de internet de la casa), las partidas avanzadas ni muchas horas seguidas. La diferencia entre la tanda de 1-10 y la de 16-40 (salto de 1 % a 12 %) no tiene explicación medida.
+- Hasta el lanzamiento el servidor es el PC del usuario (riesgo aceptado). Web en https://mumobax.com por túnel de Cloudflare; juego en `juego.mumobax.com` con puertos reenviados en el router Movistar a 192.168.1.84 (IP fija desde el 2026-12-18).
+- **ZeroTier se eliminó del proyecto y de este PC (2026-12-17/18, decisión del usuario).** Las secciones antiguas de ZeroTier más arriba quedan solo como historia.
+- Hecho el 2026-12-17: el servidor y el portal se adaptan solos a un cambio de IP pública, CAPTCHA Turnstile en el registro (ambos esperan las claves de Cloudflare del usuario) y prueba de carga `/mobacarga`: **40 partidas 5v5 de bots a la vez con ~23 % de CPU y ~1 GB de RAM, sin llegar al límite**.
+- Pendiente: prueba del juego desde una conexión externa; claves de Cloudflare; medir con jugadores reales.
