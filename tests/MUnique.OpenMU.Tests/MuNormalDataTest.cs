@@ -126,6 +126,32 @@ public class MuNormalDataTest
     }
 
     /// <summary>
+    /// Verifies that the pet in the pet slot gets the same bonuses as the one carried in the inventory.
+    /// </summary>
+    [Test]
+    public async Task PetsUpdateAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+
+        await new MuNormalPetsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        float Value(int number, MUnique.OpenMU.AttributeSystem.AttributeDefinition attribute)
+            => configuration.Items.First(i => i.Group == 13 && i.Number == number).BasePowerUpAttributes.Single(p => p.TargetAttribute!.Id == attribute.Id).BaseValue;
+
+        Assert.That(Value(80, Stats.BonusExperienceRate), Is.EqualTo(0.08f));
+        Assert.That(Value(106, Stats.MoneyAmountRate), Is.EqualTo(1.08f));
+        Assert.That(Value(64, Stats.AttackDamageIncrease), Is.EqualTo(1.08f));
+        Assert.That(Value(3, Stats.AttackDamageIncrease), Is.EqualTo(1.06f));
+        Assert.That(Value(0, Stats.MaximumHealth), Is.EqualTo(75f));
+        var skeleton = configuration.Items.First(i => i.Group == 13 && i.Number == 123).BasePowerUpAttributes;
+        Assert.That(skeleton.Any(p => p.TargetAttribute!.Id == Stats.MaximumPhysBaseDmg.Id), Is.False);
+        Assert.That(skeleton.Any(p => p.TargetAttribute!.Id == Stats.IsPetSkeletonEquipped.Id), Is.True);
+    }
+
+    /// <summary>
     /// Verifies the update of the social rules.
     /// </summary>
     [Test]
