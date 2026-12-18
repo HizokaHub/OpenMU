@@ -4659,7 +4659,8 @@ Decisión del usuario: hasta el lanzamiento se aloja en su PC (aceptó el riesgo
 - **CAPTCHA (2026-12-17):** Turnstile de Cloudflare en el registro, solo por la entrada pública (8081). Sin claves está apagado. Probado con las claves de prueba de Cloudflare.
 - **Claves:** `tools/guardar-claves-cloudflare.ps1` las guarda en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git); el portal las lee sin reiniciar.
 - **Seguridad:** las 20 cuentas de prueba tenían clave igual al usuario (3 de ellas GM); se cambió (la nueva en `tools/bot-pruebas/cuenta.local.json`, fuera de git).
-- **Pendiente:** probar desde una conexión externa; fijar 192.168.1.84 en el router; que el usuario cree las claves de Cloudflare; no hay ninguna defensa contra ataques de saturación en casa.
+- **IP fija (2026-12-18):** el router Movistar no reserva por equipo en su parte básica: el rango DHCP pasó de 192.168.1.81-219 a **192.168.1.90-219** y el PC tiene IP estática 192.168.1.84 (puerta 192.168.1.1, DNS 1.1.1.1 y 8.8.8.8). Para deshacerlo: Windows → adaptador Ethernet → obtener IP automáticamente, y volver el inicio del rango a .81. Los reenvíos de puertos siguen apuntando a .84.
+- **Pendiente:** probar desde una conexión externa; que el usuario cree las claves de Cloudflare; no hay ninguna defensa contra ataques de saturación en casa.
 
 ### Capacidad medida (2026-12-17): partidas 5v5 de bots a la vez
 
