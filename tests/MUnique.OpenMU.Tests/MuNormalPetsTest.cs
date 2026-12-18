@@ -34,12 +34,14 @@ public class MuNormalPetsTest
         var rules = new MuNormalConfiguration();
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
         await AddAsync(player, Imp, InventoryConstants.PetSlot, (Stats.AttackDamageIncrease, 1.3f)).ConfigureAwait(false);
+        rules.PetDamageCap = 0.1;
         var inAttributes = player.Attributes![Stats.AttackDamageIncrease];
         Assert.That(inAttributes, Is.EqualTo(1.3f).Within(0.001f));
 
         await AddAsync(player, Demon, 20).ConfigureAwait(false);
 
-        Assert.That(inAttributes * MuNormalPets.GetDamageFactor(rules, player), Is.EqualTo(1.3).Within(0.001));
+        // The Imp (5 %) and the Demon (8 %) would give 13 %; the maximum is 10 %, whatever the pet slot puts into the attributes.
+        Assert.That(inAttributes * MuNormalPets.GetDamageFactor(rules, player), Is.EqualTo(1.1).Within(0.001));
     }
 
     /// <summary>
@@ -54,11 +56,11 @@ public class MuNormalPetsTest
         await AddAsync(player, Angel, 24).ConfigureAwait(false);
 
         Assert.That(MuNormalPets.GetCarriedPets(player), Has.Count.EqualTo(1));
-        Assert.That(MuNormalPets.GetReceiveFactor(rules, player), Is.EqualTo(0.8).Within(0.001));
+        Assert.That(MuNormalPets.GetReceiveFactor(rules, player), Is.EqualTo(0.95).Within(0.001));
 
         await AddAsync(player, Spirit, 28).ConfigureAwait(false);
 
-        Assert.That(MuNormalPets.GetReceiveFactor(rules, player), Is.EqualTo(0.7).Within(0.001));
+        Assert.That(MuNormalPets.GetReceiveFactor(rules, player), Is.EqualTo(0.95 * 0.92).Within(0.001));
     }
 
     private static async ValueTask AddAsync(Player player, byte number, byte slot, params (AttributeDefinition Attribute, float Value)[] bonuses)
