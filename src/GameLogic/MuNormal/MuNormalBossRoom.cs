@@ -17,34 +17,11 @@ using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
-/// One room of the Ice Queen: a copy of Devias without monsters, the boss, its fighters and its ice rings.
+/// One room of a boss: a copy of its map without monsters, the boss and its fighters.
+/// The fight mechanic and the own prize of each boss are in the derived classes.
 /// </summary>
-public sealed class MuNormalBossRoom
+public abstract class MuNormalBossRoom
 {
-    /// <summary>
-    /// The map of the Ice Queen.
-    /// </summary>
-    public const ushort Devias = 2;
-
-    /// <summary>
-    /// The monster number of the Ice Queen.
-    /// </summary>
-    public const short IceQueen = 25;
-
-    private const int IceStorm = 39;
-
-    private const int NearRing = 3;
-
-    private const int FarRing = 7;
-
-    private static readonly TimeSpan RingInterval = TimeSpan.FromSeconds(9);
-
-    private static readonly TimeSpan RingWarning = TimeSpan.FromSeconds(3);
-
-    private readonly IGameContext _gameContext;
-
-    private readonly MuNormalConfiguration _rules;
-
     private readonly ConcurrentDictionary<Player, Return> _players = new();
 
     private readonly ConcurrentDictionary<string, Fighter> _fighters = new();
@@ -53,21 +30,32 @@ public sealed class MuNormalBossRoom
 
     private int _lifePerPerson;
 
-    private DateTime _nextRing;
-
-    private DateTime? _ringHits;
-
-    private bool _ringIsNear;
-
     private int _isRewarded;
 
-    private MuNormalBossRoom(IGameContext gameContext, MuNormalConfiguration rules, GameMap map, int rank)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MuNormalBossRoom"/> class.
+    /// </summary>
+    /// <param name="gameContext">The game.</param>
+    /// <param name="rules">The rules.</param>
+    /// <param name="map">The copy of the map.</param>
+    /// <param name="rank">The rank.</param>
+    protected MuNormalBossRoom(IGameContext gameContext, MuNormalConfiguration rules, GameMap map, int rank)
     {
-        this._gameContext = gameContext;
-        this._rules = rules;
+        this.GameContext = gameContext;
+        this.Rules = rules;
         this.Map = map;
         this.Rank = rank;
     }
+
+    /// <summary>
+    /// Gets the number of the boss in the hourly order, see <see cref="MuNormalBossSchedule.Names"/>.
+    /// </summary>
+    public abstract int Boss { get; }
+
+    /// <summary>
+    /// Gets the name of the boss with its article, as it starts a sentence.
+    /// </summary>
+    public string Title => MuNormalBossSchedule.GetTitle(this.Boss);
 
     /// <summary>
     /// Gets the map of the room.
@@ -82,7 +70,7 @@ public sealed class MuNormalBossRoom
     /// <summary>
     /// Gets a value indicating whether another player fits in.
     /// </summary>
-    public bool HasSpace => this._fighters.Count < this._rules.BossRoomSize && !this.IsOver;
+    public bool HasSpace => this._fighters.Count < this.Rules.BossRoomSize && !this.IsOver;
 
     /// <summary>
     /// Gets the moment at which the fight ended.
@@ -95,21 +83,55 @@ public sealed class MuNormalBossRoom
     public bool IsOver => this.EndedAt is not null;
 
     /// <summary>
-    /// Creates a room with its boss.
+    /// Gets the game.
+    /// </summary>
+    protected IGameContext GameContext { get; }
+
+    /// <summary>
+    /// Gets the rules.
+    /// </summary>
+    protected MuNormalConfiguration Rules { get; }
+
+    /// <summary>
+    /// Gets the players who are in the room right now.
+    /// </summary>
+    protected IEnumerable<Player> Players => this._players.Keys;
+
+    /// <summary>
+    /// Gets the monster number of the boss.
+    /// </summary>
+    protected abstract short MonsterNumber { get; }
+
+    /// <summary>
+    /// Gets the point where the boss stands.
+    /// </summary>
+    protected abstract Point Center { get; }
+
+    /// <summary>
+    /// Creates a room of a boss, if the boss is programmed.
     /// </summary>
     /// <param name="gameContext">The game.</param>
     /// <param name="rules">The rules.</param>
+    /// <param name="boss">The number of the boss in the hourly order.</param>
     /// <param name="rank">The rank.</param>
     /// <returns>The room, or <c>null</c> if it couldn't be created.</returns>
-    public static async ValueTask<MuNormalBossRoom?> CreateAsync(IGameContext gameContext, MuNormalConfiguration rules, int rank)
+    public static async ValueTask<MuNormalBossRoom?> CreateAsync(IGameContext gameContext, MuNormalConfiguration rules, int boss, int rank)
     {
-        var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == IceQueen);
-        if (definition is null || await gameContext.CreateInstanceMapAsync(Devias, true).ConfigureAwait(false) is not { } map)
+        var (mapNumber, monsterNumber) = boss switch
+        {
+            MuNormalIceQueenRoom.Order => (MuNormalIceQueenRoom.MapNumber, MuNormalIceQueenRoom.Monster),
+            MuNormalBalrogRoom.Order => (MuNormalBalrogRoom.MapNumber, MuNormalBalrogRoom.Monster),
+            _ => ((ushort)0, (short)0),
+        };
+        var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
+        if (definition is null || await gameContext.CreateInstanceMapAsync(mapNumber, true).ConfigureAwait(false) is not { } map)
         {
             return null;
         }
 
-        var room = new MuNormalBossRoom(gameContext, rules, map, rank);
+        MuNormalBossRoom room = boss == MuNormalIceQueenRoom.Order
+            ? new MuNormalIceQueenRoom(gameContext, rules, map, rank)
+            : new MuNormalBalrogRoom(gameContext, rules, map, rank);
         await room.SpawnBossAsync(definition).ConfigureAwait(false);
         return room;
     }
@@ -147,7 +169,7 @@ public sealed class MuNormalBossRoom
     }
 
     /// <summary>
-    /// Moves the fight on: the ice rings and the players who left.
+    /// Moves the fight on: the players who left and the mechanic of the boss.
     /// </summary>
     /// <param name="utcNow">The current time.</param>
     /// <returns>A task.</returns>
@@ -155,7 +177,7 @@ public sealed class MuNormalBossRoom
     {
         foreach (var player in this._players.Keys)
         {
-            // A dead player returns to the normal Devias; with /jefe he comes back.
+            // A dead player returns to the normal map; with /jefe he comes back.
             if (!player.IsAlive || (player.CurrentMap is { } map && map != this.Map))
             {
                 player.BoundMap = null;
@@ -168,26 +190,7 @@ public sealed class MuNormalBossRoom
             return;
         }
 
-        if (this._ringHits is { } hits)
-        {
-            if (utcNow >= hits)
-            {
-                this._ringHits = null;
-                await this.HitRingAsync(boss).ConfigureAwait(false);
-            }
-        }
-        else if (utcNow >= this._nextRing && !this._players.IsEmpty)
-        {
-            this._nextRing = utcNow + RingInterval;
-            this._ringHits = utcNow + RingWarning;
-            this._ringIsNear = Rand.NextRandomBool();
-            var warning = this._ringIsNear ? "\u00a1Anillo de hielo CERCA: al\u00e9jate de la Reina!" : "\u00a1Anillo de hielo LEJOS: ac\u00e9rcate a la Reina!";
-            await this.TellAsync(warning).ConfigureAwait(false);
-        }
-        else
-        {
-            // waiting for the next ring
-        }
+        await this.TickMechanicAsync(boss, utcNow).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -209,7 +212,8 @@ public sealed class MuNormalBossRoom
             boss.Dispose();
         }
 
-        await this.TellAsync("La Reina de Hielo se retira.").ConfigureAwait(false);
+        await this.OnFightOverAsync().ConfigureAwait(false);
+        await this.TellAsync($"{this.Title} se retira.").ConfigureAwait(false);
     }
 
     /// <summary>
@@ -223,7 +227,7 @@ public sealed class MuNormalBossRoom
             player.BoundMap = null;
             if (player.CurrentMap == this.Map)
             {
-                var back = origin.Map.IsInstance ? await this._gameContext.GetMapAsync(Devias).ConfigureAwait(false) : origin.Map;
+                var back = origin.Map.IsInstance ? await this.GameContext.GetMapAsync(this.Map.MapId).ConfigureAwait(false) : origin.Map;
                 if (back is not null)
                 {
                     await player.TeleportToMapAsync(back, origin.Position).ConfigureAwait(false);
@@ -232,13 +236,47 @@ public sealed class MuNormalBossRoom
         }
 
         this._players.Clear();
-        await this._gameContext.RemoveInstanceMapAsync(this.Map).ConfigureAwait(false);
+        await this.GameContext.RemoveInstanceMapAsync(this.Map).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Runs the mechanic of the boss, once per second while the boss lives.
+    /// </summary>
+    /// <param name="boss">The boss.</param>
+    /// <param name="utcNow">The current time.</param>
+    /// <returns>A task.</returns>
+    protected abstract ValueTask TickMechanicAsync(Monster boss, DateTime utcNow);
+
+    /// <summary>
+    /// Removes what the mechanic left on the ground, after the fight.
+    /// </summary>
+    /// <returns>A task.</returns>
+    protected virtual ValueTask OnFightOverAsync() => ValueTask.CompletedTask;
+
+    /// <summary>
+    /// Gives the own prize of the boss.
+    /// </summary>
+    /// <param name="eligible">The fighters who get prizes, with their damage.</param>
+    /// <param name="vault">The vault of the prizes.</param>
+    protected abstract void GiveOwnPrizes(IReadOnlyList<((string Name, string Account) Fighter, double Damage)> eligible, MuNormalBossVault vault);
+
+    /// <summary>
+    /// Shows a golden message to the players of the room.
+    /// </summary>
+    /// <param name="message">The message.</param>
+    /// <returns>A task.</returns>
+    protected async ValueTask TellAsync(string message)
+    {
+        foreach (var player in this._players.Keys)
+        {
+            await player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(message, MessageType.GoldenCenter)).ConfigureAwait(false);
+        }
     }
 
     private async ValueTask SpawnBossAsync(MonsterDefinition definition)
     {
-        var level = this._rules.GetBossLevel(this.Rank);
-        var center = this.GetFreePoint(new Point((byte)this._rules.IceQueenRoomX, (byte)this._rules.IceQueenRoomY), 0);
+        var level = this.Rules.GetBossLevel(this.Rank);
+        var center = this.GetFreePoint(this.Center, 0);
         var area = new MonsterSpawnArea
         {
             GameMap = this.Map.Definition,
@@ -251,17 +289,17 @@ public sealed class MuNormalBossRoom
             Y2 = center.Y,
         };
 
-        var boss = new Monster(area, definition, this.Map, NullDropGenerator.Instance, new BasicMonsterIntelligence(), this._gameContext.PlugInManager, this._gameContext.PathFinderPool);
+        var boss = new Monster(area, definition, this.Map, NullDropGenerator.Instance, new BasicMonsterIntelligence(), this.GameContext.PlugInManager, this.GameContext.PathFinderPool);
         boss.Initialize();
 
-        var values = MuNormalCombat.GetMonsterValues(this._rules, level);
-        this._lifePerPerson = (int)Math.Max(1, values.Life * this._rules.BossLifeInMonsters);
+        var values = MuNormalCombat.GetMonsterValues(this.Rules, level);
+        this._lifePerPerson = (int)Math.Max(1, values.Life * this.Rules.BossLifeInMonsters);
         boss.Attributes.AddElement(new SimpleElement(level - boss.Attributes[Stats.Level], AggregateType.AddRaw), Stats.Level);
         boss.Attributes.AddElement(new SimpleElement(this._lifePerPerson - boss.Attributes[Stats.MaximumHealth], AggregateType.AddRaw), Stats.MaximumHealth);
         boss.Health = this._lifePerPerson;
 
         // It fights with the formulas of the MU normal game, with its own life and a harder hit.
-        boss.MuNormalBossDamage = this._rules.BossDamageFactor;
+        boss.MuNormalBossDamage = this.Rules.BossDamageFactor;
         boss.HasMuNormalLife = true;
 
         boss.DamageReceived += (attacker, amount) =>
@@ -277,10 +315,9 @@ public sealed class MuNormalBossRoom
         await this.Map.AddAsync(boss).ConfigureAwait(false);
         boss.OnSpawn();
         this._boss = boss;
-        this._nextRing = DateTime.UtcNow + RingInterval;
     }
 
-    private Point GetFreePoint(Point around, int distance)
+    private protected Point GetFreePoint(Point around, int distance)
     {
         bool IsFree(int x, int y) => x is > 0 and < 255 && y is > 0 and < 255
             && this.Map.Terrain.WalkMap[x, y] && !this.Map.Terrain.SafezoneMap[x, y];
@@ -303,36 +340,6 @@ public sealed class MuNormalBossRoom
         return around;
     }
 
-    private async ValueTask HitRingAsync(Monster boss)
-    {
-        var skill = this._gameContext.Configuration.Skills.FirstOrDefault(s => s.Number == IceStorm);
-        foreach (var player in this._players.Keys)
-        {
-            var distance = player.GetDistanceTo(boss.Position);
-            var isHit = this._ringIsNear ? distance <= NearRing : distance > NearRing && distance <= FarRing;
-            if (player.CurrentMap != this.Map || !player.IsAlive || !isHit || player.Attributes is not { } attributes)
-            {
-                continue;
-            }
-
-            if (skill is not null)
-            {
-                await player.ForEachWorldObserverAsync<IShowSkillAnimationPlugIn>(p => p.ShowSkillAnimationAsync(boss, player, skill, true), true).ConfigureAwait(false);
-            }
-
-            var damage = (uint)(attributes[Stats.MaximumHealth] * this._rules.BossRingLifeShare);
-            await player.ApplyBleedingDamageAsync(boss, damage).ConfigureAwait(false);
-        }
-    }
-
-    private async ValueTask TellAsync(string message)
-    {
-        foreach (var player in this._players.Keys)
-        {
-            await player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(message, MessageType.GoldenCenter)).ConfigureAwait(false);
-        }
-    }
-
     private async Task RewardAsync()
     {
         if (Interlocked.Exchange(ref this._isRewarded, 1) != 0)
@@ -343,6 +350,7 @@ public sealed class MuNormalBossRoom
         try
         {
             this.EndedAt = DateTime.UtcNow;
+            await this.OnFightOverAsync().ConfigureAwait(false);
 
             var total = this._fighters.Values.Sum(f => f.Damage);
             var eligible = this._fighters
@@ -351,13 +359,13 @@ public sealed class MuNormalBossRoom
                 .Select(g => g.OrderByDescending(f => f.Value.Damage).First())
                 .Select(f => (Fighter: (Name: f.Key, f.Value.Account), f.Value.Damage))
                 .ToList();
-            await this.TellAsync($"\u00a1La Reina de Hielo ha ca\u00eddo! Premios para {eligible.Count}: escribe /baul.").ConfigureAwait(false);
+            await this.TellAsync($"\u00a1{this.Title} ha ca\u00eddo! Premios para {eligible.Count}: escribe /baul.").ConfigureAwait(false);
             if (eligible.Count == 0)
             {
                 return;
             }
 
-            var vault = MuNormalBossVault.Of(this._gameContext);
+            var vault = MuNormalBossVault.Of(this.GameContext);
             (byte Group, short Number)[] jewels = [(14, 13), (14, 14), (12, 15)];
             for (var i = 0; i < MuNormalBossSchedule.GetJewelPot(this.Rank); i++)
             {
@@ -366,20 +374,16 @@ public sealed class MuNormalBossRoom
                 vault.Add(winner.Account, new(group, number, 0));
             }
 
-            short[] pets = [0, 1, 64, 65, 80, 106, 123];
-            var petWinner = MuNormalBossSchedule.Raffle(eligible, Rand.NextInt(0, 10000) / 10000.0);
-            vault.Add(petWinner.Account, new(13, pets[Rand.NextInt(0, pets.Length)], 24));
-
+            this.GiveOwnPrizes(eligible, vault);
             foreach (var (fighter, _) in eligible)
             {
-                vault.SetExperienceBuff(fighter.Name, 30 * 60);
-                if (this._gameContext.GetPlayerByCharacterName(fighter.Name) is { } player)
+                if (this.GameContext.GetPlayerByCharacterName(fighter.Name) is { } player)
                 {
                     await this.PayAsync(player).ConfigureAwait(false);
                 }
             }
 
-            MuNormalJournal.Write(this._gameContext, "boss", new { boss = IceQueen, rank = this.Rank, fighters = eligible.Count });
+            MuNormalJournal.Write(this.GameContext, "boss", new { boss = (int)this.MonsterNumber, rank = this.Rank, fighters = eligible.Count });
         }
         catch (Exception ex)
         {
@@ -395,8 +399,8 @@ public sealed class MuNormalBossRoom
         }
 
         // Experience and zen like half an hour of hunting at the level of the room.
-        await player.AddExperienceOfKillsAsync(boss, this._rules.BossRewardKills).ConfigureAwait(false);
-        var zen = (long)(this._rules.GetMoneyDrop(this._rules.GetBossLevel(this.Rank)) ?? 0) * this._rules.BossRewardKills / 2;
+        await player.AddExperienceOfKillsAsync(boss, this.Rules.BossRewardKills).ConfigureAwait(false);
+        var zen = (long)(this.Rules.GetMoneyDrop(this.Rules.GetBossLevel(this.Rank)) ?? 0) * this.Rules.BossRewardKills / 2;
         _ = MoneyDistribution.TryPay(player, (uint)Math.Min(zen, int.MaxValue));
     }
 

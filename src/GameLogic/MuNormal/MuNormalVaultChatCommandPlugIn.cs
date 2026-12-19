@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.MuNormal;
 
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.PlugIns;
@@ -45,6 +46,8 @@ public class MuNormalVaultChatCommandPlugIn : IChatCommandPlugIn
         var account = player.Account?.LoginName ?? player.Name;
         var vault = MuNormalBossVault.Of(player.GameContext);
         var taken = 0;
+        var ticketsWait = false;
+        var events = player.GameContext.Configuration.MiniGameDefinitions;
         foreach (var prize in vault.GetPrizes(account))
         {
             var definition = player.GameContext.Configuration.Items.FirstOrDefault(i => i.Group == prize.Group && i.Number == prize.Number);
@@ -53,9 +56,25 @@ public class MuNormalVaultChatCommandPlugIn : IChatCommandPlugIn
                 continue;
             }
 
+            // A free entry is for the event of the level which the character has when it takes it.
+            var ticketLevel = 0;
+            if (MuNormalEventTickets.IsTicket(events, definition))
+            {
+                if (player.SelectedCharacter is not { } character
+                    || player.Attributes is not { } attributes
+                    || MuNormalEventTickets.GetTicketLevel(events, definition, (int)attributes[Stats.Level], character.IsSpecialCharacter(), character.CharacterClass?.IsMasterClass is true) is not { } fitting)
+                {
+                    ticketsWait = true;
+                    continue;
+                }
+
+                ticketLevel = fitting;
+            }
+
             var item = player.PersistenceContext.CreateNew<Item>();
             item.Definition = definition;
-            item.Durability = definition.Durability;
+            item.Level = (byte)ticketLevel;
+            item.Durability = Math.Max(1, (int)definition.Durability);
             if (prize.LastsHours > 0)
             {
                 MuNormalTimedItems.SetEnd(item, DateTime.UtcNow.AddHours(prize.LastsHours));
@@ -74,7 +93,11 @@ public class MuNormalVaultChatCommandPlugIn : IChatCommandPlugIn
 
         var left = vault.GetPrizes(account).Count;
         var buff = vault.GetExperienceBuffSeconds(player.Name);
-        var message = $"Ba\u00fal: sacaste {taken}, quedan {left}." + (buff > 0 ? $" EXP +50 % por {(buff + 59) / 60} min." : string.Empty);
+        var damageBuff = vault.GetDamageBuffSeconds(player.Name);
+        var message = $"Ba\u00fal: sacaste {taken}, quedan {left}."
+            + (buff > 0 ? $" EXP +50 % por {(buff + 59) / 60} min." : string.Empty)
+            + (damageBuff > 0 ? $" Da\u00f1o +10 % por {(damageBuff + 59) / 60} min." : string.Empty)
+            + (ticketsWait ? " Las entradas se sacan cuando tu nivel entre en el evento." : string.Empty);
         await player.ShowBlueMessageAsync(message).ConfigureAwait(false);
     }
 }

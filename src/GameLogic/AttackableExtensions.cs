@@ -1010,6 +1010,12 @@ public static class AttackableExtensions
                 damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.Expansion);
             }
 
+            // The buff of the Balrog.
+            if (MuNormal.MuNormalBossVault.Of(attackerPlayer.GameContext).GetDamageBuffSeconds(attackerPlayer.Name) > 0)
+            {
+                damage *= 1.1;
+            }
+
         }
 
         if (attackerPlayer is not null && defenderPlayer is not null)

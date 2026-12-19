@@ -24,6 +24,26 @@ public static class MuNormalBossSchedule
         "F\u00e9nix Oscuro", "Selupan", "Drag\u00f3n Rojo", "Erohim", "Kundun",
     };
 
+    private static readonly string[] Titles =
+    {
+        "La Reina de Hielo", "Balrog", "La Hydra", "Zaikan", "Hell Maine",
+        "El F\u00e9nix Oscuro", "Selupan", "El Drag\u00f3n Rojo", "Erohim", "Kundun",
+    };
+
+    /// <summary>
+    /// Gets the name of a boss with its article, as it starts a sentence.
+    /// </summary>
+    /// <param name="boss">The number of the boss, from 1 to 10.</param>
+    /// <returns>The name.</returns>
+    public static string GetTitle(int boss) => Titles[Math.Clamp(boss, 1, Titles.Length) - 1];
+
+    /// <summary>
+    /// Determines whether the room of a boss is programmed already.
+    /// </summary>
+    /// <param name="boss">The number of the boss, from 1 to 10.</param>
+    /// <returns><c>true</c>, if so.</returns>
+    public static bool IsProgrammed(int boss) => boss is MuNormalIceQueenRoom.Order or MuNormalBalrogRoom.Order;
+
     /// <summary>
     /// Gets the boss of an hour. One boss comes per hour, so each one returns every ten hours.
     /// </summary>

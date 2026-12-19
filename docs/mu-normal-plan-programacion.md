@@ -385,3 +385,12 @@ Programado para la Reina de Hielo (rama `mu-normal`, **sin probar en juego**):
 - Las 75 Reinas de Hielo comunes de Devias dejan de salir con las reglas del MU normal. Las demás versiones actuales se quitan cuando toque cada jefe (ojo: Hell Maine y Fénix Oscuro sueltan objetos de la misión de 3.ª clase).
 - Prueba rápida para el GM: `/jefeahora`.
 - Falta en el cliente: marcas en el suelo de los anillos, pancarta y ventana del Baúl.
+
+Programado el **Balrog** (2026-12-19, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Aparece en la copia de Lost Tower, en (30,212), en la hora que le toca (la siguiente a la Reina de Hielo). Los 2 Balrog comunes ya no salen. Se entra con `/jefe` (provisional).
+- Fuego: cada 8 s aparece bajo los jugadores (1 parche, y 1 más cada 3 jugadores), avisa 2 s en amarillo y después quema 8 % de la vida por segundo. No se apaga; con más de 14 parches se apaga el más viejo. Cada parche es de 3x3. Números configurables.
+- El cliente dibuja el fuego (`World/MuNormal/GroundFire.cpp`, paquete `D5 39`). Sirve de base para los anillos de la Reina de Hielo.
+- Premio común: EXP, zen y joyas. Premio propio: daño +10 % por 1 h a quien hizo al menos el 2 %, y 2 entradas (Devil Square y Blood Castle) sorteadas según daño a uno por sala.
+- Las entradas sin nivel no existen todavía: al sacarlas con `/baul` toman el nivel del evento que corresponde al personaje en ese momento.
+- Prueba rápida para el GM: `/jefeahora 2`.

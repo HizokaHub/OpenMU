@@ -10,7 +10,8 @@ using MUnique.OpenMU.GameLogic.PlugIns.ChatCommands;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// The chat command <c>/jefeahora</c>: the game master calls the Ice Queen at once, to test her room.
+/// The chat command <c>/jefeahora</c>: the game master calls a boss at once, to test its room.
+/// <c>/jefeahora</c> calls the Ice Queen, <c>/jefeahora 2</c> the Balrog.
 /// </summary>
 [Guid("5B02E7A9-41C6-4D8F-A3E0-7F95B12D08C4")]
 [PlugIn]
@@ -31,7 +32,9 @@ public class MuNormalBossNowChatCommandPlugIn : IChatCommandPlugIn
     {
         if (player.SelectedCharacter?.CharacterStatus >= CharacterStatus.GameMaster && player.GameContext.GetMuNormalRules() is not null)
         {
-            await MuNormalBossPlugIn.OpenNowAsync(player.GameContext).ConfigureAwait(false);
+            var argument = command.Split(' ', StringSplitOptions.RemoveEmptyEntries).Skip(1).FirstOrDefault();
+            var boss = int.TryParse(argument, out var number) ? number : MuNormalIceQueenRoom.Order;
+            await MuNormalBossPlugIn.OpenNowAsync(player.GameContext, boss).ConfigureAwait(false);
         }
     }
 }

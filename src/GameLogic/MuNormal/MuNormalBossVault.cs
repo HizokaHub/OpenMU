@@ -22,7 +22,7 @@ public sealed class MuNormalBossVault
 
     private readonly string? _path;
 
-    private readonly Data _data = new(new(), new());
+    private readonly Data _data = new(new(), new(), new());
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalBossVault"/> class.
@@ -40,7 +40,8 @@ public sealed class MuNormalBossVault
         {
             if (File.Exists(this._path) && JsonSerializer.Deserialize<Data>(File.ReadAllText(this._path)) is { } data)
             {
-                this._data = data;
+                // Files of before the damage buff don't have it.
+                this._data = data with { DamageBuffs = data.DamageBuffs ?? new() };
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -133,34 +134,75 @@ public sealed class MuNormalBossVault
     }
 
     /// <summary>
-    /// Lets the time of the buff of an online character pass.
+    /// Sets the damage buff of a character; a new one renews the time, it doesn't add up.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <param name="seconds">The seconds.</param>
+    public void SetDamageBuff(string character, int seconds)
+    {
+        lock (this._lock)
+        {
+            this._data.DamageBuffs![character] = Math.Max(seconds, this._data.DamageBuffs.GetValueOrDefault(character));
+            this.Save();
+        }
+    }
+
+    /// <summary>
+    /// Gets the remaining seconds of the damage buff.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <returns>The seconds.</returns>
+    public int GetDamageBuffSeconds(string character)
+    {
+        lock (this._lock)
+        {
+            return this._data.DamageBuffs!.GetValueOrDefault(character);
+        }
+    }
+
+    /// <summary>
+    /// Lets the time of the buffs of an online character pass.
     /// </summary>
     /// <param name="character">The character.</param>
     /// <param name="seconds">The passed seconds.</param>
     public void Tick(string character, int seconds)
     {
+        if (seconds <= 0)
+        {
+            return;
+        }
+
         lock (this._lock)
         {
-            var left = this.GetExperienceBuffUnlocked(character);
-            if (left <= 0 || seconds <= 0)
-            {
-                return;
-            }
-
-            left -= seconds;
-            if (left <= 0)
-            {
-                this._data.ExperienceBuffs.Remove(character);
-                this.Save();
-                return;
-            }
-
-            this._data.ExperienceBuffs[character] = left;
-            if (left % 60 < seconds)
+            var experienceChanged = Pass(this._data.ExperienceBuffs, character, seconds);
+            var damageChanged = Pass(this._data.DamageBuffs!, character, seconds);
+            if (experienceChanged || damageChanged)
             {
                 this.Save();
             }
         }
+    }
+
+    /// <summary>
+    /// Lets the time of one buff pass.
+    /// </summary>
+    /// <returns><c>true</c>, if it's worth saving: the buff ended or another minute passed.</returns>
+    private static bool Pass(Dictionary<string, int> buffs, string character, int seconds)
+    {
+        if (!buffs.TryGetValue(character, out var left))
+        {
+            return false;
+        }
+
+        left -= seconds;
+        if (left <= 0)
+        {
+            buffs.Remove(character);
+            return true;
+        }
+
+        buffs[character] = left;
+        return left % 60 < seconds;
     }
 
     private int GetExperienceBuffUnlocked(string character)
@@ -192,5 +234,5 @@ public sealed class MuNormalBossVault
     /// <param name="LastsHours">How long it lasts from the claim on; 0 for items which stay.</param>
     public sealed record Prize(byte Group, short Number, int LastsHours);
 
-    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs);
+    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs);
 }

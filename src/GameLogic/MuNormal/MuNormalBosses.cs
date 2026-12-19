@@ -34,6 +34,7 @@ public static class MuNormalBosses
     private static readonly HashSet<short> Replaced = new()
     {
         25, // Ice Queen
+        38, // Balrog
     };
 
     /// <summary>

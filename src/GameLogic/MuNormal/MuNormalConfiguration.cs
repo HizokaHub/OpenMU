@@ -173,6 +173,30 @@ public class MuNormalConfiguration
     public int IceQueenRoomY { get; set; } = 190;
 
     /// <summary>
+    /// Gets or sets the column of the Balrog in his copy of Lost Tower.
+    /// </summary>
+    [Display(Name = "Bosses: Balrog X")]
+    public int BalrogRoomX { get; set; } = 30;
+
+    /// <summary>
+    /// Gets or sets the row of the Balrog in his copy of Lost Tower.
+    /// </summary>
+    [Display(Name = "Bosses: Balrog Y")]
+    public int BalrogRoomY { get; set; } = 212;
+
+    /// <summary>
+    /// Gets or sets the share of the life which the fire of the Balrog takes per second.
+    /// </summary>
+    [Display(Name = "Bosses: life share of the Balrog fire per second")]
+    public double BossFireLifeShare { get; set; } = 0.08;
+
+    /// <summary>
+    /// Gets or sets how many fire patches stay on the ground at most; then the oldest one goes out.
+    /// </summary>
+    [Display(Name = "Bosses: most fire patches of the Balrog")]
+    public int BossFirePatches { get; set; } = 14;
+
+    /// <summary>
     /// Gets the monster level of the room of a rank.
     /// </summary>
     /// <param name="rank">The rank, from 1.</param>

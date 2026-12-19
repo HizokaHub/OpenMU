@@ -14,7 +14,7 @@ using Nito.AsyncEx;
 
 /// <summary>
 /// The clock of the boss rooms of the "MU normal" game: one boss per hour, registration in the last minutes before it,
-/// the rooms, their prizes and the time of the buffs and timed pets. So far only the Ice Queen is programmed.
+/// the rooms, their prizes and the time of the buffs and timed pets. So far the Ice Queen and the Balrog are programmed.
 /// </summary>
 [PlugIn]
 [Display(Name = "MU normal: boss rooms", Description = "Opens the boss rooms of the hour and handles their prizes.")]
@@ -58,15 +58,21 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
     }
 
     /// <summary>
-    /// Opens the registration for the Ice Queen at once, for tests of the game master.
+    /// Opens the registration for a boss at once, for tests of the game master.
     /// </summary>
     /// <param name="gameContext">The game.</param>
+    /// <param name="boss">The number of the boss in the hourly order.</param>
     /// <returns>A task.</returns>
-    public static async ValueTask OpenNowAsync(IGameContext gameContext)
+    public static async ValueTask OpenNowAsync(IGameContext gameContext, int boss)
     {
+        if (!MuNormalBossSchedule.IsProgrammed(boss))
+        {
+            return;
+        }
+
         var state = States.GetValue(gameContext, _ => new());
         using var l = await state.Lock.LockAsync();
-        await AnnounceAsync(gameContext, state, DateTime.UtcNow.AddSeconds(30), "en 30 segundos").ConfigureAwait(false);
+        await AnnounceAsync(gameContext, state, boss, DateTime.UtcNow.AddSeconds(30), "en 30 segundos").ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -87,10 +93,10 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
             && state.OpensAt is null
             && state.AnnouncedHour != nextHour
             && nextHour - now <= TimeSpan.FromMinutes(5)
-            && MuNormalBossSchedule.GetBoss(nextHour) == 1)
+            && MuNormalBossSchedule.IsProgrammed(MuNormalBossSchedule.GetBoss(nextHour)))
         {
             state.AnnouncedHour = nextHour;
-            await AnnounceAsync(gameContext, state, nextHour, "en 5 minutos").ConfigureAwait(false);
+            await AnnounceAsync(gameContext, state, MuNormalBossSchedule.GetBoss(nextHour), nextHour, "en 5 minutos").ConfigureAwait(false);
         }
 
         if (state.OpensAt is { } opens && now >= opens)
@@ -131,10 +137,11 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         // Nothing to force, the game master uses /jefeahora.
     }
 
-    private static async ValueTask AnnounceAsync(IGameContext gameContext, BossState state, DateTime opens, string when)
+    private static async ValueTask AnnounceAsync(IGameContext gameContext, BossState state, int boss, DateTime opens, string when)
     {
+        state.Boss = boss;
         state.OpensAt = opens;
-        await gameContext.SendGlobalMessageAsync($"La Reina de Hielo aparece {when}. Escribe /jefe para anotarte.", MessageType.GoldenCenter).ConfigureAwait(false);
+        await gameContext.SendGlobalMessageAsync($"{MuNormalBossSchedule.GetTitle(boss)} aparece {when}. Escribe /jefe para anotarte.", MessageType.GoldenCenter).ConfigureAwait(false);
     }
 
     private static async ValueTask EnterAsync(Player player, int rank, BossState state)
@@ -167,10 +174,10 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
             return;
         }
 
-        room ??= state.Rooms.FirstOrDefault(r => r.Rank == rank && r.HasSpace);
+        room ??= state.Rooms.FirstOrDefault(r => r.Boss == state.Boss && r.Rank == rank && r.HasSpace);
         if (room is null)
         {
-            room = await MuNormalBossRoom.CreateAsync(player.GameContext, rules, rank).ConfigureAwait(false);
+            room = await MuNormalBossRoom.CreateAsync(player.GameContext, rules, state.Boss, rank).ConfigureAwait(false);
             if (room is null)
             {
                 return;
@@ -212,6 +219,8 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         public List<MuNormalBossRoom> Rooms { get; } = new();
 
         public Dictionary<string, MuNormalBossRoom> Fought { get; } = new();
+
+        public int Boss { get; set; }
 
         public DateTime? OpensAt { get; set; }
 
