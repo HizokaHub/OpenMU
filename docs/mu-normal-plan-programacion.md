@@ -120,7 +120,7 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 | B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Jaulas, mapas fuertes, Kalima, jefes (la tabla de vida y daño ya está, con las fórmulas de B2) |
 | B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
 | B5 | Comerciantes pagan la décima parte, poción grande a 5.000, tiendas del primer escalón y habilidades en tiendas (plug-in «MU normal: shops», §6.14), kit de bienvenida (§6.15) | Entradas a 200.000 (van con las salas de B7), mercado global |
-| B6 | Gremio 25, alianza 3, `/post` respeta el silencio, freno de chat, `/reportar`, `/sugerencia`, `/bloquear`, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás, PK libre (zen 3/6/10 %, límite del 70 %, +2 % EXP al PK, sin guardias) | Cargos de gremio, `/horas` y tope de 10 h, moderación |
+| B6 | Gremio 25, alianza 3, cargos de gremio (§6.16), `/post` respeta el silencio, freno de chat, `/reportar`, `/sugerencia`, `/bloquear`, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás, PK libre (zen 3/6/10 %, límite del 70 %, +2 % EXP al PK, sin guardias) | `/horas` y tope de 10 h, moderación; en el cliente, ventana de cargos (ya existe, falta probarla) |
 | B7 | Calendario en hora de Chile (Blood, Chaos y Devil Square cada 2 h, White Wizard 2 al día, sin dragón rojo), Devil Square premia al mejor | Salas por rango, premios, invasión dorada por rango, jefes en el calendario, el resto de eventos |
 | B8 | — | Todo |
 | B9 | — | Todo |
@@ -350,3 +350,13 @@ Programado en el servidor (se enciende solo con las reglas del MU normal, opció
 **Reglas de las piezas del kit:** no piden fuerza ni agilidad (si no, nadie las podría usar en nivel 1: el Leather pide 80 de fuerza y un caballero nuevo tiene 28); solo piden la clase. No se pueden vender, tirar, intercambiar ni guardar en el baúl. Se marcan con un valor especial en un campo que los objetos normales no usan (experiencia de mascota), así que no hizo falta cambiar la base de datos.
 
 **Límites:** las pociones no llevan la marca (se juntan con otras pilas), así que se podrían intercambiar; valen 250.000 zen cada pila a 5.000, pero a quien las regale le dura poco. Crear y borrar el primer personaje de una cuenta da el zen cada vez (son 100.000, unos 2 minutos de caza). **Anillos del guerrero (40 y 80):** al abrirlos dan una pieza de la clase de quien los abre (el servidor vuelve a sortear hasta que calza, hasta 200 veces; opción «Ring of Warrior gives pieces of the class»). Probado que las 7 clases base tienen piezas en ambos anillos. Siguen dando nivel +6 a +9, como hoy.
+
+### 6.16 Cargos de gremio, aviso y crear gremio (2026-12-18, mapa §63 punto 12)
+
+Programado en el servidor y probado con pruebas automáticas de las reglas; **sin probar en juego** (necesita el cliente con su ventana de cargos). Se enciende con las reglas del MU normal (opción «Guild roles: assistant and officers», encendida por defecto). No necesita actualización de datos.
+
+- **Cargos:** 1 sublíder (Assistant) y 3 oficiales (Battle Master) por gremio (opciones en el panel). Solo el líder los da o los quita, con la ventana de cargos del cliente (paquete 0xE1, que el servidor no atendía). **El miembro debe estar conectado** y ser de su gremio (el servidor solo conoce el nombre de los que han entrado desde que partió). El cargo nuevo le llega al jugador al instante.
+- **Invitar y aceptar solicitudes:** líder, sublíder y oficiales (antes solo el líder).
+- **Expulsar:** el oficial solo a miembros normales; el sublíder también a oficiales; el líder a todos; nadie expulsa al líder. Cualquiera puede salirse él mismo. Sin traspaso de liderazgo (no existe).
+- **Aviso de gremio `@>mensaje`:** lo escriben el líder y el sublíder; le llega a todo el gremio conectado como aviso dorado al centro. Los demás reciben un mensaje azul que se los impide. (El cliente original puede mostrarlo distinto; falta ver.)
+- **Crear gremio:** nivel 100 (o 1 reset o más) y 5.000.000 de zen, que se cobran al crearlo. Si falta algo, mensaje azul y el cliente muestra el error de «gremio ya existe» (el único código de error que tiene la ventana).
