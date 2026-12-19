@@ -24,4 +24,5 @@ public interface IShowGroundFirePlugIn : IViewPlugIn
 /// <param name="Y">The row of the center.</param>
 /// <param name="Radius">The tiles it reaches to each side.</param>
 /// <param name="IsBurning">Whether it burns already; otherwise it's only announced.</param>
-public sealed record GroundFire(byte X, byte Y, byte Radius, bool IsBurning);
+/// <param name="IsWater">Whether it's a burst of water of the Hydra instead of fire.</param>
+public sealed record GroundFire(byte X, byte Y, byte Radius, bool IsBurning, bool IsWater = false);

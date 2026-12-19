@@ -86,9 +86,9 @@ public sealed class MuNormalBalrogRoom : MuNormalBossRoom
 
         foreach (var player in fighters)
         {
-            if (this._fire.IsBurning(player.Position, utcNow) && player.Attributes is { } attributes)
+            if (this._fire.IsBurning(player.Position, utcNow))
             {
-                var damage = (uint)(attributes[Stats.MaximumHealth] * this.Rules.BossFireLifeShare);
+                var damage = this.GetMechanicDamage(player, this.Rules.BossFireLifeShare);
                 await player.ApplyBleedingDamageAsync(boss, damage).ConfigureAwait(false);
             }
         }

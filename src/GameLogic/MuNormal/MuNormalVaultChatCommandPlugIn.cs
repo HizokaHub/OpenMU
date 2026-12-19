@@ -82,9 +82,11 @@ public class MuNormalVaultChatCommandPlugIn : IChatCommandPlugIn
         var left = vault.GetPrizes(account).Count;
         var buff = vault.GetExperienceBuffSeconds(player.Name);
         var damageBuff = vault.GetDamageBuffSeconds(player.Name);
+        var defenseBuff = vault.GetDefenseBuffSeconds(player.Name);
         var message = $"Ba\u00fal: sacaste {taken}, quedan {left}."
             + (buff > 0 ? $" EXP +50 % por {(buff + 59) / 60} min." : string.Empty)
-            + (damageBuff > 0 ? $" Da\u00f1o +10 % por {(damageBuff + 59) / 60} min." : string.Empty);
+            + (damageBuff > 0 ? $" Da\u00f1o +10 % por {(damageBuff + 59) / 60} min." : string.Empty)
+            + (defenseBuff > 0 ? $" Da\u00f1o recibido -10 % por {(defenseBuff + 59) / 60} min." : string.Empty);
         await player.ShowBlueMessageAsync(message).ConfigureAwait(false);
     }
 }

@@ -22,7 +22,7 @@ public sealed class MuNormalBossVault
 
     private readonly string? _path;
 
-    private readonly Data _data = new(new(), new(), new());
+    private readonly Data _data = new(new(), new(), new(), new());
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalBossVault"/> class.
@@ -40,8 +40,8 @@ public sealed class MuNormalBossVault
         {
             if (File.Exists(this._path) && JsonSerializer.Deserialize<Data>(File.ReadAllText(this._path)) is { } data)
             {
-                // Files of before the damage buff don't have it.
-                this._data = data with { DamageBuffs = data.DamageBuffs ?? new() };
+                // Files of before the damage and defense buffs don't have them.
+                this._data = data with { DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new() };
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -161,6 +161,40 @@ public sealed class MuNormalBossVault
     }
 
     /// <summary>
+    /// Sets the defense buff of a character; a new one renews the time, it doesn't add up.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <param name="seconds">The seconds.</param>
+    public void SetDefenseBuff(string character, int seconds)
+    {
+        lock (this._lock)
+        {
+            this._data.DefenseBuffs![character] = Math.Max(seconds, this._data.DefenseBuffs.GetValueOrDefault(character));
+            this.Save();
+        }
+    }
+
+    /// <summary>
+    /// Gets the remaining seconds of the defense buff.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <returns>The seconds.</returns>
+    public int GetDefenseBuffSeconds(string character)
+    {
+        lock (this._lock)
+        {
+            return this._data.DefenseBuffs!.GetValueOrDefault(character);
+        }
+    }
+
+    /// <summary>
+    /// Gets the factor on the damage which a character takes.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <returns>0.9 with the defense buff, otherwise 1.</returns>
+    public double GetDamageTakenFactor(string character) => this.GetDefenseBuffSeconds(character) > 0 ? 0.9 : 1;
+
+    /// <summary>
     /// Lets the time of the buffs of an online character pass.
     /// </summary>
     /// <param name="character">The character.</param>
@@ -176,7 +210,8 @@ public sealed class MuNormalBossVault
         {
             var experienceChanged = Pass(this._data.ExperienceBuffs, character, seconds);
             var damageChanged = Pass(this._data.DamageBuffs!, character, seconds);
-            if (experienceChanged || damageChanged)
+            var defenseChanged = Pass(this._data.DefenseBuffs!, character, seconds);
+            if (experienceChanged || damageChanged || defenseChanged)
             {
                 this.Save();
             }
@@ -234,5 +269,5 @@ public sealed class MuNormalBossVault
     /// <param name="LastsHours">How long it lasts from the claim on; 0 for items which stay.</param>
     public sealed record Prize(byte Group, short Number, int LastsHours);
 
-    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs);
+    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs);
 }

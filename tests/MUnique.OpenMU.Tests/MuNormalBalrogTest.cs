@@ -88,7 +88,7 @@ public class MuNormalBalrogTest
     public void BalrogIsProgrammed()
     {
         Assert.That(MuNormalBossSchedule.IsProgrammed(2), Is.True);
-        Assert.That(MuNormalBossSchedule.IsProgrammed(3), Is.False);
+        Assert.That(MuNormalBossSchedule.IsProgrammed(4), Is.False);
         Assert.That(MuNormalBossSchedule.GetTitle(2), Is.EqualTo(MuNormalBossSchedule.Names[1]));
         var balrog = new Mock<MonsterDefinition>();
         balrog.SetupAllProperties();

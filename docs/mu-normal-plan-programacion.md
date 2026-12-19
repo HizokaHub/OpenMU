@@ -394,3 +394,11 @@ Programado el **Balrog** (2026-12-19, rama `mu-normal` y cliente `moba-camera`, 
 - Premio común: EXP, zen y joyas. Premio propio: daño +10 % por 1 h a quien hizo al menos el 2 %, y 2 entradas (Devil Square y Blood Castle) sorteadas según daño a uno por sala.
 - Las entradas de premio sirven para cualquier nivel: el nivel del personaje se mira recién al entrar al evento (corregido a pedido del usuario; marca `PetExperience = 1`, solo servidor).
 - Prueba rápida para el GM: `/jefeahora 2`.
+
+Programada la **Hydra** (2026-12-19, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Aparece en la copia de Atlans, en (20,228), en la hora siguiente a la de Balrog. Las 4 Hydras comunes ya no salen.
+- Ráfagas: cada 7 s marca 3 líneas de 12 casillas (4 con menos de 66 % de vida, 5 con menos de 33 %), apuntadas a jugadores; 2 s después pegan 25 % de la vida máxima, una sola vez.
+- Premio común: EXP, zen y joyas. Premio propio: **recibir 10 % menos de daño por 30 min** (monstruos, jugadores y mecánicas de jefe) a quien hizo al menos el 2 %.
+- Cliente: icono del escudo en la fila de los buffs (`World/MuNormal/BossBuff.cpp`, paquete `D5 44`); las líneas usan `D5 39` marcadas como agua (amarillo al avisar, azul al pegar).
+- Prueba rápida para el GM: `/jefeahora 3`.

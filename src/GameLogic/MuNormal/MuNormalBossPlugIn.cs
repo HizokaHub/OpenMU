@@ -15,7 +15,7 @@ using Nito.AsyncEx;
 
 /// <summary>
 /// The clock of the boss rooms of the "MU normal" game: one boss per hour, registration in the last minutes before it,
-/// the rooms, their prizes and the time of the buffs and timed pets. So far the Ice Queen and the Balrog are programmed.
+/// the rooms, their prizes and the time of the buffs and timed pets. So far the Ice Queen, the Balrog and the Hydra are programmed.
 /// </summary>
 [PlugIn]
 [Display(Name = "MU normal: boss rooms", Description = "Opens the boss rooms of the hour and handles their prizes.")]
@@ -254,6 +254,10 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
             if (!player.IsMobaClone && player.SelectedCharacter is not null)
             {
                 vault.Tick(player.Name, passed);
+
+                // Sent again and again, so the icon is there after a login too.
+                var defense = vault.GetDefenseBuffSeconds(player.Name);
+                await player.InvokeViewPlugInAsync<IShowBossBuffPlugIn>(p => p.ShowBossBuffAsync(defense)).ConfigureAwait(false);
                 await MuNormalTimedItems.RemoveExpiredAsync(player).ConfigureAwait(false);
             }
         }

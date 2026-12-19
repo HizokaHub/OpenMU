@@ -35,6 +35,7 @@ public static class MuNormalBosses
     {
         25, // Ice Queen
         38, // Balrog
+        49, // Hydra
     };
 
     /// <summary>

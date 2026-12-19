@@ -112,7 +112,7 @@ public sealed class MuNormalIceQueenRoom : MuNormalBossRoom
         {
             var distance = player.GetDistanceTo(boss.Position);
             var isHit = this._ringIsNear ? distance <= NearRing : distance > NearRing && distance <= FarRing;
-            if (player.CurrentMap != this.Map || !player.IsAlive || !isHit || player.Attributes is not { } attributes)
+            if (player.CurrentMap != this.Map || !player.IsAlive || !isHit)
             {
                 continue;
             }
@@ -122,7 +122,7 @@ public sealed class MuNormalIceQueenRoom : MuNormalBossRoom
                 await player.ForEachWorldObserverAsync<IShowSkillAnimationPlugIn>(p => p.ShowSkillAnimationAsync(boss, player, skill, true), true).ConfigureAwait(false);
             }
 
-            var damage = (uint)(attributes[Stats.MaximumHealth] * this.Rules.BossRingLifeShare);
+            var damage = this.GetMechanicDamage(player, this.Rules.BossRingLifeShare);
             await player.ApplyBleedingDamageAsync(boss, damage).ConfigureAwait(false);
         }
     }

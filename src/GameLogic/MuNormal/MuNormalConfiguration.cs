@@ -185,6 +185,24 @@ public class MuNormalConfiguration
     public int BalrogRoomY { get; set; } = 212;
 
     /// <summary>
+    /// Gets or sets the column of the Hydra in her copy of Atlans.
+    /// </summary>
+    [Display(Name = "Bosses: Hydra X")]
+    public int HydraRoomX { get; set; } = 20;
+
+    /// <summary>
+    /// Gets or sets the row of the Hydra in her copy of Atlans.
+    /// </summary>
+    [Display(Name = "Bosses: Hydra Y")]
+    public int HydraRoomY { get; set; } = 228;
+
+    /// <summary>
+    /// Gets or sets the share of the life which a burst of the Hydra takes.
+    /// </summary>
+    [Display(Name = "Bosses: life share of a Hydra burst")]
+    public double BossBurstLifeShare { get; set; } = 0.25;
+
+    /// <summary>
     /// Gets or sets the share of the life which the fire of the Balrog takes per second.
     /// </summary>
     [Display(Name = "Bosses: life share of the Balrog fire per second")]

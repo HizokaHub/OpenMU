@@ -121,6 +121,7 @@ public abstract class MuNormalBossRoom
         {
             MuNormalIceQueenRoom.Order => (MuNormalIceQueenRoom.MapNumber, MuNormalIceQueenRoom.Monster),
             MuNormalBalrogRoom.Order => (MuNormalBalrogRoom.MapNumber, MuNormalBalrogRoom.Monster),
+            MuNormalHydraRoom.Order => (MuNormalHydraRoom.MapNumber, MuNormalHydraRoom.Monster),
             _ => ((ushort)0, (short)0),
         };
         var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
@@ -129,9 +130,12 @@ public abstract class MuNormalBossRoom
             return null;
         }
 
-        MuNormalBossRoom room = boss == MuNormalIceQueenRoom.Order
-            ? new MuNormalIceQueenRoom(gameContext, rules, map, rank)
-            : new MuNormalBalrogRoom(gameContext, rules, map, rank);
+        MuNormalBossRoom room = boss switch
+        {
+            MuNormalIceQueenRoom.Order => new MuNormalIceQueenRoom(gameContext, rules, map, rank),
+            MuNormalBalrogRoom.Order => new MuNormalBalrogRoom(gameContext, rules, map, rank),
+            _ => new MuNormalHydraRoom(gameContext, rules, map, rank),
+        };
         await room.SpawnBossAsync(definition).ConfigureAwait(false);
         return room;
     }
@@ -279,6 +283,17 @@ public abstract class MuNormalBossRoom
             await player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(message, MessageType.GoldenCenter)).ConfigureAwait(false);
         }
     }
+
+    /// <summary>
+    /// Gets the damage of a mechanic of the boss: a share of the life, less with the buff of the Hydra.
+    /// </summary>
+    /// <param name="player">The hit player.</param>
+    /// <param name="lifeShare">The share of the maximum life.</param>
+    /// <returns>The damage.</returns>
+    protected uint GetMechanicDamage(Player player, double lifeShare)
+        => player.Attributes is { } attributes
+            ? (uint)(attributes[Stats.MaximumHealth] * lifeShare * MuNormalBossVault.Of(this.GameContext).GetDamageTakenFactor(player.Name))
+            : 0;
 
     private async ValueTask SpawnBossAsync(MonsterDefinition definition)
     {

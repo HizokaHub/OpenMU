@@ -1018,6 +1018,12 @@ public static class AttackableExtensions
 
         }
 
+        // The buff of the Hydra, against monsters and players.
+        if (defenderPlayer is not null)
+        {
+            damage *= MuNormal.MuNormalBossVault.Of(defenderPlayer.GameContext).GetDamageTakenFactor(defenderPlayer.Name);
+        }
+
         if (attackerPlayer is not null && defenderPlayer is not null)
         {
             damage *= rules.PlayerDamageFactor * MuNormal.MuNormalCombat.GetDuelFactor(
