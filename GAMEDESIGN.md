@@ -4682,7 +4682,7 @@ Bug de inventario con conexión lenta arreglado. Estado, lo cubierto y lo que fa
 
 **Pendiente, en orden:**
 1. Con permiso del usuario: reiniciar el servidor, publicar el cliente y probar en juego (servidor en marcha: todavía sin la segunda pasada ni el MU Helper).
-2. Preguntar si el MU Helper debe atacar campeones enemigos (hoy solo súbditos y monstruos).
+2. Decidido (2026-12-19): el MU Helper **no** ataca campeones enemigos; solo súbditos y monstruos, como hoy.
 3. Recordarle probar en el notebook, con datos móviles, que el inventario ya no se traba.
 4. MU normal: programar Balrog (mapa §29, §30, §78 y «Pendiente 6»: premio B; plan §6.18). Decirle cómo y dónde aparece. Hoy la sala está escrita solo para la Reina de Hielo (`MuNormalBossRoom`, `MuNormalBossPlugIn` abre solo cuando toca el jefe 1, `MuNormalBosses.Replaced`), así que primero hay que hacerla general. Faltan además el daño +10 % por 1 h del premio y revisar si ya existen las 2 entradas de evento sin nivel.
 5. La Reina de Hielo sigue sin probar en juego.
