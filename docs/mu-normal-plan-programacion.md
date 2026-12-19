@@ -372,3 +372,16 @@ Programado y probado con pruebas automáticas del contador; **sin probar en jueg
 - **Avisos:** al llegar a 9 h y a 10 h (mensaje azul). `/horas` muestra lo que queda.
 - **Reinicio:** a las 00:00 de Chile. El contador se guarda en `hunt-today.json` (carpeta del registro) como mucho una vez por minuto, para que sobreviva a un reinicio del servidor.
 - **Falta:** la excepción de familia automática (mapa §63 punto 9) y el límite de premios grandes de eventos por IP.
+
+### 6.18 Salas de jefe, primero la Reina de Hielo (2026-12-19)
+
+Decidido por el usuario: **un jefe por hora** (cada uno vuelve cada 10 horas), sin versiones «normales» paralelas, y **uno a uno**, diciendo cómo aparece y dónde. **Selupan sigue siendo un evento** en su sala de Raklion, con mensajes, cada 10 horas (hay que programarlo: en el servidor normal hoy es un monstruo común que renace cada 10 s; el MOBA tiene `MobaSelupanEvent` como base).
+
+Programado para la Reina de Hielo (rama `mu-normal`, **sin probar en juego**):
+
+- Aviso global 5 minutos antes; `/jefe` para anotarse; a la hora en punto se entra a una copia de Devias, por rango, máximo 10 por sala, hacia (60,190). Se va a los 20 minutos.
+- Anillos de hielo cada 9 s avisados 3 s antes (cerca, hasta 3 casillas, o lejos, de 4 a 7): 35 % de la vida máxima.
+- Premio: EXP de 1.000 monstruos del nivel de la sala, zen, joyas y una mascota de 24 h sorteadas según daño, y +50 % de EXP por 30 minutos a quien hizo al menos el 2 % del daño. Un premio por cuenta. Mascota y bonus van a `/baul`.
+- Las 75 Reinas de Hielo comunes de Devias dejan de salir con las reglas del MU normal. Las demás versiones actuales se quitan cuando toque cada jefe (ojo: Hell Maine y Fénix Oscuro sueltan objetos de la misión de 3.ª clase).
+- Prueba rápida para el GM: `/jefeahora`.
+- Falta en el cliente: marcas en el suelo de los anillos, pancarta y ventana del Baúl.

@@ -2315,3 +2315,7 @@ Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Gra
 **Programado (2026-12-18, a pedido del usuario):** plug-in de datos «MU normal: mascotas» para que la equipada dé lo mismo que la de la mochila. Plan §6.13.
 
 **Sin pasos manuales (2026-12-18, a pedido del usuario):** el servidor del MU normal pone solo esos números en memoria (`MuNormalPets.EnsureConfigured`) cuando arma el inventario de un jugador con las reglas nuevas activas; no toca la base de datos ni hace falta el panel. El plug-in de datos queda solo como opción para guardarlos en la base. El MOBA no se ve afectado (sus clones no usan estas reglas y sigue con su propia reescritura).
+
+## 78. Jefes: calendario de uno por hora (2026-12-19)
+
+Cambia lo dicho antes sobre los jefes: un jefe por hora en este orden, Reina de Hielo, Balrog, Hydra, Zaikan, Hell Maine, Fénix Oscuro, Selupan, Dragón Rojo, Erohim y Kundun. No quedan versiones comunes en los mapas (se quitan al programar cada uno). Selupan sigue como evento en su sala de Raklion. Detalle y lo programado: plan §6.18.
