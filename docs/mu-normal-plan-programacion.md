@@ -119,7 +119,7 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 | B2 | Fórmulas de daño, defensa, esquiva, acierto y vida con la curva, buffs, combo del BM y pociones (todo apagado: opción «Use the new combat formulas») | Duelo con apuesta, daño entre jugadores, invocaciones, iconos y ventana del personaje en el cliente |
 | B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Jaulas, mapas fuertes, Kalima, jefes (la tabla de vida y daño ya está, con las fórmulas de B2) |
 | B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
-| B5 | Comerciantes pagan la décima parte | Tiendas del primer escalón, habilidades en tiendas, pociones, entradas a 200.000, kit de bienvenida, mercado global |
+| B5 | Comerciantes pagan la décima parte, poción grande a 5.000, tiendas del primer escalón y habilidades en tiendas (plug-in «MU normal: shops», §6.14) | Entradas a 200.000 (van con las salas de B7), kit de bienvenida, mercado global |
 | B6 | Gremio 25, alianza 3, `/post` respeta el silencio, freno de chat, `/reportar`, `/sugerencia`, `/bloquear`, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás, PK libre (zen 3/6/10 %, límite del 70 %, +2 % EXP al PK, sin guardias) | Cargos de gremio, `/horas` y tope de 10 h, moderación |
 | B7 | Calendario en hora de Chile (Blood, Chaos y Devil Square cada 2 h, White Wizard 2 al día, sin dragón rojo), Devil Square premia al mejor | Salas por rango, premios, invasión dorada por rango, jefes en el calendario, el resto de eventos |
 | B8 | — | Todo |
@@ -319,3 +319,20 @@ Con las fórmulas nuevas:
 **Medido** (simulado): recalibrado con Diablillo y Ángel en todos (con los bonos reducidos); en los 30 puntos intermedios cada clase gana entre 36 y 63 % según la corrida; 97 % de los cruces entre 30 y 70. El Ángel casi no sirve a la mayoría después de las alas, porque ya llegan al tope de 60 % de reducción; lo aprovechan el Dark Lord y el Rage Fighter.
 
 **Sin probar en juego.** El cliente muestra solo la del casillero. Resuelto (2026-12-18): el servidor del MU normal pone solo los números de las mascotas en memoria (`MuNormalPets.EnsureConfigured`, llamado al armar el inventario cuando las reglas nuevas están activas), así la equipada da lo mismo que la de la mochila sin usar el panel. El plug-in de datos «MU normal: mascotas» queda como opción para guardarlos en la base. Un servidor MU normal no corre partidas del MOBA, así que ya no se cruzan los números.
+
+
+### 6.14 Tiendas del primer escalón y habilidades en tiendas (2026-12-18, mapa §63 puntos 7 y 8)
+
+Plug-in de datos opcional «MU normal: shops» (versión 207; aplicar en el panel, en `/config-updates`, solo en el servidor del MU normal). No toca el MOBA. Probado con pruebas automáticas; sin probar en juego.
+
+**Lo que ya tenían las tiendas:** todo con suerte y +4 de opción, con nivel +0 a +3 y al precio del juego, o sea lo decidido ya venía así. Lo que sobraba eran los sets de arriba.
+
+**Lo que hace:**
+- **Armaduras:** quedan solo los sets del primer escalón: Leather, Bronze, Scale, Brass, Plate (Caballero y Gladiador), Pad, Bone, Sphinx (Mago), Vine, Silk, Wind, Spirit (Elfa) y Mistery (Summoner). Salen Dragon, Legendary, Guardian, Red Wing y cualquier otro.
+- **Armas y escudos:** quedan los de nivel de caída 52 o menos (llega hasta el Bronze Shield, el tope del primer escalón). Salen, por ejemplo, Legendary Sword, Giant Sword, Thunder Staff y todo lo de Bolo (su tienda queda vacía).
+- **Habilidades:** se venden todas las de las clases (orbes y pergaminos que caen de monstruos), **menos las 7 de nivel 220** (Strike of Destruction, Multi-Shot, Recovery, Flame Strike, Chaotic Diseier, Wizardry Enhance, Gigantic Storm). Precio del juego: de 300 a 450.000. Dónde: Pasi (254) vende lo del Mago, Caballero y Gladiador; Lala (242) lo de la Elfa; Marce (417) lo de Summoner, Dark Lord y Rage Fighter (que hoy no tenían ninguna).
+- No se tocan: pociones (otro plug-in), Town Portal, Ale, flechas, antídoto, Armor of Guardsman, pergaminos de eventos (las entradas van con B7).
+
+**Ojo:** algunas tiendas originales ya se solapaban en la grilla (dato del juego); el plug-in no agrega solapes nuevos. Los comerciantes no cambian de lugar en el cliente; falta ver en juego cómo se acomoda la ventana de tienda con más objetos.
+
+**Medidor:** `tools/mu_medicion -- tiendas` escribe `tiendas.csv` (lo que vende cada comerciante, con precio) y `habilidades.csv` (todos los objetos de habilidad con clases, nivel y precio).
