@@ -4668,3 +4668,10 @@ Pedido del usuario tras jugar un 1v1: caminar de la base al carril «se hace ete
 ## Revisión de bugs (2026-12-19)
 
 Bug de inventario con conexión lenta arreglado. Estado, lo cubierto y lo que falta: `docs/REVISION_BUGS_2026-12-19.md`. Pendiente: reiniciar el servidor, llevar el cliente nuevo al notebook y seguir la revisión.
+
+**Publicado el 2026-12-19 ~14:50:** servidor reiniciado con los arreglos y cliente 2612191452 (actualización obligatoria).
+
+**Pendientes para la próxima conversación:**
+1. Seguir la revisión completa de bugs (lista «Falta revisar» del documento de arriba). El usuario la pidió a fondo.
+2. Que el usuario confirme en el notebook, con datos móviles, que el inventario ya no se traba.
+3. MU normal (rama `mu-normal`, árbol `openmu-aram-medir`): la Reina de Hielo está programada y sin probar; siguen los jefes uno por uno (Balrog es el próximo), diciendo en cada uno cómo y dónde aparece. Ver `docs/mu-normal-plan-programacion.md` §6.18 y `docs/mu-normal-mapa-de-temas.md` §78.

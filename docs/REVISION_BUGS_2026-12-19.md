@@ -2,7 +2,11 @@
 
 Pedido del usuario: tras el bug de inventario jugando en el notebook con datos móviles, revisar **todo** el juego, archivo por archivo, y arreglar lo que aparezca. Esto es la primera pasada, por riesgo; no cubre todo.
 
-## Arreglado (compilado y subido; el servidor en marcha sigue con lo viejo hasta reiniciarlo)
+## Estado
+
+**En marcha desde el 2026-12-19 ~14:50:** servidor reiniciado en Release con los arreglos (respaldo previo `openmu_20261219_1449.dump`) y cliente **2612191452** publicado exigiendo actualización (cambian `Main.exe` y el número de versión; lo servido por mumobax.com coincide). Tras el reinicio, con el bot: entrada a la arena y quitar y poner el arma con clic derecho, sin errores en el registro.
+
+## Arreglado
 
 | Bug | Efecto | Dónde |
 |---|---|---|
@@ -33,6 +37,10 @@ Probado en el PC con el bot: quitar arrastrando, equipar y quitar con clic derec
 4. Combate, habilidades, mascotas, invocaciones, control del compañero AFK, visión, salas y colas.
 5. MU normal (rama `mu-normal`): todo, sin probar en juego.
 6. Cliente en el notebook (resoluciones, caídas `0xc0000374` pendientes).
+
+## Visto y sin explicar
+
+- El personaje de pruebas `testgmDw` entró a la arena con el báculo en la mano derecha del panel (la del escudo), con fondo rojo; al volver a equiparlo fue a la izquierda. Comprobar si ya estaba así guardado o si la arena o `MoveItemAction` permiten poner ahí un báculo.
 
 ## Cambios de reglas por decidir
 
