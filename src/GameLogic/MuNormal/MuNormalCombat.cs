@@ -455,6 +455,7 @@ public static class MuNormalCombat
             && monster.Definition.ObjectKind == NpcObjectKind.Monster
             && monster.SpawnArea.SpawnTrigger == SpawnTrigger.Automatic
             && monster.Definition.RespawnDelay < TimeSpan.FromMinutes(1)
+            && !MuNormalBosses.IsBoss(monster.Definition)
             && monster.CurrentMap.MapId != MobaCloneFactory.ArenaMapNumber;
     }
 

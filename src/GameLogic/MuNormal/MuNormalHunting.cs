@@ -19,8 +19,6 @@ public static class MuNormalHunting
 
     private static readonly TimeSpan SaveInterval = TimeSpan.FromMinutes(1);
 
-    private static readonly TimeSpan BossRespawnDelay = TimeSpan.FromMinutes(10);
-
     private static readonly ConditionalWeakTable<IGameContext, HuntState> States = new();
 
     private static readonly TimeZoneInfo Zone = GetZone();
@@ -53,7 +51,7 @@ public static class MuNormalHunting
     public static bool IsHunting(Player player, MonsterDefinition monster, MonsterSpawnArea spawnArea)
         => player.CurrentMiniGame is null
            && spawnArea.SpawnTrigger is SpawnTrigger.Automatic or SpawnTrigger.Wandering
-           && monster.RespawnDelay < BossRespawnDelay;
+           && !MuNormalBosses.IsBoss(monster);
 
     /// <summary>
     /// Records a killed monster of the player and warns him, when the full loot of the day is about to end.
