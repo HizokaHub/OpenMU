@@ -35,6 +35,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [System.Net.ServicePointManager]::DefaultConnectionLimit = 32
+[System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor [System.Net.SecurityProtocolType]::Tls12
 Add-Type -AssemblyName System.Web.Extensions
 if (-not $SinVentana) { Add-Type -AssemblyName System.Windows.Forms, System.Drawing }
 
@@ -151,6 +152,8 @@ function Aviso([string]$texto) {
 
 function Get-UrlPortal {
     if ($Url) { return $Url.TrimEnd('/') }
+    $fijo = Join-Path $Carpeta 'portal-url.txt'
+    if (Test-Path -LiteralPath $fijo) { return ([System.IO.File]::ReadAllText($fijo)).Trim().TrimEnd('/') }
     $config = Join-Path $Carpeta 'config.ini'
     if (Test-Path -LiteralPath $config) {
         $linea = Select-String -LiteralPath $config -Pattern '^\s*ServerIP\s*=\s*(\S+)' | Select-Object -First 1

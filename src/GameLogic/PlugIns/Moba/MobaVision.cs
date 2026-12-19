@@ -213,6 +213,12 @@ public static class MobaVision
             return "[MOBA] You need to be in a match.";
         }
 
+        if (!champion.IsAlive)
+        {
+            // The body stays where it died: a dead champion must not light up that spot.
+            return "[MOBA] Estás muerto.";
+        }
+
         lock (WardLock)
         {
             RefillIfInBase(champion);
@@ -247,6 +253,11 @@ public static class MobaVision
         if (!champion.IsMobaClone || champion.CurrentMap is not { } map)
         {
             return "[MOBA] You need to be in a match.";
+        }
+
+        if (!champion.IsAlive)
+        {
+            return "[MOBA] Estás muerto.";
         }
 
         lock (WardLock)

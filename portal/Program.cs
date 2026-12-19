@@ -12,9 +12,23 @@ var builder = WebApplication.CreateBuilder(args);
 var options = builder.Configuration.GetSection("Portal").Get<PortalOptions>() ?? new PortalOptions();
 builder.Services.AddSingleton(options);
 builder.Services.AddSingleton(NpgsqlDataSource.Create(options.ConnectionString));
+builder.Services.AddHostedService<GameDnsUpdater>();
+
+// The only request with a body is the registration form.
+builder.WebHost.ConfigureKestrel(kestrel => kestrel.Limits.MaxRequestBodySize = 16 * 1024);
+
+// "Public" requests are the ones which arrive through the tunnel (Cloudflare), on their own loopback port.
+bool IsPublic(HttpContext context) => context.Connection.LocalPort == options.PublicPort;
+
 builder.Services.AddRateLimiter(limiter =>
 {
     limiter.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    limiter.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context =>
+        IsPublic(context) && context.Request.Path.StartsWithSegments("/api/register")
+            ? RateLimitPartition.GetFixedWindowLimiter(
+                "public-register",
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = options.PublicRegistrationsPerHour, Window = TimeSpan.FromHours(1), QueueLimit = 0 })
+            : RateLimitPartition.GetNoLimiter(string.Empty));
     limiter.AddPolicy("register", context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "?",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = options.RegistrationsPerHourPerIp, Window = TimeSpan.FromHours(1), QueueLimit = 0 }));
@@ -24,6 +38,34 @@ builder.Services.AddRateLimiter(limiter =>
 });
 
 var app = builder.Build();
+
+app.Use(async (context, next) =>
+{
+    if (IsPublic(context))
+    {
+        // The tunnel connects from this PC: the visitor's address is the one Cloudflare reports. It is only trusted on this port.
+        if (System.Net.IPAddress.TryParse(context.Request.Headers["CF-Connecting-IP"], out var visitor))
+        {
+            context.Connection.RemoteIpAddress = visitor;
+        }
+
+        if (context.Request.Headers["X-Forwarded-Proto"] == "http")
+        {
+            context.Response.Redirect($"https://{context.Request.Host.Host}{context.Request.Path}{context.Request.QueryString}", permanent: true);
+            return;
+        }
+
+        // The downloads can be kept out of the public web.
+        if (!options.PublicDownloads
+            && (context.Request.Path.StartsWithSegments("/download") || context.Request.Path.StartsWithSegments("/updates")))
+        {
+            context.Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+    }
+
+    await next();
+});
 app.UseRateLimiter();
 app.Use(async (context, next) =>
 {
@@ -55,7 +97,7 @@ app.UseStaticFiles(new StaticFileOptions
 
 var api = app.MapGroup("/api").RequireRateLimiting("api");
 
-api.MapGet("/config", (PortalOptions o) => new
+api.MapGet("/config", (PortalOptions o, HttpContext context) => new
 {
     name = o.Name,
     subtitle = o.Subtitle,
@@ -65,12 +107,13 @@ api.MapGet("/config", (PortalOptions o) => new
     serverHost = o.ServerHost,
     serverPort = o.ServerPort,
     registrationEnabled = o.RegistrationEnabled,
-    downloadAvailable = File.Exists(Path.Combine(app.Environment.ContentRootPath, o.DownloadFile)),
+    turnstileSiteKey = IsPublic(context) && CloudflareKeys.Load(o, app.Logger) is { HasCaptcha: true } keys ? keys.TurnstileSiteKey : null,
+    downloadAvailable = (o.PublicDownloads || !IsPublic(context)) && File.Exists(Path.Combine(app.Environment.ContentRootPath, o.DownloadFile)),
 });
 
 api.MapGet("/status", async (PortalOptions o, NpgsqlDataSource db) =>
 {
-    var online = await ProbeAsync(o.ServerHost, o.ServerPort).ConfigureAwait(false);
+    var online = await ProbeAsync(o.ProbeHost ?? o.ServerHost, o.ServerPort).ConfigureAwait(false);
     int? players = null;
     int? inMatch = null;
     try
@@ -108,7 +151,7 @@ api.MapGet("/check", async (string? login, NpgsqlDataSource db) =>
     return Results.Ok(new { available = !exists, reason = exists ? "Ese usuario ya existe." : null });
 });
 
-app.MapPost("/api/register", async (RegisterRequest request, PortalOptions o, NpgsqlDataSource db) =>
+app.MapPost("/api/register", async (RegisterRequest request, PortalOptions o, NpgsqlDataSource db, HttpContext context) =>
 {
     if (!o.RegistrationEnabled)
     {
@@ -131,6 +174,12 @@ app.MapPost("/api/register", async (RegisterRequest request, PortalOptions o, Np
     if (email.Length > 60 || (email.Length > 0 && !EmailPattern.IsMatch(email)))
     {
         return Results.BadRequest(new { error = "El correo no parece válido (puedes dejarlo vacío)." });
+    }
+
+    if (IsPublic(context) && CloudflareKeys.Load(o, app.Logger) is { HasCaptcha: true } keys
+        && !await Turnstile.VerifyAsync(o, keys.TurnstileSecret!, request.Captcha, context.Connection.RemoteIpAddress, app.Logger).ConfigureAwait(false))
+    {
+        return Results.BadRequest(new { error = "No pudimos comprobar que eres una persona. Recarga la página e inténtalo de nuevo." });
     }
 
     await using var check = db.CreateCommand("select 1 from data.\"Account\" where lower(\"LoginName\") = lower($1)");
@@ -307,7 +356,7 @@ static async Task<bool> ProbeAsync(string host, int port)
     }
 }
 
-internal sealed record RegisterRequest(string? Login, string? Password, string? Email);
+internal sealed record RegisterRequest(string? Login, string? Password, string? Email, string? Captcha);
 
 internal sealed partial class PortalOptions
 {
@@ -327,6 +376,9 @@ internal sealed partial class PortalOptions
 
     public int ServerPort { get; set; } = 44406;
 
+    // Address used to check whether the server is up, when ServerHost can't be reached from this PC (router without NAT loopback).
+    public string? ProbeHost { get; set; }
+
     public bool RegistrationEnabled { get; set; } = true;
 
     public int RegistrationsPerHourPerIp { get; set; } = 3;
@@ -334,6 +386,26 @@ internal sealed partial class PortalOptions
     public string DownloadFile { get; set; } = "downloads/MuMoba-Setup.exe";
 
     public string NewsFile { get; set; } = "news.json";
+
+    public int PublicPort { get; set; } = 8081;
+
+    public bool PublicDownloads { get; set; }
+
+    public int PublicRegistrationsPerHour { get; set; } = 30;
+
+    // Keys of Cloudflare (captcha and DNS), outside the repository. See Cloudflare.cs.
+    public string CloudflareKeysFile { get; set; } = @"%USERPROFILE%\.mumobax\cloudflare.json";
+
+    // The A record which the game client resolves; empty to never touch the DNS.
+    public string GameDnsRecord { get; set; } = string.Empty;
+
+    public double GameDnsCheckMinutes { get; set; } = 5;
+
+    public string CloudflareApiUrl { get; set; } = "https://api.cloudflare.com/client/v4/";
+
+    public string PublicAddressUrl { get; set; } = "https://1.1.1.1/cdn-cgi/trace";
+
+    public string TurnstileVerifyUrl { get; set; } = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 }
 
 internal static partial class Patterns

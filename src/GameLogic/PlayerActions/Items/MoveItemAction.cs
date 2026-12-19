@@ -41,6 +41,12 @@ public class MoveItemAction
     {
         if (!this.IsMoveAllowed(player, fromStorage, toStorage))
         {
+            LogRefusedMove(player, fromStorage, fromSlot, toStorage, toSlot, null);
+            if (player.PlayerState.CurrentState == PlayerState.Dead)
+            {
+                await player.ShowBlueMessageAsync("No puedes cambiar objetos mientras estás muerto.").ConfigureAwait(false);
+            }
+
             await player.InvokeViewPlugInAsync<IItemMoveFailedPlugIn>(p => p.ItemMoveFailedAsync(null)).ConfigureAwait(false);
             return;
         }
@@ -82,6 +88,7 @@ public class MoveItemAction
                 await this.FullStackAsync(player, fromItemStorage!, item, targetItem).ConfigureAwait(false);
                 break;
             default:
+                LogRefusedMove(player, fromStorage, fromSlot, toStorage, toSlot, item);
                 await player.InvokeViewPlugInAsync<IItemMoveFailedPlugIn>(p => p.ItemMoveFailedAsync(item)).ConfigureAwait(false);
                 break;
         }
@@ -99,6 +106,19 @@ public class MoveItemAction
             await itemStackedPlugIn.ItemStackedAsync(player, item, target).ConfigureAwait(false);
         }
     }
+
+    // A refused move leaves no other trace, and it is the only way to look into "I could not move my items" afterwards.
+    private static void LogRefusedMove(Player player, Storages fromStorage, byte fromSlot, Storages toStorage, byte toSlot, Item? item)
+        => player.Logger.LogInformation(
+            "[ITEM-MOVE] refused for {Name}: {Item} from {FromStorage} {FromSlot} to {ToStorage} {ToSlot}, occupied by {Target}, state {State}.",
+            player.SelectedCharacter?.Name,
+            item?.Definition?.Name ?? "?",
+            fromStorage,
+            fromSlot,
+            toStorage,
+            toSlot,
+            toStorage == Storages.Inventory ? player.Inventory?.GetItem(toSlot)?.Definition?.Name ?? "-" : "-",
+            player.PlayerState.CurrentState.Name);
 
     private async ValueTask FullStackAsync(Player player, IStorage sourceStorage, Item sourceItem, Item targetItem)
     {

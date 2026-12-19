@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameServer;
 
 using System.IO.Pipelines;
 using System.Net;
+using System.Threading;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
@@ -32,6 +33,8 @@ public class DefaultTcpGameServerListener : IGameServerListener
     private readonly IIpAddressResolver _addressResolver;
     private readonly ILoggerFactory _loggerFactory;
     private Listener? _listener;
+    private IPEndPoint? _registeredEndPoint;
+    private CancellationTokenSource? _addressCheck;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DefaultTcpGameServerListener" /> class.
@@ -55,6 +58,12 @@ public class DefaultTcpGameServerListener : IGameServerListener
 
     /// <inheritdoc/>
     public event AsyncEventHandler<PlayerConnectedEventArgs>? PlayerConnected;
+
+    /// <summary>
+    /// Gets how often the address is resolved again, so that the connect server never announces an outdated one
+    /// (e.g. when the internet provider changes the public address of a server at home).
+    /// </summary>
+    public TimeSpan AddressCheckInterval { get; init; } = TimeSpan.FromMinutes(5);
 
     private INetworkEncryptionFactoryPlugIn? EncryptionFactoryPlugIn { get; set; }
 
@@ -87,7 +96,8 @@ public class DefaultTcpGameServerListener : IGameServerListener
             this._logger.LogWarning("GameServer endpoint of port {0} has registered an alternative public port of {1}.", this._endPoint.NetworkPort, port);
         }
 
-        this._stateObserver.RegisterGameServer(this._gameServerInfo, new IPEndPoint(await this._addressResolver.ResolveIPv4Async().ConfigureAwait(false), port));
+        this._registeredEndPoint = new IPEndPoint(await this._addressResolver.ResolveIPv4Async().ConfigureAwait(false), port);
+        this._stateObserver.RegisterGameServer(this._gameServerInfo, this._registeredEndPoint);
 
         if (this._addressResolver is ConfigurableIpResolver configurableIpResolver)
         {
@@ -96,6 +106,9 @@ public class DefaultTcpGameServerListener : IGameServerListener
 
         this._listener.Start();
         this._logger.LogInformation("Server listener started.");
+
+        this._addressCheck = new CancellationTokenSource();
+        _ = this.WatchAddressAsync(this._addressCheck.Token);
     }
 
     /// <inheritdoc/>
@@ -105,6 +118,10 @@ public class DefaultTcpGameServerListener : IGameServerListener
         {
             configurableIpResolver.ConfigurationChanged -= this.OnResolverConfigurationChanged;
         }
+
+        this._addressCheck?.Cancel();
+        this._addressCheck?.Dispose();
+        this._addressCheck = null;
 
         var port = this._endPoint.NetworkPort;
         this._stateObserver.UnregisterGameServer(this._gameServerInfo.Id);
@@ -134,13 +151,52 @@ public class DefaultTcpGameServerListener : IGameServerListener
 
             var newAddress = await this._addressResolver.ResolveIPv4Async().ConfigureAwait(false);
 
-            var port = this._endPoint.NetworkPort;
-            this._stateObserver.UnregisterGameServer(this._gameServerInfo.Id);
-            this._stateObserver.RegisterGameServer(this._gameServerInfo, new IPEndPoint(newAddress, port));
+            this.RegisterAgain(newAddress);
         }
         catch (Exception ex)
         {
             this._logger.LogError(ex, "Failed to re-register at game server state observer after the ip resolver has been changed.");
+        }
+    }
+
+    private void RegisterAgain(IPAddress newAddress)
+    {
+        if (this._registeredEndPoint is not { } registered)
+        {
+            return;
+        }
+
+        this._registeredEndPoint = new IPEndPoint(newAddress, registered.Port);
+        this._stateObserver.UnregisterGameServer(this._gameServerInfo.Id);
+        this._stateObserver.RegisterGameServer(this._gameServerInfo, this._registeredEndPoint);
+    }
+
+    private async Task WatchAddressAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(this.AddressCheckInterval);
+            while (await timer.WaitForNextTickAsync(cancellationToken).ConfigureAwait(false))
+            {
+                try
+                {
+                    var address = await this._addressResolver.ResolveIPv4Async().ConfigureAwait(false);
+                    if (!cancellationToken.IsCancellationRequested && !address.Equals(this._registeredEndPoint?.Address))
+                    {
+                        this._logger.LogInformation("The server address changed from {oldAddress} to {newAddress}: registering again.", this._registeredEndPoint?.Address, address);
+                        this.RegisterAgain(address);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // e.g. the internet is down; it keeps the last known address and tries again.
+                    this._logger.LogWarning(ex, "Could not check the server address.");
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // the listener was stopped.
         }
     }
 

@@ -35,6 +35,12 @@ public class WarpAction
     {
         errorMessage = null;
 
+        if (PlugIns.Moba.MobaCloneRules.BlocksLeavingTheArena(player, warpInfo.Gate?.Map))
+        {
+            errorMessage = PlugIns.Moba.MobaCloneRules.Message;
+            return false;
+        }
+
         if (PlugIns.Moba.MobaLorenciaLock.Blocks(player, warpInfo.Gate?.Map))
         {
             errorMessage = PlugIns.Moba.MobaLorenciaLock.Message;

@@ -7,12 +7,13 @@
     Visual C++ que necesita Main.exe y llama a ISCC. Requiere Inno Setup 6 (winget install JRSoftware.InnoSetup).
 
 .EXAMPLE
-    .\tools\build-installer.ps1 -ServerIP 172.27.71.8
+    .\tools\build-installer.ps1
 #>
 param(
-    [Parameter(Mandatory = $true)][string]$ServerIP,
+    [string]$ServerIP = 'juego.mumobax.com',
     [int]$ServerPort = 44406,
-    [string]$NetworkId = '3efa5cb78ac86a4b',
+    # Web de la que el actualizador baja el juego y donde se crean las cuentas.
+    [string]$PortalUrl = 'https://mumobax.com',
     [string]$ClientDir = 'C:\Users\aruiz\Proyectos\mu-main\out\build\windows-x64\src\Release',
     [string]$Version = (Get-Date -Format 'yyyy.MM.dd'),
     [string]$Notas = ''
@@ -26,7 +27,7 @@ $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFile
     Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { throw 'No encuentro Inno Setup 6 (winget install JRSoftware.InnoSetup).' }
 if (-not (Test-Path (Join-Path $ClientDir 'Main.exe'))) { throw "No encuentro Main.exe en $ClientDir" }
-if ($ServerIP -notmatch '^\d{1,3}(\.\d{1,3}){3}$') { throw "ServerIP no parece una IP: $ServerIP" }
+if ($ServerIP -notmatch '^[A-Za-z0-9.-]+$') { throw "ServerIP no parece una direccion: $ServerIP" }
 
 # DLL de Visual C++ (x64): se instalan junto al juego para que funcione en un PC limpio.
 $crt = Get-ChildItem 'C:\Program Files\Microsoft Visual Studio\*\*\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT' -Directory -ErrorAction SilentlyContinue |
@@ -49,12 +50,12 @@ $configFile = Join-Path $work 'config.ini'
 # lo que queda instalado (actualizador\instalado.json): el instalador lo incluye para que la primera vez no haya que descargar nada.
 # publicar-cliente.ps1 tambien deja Actualizar.ps1 y eclipse-build.txt dentro de la carpeta del cliente.
 $stateFile = Join-Path $work 'instalado.json'
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $here 'publicar-cliente.ps1') -ClientDir $ClientDir -GuardarEstadoEn $stateFile -Notas $Notas
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $here 'publicar-cliente.ps1') -ClientDir $ClientDir -GuardarEstadoEn $stateFile -Notas $Notas -PortalUrl $PortalUrl
 if ($LASTEXITCODE -ne 0) { throw "publicar-cliente.ps1 fallo con codigo $LASTEXITCODE" }
 
 New-Item -ItemType Directory -Force $outDir | Out-Null
 & $iscc "/DClientDir=$ClientDir" "/DConfigFile=$configFile" "/DStateFile=$stateFile" "/DCrtDir=$($crt.FullName)" "/DOutDir=$outDir" `
-    "/DServerIP=$ServerIP" "/DNetworkId=$NetworkId" "/DAppVersion=$Version" (Join-Path $here 'installer\EclipseArena.iss')
+    "/DServerIP=$ServerIP" "/DPortalUrl=$PortalUrl" "/DAppVersion=$Version" (Join-Path $here 'installer\EclipseArena.iss')
 if ($LASTEXITCODE -ne 0) { throw "ISCC fallo con codigo $LASTEXITCODE" }
 
 $exe = Join-Path $outDir 'MuMoba-Setup.exe'

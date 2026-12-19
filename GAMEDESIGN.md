@@ -1930,6 +1930,8 @@ Decisiones nuevas del usuario y cómo quedaron:
 
 ### Alojamiento para más jugadores (decidido: **tu PC + VPN**, gratis, no es web pública)
 
+> **Obsoleto (2026-12-17):** ZeroTier se quitó del proyecto. Vale la sección «Publicación en internet (2026-12-17)».
+
 - VPN tipo Tailscale/ZeroTier; cada amigo instala la VPN y el cliente. El servidor debe arrancar con `-resolveIp:<IP de la VPN>` (no `loopback`).
 - Puertos del juego 44405/44406 y 55901–55906 (chat 55980). **Nunca** exponer el 5000 (admin) ni PostgreSQL. Riesgo de CGNAT si se abriera a internet sin VPN.
 - Todos los amigos eligen el **mismo** game server de la lista. En el cliente: `config.ini` con `ServerIP` cambiado y sin credenciales guardadas (carpeta ~1,1 GB; zip sin `MuError.log` en `portal/downloads/EclipseArena-cliente.zip`).
@@ -1967,6 +1969,8 @@ Decisiones nuevas del usuario y cómo quedaron:
 **Lanzamiento público (opción B, después de la beta):** VPS, backups y monitoreo; repos privados nuevos (aún NO hecho; pedir confirmación antes); HTTPS y CAPTCHA en el registro; anti-trampa (niebla en servidor, validar paquetes `D5`, quitar `/moba*` a jugadores); moderación; cobros solo por cosméticos o donaciones; firmar el instalador.
 
 ## Sesión 2026-10-25 (noche): script único «iniciar todo» (hecho; ciclo completo del servidor pendiente de probar)
+
+> **Obsoleto (2026-12-17):** ZeroTier se quitó del proyecto. Vale la sección «Publicación en internet (2026-12-17)».
 
 - **`tools/iniciar-todo.ps1`** (no pide administrador): sin parámetros comprueba y arranca todo; lo que ya corre no se reinicia.
   1. ZeroTier: servicio activo, red `3efa5cb78ac86a4b` en `OK` y con la IP `172.27.71.8` (si no, se niega a seguir).
@@ -4616,6 +4620,8 @@ Cambios pedidos por el usuario (valen para ambos presets salvo que se diga):
 - Para publicar nuevas versiones: `gh release create vX.Y.Z-beta MuMoba-Setup.exe SHA256SUMS.txt --repo HizokaHub/mumoba-releases`.
 
 ### Decisión 2026-12-11: beta abierta con red ZeroTier pública
+
+> **Obsoleto (2026-12-17):** ZeroTier se quitó del proyecto. Vale la sección «Publicación en internet (2026-12-17)».
 - El usuario decidió **dejar la red «Eclipse Arena» pública** y abrir el juego a cualquiera. Release `v0.1.0-beta` **publicado** (ya no es borrador; sigue marcado pre-lanzamiento): `https://github.com/HizokaHub/mumoba-releases/releases/download/v0.1.0-beta/MuMoba-Setup.exe` (descarga sin sesión verificada). README del repo actualizado a «beta abierta».
 - **Límite del plan gratis de ZeroTier: 10 dispositivos** (anotado el 2026-10-25; confirmar en my.zerotier.com → Billing, el plan pudo cambiar). Hoy hay 2 miembros (servidor + otro): caben ~8 jugadores y, con la red pública, cualquiera puede ocupar cupos.
 - **Revisión de exposición (solo lectura, 2026-12-11):** el adaptador ZeroTier está en perfil de red **Privado** («Red 5»). Escuchan en todas las interfaces: 135/445 (RPC/SMB), 5432 (PostgreSQL, en `::`), 5357, 7680 y puertos del juego/portal. No hay regla de entrada habilitada para 445/139/5432, RDP (3389) no escucha y el admin (5000) no aparece (solo localhost). Sí hay reglas de «Detección de redes» UDP 137/138 (LocalSubnet, que incluye la subred ZeroTier) y reglas por programa abiertas a cualquier remoto (Steam, juegos, Claude, Asistencia remota, Plataforma de dispositivos conectados…). La regla «Eclipse Arena (ZeroTier)» sí está acotada a 172.27.0.0/16 y a 44405/44406/55901-55906/55980/8080.
@@ -4639,3 +4645,33 @@ Cambios pedidos por el usuario (valen para ambos presets salvo que se diga):
 - **Arrastrar sin caminar + ventana K (2026-12-11, noche, 6):** mientras se arrastra un recuadro de la barra (o un skill de la ventana K) con el botón apretado, el ratón ya no hace clic de caminar sobre el mundo (`CNewUISkillList::UpdateMouseEvent` devuelve «consumido» mientras dura el arrastre). La ventana K en MOBA ahora es una **cuadrícula de 14 columnas que se abre sobre la fila de arriba** (y 347, filas hacia arriba, no pisa el minimapa), y las insignias de mascotas (`MobaPetHud`) se centran sobre los nueve recuadros numerados.
 - **Oro y pociones de inicio, modo de teclas (2026-12-11, noche, 7):** (1) el campeón **empieza con 0 de oro** (`MobaCloneFactory`: `Money = 0`); la renta pasiva da **27 cada 5 s** (primer pago a los 5 s, no hay durante la cuenta atrás), y una poción pequeña cuesta 5 de oro (`PotionPackPrices`: 500/100), así que el primer goteo ya compra 5. (2) **Todos empiezan con 5 pociones** (`MobaCloneFactory.GiveStarterPotions`, constantes `StarterPotionCount`/`StarterPotionNumber`): Small Healing Potion +7 en la primera casilla de la mochila; el recuadro **D** (poteo automático) las muestra y las usa desde el primer segundo. Cuando se quiten las pociones de vida/maná sueltas (pendiente) hay que cambiar `StarterPotionNumber` por una compuesta. (3) **Modo de teclas:** nuevo `MobaBarSlots::Preset` — **MOBA (por defecto)**: los 4 skills de ataque van en **Q W E R** y los buffs/resto en 1-9; **Clásico (opcional)**: todos los skills en 1-9 y Q W E R libres. Se cambia con el comando del cliente **`/teclas moba`** / **`/teclas clasico`** (sin argumento muestra el modo); se guarda en `MobaBar.ini` `[Options] Preset=`. Lo que el jugador ya puso a mano en Q W E R no se pisa; un skill que ya no existe en la partida se reemplaza. Arreglado de paso un fallo grave: `Stored/SetStored` ahora cargan antes el layout de la clase (antes, el primer cambio guardaba los valores vacíos sobre el `.ini`). **Pendiente:** el panel de teclas completo (tabla acción→tecla) sigue sin programar; hoy el preset solo cambia dónde caen los skills.
 - **Tienda y paneles (2026-12-11, noche, 8):** (1) La **poción de inicio** pasa a ser la **Large Complex Potion** (14/40, +9, ×5; `StarterPotionNumber = 40`), la misma que vende la tienda. (2) **Consumibles de la tienda: solo la Large Complex Potion y la Ale** (14/9, ×3); se quitaron las pociones sueltas de vida/maná/escudo, el antídoto, el pergamino de portal y las pociones Bless/Soul (en `MobaShopCatalog`). Los bots siguen comprando pociones directo (`MobaBotEconomy`), sin pasar por el catálogo. (3) **Nada se dibuja detrás de la barra:** el panel de la tienda mide 380 (termina en y=384, la fila numerada empieza en 389; la columna BUILD pasó a filas de 32 y el pie a 76) y los recuadros SD/HP y AG/MP miden 136 (terminan en x=448, el inventario/personaje empiezan en 450). (4) **El mundo ya no se angosta al abrir una ventana:** en MOBA `GetScreenWidth()` devuelve siempre el ancho completo, así que el negro que quedaba bajo el inventario/personaje desapareció y el héroe no se corre al abrir paneles (los paneles tapan la derecha).
+
+## Publicación en internet (2026-12-17): mumobax.com, servidor en el PC del usuario
+
+**El detalle vive en [`docs/PUBLICACION_INTERNET.md`](docs/PUBLICACION_INTERNET.md)** (arquitectura, puertos, IP fija, cambio de IP, CAPTCHA, claves, instalador, capacidad medida y pendientes). Aquí solo el resumen:
+
+- Hasta el lanzamiento el servidor es el PC del usuario (riesgo aceptado). Web en https://mumobax.com por túnel de Cloudflare; juego en `juego.mumobax.com` con puertos reenviados en el router Movistar a 192.168.1.84 (IP fija desde el 2026-12-18).
+- **ZeroTier se eliminó del proyecto y de este PC (2026-12-17/18, decisión del usuario).** Las secciones antiguas de ZeroTier más arriba quedan solo como historia.
+- Hecho el 2026-12-17: el servidor y el portal se adaptan solos a un cambio de IP pública, CAPTCHA Turnstile en el registro (activo desde el 2026-12-18 con las claves de Cloudflare ya guardadas) y prueba de carga `/mobacarga`: **40 partidas 5v5 de bots a la vez con ~23 % de CPU y ~1 GB de RAM, sin llegar al límite**.
+- Pendiente: prueba del juego desde una conexión externa; medir con jugadores reales.
+
+### Impulso de velocidad desde la base (2026-12-18)
+
+Pedido del usuario tras jugar un 1v1: caminar de la base al carril «se hace eterno»; velocidad mejorada hasta la última torreta viva, como en LoL.
+
+- **Regla (`MobaRunBoost`, cada segundo en `MobaMatchTickPlugIn`):** un campeón vivo (personas y bots, no los maniquíes) anda **×1,5** mientras esté *detrás* de la torreta viva más adelantada de su equipo en el carril por el que va (carril más cercano; la posición se mide por distancia a lo largo del carril desde su base). Termina 1 casilla antes de la torreta; vuelve al retirarse detrás de ella. Si en ese carril no queda ninguna torreta propia, dura hasta la mitad del carril. Se multiplica con los frenos (hielo ×0,5 queda en ×0,75).
+- **Cómo se aplica:** elemento multiplicativo en `Stats.MovementSpeedFactor`; por eso el andador del servidor, el detector de velocidad y el paquete `D5 37` lo siguen solos.
+- **Cliente (rama `moba-camera`, `ZzzCharacter.cpp`):** el cliente camina solo, así que `CharacterMoveSpeed` toma `max(velocidad propia, velocidad del servidor)` para el héroe en la arena. El servidor ahora incluye al propio jugador en `D5 37`. Un cliente viejo no ve el impulso (el servidor lo adelantaría): se publica exigiendo actualizar.
+- **Ajustes:** `MobaRunBoost.Multiplier` (1,5) y `TilesBeforeTurret` (1). Pruebas: `MobaRunBoostTests`.
+- **Sin probar en juego.**
+
+## Revisión de bugs (2026-12-19)
+
+Bug de inventario con conexión lenta arreglado. Estado, lo cubierto y lo que falta: `docs/REVISION_BUGS_2026-12-19.md`. Pendiente: reiniciar el servidor, llevar el cliente nuevo al notebook y seguir la revisión.
+
+**Publicado el 2026-12-19 ~14:50:** servidor reiniciado con los arreglos y cliente 2612191452 (actualización obligatoria).
+
+**Pendientes para la próxima conversación:**
+1. Revisión de bugs: segunda pasada hecha (2026-12-19 tarde). Sus arreglos **no están en marcha** (falta reiniciar el servidor y publicar el cliente, con permiso del usuario). Lo que falta está en el documento de arriba. Incluye los arreglos del MU Helper (usuario, 2026-12-19: debe funcionar al 100 % también en la arena y consume zen; las pociones del kit del MU normal se venden y traspasan). Falta probarlo en juego y confirmar si debe atacar campeones enemigos (hoy solo súbditos y monstruos).
+2. Que el usuario confirme en el notebook, con datos móviles, que el inventario ya no se traba.
+3. MU normal (rama `mu-normal`, árbol `openmu-aram-medir`): la Reina de Hielo está programada y sin probar; siguen los jefes uno por uno (Balrog es el próximo), diciendo en cada uno cómo y dónde aparece. Ver `docs/mu-normal-plan-programacion.md` §6.18 y `docs/mu-normal-mapa-de-temas.md` §78.

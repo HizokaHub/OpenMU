@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     - Tarea "Eclipse Arena - iniciar todo", solo para tu usuario, SIN privilegios elevados (no pide UAC).
-    - Se dispara al iniciar sesion, con 60 s de espera para dar tiempo a ZeroTier y PostgreSQL.
-    - Si el script falla (p. ej. ZeroTier aun sin IP), Windows lo reintenta hasta 5 veces, una por minuto.
+    - Se dispara al iniciar sesion, con 60 s de espera para dar tiempo a la red y PostgreSQL.
+    - Si el script falla (p. ej. PostgreSQL aun sin arrancar), Windows lo reintenta hasta 5 veces, una por minuto.
     - Lo que ya este corriendo no se reinicia, asi que ejecutarla de mas es inofensivo.
     - Quitarla: .\tools\instalar-autoarranque.ps1 -Quitar
 #>

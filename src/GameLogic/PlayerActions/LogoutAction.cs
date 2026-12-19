@@ -18,6 +18,14 @@ public class LogoutAction
     /// <param name="logoutType">Type of the logout.</param>
     public async ValueTask LogoutAsync(Player player, LogoutType logoutType)
     {
+        if (logoutType == LogoutType.BackToCharacterSelection)
+        {
+            // The queue and the private rooms only notice a disconnection: without this, the player stayed in them while choosing
+            // another character, and a match found in the meantime could not be started.
+            await PlugIns.Moba.MobaQueueService.LeaveAsync(player).ConfigureAwait(false);
+            await PlugIns.Moba.MobaRooms.LeaveAsync(player).ConfigureAwait(false);
+        }
+
         await player.RemoveFromGameAsync().ConfigureAwait(false);
 
         if (logoutType == LogoutType.CloseGame)

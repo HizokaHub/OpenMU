@@ -76,6 +76,13 @@ public static class PlayerState
 
         EnteredWorld.PossibleTransitions.Add(PlayerState.Dead);
 
+        // Someone can be killed with a window open (the shop of the MOBA base, a pending request). Without these the death was never
+        // processed: no health left, not dead, no respawn.
+        NpcDialogOpened.PossibleTransitions.Add(PlayerState.Dead);
+        PartyRequest.PossibleTransitions.Add(PlayerState.Dead);
+        GuildRequest.PossibleTransitions.Add(PlayerState.Dead);
+        TradeRequested.PossibleTransitions.Add(PlayerState.Dead);
+
         EnteredWorld.PossibleTransitions.Add(PlayerState.CharacterSelection);
 
         // A map change can be started while the player is in the world, while it's dead (respawn on

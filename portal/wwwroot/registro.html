@@ -37,6 +37,7 @@
         <input id="email" type="email" maxlength="60" placeholder="para avisarte de novedades">
       </div>
       <p class="hint" style="margin-bottom:18px">Al crear la cuenta aceptas que este es un servidor privado de MU Online hecho por fans, sin fines de lucro, y que tu progreso puede reiniciarse durante la beta.</p>
+      <div class="field" id="captcha"></div>
       <button class="btn primary" id="submit" type="submit" style="width:100%;justify-content:center">Crear cuenta</button>
     </form>
   </div>
@@ -57,6 +58,20 @@
   await Site.mount({ id: 'register', title: 'Crear cuenta' });
   const $ = id => document.getElementById(id);
   if (!Site.config.registrationEnabled) { $('alert').textContent = 'El registro está cerrado por ahora.'; $('alert').classList.add('show'); $('submit').disabled = true; }
+
+  let captchaId = null, captchaAnswer = '';
+  if (Site.config.turnstileSiteKey) {
+    window.showCaptcha = () => {
+      captchaId = turnstile.render('#captcha', {
+        sitekey: Site.config.turnstileSiteKey, theme: 'dark', language: 'es',
+        callback: token => { captchaAnswer = token; },
+        'expired-callback': () => { captchaAnswer = ''; },
+      });
+    };
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=showCaptcha';
+    document.head.appendChild(script);
+  }
 
   let timer;
   $('login').addEventListener('input', () => {
@@ -87,11 +102,12 @@
     alertBox.classList.remove('show');
     const fail = text => { alertBox.textContent = text; alertBox.classList.add('show'); };
     if ($('pass').value !== $('pass2').value) { fail('Las contraseñas no coinciden.'); return; }
+    if (Site.config.turnstileSiteKey && !captchaAnswer) { fail('Completa la verificación antes de crear la cuenta.'); return; }
     $('submit').disabled = true;
     try {
       const r = await Site.api('/register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ login: $('login').value.trim(), password: $('pass').value, email: $('email').value.trim() }),
+        body: JSON.stringify({ login: $('login').value.trim(), password: $('pass').value, email: $('email').value.trim(), captcha: captchaAnswer }),
       });
       $('doneLogin').textContent = r.login;
       $('doneCode').textContent = r.securityCode;
@@ -101,6 +117,8 @@
     } catch (err) {
       fail(err.status === 429 ? 'Demasiados intentos desde tu conexión. Prueba más tarde.' : err.message);
       $('submit').disabled = false;
+      // cada respuesta de la verificación vale una sola vez
+      if (captchaId !== null) { captchaAnswer = ''; turnstile.reset(captchaId); }
     }
   });
 })();

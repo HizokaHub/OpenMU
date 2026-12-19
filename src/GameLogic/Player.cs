@@ -1392,6 +1392,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// </summary>
     public async ValueTask RemoveFromGameAsync()
     {
+        await this.CloseTradeIfNeededAsync().ConfigureAwait(false);
+
         if (this.Party is { } party)
         {
             await party.LeaveTemporarilyAsync(this).ConfigureAwait(false);
@@ -1775,9 +1777,20 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
     private async ValueTask OnDeathAsync(IAttacker? killer)
     {
+        // Death cancels a trade, too: the offered items would otherwise stay out of the inventory after the respawn. It has to
+        // happen before the state changes to dead, cancelling a trade brings the player back to "entered world".
+        await this.CloseTradeIfNeededAsync().ConfigureAwait(false);
+
         if (!await this.PlayerState.TryAdvanceToAsync(GameLogic.PlayerState.Dead).ConfigureAwait(false))
         {
             return;
+        }
+
+        // Death closes whatever NPC window was open: a later "close" from the client must not bring the dead back into the world.
+        if (this.OpenedNpc is not null)
+        {
+            this.OpenedNpc = null;
+            await this._storages.RestoreTemporaryStorageItemsAsync().ConfigureAwait(false);
         }
 
         await this._movement.StopWalkingAsync().ConfigureAwait(false);
@@ -2190,8 +2203,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
     private async ValueTask CloseTradeIfNeededAsync()
     {
+        // A requested trade counts too: otherwise the other side waits for an answer which never comes and stays
+        // unable to trade or talk to an NPC until it logs in again.
         if (this.PlayerState.CurrentState == GameLogic.PlayerState.TradeButtonPressed
-            || this.PlayerState.CurrentState == GameLogic.PlayerState.TradeOpened)
+            || this.PlayerState.CurrentState == GameLogic.PlayerState.TradeOpened
+            || this.PlayerState.CurrentState == GameLogic.PlayerState.TradeRequested)
         {
             var cancelAction = new TradeCancelAction();
             await cancelAction.CancelTradeAsync(this).ConfigureAwait(false);

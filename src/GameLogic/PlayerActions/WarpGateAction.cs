@@ -42,6 +42,12 @@ public class WarpGateAction
             return false;
         }
 
+        if (PlugIns.Moba.MobaCloneRules.BlocksLeavingTheArena(player, enterGate.TargetGate.Map))
+        {
+            await player.ShowBlueMessageAsync(PlugIns.Moba.MobaCloneRules.Message).ConfigureAwait(false);
+            return false;
+        }
+
         if (PlugIns.Moba.MobaLorenciaLock.Blocks(player, enterGate.TargetGate.Map))
         {
             await player.ShowBlueMessageAsync(PlugIns.Moba.MobaLorenciaLock.Message).ConfigureAwait(false);

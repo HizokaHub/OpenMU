@@ -25,7 +25,7 @@ public class BuyRequestAction
     public async ValueTask BuyItemAsync(Player player, Player requestedPlayer, byte slot)
     {
         using var loggerScope = player.Logger.BeginScope(this.GetType());
-        if (requestedPlayer.IsTemplatePlayer || player.IsTemplatePlayer)
+        if (requestedPlayer.IsTemplatePlayer || player.IsTemplatePlayer || requestedPlayer.IsMobaClone || player.IsMobaClone)
         {
             await player.InvokeViewPlugInAsync<IPlayerShopBuyRequestResultPlugIn>(p => p.ShowResultAsync(requestedPlayer, ItemBuyResult.ItemBlock, null)).ConfigureAwait(false);
             return;
@@ -80,15 +80,35 @@ public class BuyRequestAction
                 return;
             }
 
+            // The item, its price and the free space are read again under the lock: the seller may have changed what is in the slot
+            // or its price in the meantime, and the price read before must not be used for another item.
             item = requestedPlayer.ShopStorage.GetItem(slot);
-            if (item is null)
+            if (item?.StorePrice is not { } currentPrice)
             {
                 await player.InvokeViewPlugInAsync<IPlayerShopBuyRequestResultPlugIn>(p => p.ShowResultAsync(requestedPlayer, ItemBuyResult.InvalidShopSlot, null)).ConfigureAwait(false);
                 return;
             }
 
+            if (currentPrice != itemPrice)
+            {
+                await player.InvokeViewPlugInAsync<IPlayerShopBuyRequestResultPlugIn>(p => p.ShowResultAsync(requestedPlayer, ItemBuyResult.NameMismatchOrPriceMissing, null)).ConfigureAwait(false);
+                await player.InvokeViewPlugInAsync<Views.PlayerShop.IShowShopItemListPlugIn>(p => p.ShowShopItemListAsync(requestedPlayer, true)).ConfigureAwait(false);
+                return;
+            }
+
+            freeslot = player.Inventory?.CheckInvSpace(item);
+            if (freeslot is null)
+            {
+                await player.InvokeViewPlugInAsync<IPlayerShopBuyRequestResultPlugIn>(p => p.ShowResultAsync(requestedPlayer, ItemBuyResult.MoneyOverflowOrNotEnoughSpace, null)).ConfigureAwait(false);
+                return;
+            }
+
             player.Logger.LogDebug("BuyRequest, Item Price: {0}", itemPrice);
-            if (player.TryRemoveMoney(itemPrice))
+            if (!player.TryRemoveMoney(itemPrice))
+            {
+                await player.InvokeViewPlugInAsync<IPlayerShopBuyRequestResultPlugIn>(p => p.ShowResultAsync(requestedPlayer, ItemBuyResult.LackOfMoney, null)).ConfigureAwait(false);
+            }
+            else
             {
                 if (requestedPlayer.TryAddMoney(itemPrice))
                 {

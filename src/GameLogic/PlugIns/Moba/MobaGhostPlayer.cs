@@ -80,7 +80,23 @@ public sealed class MobaGhostPlayer : OfflinePlayer
     /// <param name="gameContext">The game context of the session which disconnected.</param>
     /// <param name="handover">What the session left.</param>
     /// <returns>A task which completes when the ghost stands in the arena.</returns>
-    public static async Task SpawnAsync(IGameContext gameContext, Handover handover)
+    public static Task SpawnAsync(IGameContext gameContext, Handover handover)
+    {
+        var pending = SpawnCoreAsync(gameContext, handover);
+        handover.State.PendingGhost = pending;
+        return pending;
+    }
+
+    /// <summary>
+    /// Waits for a ghost which is still being prepared: coming back does not skip the respawn wait, and there is never
+    /// a ghost and a player of the same champion at once.
+    /// </summary>
+    /// <param name="state">The champion.</param>
+    /// <returns>A task.</returns>
+    public static Task WaitForPendingAsync(MobaChampionState state)
+        => state.PendingGhost ?? Task.CompletedTask;
+
+    private static async Task SpawnCoreAsync(IGameContext gameContext, Handover handover)
     {
         try
         {
@@ -89,6 +105,12 @@ public sealed class MobaGhostPlayer : OfflinePlayer
                 // Disconnecting does not skip the respawn wait: the ghost shows up when it would have.
                 var arenaMap = handover.Arena ?? await gameContext.GetMapAsync(MobaCloneFactory.ArenaMapNumber, false).ConfigureAwait(false);
                 await Task.Delay(MobaRespawn.FullDelayOf(handover.State, MobaArena.Of(arenaMap))).ConfigureAwait(false);
+
+                // It respawns at its base, not where it died.
+                var shop = MobaLayout.ShopOf(handover.State.Team);
+                var baseSpot = MobaLayout.NearestWalkable(shop.X, shop.Y);
+                handover.CloneCharacter.PositionX = (byte)baseSpot.X;
+                handover.CloneCharacter.PositionY = (byte)baseSpot.Y;
             }
 
             if (!MobaMatchRegistry.TryGetState(handover.Account.GetId(), out var state) || !ReferenceEquals(state, handover.State))

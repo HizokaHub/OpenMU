@@ -26,15 +26,16 @@ public class TradeMoneyAction
             return;
         }
 
-        // Check if the Player got enough Zen/Money
-        if (player.Money < moneyAmount)
+        // Check if the Player got enough Zen/Money. What is already offered in this trade still belongs to the player, so it
+        // counts: the client allows raising the offer up to the total, and only counting the loose money left it without answer.
+        var available = (long)player.Money + player.TradingMoney;
+        if (available < moneyAmount)
         {
             return;
         }
 
         // Add the Money to the Trade
-        player.TryAddMoney(player.TradingMoney);
-        player.TryAddMoney((int)(-1 * moneyAmount));
+        player.Money = (int)Math.Min(available - moneyAmount, int.MaxValue);
         player.TradingMoney = (int)moneyAmount;
         await player.InvokeViewPlugInAsync<IUpdateMoneyPlugIn>(p => p.UpdateMoneyAsync()).ConfigureAwait(false);
         await player.InvokeViewPlugInAsync<IRequestedTradeMoneyHasBeenSetPlugIn>(p => p.RequestedTradeMoneyHasBeenSetAsync()).ConfigureAwait(false);

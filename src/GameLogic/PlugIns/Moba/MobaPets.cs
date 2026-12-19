@@ -371,6 +371,27 @@ public static class MobaPets
     /// <returns><see langword="true"/> for the Dark Horse.</returns>
     public static bool IsHorse(ItemDefinition definition) => definition.Group == 13 && definition.Number == HorseNumber;
 
+    /// <summary>Shows the horse and the raven switched on from the bag again, after the client rebuilt its inventory.</summary>
+    /// <param name="player">The player.</param>
+    /// <returns>A task.</returns>
+    public static async ValueTask RefreshAppearanceAsync(Player player)
+    {
+        if (!ActiveByPlayer.TryGetValue(player, out var active))
+        {
+            return;
+        }
+
+        if (active.Horse is { } horse)
+        {
+            await ShowAppearanceAsync(player, horse).ConfigureAwait(false);
+        }
+
+        if (active.Raven is { } raven)
+        {
+            await ShowAppearanceAsync(player, raven).ConfigureAwait(false);
+        }
+    }
+
     /// <summary>Whether the Dark Raven of the champion is switched on (from the inventory).</summary>
     /// <param name="player">The champion.</param>
     /// <returns><see langword="true"/> while it works.</returns>

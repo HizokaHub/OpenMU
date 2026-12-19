@@ -8,7 +8,7 @@ MED=logs/f10_medir_30_20261206b.log
 
 normal() {
     powershell -NoProfile -ExecutionPolicy Bypass -File tools/iniciar-todo.ps1 -Parar -Forzar | tail -2
-    # El servidor normal si necesita ZeroTier: si justo hay un corte, reintenta cada 2 min (hasta 6 h).
+    # El servidor normal necesita internet (IP publica): si justo hay un corte, reintenta cada 2 min (hasta 6 h).
     # La salida va a un archivo y no a una tuberia: el servidor que arranca la heredaria y el script quedaria colgado.
     for _ in $(seq 1 180); do
         if powershell -NoProfile -ExecutionPolicy Bypass -File tools/iniciar-todo.ps1 > logs/f10_normal_20261206b.log 2>&1; then

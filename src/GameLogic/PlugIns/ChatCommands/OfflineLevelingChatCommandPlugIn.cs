@@ -45,6 +45,12 @@ public sealed class OfflineLevelingChatCommandPlugIn : IChatCommandPlugIn
             return;
         }
 
+        if (player.IsMobaClone)
+        {
+            await player.ShowBlueMessageAsync(Moba.MobaCloneRules.Message).ConfigureAwait(false);
+            return;
+        }
+
         if (!player.IsAlive)
         {
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.OfflineLevelingMustBeAlive)).ConfigureAwait(false);

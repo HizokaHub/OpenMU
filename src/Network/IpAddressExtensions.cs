@@ -36,4 +36,39 @@ public static class IpAddressExtensions
         _localIpAddresses ??= Dns.GetHostAddresses(Dns.GetHostName()).ToHashSet();
         return _localIpAddresses.Contains(address);
     }
+
+    /// <summary>
+    /// Determines whether the address belongs to this host or to a private network (LAN or VPN).
+    /// </summary>
+    /// <param name="address">The address.</param>
+    /// <returns>
+    ///   <c>true</c> for loopback and private IPv4 addresses (10/8, 172.16/12, 192.168/16); otherwise, <c>false</c>.
+    /// </returns>
+    public static bool IsOnPrivateNetwork([NotNullWhen(true)] this IPAddress? address)
+    {
+        if (address is null)
+        {
+            return false;
+        }
+
+        if (address.IsIPv4MappedToIPv6)
+        {
+            address = address.MapToIPv4();
+        }
+
+        if (IPAddress.IsLoopback(address))
+        {
+            return true;
+        }
+
+        if (address.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork)
+        {
+            return false;
+        }
+
+        var bytes = address.GetAddressBytes();
+        return bytes[0] == 10
+            || (bytes[0] == 172 && bytes[1] is >= 16 and <= 31)
+            || (bytes[0] == 192 && bytes[1] == 168);
+    }
 }

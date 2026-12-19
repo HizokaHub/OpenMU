@@ -1,19 +1,15 @@
 <#
 .SYNOPSIS
-    Levanta (o detiene) todo Eclipse Arena en este PC: comprueba ZeroTier, firewall y PostgreSQL, y arranca el servidor y el portal.
+    Levanta (o detiene) todo Eclipse Arena en este PC: comprueba firewall y PostgreSQL, y arranca el servidor y el portal.
 
 .DESCRIPTION
     Sin parametros: arranca todo.
-      1. ZeroTier: servicio activo, red 3efa5cb78ac86a4b en estado OK y con la IP 172.27.71.8.
-      2. Firewall: existe y esta activa la regla "Eclipse Arena (ZeroTier)" (se crea con tools\open-firewall-zerotier.ps1).
-      3. PostgreSQL escuchando en 5432.
-      4. Servidor del juego: MUnique.OpenMU.Startup.exe -autostart -resolveIp:172.27.71.8 (espera al puerto 44406).
-      5. Portal web en el puerto 8080.
+      1. Firewall: existe y esta activa la regla "MU MOBA (internet)" (se crea con tools\open-firewall-internet.ps1).
+      2. PostgreSQL escuchando en 5432.
+      3. Servidor del juego: MUnique.OpenMU.Startup.exe -autostart -resolveIp:public (espera al puerto 44406).
+      4. Portal web en los puertos 8080 (local) y 8081 (publico, por el tunel de Cloudflare).
     Lo que ya este corriendo se deja como esta (no se reinicia).
 
-    -AprobarAmigos <min>  Ademas lanza tools\zt-auto-approve.ps1 durante <min> minutos (ventana minimizada) para que los
-              amigos que se unen a la red ZeroTier queden autorizados solos. Necesita el token en %USERPROFILE%\.zerotier-token.
-              Termina sola al acabar la ventana; -Parar la corta antes.
     -Estado   Solo informa: no arranca ni detiene nada.
     -Parar    Detiene el portal y apaga el servidor con limpieza (Ctrl+C + confirmacion, como a mano). Se niega si hay
               jugadores conectados, salvo con -Forzar. Los procesos se identifican por su PUERTO (nunca por nombre).
@@ -30,10 +26,7 @@ param(
     [switch]$Parar,
     [switch]$Estado,
     [switch]$Forzar,
-    [switch]$SinPortal,
-    [int]$AprobarAmigos = 0,
-    [string]$VpnIp = '172.27.71.8',
-    [string]$NetworkId = '3efa5cb78ac86a4b'
+    [switch]$SinPortal
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,8 +37,7 @@ $portalExe = Join-Path $portalDir 'bin\Debug\net10.0\MuMobaPortal.exe'
 $logDir = Join-Path $root 'logs'
 $gamePort = 44406
 $portalPort = 8080
-$firewallRule = 'Eclipse Arena (ZeroTier)'
-$ztCli = 'C:\ProgramData\ZeroTier\One\zerotier-one_x64.exe'
+$firewallRule = 'MU MOBA (internet)'
 
 function Ok($t)    { Write-Host "  [OK]    $t" -ForegroundColor Green }
 function Aviso($t) { Write-Host "  [AVISO] $t" -ForegroundColor Yellow }
@@ -89,27 +81,13 @@ function Limpiar-LogsAntiguos {
 
 # --- Comprobaciones ---------------------------------------------------------------------------
 
-function Test-ZeroTier {
-    $svc = Get-Service ZeroTierOneService -ErrorAction SilentlyContinue
-    if (-not $svc -or $svc.Status -ne 'Running') {
-        Mal 'El servicio de ZeroTier no esta activo (ZeroTierOneService). Iniciarlo exige administrador: abre ZeroTier desde el menu Inicio o ejecuta "Start-Service ZeroTierOneService" como administrador.'
-        return $false
-    }
-    $linea = (& $ztCli -q listnetworks 2>&1 | Where-Object { $_ -match $NetworkId } | Select-Object -First 1)
-    if (-not $linea) { Mal "Este PC no esta unido a la red $NetworkId. Ejecuta: zerotier-cli join $NetworkId"; return $false }
-    if ($linea -notmatch '\sOK\s') { Mal "La red ZeroTier no esta en estado OK: $linea (revisa que este PC este autorizado en my.zerotier.com)"; return $false }
-    if ($linea -notmatch [regex]::Escape($VpnIp)) { Mal "La red esta OK pero este PC no tiene la IP $VpnIp ($linea). Los amigos y el portal usan esa IP: no sigo."; return $false }
-    Ok "ZeroTier: red $NetworkId OK, IP $VpnIp"
-    return $true
-}
-
 function Test-Firewall {
     # netsh funciona sin administrador (Get-NetFirewallRule no ve las reglas sin permisos elevados).
     # El texto de salida depende del idioma de Windows, asi que se leen los campos por su posicion en vez de por etiqueta.
     $salida = @(& netsh advfirewall firewall show rule name="$firewallRule" 2>&1 | ForEach-Object { "$_" })
     $lineas = @($salida | Where-Object { $_ -match '^\S[^:]*:\s+\S' })
     if ($LASTEXITCODE -ne 0 -or $lineas.Count -lt 3) {
-        Aviso "Falta la regla de firewall '$firewallRule': los amigos no podran conectar. Crearla (pide UAC): .\tools\open-firewall-zerotier.ps1"
+        Aviso "Falta la regla de firewall '$firewallRule': los jugadores no podran conectar. Crearla (pide UAC): .\tools\open-firewall-internet.ps1"
         return $false
     }
     $habilitada = ($lineas[1] -split ':', 2)[1].Trim()
@@ -126,16 +104,6 @@ function Test-Postgres {
     return $false
 }
 
-# La aprobacion automatica se identifica por el PID guardado, comprobando ademas que ese PID sea de zt-auto-approve.
-$aprobarPidFile = Join-Path $logDir 'zt-auto-approve.pid'
-function Get-PidAprobacion {
-    if (-not (Test-Path $aprobarPidFile)) { return $null }
-    $id = [int](Get-Content $aprobarPidFile -ErrorAction SilentlyContinue | Select-Object -First 1)
-    $p = Get-CimInstance Win32_Process -Filter "ProcessId=$id" -ErrorAction SilentlyContinue
-    if ($p -and $p.CommandLine -match 'zt-auto-approve') { return $id }
-    return $null
-}
-
 function Get-EstadoPortal {
     try { return Invoke-RestMethod -Uri "http://127.0.0.1:$portalPort/api/status" -TimeoutSec 5 } catch { return $null }
 }
@@ -146,8 +114,7 @@ function Show-Estado {
     if ($pidJuego) { Ok "Servidor del juego corriendo (PID $pidJuego, puerto $gamePort)" } else { Mal "Servidor del juego parado (nadie escucha en $gamePort)" }
     if ($pidPortal) { Ok "Portal corriendo (PID $pidPortal, puerto $portalPort)" } else { Mal "Portal parado (nadie escucha en $portalPort)" }
     $st = if ($pidPortal) { Get-EstadoPortal } else { $null }
-    $pidAprob = Get-PidAprobacion
-    if ($pidAprob) { Ok "Aprobacion automatica de amigos ACTIVA (PID $pidAprob)" } else { Write-Host '  [--]    Aprobacion automatica de amigos inactiva' }
+    if (Get-Process cloudflared -ErrorAction SilentlyContinue) { Ok 'Tunel de Cloudflare activo (https://mumobax.com)' } else { Write-Host '  [--]    Tunel de Cloudflare parado (mumobax.com no responde)' }
     if ($st) { Write-Host ("  Jugadores: {0}   En partida: {1}   Servidor visible desde el portal: {2}" -f $st.players, $st.inMatch, $st.online) }
 }
 
@@ -155,7 +122,7 @@ function Show-Estado {
 
 if ($Estado) {
     Paso 'Comprobaciones'
-    [void](Test-ZeroTier); [void](Test-Firewall); [void](Test-Postgres)
+    [void](Test-Firewall); [void](Test-Postgres)
     Paso 'Procesos'
     Show-Estado
     return
@@ -177,16 +144,15 @@ if ($Parar) {
         if (-not $st) { Aviso 'No pude consultar cuantos jugadores hay (portal parado o sin esquema moba); sigo con la parada.' }
     }
 
-    $pidAprob = Get-PidAprobacion
-    if ($pidAprob) { Stop-Process -Id $pidAprob -Force -ErrorAction SilentlyContinue; Ok "Aprobacion automatica detenida (PID $pidAprob)" }
-    Remove-Item $aprobarPidFile -Force -ErrorAction SilentlyContinue
-
     if ($pidPortal) {
         Stop-Process -Id $pidPortal -ErrorAction SilentlyContinue
         Start-Sleep -Seconds 1
         if (Get-PidDelPuerto $portalPort) { Stop-Process -Id $pidPortal -Force -ErrorAction SilentlyContinue }
         Ok "Portal detenido (PID $pidPortal)"
     } else { Ok 'Portal ya estaba parado' }
+
+    $tunel = Get-Process cloudflared -ErrorAction SilentlyContinue
+    if ($tunel) { $tunel | Stop-Process -Force; Ok 'Tunel de Cloudflare detenido' }
 
     if ($pidJuego) {
         # 1) archivo-senal (funciona aunque el servidor no tenga consola o ignore Ctrl+C); 2) Ctrl+C + confirmacion; 3) a la fuerza.
@@ -214,13 +180,10 @@ if ($Parar) {
 # --- Arrancar ---------------------------------------------------------------------------------
 
 Paso '1/3  Comprobaciones'
-$resolverIp = $VpnIp
-if (-not (Test-ZeroTier)) {
-    # En modo de pedidos (calibracion y mediciones, sin cliente) no hace falta la VPN: un corte de internet no debe frenarlas.
-    if (-not $env:MOBA_DUEL_JOBS) { exit 1 }
-    Aviso 'Modo de pedidos: sigo sin ZeroTier, con el servidor solo en este PC.'
-    $resolverIp = 'loopback'
-}
+# El servidor anuncia la IP publica (jugadores de internet). A los de este PC o de la casa el connect server les
+# devuelve la direccion por la que se conectaron. En modo de pedidos (calibracion y mediciones, sin cliente) se queda
+# solo en este PC: asi un corte de internet no las frena.
+$resolverIp = if ($env:MOBA_DUEL_JOBS) { 'loopback' } else { 'public' }
 if (-not (Test-Postgres)) { exit 1 }
 [void](Test-Firewall)
 if (-not (Test-Path $serverExe)) { Mal "No existe $serverExe. Compila la solucion primero (dotnet build)."; exit 1 }
@@ -252,22 +215,19 @@ elseif (Get-PidDelPuerto $portalPort) {
     else { Mal "El portal no abrio el puerto $portalPort en 30 s. Revisa logs\portal.log y logs\portal.err.log"; exit 1 }
 }
 
-if ($AprobarAmigos -gt 0) {
-    Paso 'Aprobacion automatica de amigos'
-    $tokenFile = Join-Path $env:USERPROFILE '.zerotier-token'
-    if (Get-PidAprobacion) { Ok "Ya estaba activa (PID $(Get-PidAprobacion)); no la toco." }
-    elseif (-not ($env:ZEROTIER_TOKEN -or (Test-Path $tokenFile))) { Aviso "Falta el token de ZeroTier ($tokenFile): no activo la aprobacion automatica." }
+# Web publica (https://mumobax.com): tunel de Cloudflare hacia el puerto publico del portal. Se configura en %USERPROFILE%\.cloudflared\config.yml.
+$cloudflared = 'C:\Program Files (x86)\cloudflared\cloudflared.exe'
+if (-not $SinPortal -and (Test-Path $cloudflared) -and (Test-Path (Join-Path $env:USERPROFILE '.cloudflared\config.yml'))) {
+    if (Get-Process cloudflared -ErrorAction SilentlyContinue) { Ok 'Tunel de Cloudflare ya activo' }
     else {
-        New-Item -ItemType Directory -Force $logDir | Out-Null
-        $script = Join-Path $PSScriptRoot 'zt-auto-approve.ps1'
-        $p = Start-Process powershell.exe -WindowStyle Minimized -PassThru `
-            -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$script`"", '-Minutes', $AprobarAmigos
-        Set-Content $aprobarPidFile $p.Id
-        Ok "Aprobacion automatica activa durante $AprobarAmigos min (PID $($p.Id)); termina sola."
+        Rotar-Log 'tunel'
+        Start-Process -FilePath $cloudflared -ArgumentList 'tunnel', 'run' -WindowStyle Minimized `
+            -RedirectStandardOutput (Join-Path $logDir 'tunel.log') -RedirectStandardError (Join-Path $logDir 'tunel.err.log')
+        Ok 'Tunel de Cloudflare arrancado (https://mumobax.com)'
     }
 }
 
 Paso 'Resumen'
 Show-Estado
-Write-Host "`n  Web para los amigos (solo dentro de la VPN): http://${VpnIp}:$portalPort" -ForegroundColor Green
-Write-Host '  Amigos nuevos: .\tools\iniciar-todo.ps1 -AprobarAmigos 60   |   Parar todo: .\tools\iniciar-todo.ps1 -Parar'
+Write-Host "`n  Web publica: https://mumobax.com   |   Web en este PC: http://localhost:$portalPort" -ForegroundColor Green
+Write-Host '  Parar todo: .\tools\iniciar-todo.ps1 -Parar'
