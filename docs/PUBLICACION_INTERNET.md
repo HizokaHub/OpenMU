@@ -1,6 +1,6 @@
 # MU MOBA en internet: mumobax.com, servidor en el PC del usuario
 
-Estado al **2026-12-18**. Documento operativo: cómo está publicado, cómo se levanta, qué claves faltan y qué se midió. El diseño del juego sigue en `GAMEDESIGN.md`.
+Estado al **2026-12-19**. Documento operativo: cómo está publicado, cómo se levanta, qué claves faltan y qué se midió. El diseño del juego sigue en `GAMEDESIGN.md`.
 
 ## 1. Decisiones
 
@@ -52,8 +52,15 @@ Guardadas en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git, permisos so
 ## 7. Levantar y parar
 
 - `tools\iniciar-todo.ps1` arranca todo (servidor, portal, túnel); lo ya corriendo no se reinicia. `-Estado` solo informa; `-Parar` apaga con limpieza y se niega si hay jugadores (salvo `-Forzar`); `-SinPortal` solo el servidor.
-- Arranca solo al iniciar sesión con la tarea programada «Eclipse Arena - iniciar todo» (`tools/instalar-autoarranque.ps1`).
+- **Arranca al encender el PC, sin que nadie inicie sesión** (2026-12-19): tarea «Eclipse Arena - iniciar todo» en modo S4U (`tools/instalar-autoarranque.ps1`), 90 s tras el arranque y también al iniciar sesión. Windows no guarda la contraseña ni abre sesión solo: la pantalla queda bloqueada. PostgreSQL es un servicio automático. Los procesos corren en la sesión 0 (sin ventanas); se controlan igual con `-Estado` y `-Parar`.
+- **Tras un corte de luz** el PC además tiene que encenderse solo: es un ajuste de la BIOS («Restore on AC Power Loss» → Power On), que solo puede cambiar el usuario.
 - Para recompilar el servidor hay que pararlo antes (los archivos quedan en uso).
+
+## 7.1 Copias de la base de datos
+
+- Tarea «Eclipse Arena - backup de la base de datos», cada día a las 04:30 (S4U; si el PC estaba apagado, en cuanto pueda), `tools/backup-db.ps1`.
+- Se guarda en `openmu-aram\backups\` (disco C:) **y una segunda copia idéntica en `E:\Respaldos MU MOBA\`** (otro disco físico), comprobada con huella. Rotan a los 14 días (mínimo 5 copias).
+- Restaurar: servidor parado y `pg_restore -h localhost -U postgres -d openmu --clean --if-exists <archivo.dump>`.
 
 ## 8. Instalador y actualizaciones
 
@@ -79,7 +86,15 @@ Guardadas en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git, permisos so
 
 Sin descartes de turnos en ningún escalón. **No se llegó al límite** (40 es el máximo del comando). No está medido: el tráfico hacia jugadores reales (lo que gasta cada cliente y la subida de internet de la casa), las partidas avanzadas ni muchas horas seguidas. La diferencia entre la tanda de 1-10 y la de 16-40 (salto de 1 % a 12 %) no tiene explicación medida.
 
-## 11. Pendientes
+## 11. Prueba con un amigo en un PC limpio
+
+Mensaje para enviarle:
+
+> Entra a https://mumobax.com, pulsa «Descargar» e instala MuMoba-Setup.exe. Si Windows dice «Windows protegió tu PC», pulsa «Más información» → «Ejecutar de todas formas» (no está firmado). Crea tu cuenta en «Crear cuenta», abre el juego (la primera vez se actualiza solo) y avísame cuando estés dentro.
+
+Antes de que entre: su personaje nuevo no puede entrar a la arena (pide nivel 400 y clase Master), así que hay que prepararlo como se hizo con `ADMIN`. Mientras juegan, correr `tools\medir-trafico.ps1` (deja `logs\trafico_*.csv` y muestra promedio y máximo de subida y de CPU). Anotar: si instaló sin errores (DLL de Visual C++), si conectó, si hubo cortes y la subida máxima con dos humanos.
+
+## 12. Pendientes
 
 1. ~~Prueba del juego desde una conexión externa~~ **Hecha (2026-12-18):** el usuario entró con datos móviles desde su notebook, vio que se movía bien y jugó un 1v1 completo sin cortes. Para entrar se le dio a su personaje `ADMIN` cuenta GM, Blade Master nivel 400 y set Leather +15 (la arena pide nivel 400 y clase Master). Sigue sin medir el tráfico de varios jugadores reales.
 2. Probar de verdad el cambio automático de IP: solo se verá cuando la IP pública cambie (el portal revisa cada 5 min y hoy coincide).
