@@ -119,7 +119,7 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 | B2 | Fórmulas de daño, defensa, esquiva, acierto y vida con la curva, buffs, combo del BM y pociones (todo apagado: opción «Use the new combat formulas») | Duelo con apuesta, daño entre jugadores, invocaciones, iconos y ventana del personaje en el cliente |
 | B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Jaulas, mapas fuertes, Kalima, jefes (la tabla de vida y daño ya está, con las fórmulas de B2) |
 | B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
-| B5 | Comerciantes pagan la décima parte, poción grande a 5.000, tiendas del primer escalón y habilidades en tiendas (plug-in «MU normal: shops», §6.14) | Entradas a 200.000 (van con las salas de B7), kit de bienvenida, mercado global |
+| B5 | Comerciantes pagan la décima parte, poción grande a 5.000, tiendas del primer escalón y habilidades en tiendas (plug-in «MU normal: shops», §6.14), kit de bienvenida (§6.15) | Entradas a 200.000 (van con las salas de B7), mercado global |
 | B6 | Gremio 25, alianza 3, `/post` respeta el silencio, freno de chat, `/reportar`, `/sugerencia`, `/bloquear`, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás, PK libre (zen 3/6/10 %, límite del 70 %, +2 % EXP al PK, sin guardias) | Cargos de gremio, `/horas` y tope de 10 h, moderación |
 | B7 | Calendario en hora de Chile (Blood, Chaos y Devil Square cada 2 h, White Wizard 2 al día, sin dragón rojo), Devil Square premia al mejor | Salas por rango, premios, invasión dorada por rango, jefes en el calendario, el resto de eventos |
 | B8 | — | Todo |
@@ -336,3 +336,17 @@ Plug-in de datos opcional «MU normal: shops» (versión 207; aplicar en el pane
 **Ojo:** algunas tiendas originales ya se solapaban en la grilla (dato del juego); el plug-in no agrega solapes nuevos. Los comerciantes no cambian de lugar en el cliente; falta ver en juego cómo se acomoda la ventana de tienda con más objetos.
 
 **Medidor:** `tools/mu_medicion -- tiendas` escribe `tiendas.csv` (lo que vende cada comerciante, con precio) y `habilidades.csv` (todos los objetos de habilidad con clases, nivel y precio).
+
+### 6.15 Kit de bienvenida (2026-12-18, mapa §63 punto 6 y «detalles chicos»)
+
+Programado en el servidor (se enciende solo con las reglas del MU normal, opción «Welcome kit for new characters», encendida por defecto) y probado con pruebas automáticas. **No necesita actualización de datos.** Sin probar en juego.
+
+**Qué recibe un personaje nuevo:**
+- **Set del primer escalón de su clase, puesto, con suerte y +4 de opción, nivel +0:** Dark Wizard Pad; Dark Knight, Magic Gladiator, Dark Lord y Rage Fighter Leather; Elfa Vine; Summoner Mistery. El Magic Gladiator queda sin casco y el Rage Fighter sin guantes, porque esos sets no tienen esas piezas para ellos.
+- **Arma:** las que no tenían: Dark Wizard Skull Staff, Summoner Mistery Stick y Rage Fighter dos Sacred Glove. Las demás clases conservan la que ya reciben (hacha, arco con flechas, espada y escudo).
+- **50 Large Complex y 50 Large Mana** en la mochila, y las teclas Q y W quedan en esas dos pociones.
+- **100.000 zen en el primer personaje de cada cuenta** (opción en el panel; el segundo y siguientes no reciben zen).
+
+**Reglas de las piezas del kit:** no piden fuerza ni agilidad (si no, nadie las podría usar en nivel 1: el Leather pide 80 de fuerza y un caballero nuevo tiene 28); solo piden la clase. No se pueden vender, tirar, intercambiar ni guardar en el baúl. Se marcan con un valor especial en un campo que los objetos normales no usan (experiencia de mascota), así que no hizo falta cambiar la base de datos.
+
+**Límites:** las pociones no llevan la marca (se juntan con otras pilas), así que se podrían intercambiar; valen 250.000 zen cada pila a 5.000, pero a quien las regale le dura poco. Crear y borrar el primer personaje de una cuenta da el zen cada vez (son 100.000, unos 2 minutos de caza). Los anillos del guerrero (40 y 80) siguen igual: falta cambiarlos para que entreguen piezas de la clase.
