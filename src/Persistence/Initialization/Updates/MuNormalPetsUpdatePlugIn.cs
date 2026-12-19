@@ -27,7 +27,7 @@ public class MuNormalPetsUpdatePlugIn : UpdatePlugInBase, IOptionalConfiguration
     /// <summary>
     /// The plug in description.
     /// </summary>
-    internal const string PlugInDescription = "The pets get the reduced bonuses of the MU normal game (the same as when carried in the inventory). Apply after \"MU normal: base rules\". Only for the MU normal server.";
+    internal const string PlugInDescription = "Stores the reduced pet bonuses of the MU normal game in the database. Not needed: the MU normal server already sets these numbers in memory on its own. Only for the MU normal server.";
 
     private const byte PetGroup = 13;
 

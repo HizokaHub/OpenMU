@@ -63,6 +63,42 @@ public class MuNormalPetsTest
         Assert.That(MuNormalPets.GetReceiveFactor(rules, player), Is.EqualTo(0.95 * 0.92).Within(0.001));
     }
 
+    /// <summary>
+    /// The pet in the pet slot gets the numbers of MU normal, in memory, and only once.
+    /// </summary>
+    [Test]
+    public void ConfiguredPetsGiveTheReducedNumbers()
+    {
+        var configuration = new Mock<GameConfiguration>();
+        configuration.SetupAllProperties();
+        var items = new List<ItemDefinition>();
+        configuration.Setup(c => c.Items).Returns(items);
+        configuration.Setup(c => c.Attributes).Returns(new List<AttributeDefinition>());
+        var panda = NewPet(80);
+        panda.BasePowerUpAttributes.Add(new ItemBasePowerUpDefinition { TargetAttribute = Stats.BonusExperienceRate, BaseValue = 0.5f, AggregateType = AggregateType.AddRaw });
+        var angel = NewPet(0);
+        angel.BasePowerUpAttributes.Add(new ItemBasePowerUpDefinition { TargetAttribute = Stats.DamageReceiveDecrement, BaseValue = 0.8f, AggregateType = AggregateType.Multiplicate });
+        items.Add(panda);
+        items.Add(angel);
+
+        MuNormalPets.EnsureConfigured(configuration.Object);
+        panda.BasePowerUpAttributes.First().BaseValue = 0.9f;
+        MuNormalPets.EnsureConfigured(configuration.Object);
+
+        Assert.That(angel.BasePowerUpAttributes.First().BaseValue, Is.EqualTo(0.95f));
+        Assert.That(panda.BasePowerUpAttributes.First().BaseValue, Is.EqualTo(0.9f), "It must not run twice for the same configuration.");
+    }
+
+    private static ItemDefinition NewPet(short number)
+    {
+        var definition = new Mock<ItemDefinition>();
+        definition.SetupAllProperties();
+        definition.Setup(d => d.BasePowerUpAttributes).Returns(new List<ItemBasePowerUpDefinition>());
+        definition.Object.Group = 13;
+        definition.Object.Number = number;
+        return definition.Object;
+    }
+
     private static async ValueTask AddAsync(Player player, byte number, byte slot, params (AttributeDefinition Attribute, float Value)[] bonuses)
     {
         var slotType = new Mock<ItemSlotType>();

@@ -53,6 +53,12 @@ public class InventoryStorage : Storage, IInventoryStorage
             this.Extensions = extensions;
         }
 
+        if (MuNormal.MuNormalBuffs.GetRules(player) is not null)
+        {
+            // MU normal: the pet in the pet slot gives the same as the same pet carried (in memory, the database is not touched).
+            MuNormal.MuNormalPets.EnsureConfigured(context.Configuration);
+        }
+
         this.InitializePowerUps();
     }
 

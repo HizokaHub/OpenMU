@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic.MuNormal;
 
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel;
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
@@ -36,6 +37,82 @@ public static class MuNormalPets
     };
 
     private const short Dinorant = 3;
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameConfiguration, object> Configured = new();
+
+    /// <summary>
+    /// Puts the numbers of MU normal into the pet definitions, once, in memory (the database is not touched): the pet in the pet
+    /// slot then gives the same experience, zen, life and attack speed as the same pet carried in the inventory. The Dinorant's speed and
+    /// the flags of the pets stay. Call it before the attributes of a player are built.
+    /// </summary>
+    /// <param name="configuration">The game configuration.</param>
+    public static void EnsureConfigured(GameConfiguration configuration)
+    {
+        lock (Configured)
+        {
+            if (Configured.TryGetValue(configuration, out _))
+            {
+                return;
+            }
+
+            void Set(short number, AttributeDefinition attribute, float value, AggregateType aggregate)
+            {
+                if (configuration.Items.FirstOrDefault(d => d.Group == PetGroup && d.Number == number) is { } definition
+                    && definition.BasePowerUpAttributes.FirstOrDefault(p => p.TargetAttribute?.Id == attribute.Id) is { } existing)
+                {
+                    existing.BaseValue = value;
+                    existing.AggregateType = aggregate;
+                }
+            }
+
+            // The persistence collections only accept entries of the persistence model, so a bonus which a pet doesn't have yet
+            // is made by re-targeting one of its (now useless) entries.
+            void Repurpose(short number, AttributeDefinition donor, AttributeDefinition attribute, float value, AggregateType aggregate)
+            {
+                if (configuration.Items.FirstOrDefault(d => d.Group == PetGroup && d.Number == number) is { } definition
+                    && configuration.Attributes.FirstOrDefault(a => a.Id == attribute.Id) is { } target
+                    && definition.BasePowerUpAttributes.FirstOrDefault(p => p.TargetAttribute?.Id == donor.Id) is { } entry)
+                {
+                    entry.TargetAttribute = target;
+                    entry.BaseValue = value;
+                    entry.AggregateType = aggregate;
+                }
+            }
+
+            void Clear(short number, params AttributeDefinition[] attributes)
+            {
+                if (configuration.Items.FirstOrDefault(d => d.Group == PetGroup && d.Number == number) is not { } definition)
+                {
+                    return;
+                }
+
+                foreach (var toRemove in definition.BasePowerUpAttributes.Where(p => attributes.Any(a => a.Id == p.TargetAttribute?.Id)).ToList())
+                {
+                    definition.BasePowerUpAttributes.Remove(toRemove);
+                }
+            }
+
+            Set(0, Stats.DamageReceiveDecrement, 0.95f, AggregateType.Multiplicate);
+            Set(0, Stats.MaximumHealth, 75f, AggregateType.AddRaw);
+            Set(1, Stats.AttackDamageIncrease, 1.05f, AggregateType.Multiplicate);
+            Set(Dinorant, Stats.AttackDamageIncrease, 1.06f, AggregateType.Multiplicate);
+            Set(Dinorant, Stats.DamageReceiveDecrement, 0.95f, AggregateType.Multiplicate);
+            Repurpose(64, Stats.MinimumPhysBaseDmg, Stats.AttackDamageIncrease, 1.08f, AggregateType.Multiplicate);
+            Clear(64, Stats.MaximumPhysBaseDmg, Stats.MinimumWizBaseDmg, Stats.MaximumWizBaseDmg, Stats.MinimumCurseBaseDmg, Stats.MaximumCurseBaseDmg);
+            Set(64, Stats.AttackSpeedAny, 5f, AggregateType.AddRaw);
+            Set(65, Stats.DamageReceiveDecrement, 0.92f, AggregateType.Multiplicate);
+            Set(65, Stats.MaximumHealth, 75f, AggregateType.AddRaw);
+            Set(80, Stats.BonusExperienceRate, 0.08f, AggregateType.AddRaw);
+            Repurpose(80, Stats.DefenseFinal, Stats.DamageReceiveDecrement, 0.97f, AggregateType.Multiplicate);
+            Set(106, Stats.MoneyAmountRate, 1.08f, AggregateType.Multiplicate);
+            Repurpose(106, Stats.DefenseFinal, Stats.DamageReceiveDecrement, 0.97f, AggregateType.Multiplicate);
+            Repurpose(123, Stats.MinimumPhysBaseDmg, Stats.AttackDamageIncrease, 1.04f, AggregateType.Multiplicate);
+            Clear(123, Stats.MaximumPhysBaseDmg, Stats.MinimumWizBaseDmg, Stats.MaximumWizBaseDmg, Stats.MinimumCurseBaseDmg, Stats.MaximumCurseBaseDmg, Stats.AttackSpeedAny);
+            Set(123, Stats.BonusExperienceRate, 0.05f, AggregateType.AddRaw);
+
+            Configured.Add(configuration, new object());
+        }
+    }
 
     /// <summary>
     /// Determines whether the item is a pet which works from the inventory.
