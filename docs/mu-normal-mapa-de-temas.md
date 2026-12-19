@@ -2319,3 +2319,5 @@ Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Gra
 ## 78. Jefes: calendario de uno por hora (2026-12-19)
 
 Cambia lo dicho antes sobre los jefes: un jefe por hora en este orden, Reina de Hielo, Balrog, Hydra, Zaikan, Hell Maine, Fénix Oscuro, Selupan, Dragón Rojo, Erohim y Kundun. No quedan versiones comunes en los mapas (se quitan al programar cada uno). Selupan sigue como evento en su sala de Raklion. Detalle y lo programado: plan §6.18.
+
+**Recordado por el usuario (2026-12-19):** se entra por el banner (§30), no con comando. El `/jefe` programado para la Reina de Hielo es provisional y se reemplaza. **Balrog aprobado:** en la copia de Lost Tower, cerca de (30,212), donde están hoy los dos comunes (que se quitan).
