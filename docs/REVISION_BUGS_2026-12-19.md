@@ -98,7 +98,7 @@ Revisados por lectura de código: sala, horario y premios de jefe, baúl de prem
 
 Arreglos subidos (servidor `c3cc0a96a`, 1329 pruebas correctas; cliente `109dee4f`, compilado), **sin poner en marcha ni publicar**.
 
-**Sin probar en juego.** El Helper ataca súbditos y monstruos, no campeones enemigos (como en el MU de siempre): por confirmar. No bebe maná solo (nunca lo hizo).
+**Sin probar en juego.** El Helper ataca súbditos y monstruos, no campeones enemigos (decidido por el usuario el 2026-12-19). No bebe maná solo (nunca lo hizo).
 
 ## Falta revisar (y por qué)
 
