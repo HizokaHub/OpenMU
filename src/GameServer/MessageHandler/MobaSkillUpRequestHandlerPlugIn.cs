@@ -8,6 +8,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 using MUnique.OpenMU.PlugIns;
 
@@ -73,6 +74,13 @@ internal class MobaSkillUpRequestHandlerPlugIn : IPacketHandlerPlugIn
         {
             // C1 05 D5 0F on: the capture key (F) of the fountains was pressed (1) or released (0); repeated while held.
             await MobaFountains.SignalAsync(player, span[4] != 0).ConfigureAwait(false);
+            return;
+        }
+
+        if (span.Length >= 4 && span[3] == 0x43)
+        {
+            // C1 04 D5 43: the button of the boss banner (register or enter).
+            await MuNormalBossPlugIn.JoinAsync(player).ConfigureAwait(false);
             return;
         }
 

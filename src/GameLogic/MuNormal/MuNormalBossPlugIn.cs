@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.PlugIns;
 using Nito.AsyncEx;
@@ -129,6 +130,8 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
                 await room.CloseAsync().ConfigureAwait(false);
             }
         }
+
+        await ShowBannersAsync(gameContext, state, now).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -141,7 +144,53 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
     {
         state.Boss = boss;
         state.OpensAt = opens;
-        await gameContext.SendGlobalMessageAsync($"{MuNormalBossSchedule.GetTitle(boss)} aparece {when}. Escribe /jefe para anotarte.", MessageType.GoldenCenter).ConfigureAwait(false);
+        await gameContext.SendGlobalMessageAsync($"{MuNormalBossSchedule.GetTitle(boss)} aparece {when}. An\u00f3tate en el aviso de la derecha.", MessageType.GoldenCenter).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sends the banner to everyone who can use it. It's sent every second, so that late logins see it too.
+    /// </summary>
+    private static async ValueTask ShowBannersAsync(GameContext gameContext, BossState state, DateTime now)
+    {
+        if (state.OpensAt is null && now >= state.ClosesAt)
+        {
+            return;
+        }
+
+        var title = MuNormalBossSchedule.GetTitle(state.Boss);
+        var seconds = (int)Math.Ceiling(((state.OpensAt ?? state.ClosesAt) - now).TotalSeconds);
+        foreach (var player in await gameContext.GetPlayersAsync().ConfigureAwait(false))
+        {
+            if (GetBannerState(player, state) is { } banner)
+            {
+                await player.InvokeViewPlugInAsync<IShowBossBannerPlugIn>(p => p.ShowBossBannerAsync(banner, seconds, title)).ConfigureAwait(false);
+            }
+        }
+    }
+
+    private static BossBannerState? GetBannerState(Player player, BossState state)
+    {
+        if (player.IsMobaClone
+            || !player.IsAlive
+            || player.CurrentMap is null
+            || player.CurrentMiniGame is not null
+            || player.SelectedCharacter is null
+            || player.Attributes is not { } attributes
+            || MuNormalBossSchedule.GetRank((int)attributes[Stats.Resets], (int)attributes[Stats.Level]) == 0
+            || state.Rooms.Any(r => r.IsInside(player)))
+        {
+            return null;
+        }
+
+        if (state.OpensAt is not null)
+        {
+            return state.Registered.Contains(player) ? BossBannerState.Registered : BossBannerState.Register;
+        }
+
+        var account = player.Account?.LoginName ?? player.Name;
+        return state.Fought.TryGetValue(account, out var room) && (room.IsOver || !room.Knows(player.Name))
+            ? null
+            : BossBannerState.Enter;
     }
 
     private static async ValueTask EnterAsync(Player player, int rank, BossState state)
@@ -154,14 +203,14 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         // Not out of a trade, a shop talk which holds the state or a duel.
         if (player.PlayerState.CurrentState != PlayerState.EnteredWorld || player.DuelRoom is not null)
         {
-            await player.ShowBlueMessageAsync("Termina el intercambio o el duelo y escribe /jefe.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync("Termina el intercambio o el duelo y toca Entrar.").ConfigureAwait(false);
             return;
         }
 
         // Leaving an event through the back door would leave the player half inside of it.
         if (player.CurrentMiniGame is not null)
         {
-            await player.ShowBlueMessageAsync("Sal del evento y escribe /jefe.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync("Sal del evento y toca Entrar.").ConfigureAwait(false);
             return;
         }
 

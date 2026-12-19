@@ -144,6 +144,13 @@ public abstract class MuNormalBossRoom
     public bool Knows(string character) => this._fighters.ContainsKey(character);
 
     /// <summary>
+    /// Determines whether the player is on the map of this room.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c>, if the player is in the room.</returns>
+    public bool IsInside(Player player) => player.CurrentMap == this.Map;
+
+    /// <summary>
     /// Brings a player into the room. The boss gets more life for each new fighter.
     /// </summary>
     /// <param name="player">The player.</param>
@@ -177,7 +184,7 @@ public abstract class MuNormalBossRoom
     {
         foreach (var player in this._players.Keys)
         {
-            // A dead player returns to the normal map; with /jefe he comes back.
+            // A dead player returns to the normal map; with the banner he comes back.
             if (!player.IsAlive || (player.CurrentMap is { } map && map != this.Map))
             {
                 player.BoundMap = null;
