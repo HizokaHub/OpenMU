@@ -9,16 +9,17 @@
 
 ## Reglas
 - Español y palabras simples.
+- Gastar poco contexto: buscar y leer solo las líneas necesarias (nada de archivos ni secciones enteras); una tarea por conversación; avisar al 50 %.
 - No reiniciar el servidor ni publicar el cliente sin preguntar. Publicar siempre con `-PortalUrl https://mumobax.com`.
 - Commit y push al terminar.
 
 ## Estado (2026-12-19)
 - En marcha: cliente publicado 2612191452 y servidor con la primera pasada de arreglos.
-- Subido pero sin poner en marcha: segunda pasada de bugs, MU Helper y **Balrog** (servidor `mu-normal` `74bf97e85`, cliente `5e77a15d`; el cliente ya está compilado en Release).
-- Pruebas correctas: 1329 (MOBA) y 1468 (MU normal). Nada probado en juego.
+- Subido pero sin poner en marcha: segunda pasada de bugs, MU Helper y **Balrog** (servidor `mu-normal` `a5b8ee09c`, cliente `5e77a15d`; el cliente ya está compilado en Release).
+- Pruebas correctas: 1329 (MOBA) y 1463 (MU normal). Nada probado en juego.
 
 ## Pendiente, en orden
-1. A los diez jefes se entra por el **banner**, no con comando (mapa-de-temas §30). Falta en servidor y cliente; `/jefe` es provisional.
+1. A los diez jefes se entra por el **banner**, no con comando (mapa-de-temas §30). Falta en servidor y cliente; `/jefe` es provisional. Por dónde empezar: `MuNormalBossPlugIn.cs` (`JoinAsync`, `AnnounceAsync`); en el cliente, mirar cómo recibe el banner del MOBA (`IMobaBannerPlugIn` en el servidor).
 2. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego: Reina de Hielo (`/jefeahora`) y Balrog (`/jefeahora 2`; mirar que el fuego se vea bien).
 3. Siguiente jefe: Hydra (mapa-de-temas §31; icono de buff en el cliente). Decir antes cómo aparece.
 4. Marcas en el suelo de los anillos de la Reina de Hielo (se puede usar el dibujo del fuego, `World/MuNormal/GroundFire.cpp`) y ventana del Baúl.
