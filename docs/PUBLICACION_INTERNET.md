@@ -54,7 +54,7 @@ Guardadas en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git, permisos so
 - `tools\iniciar-todo.ps1` arranca todo (servidor, portal, túnel); lo ya corriendo no se reinicia. `-Estado` solo informa; `-Parar` apaga con limpieza y se niega si hay jugadores (salvo `-Forzar`); `-SinPortal` solo el servidor.
 - Arranca solo **al iniciar sesión** con la tarea programada «Eclipse Arena - iniciar todo» (`tools/instalar-autoarranque.ps1`). Tras un reinicio o un corte de luz **no arranca hasta que alguien inicie sesión**.
 - **No usar tareas en modo S4U («aunque no haya iniciado sesión»)**: probado el 2026-12-19 y revertido. En este PC corren con el token de administrador completo aunque se pida `RunLevel Limited` (servidor, portal y túnel quedaban elevados, y la tarea ejecuta un script que cualquier programa del usuario puede modificar). Además `-Parar` no podía cerrarlos.
-- Opciones para arrancar solo, sin decidir: (a) inicio de sesión automático de Windows + bloqueo inmediato (lo activa el usuario; la contraseña queda guardada en el PC); (b) una cuenta de Windows sin privilegios dedicada al servidor. En ambos casos hace falta además la BIOS («Restore on AC Power Loss» → Power On) para volver tras un corte de luz.
+- **Decidido (2026-12-19): se deja así** (casi no se corta la luz). Si algún día hace falta, las opciones son: (a) inicio de sesión automático de Windows + bloqueo inmediato (lo activa el usuario; la contraseña queda guardada en el PC); (b) una cuenta de Windows sin privilegios dedicada al servidor. En ambos casos hace falta además la BIOS («Restore on AC Power Loss» → Power On) para volver tras un corte de luz.
 - Para recompilar el servidor hay que pararlo antes (los archivos quedan en uso).
 
 ## 7.1 Copias de la base de datos
