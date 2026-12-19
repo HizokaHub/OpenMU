@@ -151,6 +151,13 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
             return;
         }
 
+        // Leaving an event through the back door would leave the player half inside of it.
+        if (player.CurrentMiniGame is not null)
+        {
+            await player.ShowBlueMessageAsync("Sal del evento y escribe /jefe.").ConfigureAwait(false);
+            return;
+        }
+
         // One room, and so one prize, per account and appearance.
         var account = player.Account?.LoginName ?? player.Name;
         state.Fought.TryGetValue(account, out var room);

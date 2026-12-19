@@ -196,12 +196,19 @@ public sealed class MuNormalBossRoom
     /// <returns>A task.</returns>
     public async ValueTask GiveUpAsync()
     {
-        if (this.IsOver)
+        // Taking the reward flag here: after the time ran out, killing the boss gives no prizes anymore.
+        if (this.IsOver || Interlocked.Exchange(ref this._isRewarded, 1) != 0)
         {
             return;
         }
 
         this.EndedAt = DateTime.UtcNow;
+        if (this._boss is { IsAlive: true } boss)
+        {
+            await this.Map.RemoveAsync(boss).ConfigureAwait(false);
+            boss.Dispose();
+        }
+
         await this.TellAsync("La Reina de Hielo se retira.").ConfigureAwait(false);
     }
 

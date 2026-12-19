@@ -35,6 +35,13 @@ public class MuNormalVaultChatCommandPlugIn : IChatCommandPlugIn
             return;
         }
 
+        // A cancelled trade puts the inventory back as it was before, so a prize taken during it would be lost.
+        if (player.PlayerState.CurrentState != PlayerState.EnteredWorld)
+        {
+            await player.ShowBlueMessageAsync("Cierra el intercambio o la tienda y escribe /baul.").ConfigureAwait(false);
+            return;
+        }
+
         var account = player.Account?.LoginName ?? player.Name;
         var vault = MuNormalBossVault.Of(player.GameContext);
         var taken = 0;
