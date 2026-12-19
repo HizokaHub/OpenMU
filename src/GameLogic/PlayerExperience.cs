@@ -69,6 +69,35 @@ internal sealed class PlayerExperience
     /// </summary>
     /// <param name="killedObject">The killed monster.</param>
     /// <returns>The calculated experience amount.</returns>
+    public async ValueTask AddOfKillsAsync(IAttackable killedObject, int kills)
+    {
+        if (!this.TryGetExperienceKind(out var isMasterExperience))
+        {
+            return;
+        }
+
+        var one = await this.CalculateAfterKillAsync(killedObject).ConfigureAwait(false);
+        var experience = (int)Math.Min((long)one * kills, int.MaxValue);
+        if (experience <= 0)
+        {
+            return;
+        }
+
+        if (isMasterExperience)
+        {
+            await this.AddMasterExperienceAsync(experience, killedObject).ConfigureAwait(false);
+        }
+        else
+        {
+            await this.AddExperienceAsync(experience, killedObject).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Calculates the experience of a kill.
+    /// </summary>
+    /// <param name="killedObject">The killed object.</param>
+    /// <returns>The experience.</returns>
     public async ValueTask<int> CalculateAfterKillAsync(IAttackable killedObject)
     {
         if (!this.TryGetExperienceKind(out var isMasterExperience)
@@ -88,6 +117,12 @@ internal sealed class PlayerExperience
         var playerRate = attributes[expRateAttribute] + attributes[Stats.BonusExperienceRate];
         experience *= rules?.GetExperienceMultiplier(gameRate, playerRate * rules.GetPlayerKillerFactor(this._player), DateTime.UtcNow) ?? gameRate * playerRate;
         experience *= this._player.CurrentMap?.Definition.ExpMultiplier ?? 1;
+
+        // The buff of a boss of the MU normal game.
+        if (rules is not null && MuNormal.MuNormalBossVault.Of(this._player.GameContext).GetExperienceBuffSeconds(this._player.Name) > 0)
+        {
+            experience *= 1.5;
+        }
 
         if (this._player.GameContext.PlugInManager.GetPlugInPoint<IExperienceCalculationPlugIn>() is { } plugInPoint)
         {

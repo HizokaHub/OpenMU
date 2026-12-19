@@ -39,7 +39,7 @@ public class DropItemAction
             return;
         }
 
-        if (MuNormal.MuNormalKit.IsKitPiece(item))
+        if (MuNormal.MuNormalKit.IsBound(item))
         {
             // MU normal: the pieces of the welcome kit stay with their character.
             await player.InvokeViewPlugInAsync<IItemDropResultPlugIn>(p => p.ItemDropResultAsync(slot, false)).ConfigureAwait(false);

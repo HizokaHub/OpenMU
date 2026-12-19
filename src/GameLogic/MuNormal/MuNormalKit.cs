@@ -75,6 +75,13 @@ public static class MuNormalKit
     /// </summary>
     /// <param name="item">The item.</param>
     /// <returns><c>true</c>, if it is.</returns>
+    public static bool IsBound(Item item) => IsKitPiece(item) || MuNormalTimedItems.IsTimed(item);
+
+    /// <summary>
+    /// Determines whether the item is a piece of the welcome kit.
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <returns><c>true</c>, if so.</returns>
     public static bool IsKitPiece(Item item)
         => item.PetExperience == Mark && item.Definition is { PetExperienceFormula: null };
 

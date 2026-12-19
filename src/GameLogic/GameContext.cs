@@ -86,6 +86,7 @@ public class GameContext : AsyncDisposable, IGameContext
             this._recoverTimer = new Timer(this.RecoverTimerElapsed, null, this.Configuration.RecoveryInterval, this.Configuration.RecoveryInterval);
             this._tasksTimer = new Timer(this.ExecutePeriodicTasks, null, 1000, 1000);
             this.FeaturePlugIns = new FeaturePlugInContainer(this.PlugInManager);
+            this._mapInitializer.SpawnFilter = monster => MuNormal.MuNormalRules.GetMuNormalRules(this) is null || !MuNormal.MuNormalBosses.IsReplacedByRoom(monster);
             this._configChangeHandlerRegistration = this.ConfigurationChangeMediator.RegisterObject(this.Configuration, this, this.OnGameConfigurationChangeAsync);
             this.DuelRoomManager = new DuelRoomManager(this.Configuration.DuelConfiguration!);
             this.ExperienceTable = CreateExpTable(this.Configuration.ExperienceFormula ?? DefaultExperienceFormula, this.Configuration.MaximumLevel);
@@ -194,7 +195,7 @@ public class GameContext : AsyncDisposable, IGameContext
     }
 
     /// <inheritdoc/>
-    public async ValueTask<GameMap?> CreateInstanceMapAsync(ushort mapNumber)
+    public async ValueTask<GameMap?> CreateInstanceMapAsync(ushort mapNumber, bool withoutMonsters = false)
     {
         GameMap? created;
         using (await this._mapInitializerLock.LockAsync().ConfigureAwait(false))
@@ -206,6 +207,7 @@ public class GameContext : AsyncDisposable, IGameContext
             }
 
             created.IsInstance = true;
+            created.WithoutMonsters = withoutMonsters;
             this._instanceMaps.Add(created);
             this.ForwardMapEvents(created);
         }

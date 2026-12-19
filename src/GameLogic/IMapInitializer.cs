@@ -40,6 +40,14 @@ public interface IMapInitializer
     /// <param name="spawnArea">The spawn area.</param>
     /// <param name="eventStateProvider">The event state provider.</param>
     /// <param name="dropGenerator">The drop generator.</param>
+    /// <summary>
+    /// Gets or sets the filter which decides whether an automatic spawn of a monster happens.
+    /// </summary>
+    Func<MonsterDefinition, bool>? SpawnFilter { get; set; }
+
+    /// <summary>
+    /// Initializes one monster of a spawn area.
+    /// </summary>
     ValueTask<NonPlayerCharacter?> InitializeSpawnAsync(int spawnIndex, GameMap gameMap, MonsterSpawnArea spawnArea, IEventStateProvider? eventStateProvider = null, IDropGenerator? dropGenerator = null);
 
     /// <summary>

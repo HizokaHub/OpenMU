@@ -449,6 +449,12 @@ public static class MuNormalCombat
             return !surrogate.Owner.IsMobaClone;
         }
 
+        // The bosses of the boss rooms use the formulas too.
+        if (fighter is Monster { MuNormalBossDamage: > 0 })
+        {
+            return true;
+        }
+
         // Only the normal hunting monsters follow the table. Bosses (long respawn), event monsters,
         // summons of players and everything of the MOBA keep their own values.
         return fighter is Monster { SummonedBy: null } monster

@@ -29,6 +29,20 @@ public static class MuNormalBosses
         275, // Kundun
     };
 
+    // The bosses whose own room is programmed: their normal versions don't stand in the maps anymore.
+    // Selupan stays as the event of its room in Raklion, the others follow one by one.
+    private static readonly HashSet<short> Replaced = new()
+    {
+        25, // Ice Queen
+    };
+
+    /// <summary>
+    /// Determines whether the normal version of the monster is gone from the maps, because it has its own room.
+    /// </summary>
+    /// <param name="monster">The definition of the monster.</param>
+    /// <returns><c>true</c>, if it doesn't spawn in the maps.</returns>
+    public static bool IsReplacedByRoom(MonsterDefinition monster) => Replaced.Contains(monster.Number);
+
     /// <summary>
     /// Determines whether the monster is a boss.
     /// </summary>

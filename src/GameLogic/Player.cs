@@ -1024,6 +1024,14 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     public ValueTask<int> AddExpAfterKillAsync(IAttackable killedObject) => this._experience.AddAfterKillAsync(killedObject);
 
     /// <summary>
+    /// Adds the experience of many kills of the same monster at once, as a prize of a boss.
+    /// </summary>
+    /// <param name="killedObject">The monster.</param>
+    /// <param name="kills">The number of kills.</param>
+    /// <returns>A task.</returns>
+    internal ValueTask AddExperienceOfKillsAsync(IAttackable killedObject, int kills) => this._experience.AddOfKillsAsync(killedObject, kills);
+
+    /// <summary>
     /// Calculates the amount of experience gained after a kill, without applying it to the character.
     /// </summary>
     /// <param name="killedObject">The killed monster.</param>

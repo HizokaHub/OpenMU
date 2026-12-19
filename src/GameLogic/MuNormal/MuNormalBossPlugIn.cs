@@ -1,0 +1,212 @@
+// <copyright file="MuNormalBossPlugIn.cs" company="MUnique">
+// Licensed under the MIT License. See LICENSE file in the project root for full license information.
+// </copyright>
+
+namespace MUnique.OpenMU.GameLogic.MuNormal;
+
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.Interfaces;
+using MUnique.OpenMU.PlugIns;
+using Nito.AsyncEx;
+
+/// <summary>
+/// The clock of the boss rooms of the "MU normal" game: one boss per hour, registration in the last minutes before it,
+/// the rooms, their prizes and the time of the buffs and timed pets. So far only the Ice Queen is programmed.
+/// </summary>
+[PlugIn]
+[Display(Name = "MU normal: boss rooms", Description = "Opens the boss rooms of the hour and handles their prizes.")]
+[Guid("3E8D0B62-7A41-4C95-9D2F-5B16C84AE739")]
+public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
+{
+    private static readonly ConditionalWeakTable<IGameContext, BossState> States = new();
+
+    /// <summary>
+    /// Registers a player for the next room, or brings him into the running one.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>A task.</returns>
+    public static async ValueTask JoinAsync(Player player)
+    {
+        if (player.IsMobaClone || player.GameContext.GetMuNormalRules() is null || player.Attributes is not { } attributes)
+        {
+            return;
+        }
+
+        var state = States.GetValue(player.GameContext, _ => new());
+        using var l = await state.Lock.LockAsync();
+        var rank = MuNormalBossSchedule.GetRank((int)attributes[Stats.Resets], (int)attributes[Stats.Level]);
+        if (rank == 0)
+        {
+            await player.ShowBlueMessageAsync("Las salas de jefe son desde el nivel 30.").ConfigureAwait(false);
+        }
+        else if (state.OpensAt is not null)
+        {
+            state.Registered.Add(player);
+            await player.ShowBlueMessageAsync("Anotado. Entras solo cuando aparezca el jefe.").ConfigureAwait(false);
+        }
+        else if (state.IsRunning)
+        {
+            await EnterAsync(player, rank, state).ConfigureAwait(false);
+        }
+        else
+        {
+            await player.ShowBlueMessageAsync("No hay un jefe ahora. Se avisa 5 minutos antes.").ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Opens the registration for the Ice Queen at once, for tests of the game master.
+    /// </summary>
+    /// <param name="gameContext">The game.</param>
+    /// <returns>A task.</returns>
+    public static async ValueTask OpenNowAsync(IGameContext gameContext)
+    {
+        var state = States.GetValue(gameContext, _ => new());
+        using var l = await state.Lock.LockAsync();
+        await AnnounceAsync(gameContext, state, DateTime.UtcNow.AddSeconds(30), "en 30 segundos").ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask ExecuteTaskAsync(GameContext gameContext)
+    {
+        if (gameContext.GetMuNormalRules() is not { } rules)
+        {
+            return;
+        }
+
+        var state = States.GetValue(gameContext, _ => new());
+        using var l = await state.Lock.LockAsync();
+        var now = DateTime.UtcNow;
+        await TickPlayersAsync(gameContext, state, now).ConfigureAwait(false);
+
+        var nextHour = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0, DateTimeKind.Utc).AddHours(1);
+        if (rules.BossRooms
+            && state.OpensAt is null
+            && state.AnnouncedHour != nextHour
+            && nextHour - now <= TimeSpan.FromMinutes(5)
+            && MuNormalBossSchedule.GetBoss(nextHour) == 1)
+        {
+            state.AnnouncedHour = nextHour;
+            await AnnounceAsync(gameContext, state, nextHour, "en 5 minutos").ConfigureAwait(false);
+        }
+
+        if (state.OpensAt is { } opens && now >= opens)
+        {
+            state.OpensAt = null;
+            state.ClosesAt = now.AddMinutes(rules.BossMinutes);
+            state.Fought.Clear();
+            foreach (var player in state.Registered.ToList())
+            {
+                if (player.IsAlive && player.CurrentMap is not null && player.CurrentMiniGame is null && player.Attributes is { } attributes)
+                {
+                    await EnterAsync(player, MuNormalBossSchedule.GetRank((int)attributes[Stats.Resets], (int)attributes[Stats.Level]), state).ConfigureAwait(false);
+                }
+            }
+
+            state.Registered.Clear();
+        }
+
+        foreach (var room in state.Rooms.ToList())
+        {
+            await room.TickAsync(now).ConfigureAwait(false);
+            if (now >= state.ClosesAt)
+            {
+                await room.GiveUpAsync().ConfigureAwait(false);
+            }
+
+            if (room.EndedAt is { } ended && now - ended >= TimeSpan.FromSeconds(30))
+            {
+                state.Rooms.Remove(room);
+                await room.CloseAsync().ConfigureAwait(false);
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    public void ForceStart()
+    {
+        // Nothing to force, the game master uses /jefeahora.
+    }
+
+    private static async ValueTask AnnounceAsync(IGameContext gameContext, BossState state, DateTime opens, string when)
+    {
+        state.OpensAt = opens;
+        await gameContext.SendGlobalMessageAsync($"La Reina de Hielo aparece {when}. Escribe /jefe para anotarte.", MessageType.GoldenCenter).ConfigureAwait(false);
+    }
+
+    private static async ValueTask EnterAsync(Player player, int rank, BossState state)
+    {
+        if (rank == 0 || player.GameContext.GetMuNormalRules() is not { } rules)
+        {
+            return;
+        }
+
+        // One room, and so one prize, per account and appearance.
+        var account = player.Account?.LoginName ?? player.Name;
+        state.Fought.TryGetValue(account, out var room);
+        if (room is not null && (room.IsOver || !room.Knows(player.Name)))
+        {
+            await player.ShowBlueMessageAsync("Tu cuenta ya pele\u00f3 contra este jefe.").ConfigureAwait(false);
+            return;
+        }
+
+        room ??= state.Rooms.FirstOrDefault(r => r.Rank == rank && r.HasSpace);
+        if (room is null)
+        {
+            room = await MuNormalBossRoom.CreateAsync(player.GameContext, rules, rank).ConfigureAwait(false);
+            if (room is null)
+            {
+                return;
+            }
+
+            state.Rooms.Add(room);
+        }
+
+        state.Fought[account] = room;
+        await room.EnterAsync(player).ConfigureAwait(false);
+    }
+
+    private static async ValueTask TickPlayersAsync(GameContext gameContext, BossState state, DateTime now)
+    {
+        if (now - state.LastPlayerTick < TimeSpan.FromSeconds(10))
+        {
+            return;
+        }
+
+        var passed = state.LastPlayerTick == default ? 0 : (int)(now - state.LastPlayerTick).TotalSeconds;
+        state.LastPlayerTick = now;
+        var vault = MuNormalBossVault.Of(gameContext);
+        foreach (var player in await gameContext.GetPlayersAsync().ConfigureAwait(false))
+        {
+            if (!player.IsMobaClone && player.SelectedCharacter is not null)
+            {
+                vault.Tick(player.Name, passed);
+                await MuNormalTimedItems.RemoveExpiredAsync(player).ConfigureAwait(false);
+            }
+        }
+    }
+
+    private sealed class BossState
+    {
+        public AsyncLock Lock { get; } = new();
+
+        public HashSet<Player> Registered { get; } = new();
+
+        public List<MuNormalBossRoom> Rooms { get; } = new();
+
+        public Dictionary<string, MuNormalBossRoom> Fought { get; } = new();
+
+        public DateTime? OpensAt { get; set; }
+
+        public DateTime ClosesAt { get; set; }
+
+        public DateTime AnnouncedHour { get; set; }
+
+        public DateTime LastPlayerTick { get; set; }
+
+        public bool IsRunning => DateTime.UtcNow < this.ClosesAt;
+    }
+}

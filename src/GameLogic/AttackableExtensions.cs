@@ -946,7 +946,7 @@ public static class AttackableExtensions
         double damage;
         if (attackerPlayer is null)
         {
-            damage = attacker is NPC.Monster hitter ? MuNormal.MuNormalCombat.GetMonsterValues(rules, hitter).Damage : 0;
+            damage = attacker is NPC.Monster hitter ? MuNormal.MuNormalCombat.GetMonsterValues(rules, hitter).Damage * (hitter.MuNormalBossDamage > 0 ? hitter.MuNormalBossDamage : 1) : 0;
             damage *= Rand.NextInt(85, 116) / 100.0;
         }
         else

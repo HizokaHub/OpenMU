@@ -28,6 +28,11 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
     internal bool HasMuNormalLife { get; set; }
 
     /// <summary>
+    /// Gets or sets the damage factor of a boss of a "MU normal" boss room; 0 for all other monsters.
+    /// </summary>
+    internal double MuNormalBossDamage { get; set; }
+
+    /// <summary>
     /// The power up elements of the monster skill.
     /// These are "cached" elements which will be created on demand and can be applied multiple times.
     /// </summary>

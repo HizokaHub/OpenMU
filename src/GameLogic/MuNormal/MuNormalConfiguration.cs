@@ -113,6 +113,77 @@ public class MuNormalConfiguration
     public double LootChanceAfterLimit { get; set; } = 0.15;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the boss rooms open by the clock.
+    /// </summary>
+    [Display(Name = "Bosses: rooms by the clock (one boss per hour)")]
+    public bool BossRooms { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets how many fighters fit into a boss room.
+    /// </summary>
+    [Display(Name = "Bosses: fighters per room")]
+    public int BossRoomSize { get; set; } = 10;
+
+    /// <summary>
+    /// Gets or sets after how many minutes a boss leaves.
+    /// </summary>
+    [Display(Name = "Bosses: minutes until the boss leaves")]
+    public int BossMinutes { get; set; } = 20;
+
+    /// <summary>
+    /// Gets or sets the life of a boss per fighter, in monsters of the level of the room.
+    /// </summary>
+    [Display(Name = "Bosses: life per fighter, in hunting monsters")]
+    public int BossLifeInMonsters { get; set; } = 100;
+
+    /// <summary>
+    /// Gets or sets how much harder a boss hits than a monster of the level of the room.
+    /// </summary>
+    [Display(Name = "Bosses: damage factor")]
+    public double BossDamageFactor { get; set; } = 3;
+
+    /// <summary>
+    /// Gets or sets the share of the life which the ring of the Ice Queen takes.
+    /// </summary>
+    [Display(Name = "Bosses: life share of an ice ring")]
+    public double BossRingLifeShare { get; set; } = 0.35;
+
+    /// <summary>
+    /// Gets or sets how many kills of the level of the room the experience and zen of a boss are worth.
+    /// </summary>
+    [Display(Name = "Bosses: reward in hunting kills (about 30 minutes)")]
+    public int BossRewardKills { get; set; } = 1000;
+
+    /// <summary>
+    /// Gets or sets the monster level of the rooms of the ten ranks.
+    /// </summary>
+    [Display(Name = "Bosses: monster level of the ten room ranks")]
+    public string BossRoomLevels { get; set; } = "52,70,90,105,120,135,150,150,150,150";
+
+    /// <summary>
+    /// Gets or sets the column of the Ice Queen in her copy of Devias.
+    /// </summary>
+    [Display(Name = "Bosses: Ice Queen X")]
+    public int IceQueenRoomX { get; set; } = 60;
+
+    /// <summary>
+    /// Gets or sets the row of the Ice Queen in her copy of Devias.
+    /// </summary>
+    [Display(Name = "Bosses: Ice Queen Y")]
+    public int IceQueenRoomY { get; set; } = 190;
+
+    /// <summary>
+    /// Gets the monster level of the room of a rank.
+    /// </summary>
+    /// <param name="rank">The rank, from 1.</param>
+    /// <returns>The monster level.</returns>
+    public int GetBossLevel(int rank)
+    {
+        var levels = (this.BossRoomLevels ?? string.Empty).Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        return levels.Length > 0 && int.TryParse(levels[Math.Clamp(rank - 1, 0, levels.Length - 1)], out var level) ? level : 52;
+    }
+
+    /// <summary>
     /// Gets or sets the part of the usual price which merchants pay for items.
     /// </summary>
     [Display(Name = "Merchant pay factor")]
