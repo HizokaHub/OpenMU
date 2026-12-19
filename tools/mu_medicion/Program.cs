@@ -9,6 +9,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
@@ -75,6 +76,36 @@ if (args.ElementAtOrDefault(0) == "buffs")
 if (args.ElementAtOrDefault(0) is "calibrar" or "verificar")
 {
     await Calibration.RunAsync(configuration, gameContext, (await context.GetAsync<Account>()).ToList(), args[0] == "verificar");
+    return 0;
+}
+
+if (args.ElementAtOrDefault(0) == "tiendas")
+{
+    // Lista lo que vende cada comerciante: numero del NPC, nombre, objeto, nivel, suerte, opcion y precio de compra.
+    var calculator = new ItemPriceCalculator();
+    var lines = new List<string>();
+    foreach (var npc in configuration.Monsters.Where(m => m.MerchantStore is { Items.Count: > 0 }).OrderBy(m => m.Number))
+    {
+        foreach (var item in npc.MerchantStore!.Items.OrderBy(i => i.ItemSlot))
+        {
+            var luck = item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Luck) ? 1 : 0;
+            var option = item.ItemOptions.Where(o => o.ItemOption?.OptionType == ItemOptionTypes.Option).Sum(o => o.Level);
+            lines.Add(string.Join(';', npc.Number, npc.Designation, item.ItemSlot, item.Definition?.Group, item.Definition?.Number, item.Definition?.Name, item.Level, luck, option, item.Durability, calculator.CalculateFinalBuyingPrice(item), item.Definition?.DropLevel));
+        }
+    }
+
+    File.WriteAllLines("tiendas.csv", lines.Prepend("npc;nombre;casilla;grupo;numero;objeto;nivel;suerte;opcion;durabilidad;precio;nivel_de_caida"));
+    var skillLines = new List<string>();
+    foreach (var def in configuration.Items.Where(i => i.Skill != null).OrderBy(i => i.Group).ThenBy(i => i.Number))
+    {
+        var probe = context.CreateNew<Item>();
+        probe.Definition = def;
+        probe.Durability = 1;
+        skillLines.Add(string.Join(';', def.Group, def.Number, def.Name, def.Skill!.Number, def.Skill.Name, def.Width, def.Height, string.Join(',', def.QualifiedCharacters.Select(c => c.Name)), def.Requirements.FirstOrDefault(r => r.Attribute == Stats.Level)?.MinimumValue, calculator.CalculateFinalBuyingPrice(probe), def.DropsFromMonsters));
+    }
+
+    File.WriteAllLines("habilidades.csv", skillLines.Prepend("grupo;numero;objeto;habilidad;nombre_habilidad;ancho;alto;clases;nivel;precio;cae"));
+    Console.WriteLine(lines.Count + " objetos en " + configuration.Monsters.Count(m => m.MerchantStore is { Items.Count: > 0 }) + " tiendas -> tiendas.csv");
     return 0;
 }
 

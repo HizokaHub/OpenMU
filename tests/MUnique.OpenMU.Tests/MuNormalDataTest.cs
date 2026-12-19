@@ -152,6 +152,50 @@ public class MuNormalDataTest
     }
 
     /// <summary>
+    /// Verifies that the merchants sell only the first step of the equipment, and the skills of all classes.
+    /// </summary>
+    [Test]
+    public async Task ShopsUpdateAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+
+        static int Overlaps(MonsterDefinition npc)
+        {
+            var cells = npc.MerchantStore!.Items.SelectMany(i => Enumerable.Range(0, i.Definition!.Height).SelectMany(y => Enumerable.Range(0, i.Definition.Width).Select(x => i.ItemSlot + x + (y * 8)))).ToList();
+            return cells.Count - cells.Distinct().Count();
+        }
+
+        var before = configuration.Monsters.Where(m => m.MerchantStore is { }).ToDictionary(m => m.Number, Overlaps);
+
+        await new MuNormalShopsUpdatePlugIn().ApplyUpdateAsync(context, configuration).ConfigureAwait(false);
+
+        var sold = configuration.Monsters.Where(m => m.MerchantStore is { }).SelectMany(m => m.MerchantStore!.Items).Select(i => i.Definition!).Distinct().ToList();
+        Assert.That(sold.Any(d => d.Group is >= 7 and <= 11 && (d.Name.ToString() ?? string.Empty).StartsWith("Dragon ", StringComparison.Ordinal)), Is.False);
+        Assert.That(sold.Any(d => d.Group is >= 7 and <= 11 && (d.Name.ToString() ?? string.Empty).StartsWith("Guardian ", StringComparison.Ordinal)), Is.False);
+        Assert.That(sold.Any(d => d.Group is >= 7 and <= 11 && (d.Name.ToString() ?? string.Empty).StartsWith("Plate ", StringComparison.Ordinal)), Is.True);
+        Assert.That(sold.Where(d => d.Group is >= 0 and <= 6).All(d => d.DropLevel <= 52), Is.True);
+
+        // Skills of every class, but not the seven of level 220.
+        bool Sold(byte group, short number) => sold.Any(d => d.Group == group && d.Number == number);
+        Assert.That(Sold(15, 0), Is.True, "Poison");
+        Assert.That(Sold(12, 21), Is.True, "Fire Burst of the Dark Lord");
+        Assert.That(Sold(15, 30), Is.True, "Chain Drive of the Rage Fighter");
+        Assert.That(Sold(15, 27), Is.True, "Innovation of the Summoner");
+        Assert.That(Sold(12, 19), Is.True, "Death Stab of the Knight");
+        Assert.That(Sold(12, 44), Is.False);
+        Assert.That(Sold(15, 28), Is.False);
+
+        // The update does not make any store overlap more than it did.
+        foreach (var npc in configuration.Monsters.Where(m => m.MerchantStore is { }))
+        {
+            Assert.That(Overlaps(npc), Is.LessThanOrEqualTo(before[npc.Number]), "Store of " + npc.Number);
+        }
+    }
+
+    /// <summary>
     /// Verifies the update of the social rules.
     /// </summary>
     [Test]

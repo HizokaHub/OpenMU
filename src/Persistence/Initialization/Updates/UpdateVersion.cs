@@ -590,4 +590,9 @@ public enum UpdateVersion
     /// The version of the <see cref="MuNormalPetsUpdatePlugIn"/>.
     /// </summary>
     MuNormalPets = 206,
+    
+    /// <summary>
+    /// The version of the <see cref="MuNormalShopsUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalShops = 207,
 }
