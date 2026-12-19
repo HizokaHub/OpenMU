@@ -120,7 +120,7 @@ Código en la rama `mu-normal` (carpeta `openmu-aram-medir`, subida a GitHub). *
 | B3 | 60 zonas altas, 9 zonas bajas, reaparición de 3 s en zonas, Dungeon 3 con el doble, Swamp 340 y Vulcanus 400 | Jaulas, mapas fuertes, Kalima, jefes (la tabla de vida y daño ya está, con las fórmulas de B2) |
 | B4 | Caída normal 3 % y +0 a +4, excelente 0,04 %, suerte 50 %, joyas, Pluma de Loch 0,5 %, excelente y ancient vuelven a +6, Kantata corregido, ancient en Land of Trials de la clase de quien mata | Sets por mapa, joya de opción excelente, sockets, +2 por fallo, bonos en % |
 | B5 | Comerciantes pagan la décima parte, poción grande a 5.000, tiendas del primer escalón y habilidades en tiendas (plug-in «MU normal: shops», §6.14), kit de bienvenida (§6.15) | Entradas a 200.000 (van con las salas de B7), mercado global |
-| B6 | Gremio 25, alianza 3, cargos de gremio (§6.16), `/post` respeta el silencio, freno de chat, `/reportar`, `/sugerencia`, `/bloquear`, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás, PK libre (zen 3/6/10 %, límite del 70 %, +2 % EXP al PK, sin guardias) | `/horas` y tope de 10 h, moderación; en el cliente, ventana de cargos (ya existe, falta probarla) |
+| B6 | Gremio 25, alianza 3, cargos de gremio (§6.16), tope de 10 h y `/horas` (§6.17), `/post` respeta el silencio, freno de chat, `/reportar`, `/sugerencia`, `/bloquear`, muerte = 3 % del zen, sin baneo automático, sin `/offlevel`, mitad de EXP al que va muy atrás, PK libre (zen 3/6/10 %, límite del 70 %, +2 % EXP al PK, sin guardias) | Excepción de familia automática, moderación; en el cliente, ventana de cargos (ya existe, falta probarla) |
 | B7 | Calendario en hora de Chile (Blood, Chaos y Devil Square cada 2 h, White Wizard 2 al día, sin dragón rojo), Devil Square premia al mejor | Salas por rango, premios, invasión dorada por rango, jefes en el calendario, el resto de eventos |
 | B8 | — | Todo |
 | B9 | — | Todo |
@@ -360,3 +360,15 @@ Programado en el servidor y probado con pruebas automáticas de las reglas; **si
 - **Expulsar:** el oficial solo a miembros normales; el sublíder también a oficiales; el líder a todos; nadie expulsa al líder. Cualquiera puede salirse él mismo. Sin traspaso de liderazgo (no existe).
 - **Aviso de gremio `@>mensaje`:** lo escriben el líder y el sublíder; le llega a todo el gremio conectado como aviso dorado al centro. Los demás reciben un mensaje azul que se los impide. (El cliente original puede mostrarlo distinto; falta ver.)
 - **Crear gremio:** nivel 100 (o 1 reset o más) y 5.000.000 de zen, que se cobran al crearlo. Si falta algo, mensaje azul y el cliente muestra el error de «gremio ya existe» (el único código de error que tiene la ventana).
+
+### 6.17 Tope de 10 horas de caza y `/horas` (2026-12-19, mapa §58 y §63 puntos 7 y 8)
+
+Programado y probado con pruebas automáticas del contador; **sin probar en juego**. Se apaga poniendo 0 horas en el panel.
+
+- **Qué cuenta:** cada bloque de 5 minutos con al menos un monstruo muerto por el personaje. Quieto, en ciudad, comerciando o solo dando buffs no cuenta.
+- **Qué es caza:** monstruos que reaparecen solos. No cuentan ni se reducen: eventos (minijuegos), invasiones y jefes. **Interpretación mía:** «jefe» = monstruo que tarda 10 minutos o más en reaparecer.
+- **IP compartida:** las cuentas de la misma IP suman sus bloques (dos cazando a la vez gastan el doble). Cambiar de IP no devuelve el tiempo de la cuenta.
+- **Después de las 10 h:** cada joya u objeto que iba a caer tiene un 15 % de caer (85 % menos). EXP, zen y objetos de misión, igual que antes.
+- **Avisos:** al llegar a 9 h y a 10 h (mensaje azul). `/horas` muestra lo que queda.
+- **Reinicio:** a las 00:00 de Chile. El contador se guarda en `hunt-today.json` (carpeta del registro) como mucho una vez por minuto, para que sobreviva a un reinicio del servidor.
+- **Falta:** la excepción de familia automática (mapa §63 punto 9) y el límite de premios grandes de eventos por IP.
