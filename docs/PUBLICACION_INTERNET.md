@@ -52,13 +52,14 @@ Guardadas en `%USERPROFILE%\.mumobax\cloudflare.json` (fuera de git, permisos so
 ## 7. Levantar y parar
 
 - `tools\iniciar-todo.ps1` arranca todo (servidor, portal, túnel); lo ya corriendo no se reinicia. `-Estado` solo informa; `-Parar` apaga con limpieza y se niega si hay jugadores (salvo `-Forzar`); `-SinPortal` solo el servidor.
-- **Arranca al encender el PC, sin que nadie inicie sesión** (2026-12-19): tarea «Eclipse Arena - iniciar todo» en modo S4U (`tools/instalar-autoarranque.ps1`), 90 s tras el arranque y también al iniciar sesión. Windows no guarda la contraseña ni abre sesión solo: la pantalla queda bloqueada. PostgreSQL es un servicio automático. Los procesos corren en la sesión 0 (sin ventanas); se controlan igual con `-Estado` y `-Parar`.
-- **Tras un corte de luz** el PC además tiene que encenderse solo: es un ajuste de la BIOS («Restore on AC Power Loss» → Power On), que solo puede cambiar el usuario.
+- Arranca solo **al iniciar sesión** con la tarea programada «Eclipse Arena - iniciar todo» (`tools/instalar-autoarranque.ps1`). Tras un reinicio o un corte de luz **no arranca hasta que alguien inicie sesión**.
+- **No usar tareas en modo S4U («aunque no haya iniciado sesión»)**: probado el 2026-12-19 y revertido. En este PC corren con el token de administrador completo aunque se pida `RunLevel Limited` (servidor, portal y túnel quedaban elevados, y la tarea ejecuta un script que cualquier programa del usuario puede modificar). Además `-Parar` no podía cerrarlos.
+- Opciones para arrancar solo, sin decidir: (a) inicio de sesión automático de Windows + bloqueo inmediato (lo activa el usuario; la contraseña queda guardada en el PC); (b) una cuenta de Windows sin privilegios dedicada al servidor. En ambos casos hace falta además la BIOS («Restore on AC Power Loss» → Power On) para volver tras un corte de luz.
 - Para recompilar el servidor hay que pararlo antes (los archivos quedan en uso).
 
 ## 7.1 Copias de la base de datos
 
-- Tarea «Eclipse Arena - backup de la base de datos», cada día a las 04:30 (S4U; si el PC estaba apagado, en cuanto pueda), `tools/backup-db.ps1`.
+- Tarea «Eclipse Arena - backup de la base de datos», cada día a las 04:30 (con la sesión iniciada; si el PC estaba apagado, en cuanto pueda), `tools/backup-db.ps1`.
 - Se guarda en `openmu-aram\backups\` (disco C:) **y una segunda copia idéntica en `E:\Respaldos MU MOBA\`** (otro disco físico), comprobada con huella. Rotan a los 14 días (mínimo 5 copias).
 - Restaurar: servidor parado y `pg_restore -h localhost -U postgres -d openmu --clean --if-exists <archivo.dump>`.
 
