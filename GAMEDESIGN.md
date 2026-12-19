@@ -4675,3 +4675,15 @@ Bug de inventario con conexión lenta arreglado. Estado, lo cubierto y lo que fa
 1. Revisión de bugs: segunda pasada hecha (2026-12-19 tarde). Sus arreglos **no están en marcha** (falta reiniciar el servidor y publicar el cliente, con permiso del usuario). Lo que falta está en el documento de arriba. Incluye los arreglos del MU Helper (usuario, 2026-12-19: debe funcionar al 100 % también en la arena y consume zen; las pociones del kit del MU normal se venden y traspasan). Falta probarlo en juego y confirmar si debe atacar campeones enemigos (hoy solo súbditos y monstruos). MU Helper subido y los arreglos ya llevados a `mu-normal` (unión `0d1fe5608`).
 2. Que el usuario confirme en el notebook, con datos móviles, que el inventario ya no se traba.
 3. MU normal (rama `mu-normal`, árbol `openmu-aram-medir`): la Reina de Hielo está programada y sin probar; siguen los jefes uno por uno (Balrog es el próximo), diciendo en cada uno cómo y dónde aparece. Ver `docs/mu-normal-plan-programacion.md` §6.18 y `docs/mu-normal-mapa-de-temas.md` §78.
+
+### Traspaso 2026-12-19 (noche): por dónde seguir
+
+**Hecho:** MU Helper subido (servidor `c3cc0a96a`, cliente `109dee4f`); arreglos de `moba/f10-balance` unidos a `mu-normal`; tercera pasada de bugs en el MU normal (tres fallos de jefes y baúl arreglados, ver `docs/REVISION_BUGS_2026-12-19.md`). Pruebas correctas: 1329 en `moba/f10-balance` y 1458 en `mu-normal`. Nada probado en juego.
+
+**Pendiente, en orden:**
+1. Con permiso del usuario: reiniciar el servidor, publicar el cliente y probar en juego (servidor en marcha: todavía sin la segunda pasada ni el MU Helper).
+2. Preguntar si el MU Helper debe atacar campeones enemigos (hoy solo súbditos y monstruos).
+3. Recordarle probar en el notebook, con datos móviles, que el inventario ya no se traba.
+4. MU normal: programar Balrog (mapa §29, §30, §78 y «Pendiente 6»: premio B; plan §6.18). Decirle cómo y dónde aparece. Hoy la sala está escrita solo para la Reina de Hielo (`MuNormalBossRoom`, `MuNormalBossPlugIn` abre solo cuando toca el jefe 1, `MuNormalBosses.Replaced`), así que primero hay que hacerla general. Faltan además el daño +10 % por 1 h del premio y revisar si ya existen las 2 entradas de evento sin nivel.
+5. La Reina de Hielo sigue sin probar en juego.
+6. Revisión de bugs sin cubrir: `/mobaskilltest`, pruebas en juego, `MuNormalCombat.cs`, cliente en el notebook.
