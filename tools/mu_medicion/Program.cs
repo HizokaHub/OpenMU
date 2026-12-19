@@ -105,6 +105,13 @@ if (args.ElementAtOrDefault(0) == "tiendas")
     }
 
     File.WriteAllLines("habilidades.csv", skillLines.Prepend("grupo;numero;objeto;habilidad;nombre_habilidad;ancho;alto;clases;nivel;precio;cae"));
+    var kitLines = new List<string>();
+    foreach (var def in configuration.Items.Where(i => i.Group <= 11 && i.DropLevel <= 60).OrderBy(i => i.Group).ThenBy(i => i.Number))
+    {
+        kitLines.Add(string.Join(';', def.Group, def.Number, def.Name, def.DropLevel, def.Width, def.Height, string.Join(',', def.QualifiedCharacters.Select(c => c.Number)), string.Join(',', def.Requirements.Select(r => r.Attribute?.Designation + "=" + r.MinimumValue))));
+    }
+
+    File.WriteAllLines("kit.csv", kitLines.Prepend("grupo;numero;objeto;nivel_de_caida;ancho;alto;clases;requisitos"));
     Console.WriteLine(lines.Count + " objetos en " + configuration.Monsters.Count(m => m.MerchantStore is { Items.Count: > 0 }) + " tiendas -> tiendas.csv");
     return 0;
 }

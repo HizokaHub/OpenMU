@@ -288,7 +288,7 @@ public class MoveItemAction
             return Movement.None;
         }
 
-        if (item.Definition!.IsBoundToCharacter && toStorage != fromStorage)
+        if ((item.Definition!.IsBoundToCharacter || MuNormal.MuNormalKit.IsKitPiece(item)) && toStorage != fromStorage)
         {
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.ItemIsBoundToInventoryOfCharacter)).ConfigureAwait(false);
             return Movement.None;

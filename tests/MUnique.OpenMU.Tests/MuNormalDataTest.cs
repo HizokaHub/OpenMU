@@ -8,6 +8,7 @@ using MUnique.OpenMU.DataModel.Entities;
 using Microsoft.Extensions.Logging.Abstractions;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuNormal;
@@ -193,6 +194,50 @@ public class MuNormalDataTest
         {
             Assert.That(Overlaps(npc), Is.LessThanOrEqualTo(before[npc.Number]), "Store of " + npc.Number);
         }
+    }
+
+    /// <summary>
+    /// Verifies the welcome kit of every base class.
+    /// </summary>
+    [Test]
+    public async Task WelcomeKitAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        var rules = new MuNormalConfiguration();
+
+        foreach (var number in new byte[] { 0, 4, 8, 12, 16, 20, 24 })
+        {
+            var character = context.CreateNew<Character>();
+            character.CharacterClass = configuration.CharacterClasses.First(c => c.Number == number);
+            character.Inventory = context.CreateNew<ItemStorage>();
+            character.KeyConfiguration = new byte[30];
+
+            MuNormalKit.Give(context, configuration, character, rules, true);
+
+            var items = character.Inventory.Items.ToList();
+            var worn = items.Where(i => i.ItemSlot < 12).ToList();
+            Assert.That(worn.Count(i => i.ItemSlot >= 2 && i.ItemSlot <= 6), Is.GreaterThanOrEqualTo(4), "Set of class " + number);
+            Assert.That(worn.All(MuNormalKit.IsKitPiece), Is.True);
+            Assert.That(worn.All(i => i.Definition!.QualifiedCharacters.Contains(character.CharacterClass)), Is.True, "Class " + number);
+            Assert.That(worn.All(i => i.ItemOptions.Any(o => o.ItemOption!.OptionType == ItemOptionTypes.Luck)), Is.True);
+            Assert.That(items.Count(i => i.ItemSlot >= 12), Is.EqualTo(2));
+            Assert.That(items.Where(i => i.ItemSlot >= 12).All(i => i.Durability == 50 && !MuNormalKit.IsKitPiece(i)), Is.True);
+            Assert.That(character.Inventory.Money, Is.EqualTo(100_000));
+            Assert.That(character.KeyConfiguration[21], Is.EqualTo(40));
+            Assert.That(character.KeyConfiguration[22], Is.EqualTo(6));
+        }
+
+        // Dark Wizard, Summoner and Rage Fighter get a weapon; the second character of an account gets no zen.
+        var wizard = context.CreateNew<Character>();
+        wizard.CharacterClass = configuration.CharacterClasses.First(c => c.Number == 0);
+        wizard.Inventory = context.CreateNew<ItemStorage>();
+        wizard.KeyConfiguration = new byte[30];
+        MuNormalKit.Give(context, configuration, wizard, rules, false);
+        Assert.That(wizard.Inventory.Items.Any(i => i.ItemSlot == 0 && i.Definition!.Group == 5), Is.True);
+        Assert.That(wizard.Inventory.Money, Is.EqualTo(0));
     }
 
     /// <summary>

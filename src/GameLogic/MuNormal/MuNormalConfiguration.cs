@@ -328,6 +328,24 @@ public class MuNormalConfiguration
     public bool GiveDarkRavenToNewDarkLords { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether a new character starts with the welcome kit.
+    /// </summary>
+    [Display(Name = "Welcome kit for new characters")]
+    public bool GiveWelcomeKit { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the zen which the first character of an account gets with the welcome kit.
+    /// </summary>
+    [Display(Name = "Welcome kit: zen of the first character of an account")]
+    public int WelcomeKitZen { get; set; } = 100_000;
+
+    /// <summary>
+    /// Gets or sets the number of large complex potions and of large mana potions in the welcome kit.
+    /// </summary>
+    [Display(Name = "Welcome kit: potions of each kind")]
+    public byte WelcomeKitPotions { get; set; } = 50;
+
+    /// <summary>
     /// Gets or sets the share of his damage which a Dark Lord does with his own hits.
     /// </summary>
     [Display(Name = "Dark Lord: own share")]
