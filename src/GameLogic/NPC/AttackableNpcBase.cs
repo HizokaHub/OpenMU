@@ -368,6 +368,11 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
             var experienceShares = player.Party is { } party
                 ? await party.DistributeExperienceAfterKillAsync(this, player).ConfigureAwait(false)
                 : [new ExperienceShare(player, await player.AddExpAfterKillAsync(this).ConfigureAwait(false))];
+            if (MuNormalHunting.GetRules(player) is { } huntRules && MuNormalHunting.IsHunting(player, this.Definition, this.SpawnArea))
+            {
+                await MuNormalHunting.RecordKillAsync(player, huntRules).ConfigureAwait(false);
+            }
+
             if (attacker == player)
             {
                 await player.AfterKilledMonsterAsync().ConfigureAwait(false);
@@ -487,8 +492,15 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
         }
 
         var firstItem = !droppedMoney.HasValue;
+        var lootRules = MuNormalHunting.GetRules(killer) is { } huntRules && MuNormalHunting.IsHunting(killer, this.Definition, this.SpawnArea) ? huntRules : null;
         foreach (var item in generatedItems)
         {
+            // MU normal: after the hours of full loot of the day, jewels and items drop much less.
+            if (lootRules is not null && item.Definition?.IsQuestItem != true && MuNormalHunting.IsDropLost(killer, lootRules, Random.Shared.NextDouble()))
+            {
+                continue;
+            }
+
             if (!killer.IsMobaClone && IsWorthRecording(item))
             {
                 MuNormalJournal.Write(killer.GameContext, "drop", new { character = killer.Name, map = this.CurrentMap.Definition.Number, monster = this.Definition.Number, item = item.ToString() });

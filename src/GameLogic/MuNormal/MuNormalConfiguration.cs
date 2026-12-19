@@ -101,6 +101,18 @@ public class MuNormalConfiguration
     public int GuildCreationZen { get; set; } = 5_000_000;
 
     /// <summary>
+    /// Gets or sets the hours of hunting per day which give the full loot; 0 switches the limit off.
+    /// </summary>
+    [Display(Name = "Hunting: hours of full loot per day")]
+    public int FullLootHoursPerDay { get; set; } = 10;
+
+    /// <summary>
+    /// Gets or sets the chance which a dropped jewel or item still has after the limit of the day.
+    /// </summary>
+    [Display(Name = "Hunting: loot chance after the limit (0.15 = 85 % less)")]
+    public double LootChanceAfterLimit { get; set; } = 0.15;
+
+    /// <summary>
     /// Gets or sets the part of the usual price which merchants pay for items.
     /// </summary>
     [Display(Name = "Merchant pay factor")]
