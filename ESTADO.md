@@ -14,14 +14,15 @@
 
 ## Estado (2026-12-19)
 - En marcha: cliente publicado 2612191452 y servidor con la primera pasada de arreglos.
-- Subido pero sin poner en marcha: segunda pasada de bugs y MU Helper (servidor `c3cc0a96a`, cliente `109dee4f`).
-- MU normal: arreglos unidos y tres fallos de jefes y baúl arreglados. Pruebas correctas: 1329 (MOBA) y 1458 (MU normal). Nada probado en juego.
+- Subido pero sin poner en marcha: segunda pasada de bugs, MU Helper y **Balrog** (servidor `mu-normal` `74bf97e85`, cliente `5e77a15d`; el cliente ya está compilado en Release).
+- Pruebas correctas: 1329 (MOBA) y 1468 (MU normal). Nada probado en juego.
 
 ## Pendiente, en orden
-1. Programar Balrog (MU normal): copia de Lost Tower, cerca de (30,212), fuego en el suelo que quita espacio. Premio: 2 entradas de evento y daño +10 % por 1 h (falta programar; revisar si existen las entradas sin nivel). La sala hoy sirve solo para la Reina de Hielo (`MuNormalBossRoom`, `MuNormalBossPlugIn`, `MuNormalBosses.Replaced`). Diseño: `docs/mu-normal-mapa-de-temas.md` §29, §30, §78; plan §6.18.
-2. A los diez jefes se entra por el **banner**, no con comando (§30). Falta en servidor y cliente; `/jefe` es provisional.
-3. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego (incluida la Reina de Hielo).
-4. Recordar probar en el notebook, con datos móviles, que el inventario ya no se traba.
-5. Revisión de bugs sin cubrir: ver `docs/REVISION_BUGS_2026-12-19.md`.
+1. A los diez jefes se entra por el **banner**, no con comando (mapa-de-temas §30). Falta en servidor y cliente; `/jefe` es provisional.
+2. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego: Reina de Hielo (`/jefeahora`) y Balrog (`/jefeahora 2`; mirar que el fuego se vea bien).
+3. Siguiente jefe: Hydra (mapa-de-temas §31; icono de buff en el cliente). Decir antes cómo aparece.
+4. Marcas en el suelo de los anillos de la Reina de Hielo (se puede usar el dibujo del fuego, `World/MuNormal/GroundFire.cpp`) y ventana del Baúl.
+5. Recordar probar en el notebook, con datos móviles, que el inventario ya no se traba.
+6. Revisión de bugs sin cubrir: ver `docs/REVISION_BUGS_2026-12-19.md`.
 
-Ya decidido: el MU Helper no ataca campeones enemigos.
+Ya decidido: el MU Helper no ataca campeones enemigos. Detalle de los jefes: plan §6.18 (rama `mu-normal`).
