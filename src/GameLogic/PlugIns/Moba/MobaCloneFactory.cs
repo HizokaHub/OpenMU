@@ -86,7 +86,15 @@ public static class MobaCloneFactory
     {
         var real = realCharacter ?? throw new ArgumentNullException(nameof(realCharacter));
         var characterClass = real.CharacterClass ?? throw new InvalidOperationException("The character has no class assigned.");
-        return BuildCloneCoreAsync(player, characterClass, real.Name, real.CharacterSlot, real.CharacterStatus, loadout);
+        return WithHelperSetupAsync(BuildCloneCoreAsync(player, characterClass, real.Name, real.CharacterSlot, real.CharacterStatus, loadout), real);
+    }
+
+    // The champion keeps the MU Helper setup of the character; changes made within the match end with it.
+    private static async ValueTask<Character> WithHelperSetupAsync(ValueTask<Character> building, Character real)
+    {
+        var clone = await building.ConfigureAwait(false);
+        clone.MuHelperConfiguration = real.MuHelperConfiguration?.ToArray();
+        return clone;
     }
 
     /// <summary>
