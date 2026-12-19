@@ -63,7 +63,7 @@ Además: los comandos de prueba `/mobaduel`, `/mobaf10`, `/mobaskillset` y `/mob
 | Borrar y crear personajes daba otra vez los 100.000 zen del kit | Zen sin límite. Ahora se anota por cuenta en `kit-zen.txt` (junto al registro del juego) |
 | La sala de jefe se llevaba a alguien en intercambio o duelo | Ahora le pide terminar y escribir `/jefe` |
 
-La rama `mu-normal` no tiene todavía los arreglos de `moba/f10-balance` de esta revisión (el del baúl incluido): hay que llevarlos al juntar las ramas, antes de abrirla al público.
+Los arreglos de `moba/f10-balance` (baúl y MU Helper incluidos) ya están en `mu-normal` (unión `0d1fe5608`, 2026-12-19; 1458 pruebas correctas). Sin probar en juego.
 
 ## Revisado sin hallazgos (segunda pasada)
 
@@ -85,6 +85,8 @@ La rama `mu-normal` no tiene todavía los arreglos de `moba/f10-balance` de esta
 | No tomaba la poción compleja, la única de la arena y del MU normal | Nunca se curaba | cliente |
 | En la arena podía perseguir a los súbditos del propio equipo | No peleaba | cliente |
 | Con un buff o cura en recarga, o no aprendida, se quedaba quieto | No atacaba ni tomaba pociones | cliente |
+
+Arreglos subidos (servidor `c3cc0a96a`, 1329 pruebas correctas; cliente `109dee4f`, compilado), **sin poner en marcha ni publicar**.
 
 **Sin probar en juego.** El Helper ataca súbditos y monstruos, no campeones enemigos (como en el MU de siempre): por confirmar. No bebe maná solo (nunca lo hizo).
 
