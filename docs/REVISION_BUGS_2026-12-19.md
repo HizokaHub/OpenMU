@@ -65,6 +65,16 @@ Además: los comandos de prueba `/mobaduel`, `/mobaf10`, `/mobaskillset` y `/mob
 
 Los arreglos de `moba/f10-balance` (baúl y MU Helper incluidos) ya están en `mu-normal` (unión `0d1fe5608`, 2026-12-19; 1458 pruebas correctas). Sin probar en juego.
 
+### MU normal, tercera pasada (2026-12-19, noche)
+
+Revisados por lectura de código: sala, horario y premios de jefe, baúl de premios, mascotas, buffs, combo, PK y zen, límite de caza y kit inicial. No se revisó `MuNormalCombat.cs` (fórmulas, ya cubiertas por mediciones). Nada probado en juego.
+
+| Bug | Efecto |
+|---|---|
+| Matar al jefe en los 30 s posteriores a «se retira» | Daba los premios igual, pasado el tiempo |
+| `/jefe` escrito dentro de Blood Castle, Devil Square o Chaos Castle | Sacaba al jugador del evento a medias |
+| `/baul` con un intercambio abierto | Al cancelar el intercambio el premio desaparecía |
+
 ## Revisado sin hallazgos (segunda pasada)
 
 - Máquina del caos y baúl en el cliente: ningún camino queda esperando para siempre.
