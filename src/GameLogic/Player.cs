@@ -1766,6 +1766,13 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             return;
         }
 
+        // Death closes whatever NPC window was open: a later "close" from the client must not bring the dead back into the world.
+        if (this.OpenedNpc is not null)
+        {
+            this.OpenedNpc = null;
+            await this._storages.RestoreTemporaryStorageItemsAsync().ConfigureAwait(false);
+        }
+
         await this._movement.StopWalkingAsync().ConfigureAwait(false);
         this.IsAlive = false;
         this._respawnAfterDeathCts = new CancellationTokenSource();
