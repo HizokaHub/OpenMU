@@ -204,7 +204,7 @@ Programado en `MuNormalCombat`, **apagado**: se enciende en el panel (regla del 
 - DM toma el mayor entre Fuerza y Energía; Elfa y DL usan el estilo del stat con más puntos.
 - **Vida:** se suma una curva de Vitalidad que no agrega nada con la Vitalidad llena. Sin ella, con la vida de hoy un personaje sin resets moriría en segundos.
 - **Tope de 60 %** de reducción sumando defensa, alas, mascota y opciones (§21 ya decía 60 %). Los buffs van aparte.
-- Tabla de monstruos por nivel del monstruo (ancladas en §39). Solo monstruos normales: jefes (reaparición de 1 min o más), eventos e invocaciones quedan como están.
+- Tabla de monstruos por nivel del monstruo (ancladas en §39). Solo monstruos normales: jefes (reaparición de 1 min o más, y desde 2026-12-19 también los de `MuNormalBosses`), eventos e invocaciones quedan como están.
 
 **Medido con el cálculo real** (`tools/mu_medicion -- combate`, `resultados_combate.csv`):
 
@@ -366,7 +366,7 @@ Programado en el servidor y probado con pruebas automáticas de las reglas; **si
 Programado y probado con pruebas automáticas del contador; **sin probar en juego**. Se apaga poniendo 0 horas en el panel.
 
 - **Qué cuenta:** cada bloque de 5 minutos con al menos un monstruo muerto por el personaje. Quieto, en ciudad, comerciando o solo dando buffs no cuenta.
-- **Qué es caza:** monstruos que reaparecen solos. No cuentan ni se reducen: eventos (minijuegos), invasiones y jefes. **Interpretación mía:** «jefe» = monstruo que tarda 10 minutos o más en reaparecer.
+- **Qué es caza:** monstruos que reaparecen solos. No cuentan ni se reducen: eventos (minijuegos), invasiones y jefes. **Qué es jefe (corregido 2026-12-19, `MuNormalBosses`):** los 10 jefes diseñados en sus versiones de hoy (Reina de Hielo, Balrog, Hydra, Zaikan, Hell Maine, Fénix Oscuro y su escudo, Selupan, Dragón Rojo, Erohim, Kundun), más todo monstruo que tarde 10 minutos o más en reaparecer. Los jefes por sala (B8) todavía no están programados.
 - **IP compartida:** las cuentas de la misma IP suman sus bloques (dos cazando a la vez gastan el doble). Cambiar de IP no devuelve el tiempo de la cuenta.
 - **Después de las 10 h:** cada joya u objeto que iba a caer tiene un 15 % de caer (85 % menos). EXP, zen y objetos de misión, igual que antes.
 - **Avisos:** al llegar a 9 h y a 10 h (mensaje azul). `/horas` muestra lo que queda.
