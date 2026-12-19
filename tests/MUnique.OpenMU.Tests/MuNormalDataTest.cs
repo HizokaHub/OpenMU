@@ -241,6 +241,29 @@ public class MuNormalDataTest
     }
 
     /// <summary>
+    /// Verifies that every base class has pieces to get from the rings of warrior.
+    /// </summary>
+    [Test]
+    public async Task RingsOfWarriorHavePiecesForEveryClassAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        await new DataInitialization(contextProvider, new NullLoggerFactory()).CreateInitialDataAsync(1, false).ConfigureAwait(false);
+        using var context = contextProvider.CreateNewContext();
+        var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        var ring = configuration.Items.First(i => i.Group == 13 && i.Number == 20);
+
+        foreach (var number in new byte[] { 0, 4, 8, 12, 16, 20, 24 })
+        {
+            var characterClass = configuration.CharacterClasses.First(c => c.Number == number);
+            foreach (var group in ring.DropItems.Where(g => g.ItemType == SpecialItemType.RandomItem))
+            {
+                var pieces = group.PossibleItems.Count(i => i.QualifiedCharacters.Contains(characterClass));
+                Assert.That(pieces, Is.GreaterThan(0), "Class " + number + ", " + group.Description);
+            }
+        }
+    }
+
+    /// <summary>
     /// Verifies the update of the social rules.
     /// </summary>
     [Test]

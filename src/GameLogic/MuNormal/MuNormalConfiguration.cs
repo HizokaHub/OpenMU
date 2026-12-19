@@ -334,6 +334,12 @@ public class MuNormalConfiguration
     public bool GiveWelcomeKit { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the Ring of Warrior (levels 40 and 80) gives a piece of the class of the one who opens it.
+    /// </summary>
+    [Display(Name = "Ring of Warrior gives pieces of the class")]
+    public bool RingGivesPiecesOfTheClass { get; set; } = true;
+
+    /// <summary>
     /// Gets or sets the zen which the first character of an account gets with the welcome kit.
     /// </summary>
     [Display(Name = "Welcome kit: zen of the first character of an account")]

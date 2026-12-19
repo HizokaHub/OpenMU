@@ -52,6 +52,25 @@ public static class MuNormalKit
     };
 
     /// <summary>
+    /// The number of times the Ring of Warrior rolls again to get a piece of the class of the player.
+    /// </summary>
+    public const int RingAttempts = 200;
+
+    private const short RingNumber = 20;
+
+    /// <summary>
+    /// Determines whether the opened item is a Ring of Warrior whose piece has to fit the class of the player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="ring">The opened item.</param>
+    /// <returns><c>true</c>, if the piece has to fit the class.</returns>
+    public static bool RingGivesPiecesOfTheClass(Player player, Item ring)
+        => !player.IsMobaClone
+           && ring.Level > 0
+           && ring.Definition is { Group: PetGroup, Number: RingNumber }
+           && player.GameContext.GetMuNormalRules() is { RingGivesPiecesOfTheClass: true };
+
+    /// <summary>
     /// Determines whether the item is a piece of the kit.
     /// </summary>
     /// <param name="item">The item.</param>
