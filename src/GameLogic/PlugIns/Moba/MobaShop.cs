@@ -289,6 +289,7 @@ public static class MobaShop
         if (fullPrice > player.Money)
         {
             await player.ShowBlueMessageAsync($"[Tienda] Te faltan {fullPrice - player.Money} de oro para comprar {quantity}.").ConfigureAwait(false);
+            await player.InvokeViewPlugInAsync<IBuyNpcItemFailedPlugIn>(p => p.BuyNpcItemFailedAsync()).ConfigureAwait(false);
             return;
         }
 
@@ -330,6 +331,7 @@ public static class MobaShop
         if (placed == 0)
         {
             await player.ShowBlueMessageAsync("[Tienda] No hay espacio en el inventario.").ConfigureAwait(false);
+            await player.InvokeViewPlugInAsync<IBuyNpcItemFailedPlugIn>(p => p.BuyNpcItemFailedAsync()).ConfigureAwait(false);
             return;
         }
 

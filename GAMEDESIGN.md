@@ -4664,3 +4664,7 @@ Pedido del usuario tras jugar un 1v1: caminar de la base al carril «se hace ete
 - **Cliente (rama `moba-camera`, `ZzzCharacter.cpp`):** el cliente camina solo, así que `CharacterMoveSpeed` toma `max(velocidad propia, velocidad del servidor)` para el héroe en la arena. El servidor ahora incluye al propio jugador en `D5 37`. Un cliente viejo no ve el impulso (el servidor lo adelantaría): se publica exigiendo actualizar.
 - **Ajustes:** `MobaRunBoost.Multiplier` (1,5) y `TilesBeforeTurret` (1). Pruebas: `MobaRunBoostTests`.
 - **Sin probar en juego.**
+
+## Revisión de bugs (2026-12-19)
+
+Bug de inventario con conexión lenta arreglado. Estado, lo cubierto y lo que falta: `docs/REVISION_BUGS_2026-12-19.md`. Pendiente: reiniciar el servidor, llevar el cliente nuevo al notebook y seguir la revisión.

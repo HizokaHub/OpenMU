@@ -67,6 +67,9 @@ public class BuyNpcItemAction
         {
             if (!this.CheckMoney(player, storeItem, priceOverride))
             {
+                // The client waits for an answer to every purchase: without one it refused all later ones (2026-12-19).
+                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.NotEnoughMoney)).ConfigureAwait(false);
+                await player.InvokeViewPlugInAsync<IBuyNpcItemFailedPlugIn>(p => p.BuyNpcItemFailedAsync()).ConfigureAwait(false);
                 return;
             }
 
