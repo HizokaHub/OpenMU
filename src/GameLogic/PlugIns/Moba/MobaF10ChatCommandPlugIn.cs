@@ -36,7 +36,7 @@ public class MobaF10ChatCommandArgs : ArgumentsBase
 [Guid("7B1C4E92-3D58-4A6F-9E21-5C8A0D7F3B64")]
 [PlugIn]
 [Display(Name = "MOBA: F10 balance model (GM)", Description = "'/mobaf10 [on|off|status|dmg v|hp v|psi family v]' - switches and tunes the F10 balance model.")]
-[ChatCommandHelp(Command, "GM test: switches and tunes the F10 balance model: /mobaf10 [on|off|status|dmg v|hp v|psi family v].", typeof(MobaF10ChatCommandArgs))]
+[ChatCommandHelp(Command, "GM test: switches and tunes the F10 balance model: /mobaf10 [on|off|status|dmg v|hp v|psi family v].", typeof(MobaF10ChatCommandArgs), CharacterStatus.GameMaster)]
 public class MobaF10ChatCommandPlugIn : ChatCommandPlugInBase<MobaF10ChatCommandArgs>
 {
     private const string Command = "/mobaf10";

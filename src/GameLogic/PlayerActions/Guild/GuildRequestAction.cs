@@ -19,6 +19,13 @@ public class GuildRequestAction
     /// <param name="guildMasterId">The guild master identifier.</param>
     public async ValueTask RequestGuildAsync(Player player, ushort guildMasterId)
     {
+        if (player.IsMobaClone)
+        {
+            // The champion is not a stored character: it can't become a guild member.
+            await player.ShowBlueMessageAsync(PlugIns.Moba.MobaCloneRules.Message).ConfigureAwait(false);
+            return;
+        }
+
         if (player.Level < 6)
         {
             await player.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.MinimumLevel6)).ConfigureAwait(false);
@@ -33,7 +40,7 @@ public class GuildRequestAction
 
         var guildMaster = player.CurrentMap?.GetObject(guildMasterId) as Player;
 
-        if (guildMaster?.GuildStatus?.Position != GuildPosition.GuildMaster)
+        if (guildMaster?.GuildStatus?.Position != GuildPosition.GuildMaster || guildMaster.IsMobaClone)
         {
             await player.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.NotTheGuildMaster)).ConfigureAwait(false);
             return; // targeted player not in a guild or not the guild master

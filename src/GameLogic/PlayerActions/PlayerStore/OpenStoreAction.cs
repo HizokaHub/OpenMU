@@ -27,6 +27,12 @@ public class OpenStoreAction
             return;
         }
 
+        if (player.IsMobaClone)
+        {
+            await player.ShowBlueMessageAsync(PlugIns.Moba.MobaCloneRules.Message).ConfigureAwait(false);
+            return;
+        }
+
         if (player.ShopStorage?.Items.Any(i => !i.StorePrice.HasValue) ?? true)
         {
             player.Logger.LogWarning("OpenStore request failed: Not all store items have a price assigned. Player: [{0}], StoreName: [{1}]", character.Name, character.StoreName);

@@ -47,7 +47,7 @@ public class TradeButtonAction : BaseTradeAction
         }
         else if (tradingPartner is not null)
         {
-            await tradingPartner.InvokeViewPlugInAsync<IChangeTradeButtonStatePlugIn>(p => p.ChangeTradeButtonStateAsync(TradeButtonState.Checked)).ConfigureAwait(false);
+            await tradingPartner.InvokeViewPlugInAsync<IChangeTradeButtonStatePlugIn>(p => p.ChangeTradeButtonStateAsync(tradeButtonState)).ConfigureAwait(false);
         }
         else
         {

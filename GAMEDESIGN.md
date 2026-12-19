@@ -4672,6 +4672,6 @@ Bug de inventario con conexión lenta arreglado. Estado, lo cubierto y lo que fa
 **Publicado el 2026-12-19 ~14:50:** servidor reiniciado con los arreglos y cliente 2612191452 (actualización obligatoria).
 
 **Pendientes para la próxima conversación:**
-1. Seguir la revisión completa de bugs (lista «Falta revisar» del documento de arriba). El usuario la pidió a fondo.
+1. Revisión de bugs: segunda pasada hecha (2026-12-19 tarde). Sus arreglos **no están en marcha** (falta reiniciar el servidor y publicar el cliente, con permiso del usuario). Lo que falta está en el documento de arriba.
 2. Que el usuario confirme en el notebook, con datos móviles, que el inventario ya no se traba.
 3. MU normal (rama `mu-normal`, árbol `openmu-aram-medir`): la Reina de Hielo está programada y sin probar; siguen los jefes uno por uno (Balrog es el próximo), diciendo en cada uno cómo y dónde aparece. Ver `docs/mu-normal-plan-programacion.md` §6.18 y `docs/mu-normal-mapa-de-temas.md` §78.

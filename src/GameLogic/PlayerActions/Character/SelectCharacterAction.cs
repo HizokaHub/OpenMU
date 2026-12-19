@@ -30,6 +30,20 @@ public class SelectCharacterAction
         var realCharacter = player.Account?.Characters.FirstOrDefault(c => c.Name.Equals(characterName));
 
         if (realCharacter is not null
+            && player.Account is { } matchAccount
+            && MobaMatchRegistry.TryGetState(matchAccount.GetId(), out var waitingState)
+            && waitingState is not null)
+        {
+            // A champion which was dead when its player left may still be waiting to respawn. The match can end
+            // meanwhile, so the match is looked up again below.
+            await MobaGhostPlayer.WaitForPendingAsync(waitingState).ConfigureAwait(false);
+            if (player.PlayerState.CurrentState != PlayerState.CharacterSelection)
+            {
+                return; // The player left while waiting.
+            }
+        }
+
+        if (realCharacter is not null
             && player.Account is { } account
             && MobaMatchRegistry.TryGetClone(account.GetId(), out var clone)
             && clone is not null

@@ -26,7 +26,10 @@ public class GuildRequestAnswerAction
             return;
         }
 
+        // Whatever happens below, this request is answered now. Keeping it left the guild master "busy" for everybody until it
+        // logged in again (e.g. when the requester had disconnected in the meantime).
         var lastGuildRequester = player.LastGuildRequester;
+        player.LastGuildRequester = null;
         if (lastGuildRequester?.SelectedCharacter is null)
         {
             return;
@@ -49,6 +52,7 @@ public class GuildRequestAnswerAction
             || lastGuildRequester.PlayerState.CurrentState != PlayerState.EnteredWorld)
         {
             await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.GuildMasterOrRequesterIsBusy)).ConfigureAwait(false);
+            return;
         }
 
         if (accept)
@@ -57,6 +61,5 @@ public class GuildRequestAnswerAction
         }
 
         await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(accept ? GuildRequestAnswerResult.Accepted : GuildRequestAnswerResult.Refused)).ConfigureAwait(false);
-        player.LastGuildRequester = null;
     }
 }

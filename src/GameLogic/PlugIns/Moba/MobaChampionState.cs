@@ -124,6 +124,12 @@ public sealed class MobaChampionState
     public Player? Ghost { get; set; }
 
     /// <summary>
+    /// Gets or sets the preparation of the <see cref="Ghost"/>, which takes a while for a champion who was dead when
+    /// its player left.
+    /// </summary>
+    public Task? PendingGhost { get; set; }
+
+    /// <summary>
     /// Gets or sets the teammate who controls this champion while its player is away (see <see cref="MobaPuppet"/>); only a
     /// <see cref="MobaGhostPlayer"/> can be controlled, so it is <see langword="null"/> for a champion with a player.
     /// </summary>

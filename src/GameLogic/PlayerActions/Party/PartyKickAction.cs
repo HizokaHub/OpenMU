@@ -19,7 +19,7 @@ public class PartyKickAction
     /// <param name="index">The index.</param>
     public async ValueTask KickPlayerAsync(Player player, byte index)
     {
-        if (player.Party is not { } party)
+        if (player.Party is not { } party || index >= party.PartyList.Count)
         {
             return;
         }

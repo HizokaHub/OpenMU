@@ -44,6 +44,12 @@ public class NpcChatCommandPlugIn : ChatCommandPlugInBase<NpcChatCommandPlugIn.A
     /// <inheritdoc />
     protected override async ValueTask DoHandleCommandAsync(Player player, Arguments arguments)
     {
+        if (player.IsMobaClone)
+        {
+            await player.ShowBlueMessageAsync(Moba.MobaCloneRules.Message).ConfigureAwait(false);
+            return;
+        }
+
         if (player.CurrentMap is not { } currentMap)
         {
             return;

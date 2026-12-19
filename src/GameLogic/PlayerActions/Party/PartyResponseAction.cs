@@ -50,6 +50,13 @@ public class PartyResponseAction
             return;
         }
 
+        // The requester may have left the game in the meantime: a party with it would be a party with a ghost.
+        if (player.LastPartyRequester is Player { SelectedCharacter: null })
+        {
+            player.LastPartyRequester = null;
+            return;
+        }
+
         if (player.LastPartyRequester.Party != null)
         {
             // The Requester got a party already, so add him to his party

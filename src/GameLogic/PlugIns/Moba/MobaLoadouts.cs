@@ -38,16 +38,18 @@ public static class MobaLoadouts
 
     private readonly record struct WeaponSpec(byte Group, short Number, byte Slot);
 
-    // Lowest-tier class weapon. Right hand = slot 1, left hand (ammo) = slot 0.
+    // Lowest-tier class weapon.
+    // The third number is the slot: 0 is the weapon hand, 1 the shield hand. Only the Elf is the other way round (bow in 1,
+    // arrows in 0). Until 2026-12-19 every class got its weapon in the shield hand.
     private static readonly Dictionary<Family, WeaponSpec[]> Weapons = new()
     {
-        [Family.Wizard] = new[] { new WeaponSpec(5, 0, 1) },                                   // Skull Staff
-        [Family.Knight] = new[] { new WeaponSpec(0, 1, 1) },                                   // Short Sword
+        [Family.Wizard] = new[] { new WeaponSpec(5, 0, 0) },                                   // Skull Staff
+        [Family.Knight] = new[] { new WeaponSpec(0, 1, 0) },                                   // Short Sword
         [Family.Elf] = new[] { new WeaponSpec(4, 0, 1), new WeaponSpec(AmmoGroup, ArrowsNumber, 0) }, // Short Bow + Arrows
-        [Family.MagicGladiator] = new[] { new WeaponSpec(0, 1, 1) },                           // Short Sword
-        [Family.DarkLord] = new[] { new WeaponSpec(2, 8, 1) },                                 // Battle Scepter (sets IsScepterEquipped for Force / Fire Burst)
-        [Family.Summoner] = new[] { new WeaponSpec(5, 0, 1) },                                 // Skull Staff / stick
-        [Family.RageFighter] = new[] { new WeaponSpec(0, 32, 1) },                             // Sacred Glove (sets IsGloveWeaponEquipped for RF skills)
+        [Family.MagicGladiator] = new[] { new WeaponSpec(0, 1, 0) },                           // Short Sword
+        [Family.DarkLord] = new[] { new WeaponSpec(2, 8, 0) },                                 // Battle Scepter (sets IsScepterEquipped for Force / Fire Burst)
+        [Family.Summoner] = new[] { new WeaponSpec(5, 0, 0) },                                 // Skull Staff / stick
+        [Family.RageFighter] = new[] { new WeaponSpec(0, 32, 0) },                             // Sacred Glove (sets IsGloveWeaponEquipped for RF skills)
     };
 
     // Testing loadout: EVERY castable damage / area / CC skill the family has, so all of a

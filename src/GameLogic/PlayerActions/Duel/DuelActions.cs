@@ -25,6 +25,13 @@ public class DuelActions
         ArgumentNullException.ThrowIfNull(player);
         ArgumentNullException.ThrowIfNull(target);
 
+        if (player.IsMobaClone || target.IsMobaClone)
+        {
+            // A duel moves both to the duel arena, out of the match.
+            await player.ShowBlueMessageAsync(PlugIns.Moba.MobaCloneRules.Message).ConfigureAwait(false);
+            return;
+        }
+
         if (player.DuelRoom is not null)
         {
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.AlreadyInDuel)).ConfigureAwait(false);

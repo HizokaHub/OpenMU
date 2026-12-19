@@ -61,7 +61,8 @@ public static class MobaMatchLauncher
                 var slot = 0;
                 foreach (var member in entries.SelectMany(e => e.Members))
                 {
-                    if (online.TryGetValue(member.AccountId, out var player))
+                    // Somebody without a selected character (back at the character selection) is replaced like somebody who left.
+                    if (online.TryGetValue(member.AccountId, out var player) && player.SelectedCharacter is not null)
                     {
                         await ArmAsync(player, team, arena, slot++).ConfigureAwait(false);
                         sendOff.Add(player);

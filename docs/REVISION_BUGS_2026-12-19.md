@@ -29,19 +29,66 @@ Probado en el PC con el bot: quitar arrastrando, equipar y quitar con clic derec
 - Órdenes de chat de prueba (oro, nivel, bots): solo GM. `/makechar` y `/learnskills` abiertas a todos, al parecer a propósito (beta).
 - Errores del registro de los últimos 6 días: solo cortes de conexión y Castle Siege el 13-12 (fallo pasajero de la base).
 
-## Falta revisar
+## Segunda pasada (2026-12-19, tarde)
 
-1. Ventanas con clic que esperan respuesta: baúl, intercambio, máquina del caos, tienda personal, grupo, gremio.
-2. Paquetes `D5` del MOBA: límites de cada campo (hubo auditoría el 12-11; revisar lo agregado después).
-3. Lo que pasa al reconectarse a media partida (el cliente conserva estado).
-4. Combate, habilidades, mascotas, invocaciones, control del compañero AFK, visión, salas y colas.
-5. MU normal (rama `mu-normal`): todo, sin probar en juego.
-6. Cliente en el notebook (resoluciones, caídas `0xc0000374` pendientes).
+**Ojo:** todo lo de abajo está subido al repositorio, pero **no está en marcha**: el servidor no se reinició y el cliente no se publicó. El abuso de zen del baúl sigue abierto en el servidor en marcha hasta reiniciarlo.
 
-## Visto y sin explicar
+### Arreglado en el servidor (`moba/f10-balance`)
 
-- El personaje de pruebas `testgmDw` entró a la arena con el báculo en la mano derecha del panel (la del escudo), con fondo rojo; al volver a equiparlo fue a la izquierda. Comprobar si ya estaba así guardado o si la arena o `MoveItemAction` permiten poner ahí un báculo.
+| Bug | Efecto |
+|---|---|
+| Montos negativos en el baúl (requiere cliente modificado) | **Se creaba zen de la nada**; además se podía sacar zen con el baúl bloqueado con clave |
+| Cambiar el monto de zen en un intercambio | No dejaba subirlo hasta el total que uno tenía |
+| Quitar el «aceptar» de un intercambio | Al otro le seguía saliendo aceptado |
+| Morir o desconectarse con un intercambio pedido o abierto | El otro quedaba con la ventana trabada |
+| Tienda personal: el precio cambia mientras se compra | Se compraba al precio nuevo sin aviso; sin zen no respondía nada |
+| Responder una solicitud de gremio de alguien que se fue | El maestro quedaba «ocupado» para siempre |
+| Grupo: aceptar a quien ya salió, o expulsar un número que no existe | Integrante fantasma / error en el servidor |
+| Campeón del MOBA sacado de la arena (`/move`, portales, tienda personal, duelos, órdenes de chat) | Podía vender a jugadores reales objetos comprados con oro de la partida |
+| Poner o barrer un ojo estando muerto | Se podía |
+| Cambiar de personaje estando en cola o sala | Quedaba anotado y podía romper el arranque de la partida |
+| Desconectarse muerto y volver antes de reaparecer | Se saltaba la espera y quedaba **una segunda copia** del campeón en la arena; el doble reaparecía donde había muerto |
+| Arma inicial del campeón en la mano del escudo (todas las clases menos la elfa) | Lo visto con `testgmDw`: báculo a la derecha del panel y en rojo. Un caballero que compraba espada quedaba con dos armas sin quererlo |
+
+Además: los comandos de prueba `/mobaduel`, `/mobaf10`, `/mobaskillset` y `/mobaskilltest` ahora se anuncian como de GM (hacían fallar una prueba).
+
+### Arreglado en el cliente (`moba-camera`, compilado, sin publicar)
+
+- Al volver al pueblo o cambiar de personaje quedaban en pantalla la tabla de resultados y otras ventanas del MOBA.
+
+### Arreglado en el MU normal (rama `mu-normal`)
+
+| Bug | Efecto |
+|---|---|
+| Borrar y crear personajes daba otra vez los 100.000 zen del kit | Zen sin límite. Ahora se anota por cuenta en `kit-zen.txt` (junto al registro del juego) |
+| La sala de jefe se llevaba a alguien en intercambio o duelo | Ahora le pide terminar y escribir `/jefe` |
+
+La rama `mu-normal` no tiene todavía los arreglos de `moba/f10-balance` de esta revisión (el del baúl incluido): hay que llevarlos al juntar las ramas, antes de abrirla al público.
+
+## Revisado sin hallazgos (segunda pasada)
+
+- Máquina del caos y baúl en el cliente: ningún camino queda esperando para siempre.
+- Paquetes `D5`: los campos tienen límite (lo único, el ojo estando muerto, arriba).
+- Golpes de área que manda el cliente: ninguna habilidad de la base depende de ellos, así que no sirven para saltarse maná ni recarga.
+- Control del compañero ausente, órdenes a invocaciones y mascotas del Dark Lord: comprueban equipo, dueño y estado (solo mirado el código).
+- Saldos de zen de la base: ninguno negativo; los 12 grandes son exactamente 100.000.000 (valor de fábrica de las cuentas de prueba).
+- MU normal: cargos de gremio y expulsiones (permisos), baúl de premios de jefe, límite diario de botín, precios de tienda (no hay reventa con ganancia).
+
+## Falta revisar (y por qué)
+
+1. **Combate y habilidades una por una**: necesita correr `/mobaskilltest` en un servidor; el que está en marcha no se podía reiniciar.
+2. **Probar en juego todo lo de esta pasada**: reconexión a media partida (viva y muerta), intercambio, tienda personal, arma inicial. Necesita reiniciar el servidor.
+3. **MU normal**: el combate, los duelos, las mascotas, los buffs y la sala de jefe se revisaron solo por encima o nada; nada probado en juego. La parte de cliente del MU normal no se miró.
+4. **Cliente en el notebook** (resoluciones, caídas `0xc0000374`): necesita el notebook.
 
 ## Cambios de reglas por decidir
 
 - Cambiar equipo estando muerto: hoy no se puede (ahora avisa).
+- El campeón puede activar el MU Helper (juego automático) dentro de la arena y gasta el oro de la partida: ¿se prohíbe?
+
+- MU normal: las 50 + 50 pociones del kit se pueden vender, guardar y traspasar (se programó así a propósito; el diseño dice «nada de lo regalado se vende ni se tradea»). Borrando y creando personajes se juntan sin límite (venderlas deja unos 16.000 zen por personaje). ¿Se ligan como el resto del kit? Tendrían que ir en montón aparte de las compradas.
+
+## Riesgos menores anotados
+
+- Las recargas de habilidades que dibuja el cliente no se borran entre partidas (solo cuando cambia el estado del campeón).
+- Los GM pueden salir de la arena con un campeón.

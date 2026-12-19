@@ -42,7 +42,7 @@ public class MobaDuelChatCommandArgs : ArgumentsBase
 [Guid("5D2E8A71-9C34-4B6F-A1D0-3E7B4C8F1A92")]
 [PlugIn]
 [Display(Name = "MOBA: duels (GM)", Description = "'/mobaduel [all|a-b|class|stop] [duels] [both|plain|t3] [parallel]' - 1v1 duels between the classes with the real bot AI, without a client.")]
-[ChatCommandHelp(Command, "GM test: 1v1 duels between the classes with the real bot AI, no client: /mobaduel [all|a-b|class|stop] [duels] [both|plain|t3|real] [parallel] [level]. 'real' = the ranks and the gear tier of the level.", typeof(MobaDuelChatCommandArgs))]
+[ChatCommandHelp(Command, "GM test: 1v1 duels between the classes with the real bot AI, no client: /mobaduel [all|a-b|class|stop] [duels] [both|plain|t3|real] [parallel] [level]. 'real' = the ranks and the gear tier of the level.", typeof(MobaDuelChatCommandArgs), CharacterStatus.GameMaster)]
 public class MobaDuelChatCommandPlugIn : ChatCommandPlugInBase<MobaDuelChatCommandArgs>
 {
     private const string Command = "/mobaduel";
