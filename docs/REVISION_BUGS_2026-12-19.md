@@ -74,6 +74,20 @@ La rama `mu-normal` no tiene todavía los arreglos de `moba/f10-balance` de esta
 - Saldos de zen de la base: ninguno negativo; los 12 grandes son exactamente 100.000.000 (valor de fábrica de las cuentas de prueba).
 - MU normal: cargos de gremio y expulsiones (permisos), baúl de premios de jefe, límite diario de botín, precios de tienda (no hay reventa con ganancia).
 
+## MU Helper (2026-12-19)
+
+**Decidido por el usuario:** el MU Helper debe funcionar al 100 %, también en la arena, y consume zen (en la arena, el oro de la partida). Las pociones del kit del MU normal se venden y traspasan sin problema.
+
+| Bug | Efecto | Dónde |
+|---|---|---|
+| Al acabarse el zen se quedaba colgado detenerlo | No se apagaba (seguía gratis en el cliente), no se podía volver a activar y podía trabar al personaje | servidor |
+| El campeón no traía la configuración del Helper del personaje | Había que configurarlo en cada partida | servidor |
+| No tomaba la poción compleja, la única de la arena y del MU normal | Nunca se curaba | cliente |
+| En la arena podía perseguir a los súbditos del propio equipo | No peleaba | cliente |
+| Con un buff o cura en recarga, o no aprendida, se quedaba quieto | No atacaba ni tomaba pociones | cliente |
+
+**Sin probar en juego.** El Helper ataca súbditos y monstruos, no campeones enemigos (como en el MU de siempre): por confirmar. No bebe maná solo (nunca lo hizo).
+
 ## Falta revisar (y por qué)
 
 1. **Combate y habilidades una por una**: necesita correr `/mobaskilltest` en un servidor; el que está en marcha no se podía reiniciar.
@@ -84,9 +98,7 @@ La rama `mu-normal` no tiene todavía los arreglos de `moba/f10-balance` de esta
 ## Cambios de reglas por decidir
 
 - Cambiar equipo estando muerto: hoy no se puede (ahora avisa).
-- El campeón puede activar el MU Helper (juego automático) dentro de la arena y gasta el oro de la partida: ¿se prohíbe?
 
-- MU normal: las 50 + 50 pociones del kit se pueden vender, guardar y traspasar (se programó así a propósito; el diseño dice «nada de lo regalado se vende ni se tradea»). Borrando y creando personajes se juntan sin límite (venderlas deja unos 16.000 zen por personaje). ¿Se ligan como el resto del kit? Tendrían que ir en montón aparte de las compradas.
 
 ## Riesgos menores anotados
 

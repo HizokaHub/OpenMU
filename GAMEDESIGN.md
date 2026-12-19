@@ -4672,6 +4672,6 @@ Bug de inventario con conexión lenta arreglado. Estado, lo cubierto y lo que fa
 **Publicado el 2026-12-19 ~14:50:** servidor reiniciado con los arreglos y cliente 2612191452 (actualización obligatoria).
 
 **Pendientes para la próxima conversación:**
-1. Revisión de bugs: segunda pasada hecha (2026-12-19 tarde). Sus arreglos **no están en marcha** (falta reiniciar el servidor y publicar el cliente, con permiso del usuario). Lo que falta está en el documento de arriba.
+1. Revisión de bugs: segunda pasada hecha (2026-12-19 tarde). Sus arreglos **no están en marcha** (falta reiniciar el servidor y publicar el cliente, con permiso del usuario). Lo que falta está en el documento de arriba. Incluye los arreglos del MU Helper (usuario, 2026-12-19: debe funcionar al 100 % también en la arena y consume zen; las pociones del kit del MU normal se venden y traspasan). Falta probarlo en juego y confirmar si debe atacar campeones enemigos (hoy solo súbditos y monstruos).
 2. Que el usuario confirme en el notebook, con datos móviles, que el inventario ya no se traba.
 3. MU normal (rama `mu-normal`, árbol `openmu-aram-medir`): la Reina de Hielo está programada y sin probar; siguen los jefes uno por uno (Balrog es el próximo), diciendo en cada uno cómo y dónde aparece. Ver `docs/mu-normal-plan-programacion.md` §6.18 y `docs/mu-normal-mapa-de-temas.md` §78.
