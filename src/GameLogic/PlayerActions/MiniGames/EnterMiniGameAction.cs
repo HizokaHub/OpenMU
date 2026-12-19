@@ -219,7 +219,7 @@ public class EnterMiniGameAction
         return ticketItem is not null
             && requiredItemDefinition.Equals(ticketItem.Definition)
             && ticketItem.Durability > 0
-            && ticketItem.Level == miniGameDefinition.TicketItemLevel;
+            && MuNormalEventTickets.FitsEvent(ticketItem, miniGameDefinition.TicketItemLevel);
     }
 
     private bool CheckEntranceFee(MiniGameDefinition miniGameDefinition, Player player, out int entranceFee)

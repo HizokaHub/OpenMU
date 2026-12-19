@@ -6,7 +6,7 @@ namespace MUnique.OpenMU.Tests;
 
 using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
-using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.Pathfinding;
 
@@ -50,29 +50,18 @@ public class MuNormalBalrogTest
     }
 
     /// <summary>
-    /// A free entry has the level of the event which fits the character.
+    /// A normal ticket only fits the event of its level; a prize ticket fits any.
     /// </summary>
-    /// <param name="level">The level of the character.</param>
-    /// <param name="isSpecial">Whether it's a special class.</param>
-    /// <param name="isMaster">Whether it's a master.</param>
-    /// <param name="expected">The expected level of the ticket, or -1 if no event fits.</param>
-    [TestCase(30, false, false, 1)]
-    [TestCase(90, false, false, 2)]
-    [TestCase(70, true, false, 2)]
-    [TestCase(400, false, false, 2)]
-    [TestCase(400, false, true, 3)]
-    [TestCase(5, false, false, -1)]
-    public void TicketFitsTheCharacter(int level, bool isSpecial, bool isMaster, int expected)
+    [Test]
+    public void PrizeTicketFitsAnyLevel()
     {
-        var ticket = new Mock<ItemDefinition>().Object;
-        var events = new[]
-        {
-            Event(ticket, 1, 15, 80, 10, 60),
-            Event(ticket, 2, 81, 400, 61, 400),
-            Event(ticket, 3, 0, 400, 0, 400, true),
-        };
-
-        Assert.That(MuNormalEventTickets.GetTicketLevel(events, ticket, level, isSpecial, isMaster) ?? -1, Is.EqualTo(expected));
+        var ticket = new Mock<Item>();
+        ticket.SetupAllProperties();
+        ticket.Object.Level = 1;
+        Assert.That(MuNormalEventTickets.FitsEvent(ticket.Object, 1), Is.True);
+        Assert.That(MuNormalEventTickets.FitsEvent(ticket.Object, 3), Is.False);
+        MuNormalEventTickets.MarkAsPrize(ticket.Object);
+        Assert.That(MuNormalEventTickets.FitsEvent(ticket.Object, 3), Is.True);
     }
 
     /// <summary>
@@ -105,19 +94,5 @@ public class MuNormalBalrogTest
         balrog.SetupAllProperties();
         balrog.Object.Number = 38;
         Assert.That(MuNormalBosses.IsReplacedByRoom(balrog.Object), Is.True);
-    }
-
-    private static MiniGameDefinition Event(ItemDefinition ticket, int ticketLevel, int minimum, int maximum, int specialMinimum, int specialMaximum, bool master = false)
-    {
-        var definition = new Mock<MiniGameDefinition>();
-        definition.SetupAllProperties();
-        definition.Object.TicketItem = ticket;
-        definition.Object.TicketItemLevel = ticketLevel;
-        definition.Object.MinimumCharacterLevel = minimum;
-        definition.Object.MaximumCharacterLevel = maximum;
-        definition.Object.MinimumSpecialCharacterLevel = specialMinimum;
-        definition.Object.MaximumSpecialCharacterLevel = specialMaximum;
-        definition.Object.RequiresMasterClass = master;
-        return definition.Object;
     }
 }
