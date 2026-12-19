@@ -71,6 +71,36 @@ public class MuNormalConfiguration
     public int MaximumGuildMembers { get; set; } = 25;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the guild roles (assistant and officers) work.
+    /// </summary>
+    [Display(Name = "Guild roles: assistant and officers")]
+    public bool GuildRoles { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets how many assistants (sub-leaders) a guild may have.
+    /// </summary>
+    [Display(Name = "Guild assistants per guild")]
+    public int GuildAssistants { get; set; } = 1;
+
+    /// <summary>
+    /// Gets or sets how many officers (battle masters) a guild may have.
+    /// </summary>
+    [Display(Name = "Guild officers per guild")]
+    public int GuildOfficers { get; set; } = 3;
+
+    /// <summary>
+    /// Gets or sets the level a character without resets needs to create a guild.
+    /// </summary>
+    [Display(Name = "Guild creation: minimum level (without resets)")]
+    public int GuildCreationLevel { get; set; } = 100;
+
+    /// <summary>
+    /// Gets or sets the zen which creating a guild costs.
+    /// </summary>
+    [Display(Name = "Guild creation: zen")]
+    public int GuildCreationZen { get; set; } = 5_000_000;
+
+    /// <summary>
     /// Gets or sets the part of the usual price which merchants pay for items.
     /// </summary>
     [Display(Name = "Merchant pay factor")]

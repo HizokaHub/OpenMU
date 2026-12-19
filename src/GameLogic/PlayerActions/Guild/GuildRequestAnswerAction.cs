@@ -39,7 +39,8 @@ public class GuildRequestAnswerAction
             return;
         }
 
-        if (player.GuildStatus?.Position != GuildPosition.GuildMaster)
+        if (player.GuildStatus is not { } answererStatus
+            || !MuNormal.MuNormalGuildRoles.CanAcceptMembers(answererStatus.Position, MuNormal.MuNormalGuildRoles.GetRules(player) is not null))
         {
             player.Logger.LogWarning("Suspicious request for player with name: {0} (player is not a guild master), could be hack attempt.", player.Name);
             await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.NotTheGuildMaster)).ConfigureAwait(false);

@@ -33,7 +33,8 @@ public class GuildRequestAction
 
         var guildMaster = player.CurrentMap?.GetObject(guildMasterId) as Player;
 
-        if (guildMaster?.GuildStatus?.Position != GuildPosition.GuildMaster)
+        if (guildMaster?.GuildStatus is not { } masterStatus
+            || !MuNormal.MuNormalGuildRoles.CanAcceptMembers(masterStatus.Position, MuNormal.MuNormalGuildRoles.GetRules(guildMaster) is not null))
         {
             await player.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.NotTheGuildMaster)).ConfigureAwait(false);
             return; // targeted player not in a guild or not the guild master
