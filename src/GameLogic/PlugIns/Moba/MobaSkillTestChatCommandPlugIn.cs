@@ -33,7 +33,7 @@ public class MobaSkillTestChatCommandArgs : ArgumentsBase
 [Guid("8B1D6F32-2E74-4C59-A0B3-7F5C9E2D4A16")]
 [PlugIn]
 [Display(Name = "MOBA: skill test (GM)", Description = "'/mobaskilltest [class|all] [level]' - measures every skill of a class on dummies, without a client.")]
-[ChatCommandHelp(Command, "GM test: measure every skill of a class (or all classes) on dummies and write a JSON report: /mobaskilltest [class|all] [level].", typeof(MobaSkillTestChatCommandArgs))]
+[ChatCommandHelp(Command, "GM test: measure every skill of a class (or all classes) on dummies and write a JSON report: /mobaskilltest [class|all] [level].", typeof(MobaSkillTestChatCommandArgs), CharacterStatus.GameMaster)]
 public class MobaSkillTestChatCommandPlugIn : ChatCommandPlugInBase<MobaSkillTestChatCommandArgs>
 {
     private const string Command = "/mobaskilltest";

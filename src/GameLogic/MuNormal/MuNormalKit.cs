@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.MuNormal;
 
+using System.IO;
 using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Configuration.Items;
@@ -55,6 +56,10 @@ public static class MuNormalKit
     /// The number of times the Ring of Warrior rolls again to get a piece of the class of the player.
     /// </summary>
     public const int RingAttempts = 200;
+
+    private const string ZenRecordFile = "kit-zen.txt";
+
+    private static readonly object ZenRecordLock = new();
 
     private const short RingNumber = 20;
 
@@ -154,6 +159,45 @@ public static class MuNormalKit
         {
             keys[21] = (byte)MuNormalPotions.LargeComplex;
             keys[22] = (byte)MuNormalPotions.LargeMana;
+        }
+    }
+
+    /// <summary>
+    /// Notes that the account got the zen of the kit. Deleting every character and creating a new one must not give it again.
+    /// </summary>
+    /// <param name="directory">The directory of the records of the game; without one there is no memory of it.</param>
+    /// <param name="accountId">The account.</param>
+    /// <returns><c>true</c>, if the account did not have it yet.</returns>
+    public static bool TryClaimZen(string? directory, Guid accountId)
+    {
+        if (string.IsNullOrWhiteSpace(directory))
+        {
+            return true;
+        }
+
+        var line = accountId.ToString("N");
+        try
+        {
+            lock (ZenRecordLock)
+            {
+                var path = Path.Combine(directory, ZenRecordFile);
+                if (File.Exists(path) && File.ReadLines(path).Contains(line))
+                {
+                    return false;
+                }
+
+                Directory.CreateDirectory(directory);
+                File.AppendAllText(path, line + Environment.NewLine);
+                return true;
+            }
+        }
+        catch (IOException)
+        {
+            return false;
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return false;
         }
     }
 

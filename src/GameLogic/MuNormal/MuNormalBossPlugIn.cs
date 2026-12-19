@@ -144,6 +144,13 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
             return;
         }
 
+        // Not out of a trade, a shop talk which holds the state or a duel.
+        if (player.PlayerState.CurrentState != PlayerState.EnteredWorld || player.DuelRoom is not null)
+        {
+            await player.ShowBlueMessageAsync("Termina el intercambio o el duelo y escribe /jefe.").ConfigureAwait(false);
+            return;
+        }
+
         // One room, and so one prize, per account and appearance.
         var account = player.Account?.LoginName ?? player.Name;
         state.Fought.TryGetValue(account, out var room);

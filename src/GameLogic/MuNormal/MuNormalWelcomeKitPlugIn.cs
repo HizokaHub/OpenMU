@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.MuNormal;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
@@ -28,6 +29,7 @@ public class MuNormalWelcomeKitPlugIn : ICharacterCreatedPlugIn
             return;
         }
 
-        MuNormalKit.Give(player.PersistenceContext, player.GameContext.Configuration, createdCharacter, rules, account.Characters.Count <= 1);
+        var givesZen = account.Characters.Count <= 1 && MuNormalKit.TryClaimZen(rules.JournalDirectory, account.GetId());
+        MuNormalKit.Give(player.PersistenceContext, player.GameContext.Configuration, createdCharacter, rules, givesZen);
     }
 }

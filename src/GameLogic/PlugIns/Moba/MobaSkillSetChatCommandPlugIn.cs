@@ -29,7 +29,7 @@ public class MobaSkillSetChatCommandArgs : ArgumentsBase
 [Guid("5C8E2D14-7A39-4F60-9B21-3E6D0A7F1B94")]
 [PlugIn]
 [Display(Name = "MOBA: set skill rank (GM test)", Description = "'/mobaskillset <number|0> <rank>' - set the rank of a skill for testing.")]
-[ChatCommandHelp(Command, "GM test: set the rank (0-5) of a learned skill, or of all of them with number 0: /mobaskillset <number|0> <rank>.", typeof(MobaSkillSetChatCommandArgs))]
+[ChatCommandHelp(Command, "GM test: set the rank (0-5) of a learned skill, or of all of them with number 0: /mobaskillset <number|0> <rank>.", typeof(MobaSkillSetChatCommandArgs), CharacterStatus.GameMaster)]
 public class MobaSkillSetChatCommandPlugIn : ChatCommandPlugInBase<MobaSkillSetChatCommandArgs>
 {
     private const string Command = "/mobaskillset";
