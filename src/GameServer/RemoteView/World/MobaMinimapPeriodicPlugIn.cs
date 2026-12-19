@@ -439,7 +439,7 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
     }
 
     /// <summary>
-    /// The walking speed of every other champion, as the server walks it: <c>C2 hi lo D5 37 count(u16 LE) [ keyLo keyHi speed*10 ] * count</c>.
+    /// The walking speed of every champion (the viewer included), as the server walks it: <c>C2 hi lo D5 37 count(u16 LE) [ keyLo keyHi speed*10 ] * count</c>.
     /// The client cannot tell it from the looks of a champion, so it drew them slower (or faster) than they really move and then hurried.
     /// </summary>
     private static async ValueTask SendWalkSpeedsAsync(IConnection connection, Player viewer, IEnumerable<Player> champions, GameMap map)
@@ -449,7 +449,8 @@ public class MobaMinimapPeriodicPlugIn : IPeriodicTaskPlugIn
         var entries = new List<(ushort Key, byte Speed)>();
         foreach (var champion in champions)
         {
-            if (champion != viewer && champion.IsMobaClone && ReferenceEquals(champion.CurrentMap, map))
+            // The viewer is included since 2026-12-18: its own client walks by itself, but uses this speed when it is faster (the run boost).
+            if (champion.IsMobaClone && ReferenceEquals(champion.CurrentMap, map))
             {
                 entries.Add((champion.GetId(viewer), EncodeWalkSpeed(champion.StepDelay)));
             }

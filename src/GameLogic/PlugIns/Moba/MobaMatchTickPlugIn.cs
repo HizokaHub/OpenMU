@@ -92,6 +92,9 @@ public class MobaMatchTickPlugIn : IPeriodicTaskPlugIn
         // The green aura of the blacksmith in each base: 20 % of life, mana and shield per second.
         await MobaBaseAura.TickAsync(gameContext).ConfigureAwait(false);
 
+        // Faster walk from the base up to the outermost living turret of the lane (as in League of Legends).
+        await MobaRunBoost.TickAsync(gameContext).ConfigureAwait(false);
+
         // The walls which close the side lanes of the middle-lane-only formats: the clients mirror them.
         await MobaLaneWalls.TickAsync(gameContext).ConfigureAwait(false);
 

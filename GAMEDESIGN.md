@@ -4654,3 +4654,13 @@ Cambios pedidos por el usuario (valen para ambos presets salvo que se diga):
 - **ZeroTier se eliminó del proyecto y de este PC (2026-12-17/18, decisión del usuario).** Las secciones antiguas de ZeroTier más arriba quedan solo como historia.
 - Hecho el 2026-12-17: el servidor y el portal se adaptan solos a un cambio de IP pública, CAPTCHA Turnstile en el registro (activo desde el 2026-12-18 con las claves de Cloudflare ya guardadas) y prueba de carga `/mobacarga`: **40 partidas 5v5 de bots a la vez con ~23 % de CPU y ~1 GB de RAM, sin llegar al límite**.
 - Pendiente: prueba del juego desde una conexión externa; medir con jugadores reales.
+
+### Impulso de velocidad desde la base (2026-12-18)
+
+Pedido del usuario tras jugar un 1v1: caminar de la base al carril «se hace eterno»; velocidad mejorada hasta la última torreta viva, como en LoL.
+
+- **Regla (`MobaRunBoost`, cada segundo en `MobaMatchTickPlugIn`):** un campeón vivo (personas y bots, no los maniquíes) anda **×1,5** mientras esté *detrás* de la torreta viva más adelantada de su equipo en el carril por el que va (carril más cercano; la posición se mide por distancia a lo largo del carril desde su base). Termina 1 casilla antes de la torreta; vuelve al retirarse detrás de ella. Si en ese carril no queda ninguna torreta propia, dura hasta la mitad del carril. Se multiplica con los frenos (hielo ×0,5 queda en ×0,75).
+- **Cómo se aplica:** elemento multiplicativo en `Stats.MovementSpeedFactor`; por eso el andador del servidor, el detector de velocidad y el paquete `D5 37` lo siguen solos.
+- **Cliente (rama `moba-camera`, `ZzzCharacter.cpp`):** el cliente camina solo, así que `CharacterMoveSpeed` toma `max(velocidad propia, velocidad del servidor)` para el héroe en la arena. El servidor ahora incluye al propio jugador en `D5 37`. Un cliente viejo no ve el impulso (el servidor lo adelantaría): se publica exigiendo actualizar.
+- **Ajustes:** `MobaRunBoost.Multiplier` (1,5) y `TilesBeforeTurret` (1). Pruebas: `MobaRunBoostTests`.
+- **Sin probar en juego.**

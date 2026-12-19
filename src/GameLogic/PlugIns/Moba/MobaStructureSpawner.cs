@@ -134,6 +134,24 @@ public static class MobaStructureSpawner
     public static int LaneOf(Monster structure)
         => InfoByStructure.TryGetValue(structure, out var info) ? info.Lane : -1;
 
+    /// <summary>Gets the positions of the living turrets (outer, inner and base) of a team in one lane.</summary>
+    /// <param name="map">The arena map.</param>
+    /// <param name="team">The team that owns the turrets.</param>
+    /// <param name="lane">The lane index (0 top, 1 mid, 2 bot).</param>
+    /// <returns>The positions of the turrets that are still standing.</returns>
+    public static IReadOnlyList<Point> LivingTurretPositions(GameMap map, MobaTeam team, int lane)
+    {
+        if (!TurretsByMap.TryGetValue(map, out var list))
+        {
+            return Array.Empty<Point>();
+        }
+
+        return list.ToArray()
+            .Where(m => m.IsAlive && MobaTeams.GetTeam(m) == team && InfoByStructure.TryGetValue(m, out var info) && info.Lane == lane)
+            .Select(m => m.Position)
+            .ToArray();
+    }
+
     /// <summary>Whether turrets are currently spawned on the map.</summary>
     /// <param name="map">The map.</param>
     /// <returns><see langword="true"/> if turrets exist.</returns>

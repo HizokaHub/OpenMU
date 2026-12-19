@@ -81,7 +81,7 @@ Sin descartes de turnos en ningún escalón. **No se llegó al límite** (40 es 
 
 ## 11. Pendientes
 
-1. **Prueba del juego desde una conexión externa** (amigo o celular con datos): nadie la ha hecho.
+1. ~~Prueba del juego desde una conexión externa~~ **Hecha (2026-12-18):** el usuario entró con datos móviles desde su notebook, vio que se movía bien y jugó un 1v1 completo sin cortes. Para entrar se le dio a su personaje `ADMIN` cuenta GM, Blade Master nivel 400 y set Leather +15 (la arena pide nivel 400 y clase Master). Sigue sin medir el tráfico de varios jugadores reales.
 2. Probar de verdad el cambio automático de IP: solo se verá cuando la IP pública cambie (el portal revisa cada 5 min y hoy coincide).
 3. Medir con jugadores reales el tráfico por cliente y la subida de internet.
 4. Borrar a mano la carpeta vacía `C:\Program Files (x86)\ZeroTier` (dos archivos `.bat` inofensivos que dejó el desinstalador) y, si quiere, la red «Eclipse Arena» en my.zerotier.com.
