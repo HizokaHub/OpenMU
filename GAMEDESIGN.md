@@ -1,5 +1,7 @@
 # GAMEDESIGN — Modo de juego custom sobre OpenMU (S6E3)
 
+> **Para retomar, lee `ESTADO.md`.** No leas este archivo entero: busca la parte que necesites.
+
 > Documento de diseño. Contexto trasladado desde una conversación previa para
 > centralizar el trabajo en este repositorio. A partir de ahora el diseño y el
 > desarrollo avanzan únicamente aquí.
