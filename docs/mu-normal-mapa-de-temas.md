@@ -970,7 +970,7 @@ Hoy: nivel 98, 50.000 de vida, ataca a 5 casillas, 3 en Aida, reaparece a los 15
 
 - Sala: copia de Aida en (123,103), banner, rango, máximo 10, 20 minutos. Los Hell Maine comunes dejan de salir.
 - Embestida cada 8 s al más lejano, línea marcada 2 s antes, quita 35 % de la vida.
-- Fruta del jefe al `/baul`; se usa con `/fruta fuerza` (o agilidad, vitalidad, energia, comando).
+- Fruta del jefe al `/baul`; se usa con **clic derecho** en el objeto y los 200 puntos van solos a un stat al azar (sin `/fruta`; decidido por el usuario). Entendido así: azar entre los stats de su clase, todos con la misma probabilidad (comando solo Dark Lord). Se mantiene: no falla, no pide quitarse el equipo, se puede tradear, tope 10.000.
 - **Cuerno de Hell Maine (opción C, decidida por el usuario):** al empezar la misión de 3.ª clase sale en Aida un Hell Maine para ese personaje, que da solo el objeto de la misión (sin EXP, zen ni otras caídas). Propuesto, a confirmar al probar: solo ese personaje puede pegarle y recoger el cuerno; lo suelta seguro; vuelve a salir al entrar a Aida si la misión sigue y no tiene el cuerno; fuerza pensada para uno solo.
 - Dónde mirar: caída actual del cuerno en `Persistence/Initialization/VersionSeasonSix/Quests.cs:189` (`evidenceOfStrength`, monstruo 309, 4 %); sitios actuales en `Maps/Aida.cs:205-207`; lista de reemplazados en `GameLogic/MuNormal/MuNormalBosses.cs`; base de sala y ejemplo en `MuNormalBossRoom.cs` y `MuNormalZaikanRoom.cs`; línea en el suelo en `MuNormalBurstLines.cs`.
 
