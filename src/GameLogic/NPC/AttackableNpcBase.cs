@@ -244,6 +244,15 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
             return;
         }
 
+        if (this is Monster { DamageTakenShare: < 1 } guarded)
+        {
+            hitInfo = hitInfo with
+            {
+                HealthDamage = (uint)(hitInfo.HealthDamage * guarded.DamageTakenShare),
+                ShieldDamage = (uint)(hitInfo.ShieldDamage * guarded.DamageTakenShare),
+            };
+        }
+
         var killed = this.TryHit(hitInfo.HealthDamage + hitInfo.ShieldDamage, attacker);
 
         var player = this.GetHitNotificationTarget(attacker);

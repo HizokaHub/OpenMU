@@ -402,3 +402,11 @@ Programada la **Hydra** (2026-12-19, rama `mu-normal` y cliente `moba-camera`, *
 - Premio común: EXP, zen y joyas. Premio propio: **recibir 10 % menos de daño por 30 min** (monstruos, jugadores y mecánicas de jefe) a quien hizo al menos el 2 %.
 - Cliente: icono del escudo en la fila de los buffs (`World/MuNormal/BossBuff.cpp`, paquete `D5 44`); las líneas usan `D5 39` marcadas como agua (amarillo al avisar, azul al pegar).
 - Prueba rápida para el GM: `/jefeahora 3`.
+
+Programado **Zaikan** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Copia de Tarkan, en (11,241). El Zaikan común ya no sale. Se entra con el banner.
+- A 75, 50 y 25 % de vida llama 4 Beam Knight (+1 cada 3 jugadores), con vida de 10 monstruos del nivel de la sala; mientras vivan recibe la mitad del daño. El daño a los ayudantes cuenta para el premio. Números configurables.
+- Premio propio: 1 talismán de la suerte (objeto 14/53) por sala, sorteado según daño, al `/baul`. +15 de éxito en una combinación de la Chaos Machine, tope 95 %, se gasta, se puede tradear.
+- Antes de usarlo: aplicar en `/config-updates` «MU normal: talisman» (208) y reiniciar.
+- Prueba rápida para el GM: `/jefeahora 4`.

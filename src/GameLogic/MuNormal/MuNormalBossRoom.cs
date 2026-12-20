@@ -122,6 +122,7 @@ public abstract class MuNormalBossRoom
             MuNormalIceQueenRoom.Order => (MuNormalIceQueenRoom.MapNumber, MuNormalIceQueenRoom.Monster),
             MuNormalBalrogRoom.Order => (MuNormalBalrogRoom.MapNumber, MuNormalBalrogRoom.Monster),
             MuNormalHydraRoom.Order => (MuNormalHydraRoom.MapNumber, MuNormalHydraRoom.Monster),
+            MuNormalZaikanRoom.Order => (MuNormalZaikanRoom.MapNumber, MuNormalZaikanRoom.Monster),
             _ => ((ushort)0, (short)0),
         };
         var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
@@ -134,7 +135,8 @@ public abstract class MuNormalBossRoom
         {
             MuNormalIceQueenRoom.Order => new MuNormalIceQueenRoom(gameContext, rules, map, rank),
             MuNormalBalrogRoom.Order => new MuNormalBalrogRoom(gameContext, rules, map, rank),
-            _ => new MuNormalHydraRoom(gameContext, rules, map, rank),
+            MuNormalHydraRoom.Order => new MuNormalHydraRoom(gameContext, rules, map, rank),
+            _ => new MuNormalZaikanRoom(gameContext, rules, map, rank),
         };
         await room.SpawnBossAsync(definition).ConfigureAwait(false);
         return room;
@@ -295,36 +297,50 @@ public abstract class MuNormalBossRoom
             ? (uint)(attributes[Stats.MaximumHealth] * lifeShare * MuNormalBossVault.Of(this.GameContext).GetDamageTakenFactor(player.Name))
             : 0;
 
-    private async ValueTask SpawnBossAsync(MonsterDefinition definition)
+    /// <summary>
+    /// Spawns a helper of the boss: a monster of the level of the room, which leaves no drops and doesn't come back.
+    /// The damage on it counts for the prizes like the damage on the boss.
+    /// </summary>
+    /// <param name="definition">The monster.</param>
+    /// <param name="around">The point near which it appears.</param>
+    /// <param name="lifeInMonsters">Its life, in monsters of the level of the room.</param>
+    /// <returns>The helper.</returns>
+    private protected async ValueTask<Monster> SpawnHelperAsync(MonsterDefinition definition, Point around, double lifeInMonsters)
     {
+        var x = (byte)Math.Clamp(around.X + Rand.NextInt(-3, 4), 1, 254);
+        var y = (byte)Math.Clamp(around.Y + Rand.NextInt(-3, 4), 1, 254);
         var level = this.Rules.GetBossLevel(this.Rank);
-        var center = this.GetFreePoint(this.Center, 0);
+        var life = (int)Math.Max(1, MuNormalCombat.GetMonsterValues(this.Rules, level).Life * lifeInMonsters);
+        return await this.SpawnMonsterAsync(definition, this.GetFreePoint(new Point(x, y), 0), life, 1).ConfigureAwait(false);
+    }
+
+    private async ValueTask<Monster> SpawnMonsterAsync(MonsterDefinition definition, Point position, int life, double damageFactor)
+    {
         var area = new MonsterSpawnArea
         {
             GameMap = this.Map.Definition,
             MonsterDefinition = definition,
             SpawnTrigger = SpawnTrigger.OnceAtEventStart,
             Quantity = 1,
-            X1 = center.X,
-            X2 = center.X,
-            Y1 = center.Y,
-            Y2 = center.Y,
+            X1 = position.X,
+            X2 = position.X,
+            Y1 = position.Y,
+            Y2 = position.Y,
         };
 
-        var boss = new Monster(area, definition, this.Map, NullDropGenerator.Instance, new BasicMonsterIntelligence(), this.GameContext.PlugInManager, this.GameContext.PathFinderPool);
-        boss.Initialize();
+        var monster = new Monster(area, definition, this.Map, NullDropGenerator.Instance, new BasicMonsterIntelligence(), this.GameContext.PlugInManager, this.GameContext.PathFinderPool);
+        monster.Initialize();
 
-        var values = MuNormalCombat.GetMonsterValues(this.Rules, level);
-        this._lifePerPerson = (int)Math.Max(1, values.Life * this.Rules.BossLifeInMonsters);
-        boss.Attributes.AddElement(new SimpleElement(level - boss.Attributes[Stats.Level], AggregateType.AddRaw), Stats.Level);
-        boss.Attributes.AddElement(new SimpleElement(this._lifePerPerson - boss.Attributes[Stats.MaximumHealth], AggregateType.AddRaw), Stats.MaximumHealth);
-        boss.Health = this._lifePerPerson;
+        var level = this.Rules.GetBossLevel(this.Rank);
+        monster.Attributes.AddElement(new SimpleElement(level - monster.Attributes[Stats.Level], AggregateType.AddRaw), Stats.Level);
+        monster.Attributes.AddElement(new SimpleElement(life - monster.Attributes[Stats.MaximumHealth], AggregateType.AddRaw), Stats.MaximumHealth);
+        monster.Health = life;
 
-        // It fights with the formulas of the MU normal game, with its own life and a harder hit.
-        boss.MuNormalBossDamage = this.Rules.BossDamageFactor;
-        boss.HasMuNormalLife = true;
+        // It fights with the formulas of the MU normal game, with its own life.
+        monster.MuNormalBossDamage = damageFactor;
+        monster.HasMuNormalLife = true;
 
-        boss.DamageReceived += (attacker, amount) =>
+        monster.DamageReceived += (attacker, amount) =>
         {
             var player = attacker as Player ?? (attacker as Monster)?.SummonedBy;
             if (player is not null && this._fighters.TryGetValue(player.Name, out var fighter))
@@ -332,10 +348,20 @@ public abstract class MuNormalBossRoom
                 fighter.AddDamage(amount);
             }
         };
-        boss.Died += (_, _) => _ = this.RewardAsync();
 
-        await this.Map.AddAsync(boss).ConfigureAwait(false);
-        boss.OnSpawn();
+        await this.Map.AddAsync(monster).ConfigureAwait(false);
+        monster.OnSpawn();
+        return monster;
+    }
+
+    private async ValueTask SpawnBossAsync(MonsterDefinition definition)
+    {
+        var values = MuNormalCombat.GetMonsterValues(this.Rules, this.Rules.GetBossLevel(this.Rank));
+        this._lifePerPerson = (int)Math.Max(1, values.Life * this.Rules.BossLifeInMonsters);
+
+        // A harder hit than a monster of its level.
+        var boss = await this.SpawnMonsterAsync(definition, this.GetFreePoint(this.Center, 0), this._lifePerPerson, this.Rules.BossDamageFactor).ConfigureAwait(false);
+        boss.Died += (_, _) => _ = this.RewardAsync();
         this._boss = boss;
     }
 

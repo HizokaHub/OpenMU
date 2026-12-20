@@ -15,7 +15,7 @@ using Nito.AsyncEx;
 
 /// <summary>
 /// The clock of the boss rooms of the "MU normal" game: one boss per hour, registration in the last minutes before it,
-/// the rooms, their prizes and the time of the buffs and timed pets. So far the Ice Queen, the Balrog and the Hydra are programmed.
+/// the rooms, their prizes and the time of the buffs and timed pets. So far the Ice Queen, the Balrog, the Hydra and Zaikan are programmed.
 /// </summary>
 [PlugIn]
 [Display(Name = "MU normal: boss rooms", Description = "Opens the boss rooms of the hour and handles their prizes.")]

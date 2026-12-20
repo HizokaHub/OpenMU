@@ -197,6 +197,24 @@ public class MuNormalConfiguration
     public int HydraRoomY { get; set; } = 228;
 
     /// <summary>
+    /// Gets or sets the column of Zaikan in his copy of Tarkan.
+    /// </summary>
+    [Display(Name = "Bosses: Zaikan X")]
+    public int ZaikanRoomX { get; set; } = 11;
+
+    /// <summary>
+    /// Gets or sets the row of Zaikan in his copy of Tarkan.
+    /// </summary>
+    [Display(Name = "Bosses: Zaikan Y")]
+    public int ZaikanRoomY { get; set; } = 241;
+
+    /// <summary>
+    /// Gets or sets the life of one helper of Zaikan, in monsters of the level of the room.
+    /// </summary>
+    [Display(Name = "Bosses: Zaikan helper life (monsters)")]
+    public double ZaikanHelperLifeInMonsters { get; set; } = 10;
+
+    /// <summary>
     /// Gets or sets the share of the life which a burst of the Hydra takes.
     /// </summary>
     [Display(Name = "Bosses: life share of a Hydra burst")]

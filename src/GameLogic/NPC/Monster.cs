@@ -33,6 +33,11 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
     internal double MuNormalBossDamage { get; set; }
 
     /// <summary>
+    /// Gets or sets the share of the damage which this monster takes; less than 1 while something guards it.
+    /// </summary>
+    internal double DamageTakenShare { get; set; } = 1;
+
+    /// <summary>
     /// The power up elements of the monster skill.
     /// These are "cached" elements which will be created on demand and can be applied multiple times.
     /// </summary>
