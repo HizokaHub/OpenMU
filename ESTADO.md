@@ -19,11 +19,12 @@
 - También subida y sin poner en marcha: la **Hydra** (ráfagas en línea, buff de defensa con icono; servidor `d0c0c2b4a`, cliente `f318ca49`, compilado en Release).
 - También subido y sin poner en marcha: **Zaikan** y el talismán de la suerte (servidor `76d8b6413`, cliente `52bf9a2e`, compilado en Release). Pide aplicar en `/config-updates` «MU normal: talisman».
 - También subido y sin poner en marcha: **Hell Maine**, la fruta del jefe y el Hell Maine propio de la misión de 3.ª clase (servidor `8599f3474`, cliente `9ac730e4`, compilado en Release). Detalle: plan §6.18.
-- Pruebas correctas: 1329 (MOBA) y 1474 (MU normal). Nada probado en juego.
+- También subido y sin poner en marcha: **Fénix Oscuro** y su Fénix personal de la misión (servidor `mu-normal`, sin cambios de cliente). Detalle: plan §6.18.
+- Pruebas correctas: 1329 (MOBA) y 1476 (MU normal). Nada probado en juego.
 
 ## Pendiente, en orden
-1. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego: el banner (Anotarme / Anotado / Entrar, y que no tape ventanas), Reina de Hielo (`/jefeahora`), Balrog (`/jefeahora 2`; mirar que el fuego se vea bien) Hydra (`/jefeahora 3`; sitio (20,228), líneas e icono del buff), Zaikan (`/jefeahora 4`; ayudantes, mitad de daño, talismán en `/baul` y +15 en la Chaos Machine) y Hell Maine (`/jefeahora 5`; la línea de la embestida, el salto, la fruta con clic derecho; y con un personaje en la misión de 3.ª clase, su Hell Maine en Aida: que solo él le pegue y recoja el cuerno).
-2. **Programar el Fénix Oscuro** (mapa-de-temas §34; ojo, suelta la pluma de la misión de 3.ª clase: falta decidir de dónde sale, como se hizo con el cuerno). Antes, decir cómo aparece y esperar el sí.
+1. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego: el banner (Anotarme / Anotado / Entrar, y que no tape ventanas), Reina de Hielo (`/jefeahora`), Balrog (`/jefeahora 2`; mirar que el fuego se vea bien) Hydra (`/jefeahora 3`; sitio (20,228), líneas e icono del buff), Zaikan (`/jefeahora 4`; ayudantes, mitad de daño, talismán en `/baul` y +15 en la Chaos Machine) y Hell Maine (`/jefeahora 5`; la línea de la embestida, el salto, la fruta con clic derecho; y con un personaje en la misión de 3.ª clase, su Hell Maine en Aida: que solo él le pegue y recoja el cuerno) y Fénix Oscuro (`/jefeahora 6`; con y sin alas; que las zonas se vean en Icarus; que renazca; la Pluma de Loch en `/baul`; y el Fénix personal de la pluma).
+2. **Programar Selupan** (mapa-de-temas §35; sigue como evento en su sala de Raklion, ver §78). Antes, decir cómo aparece y esperar el sí.
 3. Marcas en el suelo de los anillos de la Reina de Hielo (se puede usar el dibujo del fuego, `World/MuNormal/GroundFire.cpp`) y ventana del Baúl.
 4. Recordar probar en el notebook, con datos móviles, que el inventario ya no se traba.
 5. Revisión de bugs sin cubrir: ver `docs/REVISION_BUGS_2026-12-19.md`.
