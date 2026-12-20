@@ -13,15 +13,16 @@
 - No reiniciar el servidor ni publicar el cliente sin preguntar. Publicar siempre con `-PortalUrl https://mumobax.com`.
 - Commit y push al terminar.
 
-## Estado (2026-12-19)
+## Estado (2026-12-20)
 - En marcha: cliente publicado 2612191452 y servidor con la primera pasada de arreglos.
 - Subido pero sin poner en marcha: segunda pasada de bugs, MU Helper, **Balrog** y el **banner de jefes** (ya no existe `/jefe`; servidor `mu-normal` `845c24e26`, cliente `6ecb6bc3`, compilado en Release). Servidor y cliente van juntos: con el cliente viejo no se puede entrar.
 - También subida y sin poner en marcha: la **Hydra** (ráfagas en línea, buff de defensa con icono; servidor `d0c0c2b4a`, cliente `f318ca49`, compilado en Release).
-- Pruebas correctas: 1329 (MOBA) y 1467 (MU normal). Nada probado en juego.
+- También subido y sin poner en marcha: **Zaikan** y el talismán de la suerte (servidor `76d8b6413`, cliente `52bf9a2e`, compilado en Release). Pide aplicar en `/config-updates` «MU normal: talisman».
+- Pruebas correctas: 1329 (MOBA) y 1470 (MU normal). Nada probado en juego.
 
 ## Pendiente, en orden
-1. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego: el banner (Anotarme / Anotado / Entrar, y que no tape ventanas), Reina de Hielo (`/jefeahora`), Balrog (`/jefeahora 2`; mirar que el fuego se vea bien) e Hydra (`/jefeahora 3`; sitio (20,228), líneas e icono del buff).
-2. Siguiente jefe: Zaikan (mapa-de-temas §32). Decir antes cómo aparece.
+1. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego: el banner (Anotarme / Anotado / Entrar, y que no tape ventanas), Reina de Hielo (`/jefeahora`), Balrog (`/jefeahora 2`; mirar que el fuego se vea bien) Hydra (`/jefeahora 3`; sitio (20,228), líneas e icono del buff) y Zaikan (`/jefeahora 4`; ayudantes, mitad de daño, talismán en `/baul` y +15 en la Chaos Machine).
+2. Siguiente jefe: Hell Maine (mapa-de-temas §33). Decir antes cómo aparece.
 3. Marcas en el suelo de los anillos de la Reina de Hielo (se puede usar el dibujo del fuego, `World/MuNormal/GroundFire.cpp`) y ventana del Baúl.
 4. Recordar probar en el notebook, con datos móviles, que el inventario ya no se traba.
 5. Revisión de bugs sin cubrir: ver `docs/REVISION_BUGS_2026-12-19.md`.
