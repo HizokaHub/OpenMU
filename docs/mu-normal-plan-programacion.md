@@ -417,3 +417,10 @@ Programado **Hell Maine** (2026-12-20, rama `mu-normal` y cliente `moba-camera`,
 - Embestida cada 8 s al más lejano que esté a 15 casillas o menos: línea de fuego marcada 2 s antes, el jefe salta al final y quita 35 % de la vida.
 - Premio: 1 **fruta del jefe** por sala, sorteo por daño, al `/baul`. Es el objeto fruta (13,15) con nivel 15: clic derecho, +200 a un stat al azar de la clase, no falla, con el equipo puesto, se puede tradear, tope 10.000 por personaje (contado en `boss-vault.json`, por nombre).
 - **Hell Maine personal** (`MuNormalQuestHellMaine`): sale en Aida (uno de sus tres sitios de antes) a quien tiene la misión y no tiene el cuerno; avisa las coordenadas. Solo él puede pegarle y recoger el cuerno; lo suelta seguro; no da EXP ni zen. Vida: 20 monstruos del nivel de su rango. Vuelve a salir al salir de Aida y entrar otra vez.
+
+Programado **Fénix Oscuro** (2026-12-20, rama `mu-normal`, sin cambios de cliente, **sin probar en juego**):
+
+- Copia de Icarus en (34,238). El Fénix común ya no sale. `/jefeahora 6`. Solo se entra pudiendo volar (alas, Dinorant o Fenrir).
+- Cada 7 s marca 3 zonas de 5×5 bajo los jugadores; a los 2 s explotan y quitan 30 % de vida. Al morir renace una vez a los 3 s con la mitad de la vida y marca 6 zonas.
+- Premio: 1 Pluma de Loch por sala, sorteo por daño, al `/baul`. La caída de 0,5 % en Icarus ya estaba en la actualización de drops.
+- **Fénix personal** para la pluma de la misión de 3.ª clase, igual que el Hell Maine del cuerno (`MuNormalQuestBosses`).

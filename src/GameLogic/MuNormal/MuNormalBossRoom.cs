@@ -26,7 +26,15 @@ public abstract class MuNormalBossRoom
 
     private readonly ConcurrentDictionary<string, Fighter> _fighters = new();
 
+    private static readonly TimeSpan RebirthDelay = TimeSpan.FromSeconds(3);
+
     private Monster? _boss;
+
+    private MonsterDefinition? _definition;
+
+    private DateTime _bornAgainAt;
+
+    private volatile bool _isBeingBornAgain;
 
     private int _lifePerPerson;
 
@@ -108,6 +116,20 @@ public abstract class MuNormalBossRoom
     protected abstract Point Center { get; }
 
     /// <summary>
+    /// Gets a value indicating whether the boss comes back once after dying, with half of its life.
+    /// </summary>
+    protected virtual bool CanBeBornAgain => false;
+
+    /// <summary>
+    /// Determines whether the player fulfills what the map of the boss asks for.
+    /// </summary>
+    /// <param name="boss">The number of the boss in the hourly order.</param>
+    /// <param name="player">The player.</param>
+    /// <returns><c>true</c>, if the player may fight it.</returns>
+    public static bool MayFight(int boss, Player player)
+        => boss != MuNormalDarkPhoenixRoom.Order || player.Attributes?[Stats.CanFly] > 0;
+
+    /// <summary>
     /// Creates a room of a boss, if the boss is programmed.
     /// </summary>
     /// <param name="gameContext">The game.</param>
@@ -124,6 +146,7 @@ public abstract class MuNormalBossRoom
             MuNormalHydraRoom.Order => (MuNormalHydraRoom.MapNumber, MuNormalHydraRoom.Monster),
             MuNormalZaikanRoom.Order => (MuNormalZaikanRoom.MapNumber, MuNormalZaikanRoom.Monster),
             MuNormalHellMaineRoom.Order => (MuNormalHellMaineRoom.MapNumber, MuNormalHellMaineRoom.Monster),
+            MuNormalDarkPhoenixRoom.Order => (MuNormalDarkPhoenixRoom.MapNumber, MuNormalDarkPhoenixRoom.Monster),
             _ => ((ushort)0, (short)0),
         };
         var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
@@ -138,7 +161,8 @@ public abstract class MuNormalBossRoom
             MuNormalBalrogRoom.Order => new MuNormalBalrogRoom(gameContext, rules, map, rank),
             MuNormalHydraRoom.Order => new MuNormalHydraRoom(gameContext, rules, map, rank),
             MuNormalZaikanRoom.Order => new MuNormalZaikanRoom(gameContext, rules, map, rank),
-            _ => new MuNormalHellMaineRoom(gameContext, rules, map, rank),
+            MuNormalHellMaineRoom.Order => new MuNormalHellMaineRoom(gameContext, rules, map, rank),
+            _ => new MuNormalDarkPhoenixRoom(gameContext, rules, map, rank),
         };
         await room.SpawnBossAsync(definition).ConfigureAwait(false);
         return room;
@@ -200,7 +224,18 @@ public abstract class MuNormalBossRoom
             }
         }
 
-        if (this.IsOver || this._boss is not { IsAlive: true } boss)
+        if (this.IsOver)
+        {
+            return;
+        }
+
+        // Here and not at the death: this clock is also the one which ends the fight when the time ran out.
+        if (this._isBeingBornAgain && utcNow >= this._bornAgainAt)
+        {
+            await this.BearAgainAsync().ConfigureAwait(false);
+        }
+
+        if (this._boss is not { IsAlive: true } boss)
         {
             return;
         }
@@ -261,6 +296,12 @@ public abstract class MuNormalBossRoom
     /// <param name="utcNow">The current time.</param>
     /// <returns>A task.</returns>
     protected abstract ValueTask TickMechanicAsync(Monster boss, DateTime utcNow);
+
+    /// <summary>
+    /// Called when a boss which comes back died for the first time.
+    /// </summary>
+    /// <returns>A task.</returns>
+    protected virtual ValueTask OnFallAsync() => ValueTask.CompletedTask;
 
     /// <summary>
     /// Removes what the mechanic left on the ground, after the fight.
@@ -363,6 +404,37 @@ public abstract class MuNormalBossRoom
 
         // A harder hit than a monster of its level.
         var boss = await this.SpawnMonsterAsync(definition, this.GetFreePoint(this.Center, 0), this._lifePerPerson, this.Rules.BossDamageFactor).ConfigureAwait(false);
+        boss.Died += (_, _) => this.OnBossDied();
+        this._definition = definition;
+        this._boss = boss;
+    }
+
+    private void OnBossDied()
+    {
+        if (this.CanBeBornAgain && !this.IsOver)
+        {
+            this._bornAgainAt = DateTime.UtcNow + RebirthDelay;
+            this._isBeingBornAgain = true;
+            _ = this.OnFallAsync().AsTask();
+        }
+        else
+        {
+            _ = this.RewardAsync();
+        }
+    }
+
+    private async ValueTask BearAgainAsync()
+    {
+        this._isBeingBornAgain = false;
+        if (this._definition is not { } definition)
+        {
+            return;
+        }
+
+        // Half of the life, also for who comes in from now on.
+        var life = (int)Math.Clamp((long)this._lifePerPerson * Math.Max(1, this._fighters.Count) / 2, 1, int.MaxValue);
+        this._lifePerPerson = Math.Max(1, this._lifePerPerson / 2);
+        var boss = await this.SpawnMonsterAsync(definition, this.GetFreePoint(this.Center, 0), life, this.Rules.BossDamageFactor).ConfigureAwait(false);
         boss.Died += (_, _) => _ = this.RewardAsync();
         this._boss = boss;
     }

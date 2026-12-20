@@ -22,6 +22,8 @@ using Nito.AsyncEx;
 [Guid("3E8D0B62-7A41-4C95-9D2F-5B16C84AE739")]
 public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
 {
+    private const string CannotFlyMessage = "Para este jefe hay que poder volar: alas, Dinorant o Fenrir.";
+
     private static readonly ConditionalWeakTable<IGameContext, BossState> States = new();
 
     /// <summary>
@@ -42,6 +44,10 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         if (rank == 0)
         {
             await player.ShowBlueMessageAsync("Las salas de jefe son desde el nivel 30.").ConfigureAwait(false);
+        }
+        else if ((state.OpensAt is not null || state.IsRunning) && !MuNormalBossRoom.MayFight(state.Boss, player))
+        {
+            await player.ShowBlueMessageAsync(CannotFlyMessage).ConfigureAwait(false);
         }
         else if (state.OpensAt is not null)
         {
@@ -134,7 +140,7 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         await ShowBannersAsync(gameContext, state, now).ConfigureAwait(false);
 
         // Last: if it fails, the rooms already moved on.
-        await MuNormalQuestHellMaine.TickAsync(gameContext, rules).ConfigureAwait(false);
+        await MuNormalQuestBosses.TickAsync(gameContext, rules).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -200,6 +206,12 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
     {
         if (rank == 0 || player.GameContext.GetMuNormalRules() is not { } rules)
         {
+            return;
+        }
+
+        if (!MuNormalBossRoom.MayFight(state.Boss, player))
+        {
+            await player.ShowBlueMessageAsync(CannotFlyMessage).ConfigureAwait(false);
             return;
         }
 

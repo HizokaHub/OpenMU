@@ -227,10 +227,28 @@ public class MuNormalConfiguration
     public double BossChargeLifeShare { get; set; } = 0.35;
 
     /// <summary>
-    /// Gets or sets the life of the own Hell Maine of the 3rd class quest, in monsters of the level of the rank.
+    /// Gets or sets the column of the Dark Phoenix in her copy of Icarus.
     /// </summary>
-    [Display(Name = "Quest: own Hell Maine life (monsters)")]
-    public double QuestHellMaineLifeInMonsters { get; set; } = 20;
+    [Display(Name = "Bosses: Dark Phoenix X")]
+    public int DarkPhoenixRoomX { get; set; } = 34;
+
+    /// <summary>
+    /// Gets or sets the row of the Dark Phoenix in her copy of Icarus.
+    /// </summary>
+    [Display(Name = "Bosses: Dark Phoenix Y")]
+    public int DarkPhoenixRoomY { get; set; } = 238;
+
+    /// <summary>
+    /// Gets or sets the share of the life which a bomb of the Dark Phoenix takes.
+    /// </summary>
+    [Display(Name = "Bosses: life share of a Dark Phoenix bomb")]
+    public double BossBombLifeShare { get; set; } = 0.3;
+
+    /// <summary>
+    /// Gets or sets the life of an own boss of the 3rd class quest, in monsters of the level of the rank.
+    /// </summary>
+    [Display(Name = "Quest: own boss life (monsters)")]
+    public double QuestBossLifeInMonsters { get; set; } = 20;
 
     /// <summary>
     /// Gets or sets the life of one helper of Zaikan, in monsters of the level of the room.

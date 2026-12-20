@@ -75,9 +75,11 @@ public class MuNormalHellMaineTest
         var configuration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
         var quest = configuration.Monsters.SelectMany(m => m.Quests).First(q => q.Name == "Evidence of Strength");
 
-        var missing = MuNormalQuestHellMaine.GetMissingHorn([quest], _ => false);
+        var missing = MuNormalQuestBosses.GetMissingItem([quest], MuNormalHellMaineRoom.Monster, _ => false);
         Assert.That(missing?.Item, Is.Not.Null);
-        Assert.That(MuNormalQuestHellMaine.GetMissingHorn([quest], item => item == missing!.Item), Is.Null);
-        Assert.That(MuNormalQuestHellMaine.GetMissingHorn([], _ => false), Is.Null);
+        var feather = MuNormalQuestBosses.GetMissingItem([quest], MuNormalDarkPhoenixRoom.Monster, _ => false);
+        Assert.That(feather?.Item, Is.Not.Null.And.Not.EqualTo(missing!.Item));
+        Assert.That(MuNormalQuestBosses.GetMissingItem([quest], MuNormalHellMaineRoom.Monster, item => item == missing!.Item), Is.Null);
+        Assert.That(MuNormalQuestBosses.GetMissingItem([], MuNormalHellMaineRoom.Monster, _ => false), Is.Null);
     }
 }

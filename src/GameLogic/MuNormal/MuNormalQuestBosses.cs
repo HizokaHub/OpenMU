@@ -1,4 +1,4 @@
-// <copyright file="MuNormalQuestHellMaine.cs" company="MUnique">
+// <copyright file="MuNormalQuestBosses.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -15,25 +15,31 @@ using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
-/// The own Hell Maine of the quest for the 3rd class: a character who needs the horn finds one in Aida which
-/// only he can hit. It gives the horn and nothing else. It comes again when he enters Aida again.
+/// The own bosses of the quest for the 3rd class: a character who needs the horn of Hell Maine or the feather of
+/// the Dark Phoenix finds one on its map which only he can hit. It gives that item and nothing else. It comes
+/// again when he enters the map again.
 /// </summary>
-public static class MuNormalQuestHellMaine
+public static class MuNormalQuestBosses
 {
     private static readonly ConditionalWeakTable<IGameContext, Dictionary<Player, Monster>> Spawned = new();
 
-    private static readonly Point[] Places = [new(108, 147), new(112, 47), new(123, 103)];
+    private static readonly QuestBoss[] Bosses =
+    [
+        new(MuNormalHellMaineRoom.Monster, MuNormalHellMaineRoom.MapNumber, "Tu Hell Maine te espera en Aida", [new(108, 147), new(112, 47), new(123, 103)]),
+        new(MuNormalDarkPhoenixRoom.Monster, MuNormalDarkPhoenixRoom.MapNumber, "Tu F\u00e9nix Oscuro te espera en Icarus", [new(34, 238)]),
+    ];
 
     /// <summary>
-    /// Gets the requirement of the horn which the player still misses.
+    /// Gets the requirement of the item of a boss which the player still misses.
     /// </summary>
     /// <param name="quests">The active quests of the character.</param>
+    /// <param name="monsterNumber">The monster which drops the item.</param>
     /// <param name="hasItem">Says whether the character has an item already.</param>
-    /// <returns>The requirement, or <c>null</c> if no horn is needed.</returns>
-    public static QuestItemRequirement? GetMissingHorn(IEnumerable<QuestDefinition> quests, Func<ItemDefinition, bool> hasItem)
+    /// <returns>The requirement, or <c>null</c> if nothing of it is needed.</returns>
+    public static QuestItemRequirement? GetMissingItem(IEnumerable<QuestDefinition> quests, short monsterNumber, Func<ItemDefinition, bool> hasItem)
         => quests
             .SelectMany(q => q.RequiredItems)
-            .FirstOrDefault(r => r.DropItemGroup?.Monster?.Number == MuNormalHellMaineRoom.Monster && r.Item is { } item && !hasItem(item));
+            .FirstOrDefault(r => r.DropItemGroup?.Monster?.Number == monsterNumber && r.Item is { } item && !hasItem(item));
 
     /// <summary>
     /// Brings the own monsters in and takes them away again. Called once per second.
@@ -47,9 +53,9 @@ public static class MuNormalQuestHellMaine
         var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
         foreach (var (player, monster) in spawned.ToList())
         {
-            // A killed one stays in the list until the player leaves Aida: only then the next one comes.
-            var isInAida = players.Contains(player) && IsInAida(player);
-            if (!isInAida || (monster.IsAlive && GetMissingHorn(player) is null))
+            // A killed one stays in the list until the player leaves the map: only then the next one comes.
+            var boss = Bosses.First(b => b.Monster == monster.Definition.Number);
+            if (!players.Contains(player) || !IsOnMapOf(player, boss) || (monster.IsAlive && GetMissingItem(player, boss) is null))
             {
                 await RemoveAsync(monster).ConfigureAwait(false);
                 spawned.Remove(player);
@@ -58,45 +64,48 @@ public static class MuNormalQuestHellMaine
 
         foreach (var player in players)
         {
-            if (spawned.ContainsKey(player) || player.IsMobaClone || !player.IsAlive || !IsInAida(player) || GetMissingHorn(player) is not { } horn)
+            if (spawned.ContainsKey(player) || player.IsMobaClone || !player.IsAlive
+                || Bosses.FirstOrDefault(b => IsOnMapOf(player, b)) is not { } boss
+                || GetMissingItem(player, boss) is not { } requirement)
             {
                 continue;
             }
 
             try
             {
-                if (await SpawnAsync(gameContext, rules, player, horn).ConfigureAwait(false) is { } monster)
+                if (await SpawnAsync(gameContext, rules, player, boss, requirement).ConfigureAwait(false) is { } monster)
                 {
                     spawned[player] = monster;
-                    await player.ShowBlueMessageAsync($"Tu Hell Maine te espera en Aida ({monster.Position.X}, {monster.Position.Y}).").ConfigureAwait(false);
+                    await player.ShowBlueMessageAsync($"{boss.Message} ({monster.Position.X}, {monster.Position.Y}).").ConfigureAwait(false);
                 }
             }
             catch (Exception ex)
             {
-                player.Logger.LogError(ex, "The own Hell Maine of {name} couldn't be spawned.", player.Name);
+                player.Logger.LogError(ex, "The own quest boss of {name} couldn't be spawned.", player.Name);
             }
         }
     }
 
-    private static bool IsInAida(Player player)
-        => player.CurrentMap is { } map && map.Definition.Number == MuNormalHellMaineRoom.MapNumber && !map.IsInstance;
+    private static bool IsOnMapOf(Player player, QuestBoss boss)
+        => player.CurrentMap is { } map && map.Definition.Number == boss.MapNumber && !map.IsInstance;
 
-    private static QuestItemRequirement? GetMissingHorn(Player player)
+    private static QuestItemRequirement? GetMissingItem(Player player, QuestBoss boss)
         => player.SelectedCharacter is { } character && player.Inventory is { } inventory
-            ? GetMissingHorn(
+            ? GetMissingItem(
                 character.QuestStates.Select(s => s.ActiveQuest).OfType<QuestDefinition>(),
+                boss.Monster,
                 item => inventory.Items.Any(i => i.Definition is { } d && d.Group == item.Group && d.Number == item.Number))
             : null;
 
-    private static async ValueTask<Monster?> SpawnAsync(IGameContext gameContext, MuNormalConfiguration rules, Player player, QuestItemRequirement horn)
+    private static async ValueTask<Monster?> SpawnAsync(IGameContext gameContext, MuNormalConfiguration rules, Player player, QuestBoss boss, QuestItemRequirement requirement)
     {
-        var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == MuNormalHellMaineRoom.Monster);
+        var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == boss.Monster);
         if (definition is null || player.CurrentMap is not { } map || player.Attributes is not { } attributes)
         {
             return null;
         }
 
-        var place = Places[Rand.NextInt(0, Places.Length)];
+        var place = boss.Places[Rand.NextInt(0, boss.Places.Length)];
         var area = new MonsterSpawnArea
         {
             GameMap = map.Definition,
@@ -114,21 +123,21 @@ public static class MuNormalQuestHellMaine
 
         // Strong enough for one player alone.
         var level = rules.GetBossLevel(Math.Max(1, MuNormalBossSchedule.GetRank((int)attributes[Stats.Resets], (int)attributes[Stats.Level])));
-        var life = (int)Math.Max(1, MuNormalCombat.GetMonsterValues(rules, level).Life * rules.QuestHellMaineLifeInMonsters);
+        var life = (int)Math.Max(1, MuNormalCombat.GetMonsterValues(rules, level).Life * rules.QuestBossLifeInMonsters);
         monster.Attributes.AddElement(new SimpleElement(level - monster.Attributes[Stats.Level], AggregateType.AddRaw), Stats.Level);
         monster.Attributes.AddElement(new SimpleElement(life - monster.Attributes[Stats.MaximumHealth], AggregateType.AddRaw), Stats.MaximumHealth);
         monster.Health = life;
         monster.MuNormalBossDamage = 1;
         monster.HasMuNormalLife = true;
         monster.QuestOwner = player;
-        monster.Died += (_, _) => _ = DropHornAsync(monster, player, horn);
+        monster.Died += (_, _) => _ = DropItemAsync(monster, player, requirement);
 
         await map.AddAsync(monster).ConfigureAwait(false);
         monster.OnSpawn();
         return monster;
     }
 
-    private static async Task DropHornAsync(Monster monster, Player owner, QuestItemRequirement horn)
+    private static async Task DropItemAsync(Monster monster, Player owner, QuestItemRequirement requirement)
     {
         try
         {
@@ -136,8 +145,8 @@ public static class MuNormalQuestHellMaine
             var position = monster.Position;
             var item = new TemporaryItem
             {
-                Definition = horn.Item,
-                Level = horn.DropItemGroup?.ItemLevel ?? 0,
+                Definition = requirement.Item,
+                Level = requirement.DropItemGroup?.ItemLevel ?? 0,
                 Durability = 1,
             };
             var dropped = new DroppedItem(item, position, map, null, owner.GetAsEnumerable()) { IsOnlyForOwners = true };
@@ -145,7 +154,7 @@ public static class MuNormalQuestHellMaine
         }
         catch (Exception ex)
         {
-            owner.Logger.LogError(ex, "The horn of the own Hell Maine of {name} couldn't be dropped.", owner.Name);
+            owner.Logger.LogError(ex, "The quest item of the own boss of {name} couldn't be dropped.", owner.Name);
         }
     }
 
@@ -157,6 +166,8 @@ public static class MuNormalQuestHellMaine
             monster.Dispose();
         }
     }
+
+    private sealed record QuestBoss(short Monster, ushort MapNumber, string Message, Point[] Places);
 
     /// <summary>
     /// It only goes after its owner; the others can't hit it, so it leaves them alone.
