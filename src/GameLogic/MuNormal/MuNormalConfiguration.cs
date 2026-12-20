@@ -245,6 +245,30 @@ public class MuNormalConfiguration
     public double BossBombLifeShare { get; set; } = 0.3;
 
     /// <summary>
+    /// Gets or sets the column where Selupan appears in the copy of his nest.
+    /// </summary>
+    [Display(Name = "Bosses: Selupan X")]
+    public int SelupanRoomX { get; set; } = 145;
+
+    /// <summary>
+    /// Gets or sets the row where Selupan appears in the copy of his nest.
+    /// </summary>
+    [Display(Name = "Bosses: Selupan Y")]
+    public int SelupanRoomY { get; set; } = 31;
+
+    /// <summary>
+    /// Gets or sets the life of one spider egg of Selupan, in monsters of the level of the room.
+    /// </summary>
+    [Display(Name = "Bosses: Selupan egg life (monsters)")]
+    public double SelupanEggLifeInMonsters { get; set; } = 2;
+
+    /// <summary>
+    /// Gets or sets the share of the life which a poison pool of Selupan takes per second.
+    /// </summary>
+    [Display(Name = "Bosses: life share of Selupan's poison per second")]
+    public double BossPoisonLifeShare { get; set; } = 0.1;
+
+    /// <summary>
     /// Gets or sets the life of an own boss of the 3rd class quest, in monsters of the level of the rank.
     /// </summary>
     [Display(Name = "Quest: own boss life (monsters)")]

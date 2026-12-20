@@ -121,6 +121,12 @@ public abstract class MuNormalBossRoom
     protected virtual bool CanBeBornAgain => false;
 
     /// <summary>
+    /// Gets a value indicating whether the boss isn't there from the start: the room prepares something else first
+    /// and calls <see cref="SpawnBossNowAsync"/> later.
+    /// </summary>
+    protected virtual bool BossComesLater => false;
+
+    /// <summary>
     /// Determines whether the player fulfills what the map of the boss asks for.
     /// </summary>
     /// <param name="boss">The number of the boss in the hourly order.</param>
@@ -147,6 +153,7 @@ public abstract class MuNormalBossRoom
             MuNormalZaikanRoom.Order => (MuNormalZaikanRoom.MapNumber, MuNormalZaikanRoom.Monster),
             MuNormalHellMaineRoom.Order => (MuNormalHellMaineRoom.MapNumber, MuNormalHellMaineRoom.Monster),
             MuNormalDarkPhoenixRoom.Order => (MuNormalDarkPhoenixRoom.MapNumber, MuNormalDarkPhoenixRoom.Monster),
+            MuNormalSelupanRoom.Order => (MuNormalSelupanRoom.MapNumber, MuNormalSelupanRoom.Monster),
             _ => ((ushort)0, (short)0),
         };
         var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
@@ -162,7 +169,8 @@ public abstract class MuNormalBossRoom
             MuNormalHydraRoom.Order => new MuNormalHydraRoom(gameContext, rules, map, rank),
             MuNormalZaikanRoom.Order => new MuNormalZaikanRoom(gameContext, rules, map, rank),
             MuNormalHellMaineRoom.Order => new MuNormalHellMaineRoom(gameContext, rules, map, rank),
-            _ => new MuNormalDarkPhoenixRoom(gameContext, rules, map, rank),
+            MuNormalDarkPhoenixRoom.Order => new MuNormalDarkPhoenixRoom(gameContext, rules, map, rank),
+            _ => new MuNormalSelupanRoom(gameContext, rules, map, rank),
         };
         await room.SpawnBossAsync(definition).ConfigureAwait(false);
         return room;
@@ -189,7 +197,7 @@ public abstract class MuNormalBossRoom
     /// <returns>A task.</returns>
     public async ValueTask EnterAsync(Player player)
     {
-        if (this._boss is not { } boss || player.CurrentMap is not { } current || current == this.Map)
+        if (player.CurrentMap is not { } current || current == this.Map)
         {
             return;
         }
@@ -197,14 +205,14 @@ public abstract class MuNormalBossRoom
         this._players[player] = new Return(current, player.Position);
         if (this._fighters.TryAdd(player.Name, new Fighter(player.Account?.LoginName ?? player.Name))
             && this._fighters.Count > 1
-            && boss.IsAlive)
+            && this._boss is { IsAlive: true } boss)
         {
             boss.Attributes.AddElement(new SimpleElement(this._lifePerPerson, AggregateType.AddRaw), Stats.MaximumHealth);
             boss.Health += this._lifePerPerson;
         }
 
         player.BoundMap = this.Map;
-        await player.TeleportToMapAsync(this.Map, this.GetFreePoint(boss.Position, 8)).ConfigureAwait(false);
+        await player.TeleportToMapAsync(this.Map, this.GetFreePoint(this._boss?.Position ?? this.Center, 8)).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -233,6 +241,11 @@ public abstract class MuNormalBossRoom
         if (this._isBeingBornAgain && utcNow >= this._bornAgainAt)
         {
             await this.BearAgainAsync().ConfigureAwait(false);
+        }
+
+        if (this._boss is null && this.BossComesLater)
+        {
+            await this.TickBeforeBossAsync(utcNow).ConfigureAwait(false);
         }
 
         if (this._boss is not { IsAlive: true } boss)
@@ -298,6 +311,36 @@ public abstract class MuNormalBossRoom
     protected abstract ValueTask TickMechanicAsync(Monster boss, DateTime utcNow);
 
     /// <summary>
+    /// Puts into the room what is there before the boss, when the boss comes later.
+    /// </summary>
+    /// <returns>A task.</returns>
+    protected virtual ValueTask PrepareAsync() => ValueTask.CompletedTask;
+
+    /// <summary>
+    /// Runs the time before the boss, once per second.
+    /// </summary>
+    /// <param name="utcNow">The current time.</param>
+    /// <returns>A task.</returns>
+    protected virtual ValueTask TickBeforeBossAsync(DateTime utcNow) => ValueTask.CompletedTask;
+
+    /// <summary>
+    /// Brings in a boss which comes later, with the life for everybody who fought until now.
+    /// </summary>
+    /// <returns>A task.</returns>
+    protected async ValueTask SpawnBossNowAsync()
+    {
+        if (this._boss is not null || this._definition is not { } definition)
+        {
+            return;
+        }
+
+        var life = (int)Math.Clamp((long)this._lifePerPerson * Math.Max(1, this._fighters.Count), 1, int.MaxValue);
+        var boss = await this.SpawnMonsterAsync(definition, this.GetFreePoint(this.Center, 0), life, this.Rules.BossDamageFactor).ConfigureAwait(false);
+        boss.Died += (_, _) => this.OnBossDied();
+        this._boss = boss;
+    }
+
+    /// <summary>
     /// Called when a boss which comes back died for the first time.
     /// </summary>
     /// <returns>A task.</returns>
@@ -347,17 +390,19 @@ public abstract class MuNormalBossRoom
     /// <param name="definition">The monster.</param>
     /// <param name="around">The point near which it appears.</param>
     /// <param name="lifeInMonsters">Its life, in monsters of the level of the room.</param>
+    /// <param name="spread">How many tiles away from the point it may appear.</param>
+    /// <param name="intelligence">Its behaviour, if it isn't the one of a normal monster.</param>
     /// <returns>The helper.</returns>
-    private protected async ValueTask<Monster> SpawnHelperAsync(MonsterDefinition definition, Point around, double lifeInMonsters)
+    private protected async ValueTask<Monster> SpawnHelperAsync(MonsterDefinition definition, Point around, double lifeInMonsters, int spread = 3, INpcIntelligence? intelligence = null)
     {
-        var x = (byte)Math.Clamp(around.X + Rand.NextInt(-3, 4), 1, 254);
-        var y = (byte)Math.Clamp(around.Y + Rand.NextInt(-3, 4), 1, 254);
+        var x = (byte)Math.Clamp(around.X + Rand.NextInt(-spread, spread + 1), 1, 254);
+        var y = (byte)Math.Clamp(around.Y + Rand.NextInt(-spread, spread + 1), 1, 254);
         var level = this.Rules.GetBossLevel(this.Rank);
         var life = (int)Math.Max(1, MuNormalCombat.GetMonsterValues(this.Rules, level).Life * lifeInMonsters);
-        return await this.SpawnMonsterAsync(definition, this.GetFreePoint(new Point(x, y), 0), life, 1).ConfigureAwait(false);
+        return await this.SpawnMonsterAsync(definition, this.GetFreePoint(new Point(x, y), 0), life, 1, intelligence).ConfigureAwait(false);
     }
 
-    private async ValueTask<Monster> SpawnMonsterAsync(MonsterDefinition definition, Point position, int life, double damageFactor)
+    private async ValueTask<Monster> SpawnMonsterAsync(MonsterDefinition definition, Point position, int life, double damageFactor, INpcIntelligence? intelligence = null)
     {
         var area = new MonsterSpawnArea
         {
@@ -371,7 +416,7 @@ public abstract class MuNormalBossRoom
             Y2 = position.Y,
         };
 
-        var monster = new Monster(area, definition, this.Map, NullDropGenerator.Instance, new BasicMonsterIntelligence(), this.GameContext.PlugInManager, this.GameContext.PathFinderPool);
+        var monster = new Monster(area, definition, this.Map, NullDropGenerator.Instance, intelligence ?? new BasicMonsterIntelligence(), this.GameContext.PlugInManager, this.GameContext.PathFinderPool);
         monster.Initialize();
 
         var level = this.Rules.GetBossLevel(this.Rank);
@@ -402,10 +447,16 @@ public abstract class MuNormalBossRoom
         var values = MuNormalCombat.GetMonsterValues(this.Rules, this.Rules.GetBossLevel(this.Rank));
         this._lifePerPerson = (int)Math.Max(1, values.Life * this.Rules.BossLifeInMonsters);
 
+        this._definition = definition;
+        if (this.BossComesLater)
+        {
+            await this.PrepareAsync().ConfigureAwait(false);
+            return;
+        }
+
         // A harder hit than a monster of its level.
         var boss = await this.SpawnMonsterAsync(definition, this.GetFreePoint(this.Center, 0), this._lifePerPerson, this.Rules.BossDamageFactor).ConfigureAwait(false);
         boss.Died += (_, _) => this.OnBossDied();
-        this._definition = definition;
         this._boss = boss;
     }
 

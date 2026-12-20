@@ -30,7 +30,7 @@ public static class MuNormalBosses
     };
 
     // The bosses whose own room is programmed: their normal versions don't stand in the maps anymore.
-    // Selupan stays as the event of its room in Raklion, the others follow one by one.
+    // The others follow one by one.
     private static readonly HashSet<short> Replaced = new()
     {
         25, // Ice Queen
@@ -39,6 +39,10 @@ public static class MuNormalBosses
         59, // Zaikan
         309, // Hell Maine; who needs the horn of the quest gets an own one, see MuNormalQuestBosses
         77, // Dark Phoenix; the same with the feather of the quest
+        459, // Selupan
+        460, // and the eggs of his nest
+        461,
+        462,
     };
 
     /// <summary>

@@ -424,3 +424,11 @@ Programado **Fénix Oscuro** (2026-12-20, rama `mu-normal`, sin cambios de clien
 - Cada 7 s marca 3 zonas de 5×5 bajo los jugadores; a los 2 s explotan y quitan 30 % de vida. Al morir renace una vez a los 3 s con la mitad de la vida y marca 6 zonas.
 - Premio: 1 Pluma de Loch por sala, sorteo por daño, al `/baul`. La caída de 0,5 % en Icarus ya estaba en la actualización de drops.
 - **Fénix personal** para la pluma de la misión de 3.ª clase, igual que el Hell Maine del cuerno (`MuNormalQuestBosses`).
+
+Programado **Selupan** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Copia de su nido de Raklion (mapa 58), una sala por rango. El Selupan común y sus huevos ya no salen. `/jefeahora 7`.
+- Evento: 15 huevos en sus sitios; cada huevo roto suelta 1-3 arañas (Coolutin). Al romperlos todos aparece Selupan (mensaje a todos).
+- Habilidades: trueno y tormenta de hielo, congelar, caer encima, teletransporte, llamar arañas (<75 %), curarse 5 % (<50 %), enfurecer una vez (<30 %).
+- Fases propias: charcos de veneno (>2/3 de vida), huevos con 12 s para romperlos (2/3 a 1/3), las dos cosas (<1/3).
+- Premio: 1 **amuleto protector** por sala (talismán 14/53 con nivel 1): en +10 a +15, si falla el objeto queda igual; se gasta; no se junta con el talismán. Pide la actualización «MU normal: talisman».

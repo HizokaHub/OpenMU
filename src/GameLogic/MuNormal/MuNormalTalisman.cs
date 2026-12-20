@@ -35,5 +35,5 @@ public static class MuNormalTalisman
     /// </summary>
     /// <param name="item">The item.</param>
     /// <returns><c>true</c>, if so.</returns>
-    public static bool IsTalisman(Item item) => item.Definition is { Group: Group, Number: Number };
+    public static bool IsTalisman(Item item) => item.Definition is { Group: Group, Number: Number } && item.Level == 0;
 }

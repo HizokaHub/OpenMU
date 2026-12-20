@@ -13,7 +13,7 @@ using MUnique.OpenMU.PlugIns;
 /// <summary>
 /// Sends the fire on the ground to the client. Layout:
 /// <code>
-/// C1 len D5 39  count  { x, y, radius, flags: 1 = burning, 2 = water } * count
+/// C1 len D5 39  count  { x, y, radius, flags: 1 = burning, 2 = water, 4 = poison } * count
 /// </code>
 /// </summary>
 [PlugIn]
@@ -58,7 +58,7 @@ public class ShowGroundFirePlugIn : IShowGroundFirePlugIn
                 span[offset] = patches[i].X;
                 span[offset + 1] = patches[i].Y;
                 span[offset + 2] = patches[i].Radius;
-                span[offset + 3] = (byte)((patches[i].IsBurning ? 1 : 0) | (patches[i].IsWater ? 2 : 0));
+                span[offset + 3] = (byte)((patches[i].IsBurning ? 1 : 0) | (patches[i].IsWater ? 2 : 0) | (patches[i].IsPoison ? 4 : 0));
             }
 
             return length;
