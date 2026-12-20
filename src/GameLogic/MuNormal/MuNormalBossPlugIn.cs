@@ -264,11 +264,22 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         var passed = state.LastPlayerTick == default ? 0 : (int)(now - state.LastPlayerTick).TotalSeconds;
         state.LastPlayerTick = now;
         var vault = MuNormalBossVault.Of(gameContext);
-        foreach (var player in await gameContext.GetPlayersAsync().ConfigureAwait(false))
+        var players = (await gameContext.GetPlayersAsync().ConfigureAwait(false)).ToList();
+        var slayers = players
+            .Where(p => !p.IsMobaClone && p.SelectedCharacter is not null && vault.GetDragonSlayerSeconds(p.Name) > 0)
+            .Select(p => p.Id)
+            .ToList();
+        foreach (var player in players)
         {
             if (!player.IsMobaClone && player.SelectedCharacter is not null)
             {
                 vault.Tick(player.Name, passed);
+
+                // The title is shown to everyone, the own one included; an empty list is not sent, the client drops the old one by itself.
+                if (slayers.Count > 0)
+                {
+                    await player.InvokeViewPlugInAsync<IShowDragonSlayersPlugIn>(p => p.ShowDragonSlayersAsync(slayers)).ConfigureAwait(false);
+                }
 
                 // Sent again and again, so the icon is there after a login too.
                 var defense = vault.GetDefenseBuffSeconds(player.Name);

@@ -22,7 +22,7 @@ public sealed class MuNormalBossVault
 
     private readonly string? _path;
 
-    private readonly Data _data = new(new(), new(), new(), new(), new(), new());
+    private readonly Data _data = new(new(), new(), new(), new(), new(), new(), new());
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalBossVault"/> class.
@@ -41,7 +41,7 @@ public sealed class MuNormalBossVault
             if (File.Exists(this._path) && JsonSerializer.Deserialize<Data>(File.ReadAllText(this._path)) is { } data)
             {
                 // Older files don't have all of these.
-                this._data = data with { DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new(), BossFruitPoints = data.BossFruitPoints ?? new(), DragonSlayers = data.DragonSlayers ?? new() };
+                this._data = data with { PkKills = data.PkKills ?? new(), DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new(), BossFruitPoints = data.BossFruitPoints ?? new(), DragonSlayers = data.DragonSlayers ?? new() };
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -236,6 +236,42 @@ public sealed class MuNormalBossVault
     }
 
     /// <summary>
+    /// Counts a kill of a player by another one in the room of a boss, for the PK ranking of that boss.
+    /// </summary>
+    /// <param name="boss">The order number of the boss.</param>
+    /// <param name="killer">The name of the killer.</param>
+    public void AddPkKill(int boss, string killer)
+    {
+        lock (this._lock)
+        {
+            var key = GetPkKey(boss, killer);
+            this._data.PkKills![key] = this._data.PkKills.GetValueOrDefault(key) + 1;
+            this.Save();
+        }
+    }
+
+    /// <summary>
+    /// Gets the best killers of the room of a boss.
+    /// </summary>
+    /// <param name="boss">The order number of the boss.</param>
+    /// <param name="count">How many to return.</param>
+    /// <returns>The names and kills, the one with most kills first.</returns>
+    public IReadOnlyList<(string Character, int Kills)> GetPkRanking(int boss, int count)
+    {
+        var prefix = GetPkKey(boss, string.Empty);
+        lock (this._lock)
+        {
+            return this._data.PkKills!
+                .Where(e => e.Key.StartsWith(prefix, StringComparison.Ordinal))
+                .Select(e => (Character: e.Key[prefix.Length..], Kills: e.Value))
+                .OrderByDescending(e => e.Kills)
+                .ThenBy(e => e.Character, StringComparer.Ordinal)
+                .Take(count)
+                .ToList();
+        }
+    }
+
+    /// <summary>
     /// Gets the remaining seconds of the title of the dragon slayer.
     /// </summary>
     /// <param name="character">The character.</param>
@@ -298,6 +334,8 @@ public sealed class MuNormalBossVault
     private int GetExperienceBuffUnlocked(string character)
         => this._data.ExperienceBuffs.TryGetValue(character, out var seconds) ? seconds : 0;
 
+    private static string GetPkKey(int boss, string character) => $"{boss}:{character}";
+
     private void Save()
     {
         if (this._path is null)
@@ -325,5 +363,5 @@ public sealed class MuNormalBossVault
     /// <param name="Level">The item level.</param>
     public sealed record Prize(byte Group, short Number, int LastsHours, byte Level = 0);
 
-    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints, Dictionary<string, int>? DragonSlayers = null);
+    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints, Dictionary<string, int>? DragonSlayers = null, Dictionary<string, int>? PkKills = null);
 }

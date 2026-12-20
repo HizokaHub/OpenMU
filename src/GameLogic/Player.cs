@@ -1800,8 +1800,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         if (killer is Player killerAfterKilled
             && !(killerAfterKilled.GuildWarContext?.Score is { } score && score == this.GuildWarContext?.Score)
-            && this.CurrentMiniGame?.AllowPlayerKilling is not true
-            && !MuNormal.MuNormalBossRoom.IsPvpMap(this.CurrentMap))
+            && this.CurrentMiniGame?.AllowPlayerKilling is not true)
         {
             await killerAfterKilled.AfterKilledPlayerAsync(this).ConfigureAwait(false);
         }

@@ -26,7 +26,7 @@ public abstract class MuNormalBossRoom
 
     private readonly ConcurrentDictionary<string, Fighter> _fighters = new();
 
-    private static readonly ConcurrentDictionary<GameMap, byte> PvpMaps = new();
+    private static readonly ConcurrentDictionary<GameMap, int> PvpMaps = new();
 
     private static readonly TimeSpan RebirthDelay = TimeSpan.FromSeconds(3);
 
@@ -41,6 +41,7 @@ public abstract class MuNormalBossRoom
     private int _lifePerPerson;
 
     private int _isRewarded;
+    private string? _lastHitter;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalBossRoom"/> class.
@@ -141,6 +142,13 @@ public abstract class MuNormalBossRoom
     public static bool IsPvpMap(GameMap? map) => map is not null && PvpMaps.ContainsKey(map);
 
     /// <summary>
+    /// Gets the boss of a room where the players fight each other.
+    /// </summary>
+    /// <param name="map">The map.</param>
+    /// <returns>The order number of the boss; <c>null</c> if it is not a room of PvP.</returns>
+    public static int? GetPvpBoss(GameMap? map) => map is not null && PvpMaps.TryGetValue(map, out var boss) ? boss : null;
+
+    /// <summary>
     /// Determines whether the player fulfills what the map of the boss asks for.
     /// </summary>
     /// <param name="boss">The number of the boss in the hourly order.</param>
@@ -190,7 +198,7 @@ public abstract class MuNormalBossRoom
         };
         if (room.IsPvp)
         {
-            PvpMaps[map] = 0;
+            PvpMaps[map] = boss;
         }
 
         await room.SpawnBossAsync(definition).ConfigureAwait(false);
@@ -456,6 +464,7 @@ public abstract class MuNormalBossRoom
             if (player is not null && this._fighters.TryGetValue(player.Name, out var fighter))
             {
                 fighter.AddDamage(amount);
+                this._lastHitter = player.Name;
             }
         };
 
@@ -561,20 +570,25 @@ public abstract class MuNormalBossRoom
             }
 
             var vault = MuNormalBossVault.Of(this.GameContext);
+
+            // Where the players fight each other the prize is shared by 60/20/10/10; elsewhere by damage and the same zen for all.
+            var shares = this.IsPvp ? this.GetPvpShares(eligible) : eligible.Select(e => 1.0 / eligible.Count).ToList();
+            var raffle = eligible.Select((e, i) => (e.Fighter, Damage: this.IsPvp ? shares[i] : e.Damage)).ToList();
             (byte Group, short Number)[] jewels = [(14, 13), (14, 14), (12, 15)];
             for (var i = 0; i < MuNormalBossSchedule.GetJewelPot(this.Rank); i++)
             {
-                var winner = MuNormalBossSchedule.Raffle(eligible, Rand.NextInt(0, 10000) / 10000.0);
+                var winner = MuNormalBossSchedule.Raffle(raffle, Rand.NextInt(0, 10000) / 10000.0);
                 var (group, number) = jewels[Rand.NextInt(0, jewels.Length)];
                 vault.Add(winner.Account, new(group, number, 0));
             }
 
             this.GiveOwnPrizes(eligible, vault);
-            foreach (var (fighter, _) in eligible)
+            for (var i = 0; i < eligible.Count; i++)
             {
-                if (this.GameContext.GetPlayerByCharacterName(fighter.Name) is { } player)
+                if (this.GameContext.GetPlayerByCharacterName(eligible[i].Fighter.Name) is { } player)
                 {
-                    await this.PayAsync(player).ConfigureAwait(false);
+                    // The zen of everyone together stays the same; in PvP each one gets his share of it.
+                    await this.PayAsync(player, this.IsPvp ? shares[i] * eligible.Count : 1.0).ConfigureAwait(false);
                 }
             }
 
@@ -586,7 +600,16 @@ public abstract class MuNormalBossRoom
         }
     }
 
-    private async ValueTask PayAsync(Player player)
+    private IReadOnlyList<double> GetPvpShares(IReadOnlyList<((string Name, string Account) Fighter, double Damage)> eligible)
+    {
+        var parties = eligible
+            .Select(e => (object?)this.GameContext.GetPlayerByCharacterName(e.Fighter.Name)?.Party)
+            .ToList();
+        var lastHit = eligible.ToList().FindIndex(e => e.Fighter.Name == this._lastHitter);
+        return MuNormalPvpShares.Calculate(eligible.Select(e => e.Damage).ToList(), parties, lastHit);
+    }
+
+    private async ValueTask PayAsync(Player player, double zenFactor)
     {
         if (this._boss is not { } boss)
         {
@@ -595,7 +618,7 @@ public abstract class MuNormalBossRoom
 
         // Experience and zen like half an hour of hunting at the level of the room.
         await player.AddExperienceOfKillsAsync(boss, this.Rules.BossRewardKills).ConfigureAwait(false);
-        var zen = (long)(this.Rules.GetMoneyDrop(this.Rules.GetBossLevel(this.Rank)) ?? 0) * this.Rules.BossRewardKills / 2;
+        var zen = (long)((long)(this.Rules.GetMoneyDrop(this.Rules.GetBossLevel(this.Rank)) ?? 0) * this.Rules.BossRewardKills / 2 * zenFactor);
         _ = MoneyDistribution.TryPay(player, (uint)Math.Min(zen, int.MaxValue));
     }
 

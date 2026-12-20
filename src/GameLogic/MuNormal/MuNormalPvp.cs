@@ -106,6 +106,12 @@ public static class MuNormalPvp
         }
 
         recentKills[key] = now;
+
+        // The kills in the room of a boss make the PK ranking of that boss; the same cooldown against killing the same victim again and again.
+        if (MuNormalBossRoom.GetPvpBoss(killed.CurrentMap) is { } boss)
+        {
+            MuNormalBossVault.Of(killed.GameContext).AddPkKill(boss, killer.Name);
+        }
         var (inventoryPercent, vaultPercent) = rules.GetZenLossPercentages(
             killed.SelectedCharacter?.State >= HeroState.PlayerKiller1stStage,
             killer.SelectedCharacter?.State >= HeroState.PlayerKiller1stStage);
