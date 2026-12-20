@@ -227,6 +227,48 @@ public class MuNormalConfiguration
     public double BossChargeLifeShare { get; set; } = 0.35;
 
     /// <summary>
+    /// Gets or sets the column of the Red Dragon in his copy of Lorencia.
+    /// </summary>
+    [Display(Name = "Bosses: Red Dragon X")]
+    public int RedDragonRoomX { get; set; } = 112;
+
+    /// <summary>
+    /// Gets or sets the row of the Red Dragon in his copy of Lorencia.
+    /// </summary>
+    [Display(Name = "Bosses: Red Dragon Y")]
+    public int RedDragonRoomY { get; set; } = 28;
+
+    /// <summary>
+    /// Gets or sets the share of the life which a line of fire of the flying Red Dragon takes.
+    /// </summary>
+    [Display(Name = "Bosses: life share of a Red Dragon fire line")]
+    public double RedDragonFireLifeShare { get; set; } = 0.3;
+
+    /// <summary>
+    /// Gets or sets the life of one small dragon of the Red Dragon, in monsters of the level of the room.
+    /// </summary>
+    [Display(Name = "Bosses: Red Dragon helper life (monsters)")]
+    public double RedDragonHelperLifeInMonsters { get; set; } = 2;
+
+    /// <summary>
+    /// Gets or sets how many seconds the Red Dragon stays in the air at most.
+    /// </summary>
+    [Display(Name = "Bosses: Red Dragon flight seconds")]
+    public int RedDragonFlightSeconds { get; set; } = 20;
+
+    /// <summary>
+    /// Gets or sets how many hours the title and the extra zen of the slayer of the Red Dragon last.
+    /// </summary>
+    [Display(Name = "Bosses: Red Dragon title hours")]
+    public int RedDragonTitleHours { get; set; } = 72;
+
+    /// <summary>
+    /// Gets or sets the extra share of zen of the slayer of the Red Dragon.
+    /// </summary>
+    [Display(Name = "Bosses: Red Dragon extra zen share")]
+    public double RedDragonExtraZen { get; set; } = 0.1;
+
+    /// <summary>
     /// Gets or sets the column of the Dark Phoenix in her copy of Icarus.
     /// </summary>
     [Display(Name = "Bosses: Dark Phoenix X")]

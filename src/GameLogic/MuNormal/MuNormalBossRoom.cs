@@ -26,6 +26,8 @@ public abstract class MuNormalBossRoom
 
     private readonly ConcurrentDictionary<string, Fighter> _fighters = new();
 
+    private static readonly ConcurrentDictionary<GameMap, byte> PvpMaps = new();
+
     private static readonly TimeSpan RebirthDelay = TimeSpan.FromSeconds(3);
 
     private Monster? _boss;
@@ -116,6 +118,11 @@ public abstract class MuNormalBossRoom
     protected abstract Point Center { get; }
 
     /// <summary>
+    /// Gets a value indicating whether the fighters of the room can attack each other.
+    /// </summary>
+    protected virtual bool IsPvp => false;
+
+    /// <summary>
     /// Gets a value indicating whether the boss comes back once after dying, with half of its life.
     /// </summary>
     protected virtual bool CanBeBornAgain => false;
@@ -125,6 +132,13 @@ public abstract class MuNormalBossRoom
     /// and calls <see cref="SpawnBossNowAsync"/> later.
     /// </summary>
     protected virtual bool BossComesLater => false;
+
+    /// <summary>
+    /// Determines whether the map is the room of a boss in which the players fight each other.
+    /// </summary>
+    /// <param name="map">The map.</param>
+    /// <returns><c>true</c>, if the players can attack each other there.</returns>
+    public static bool IsPvpMap(GameMap? map) => map is not null && PvpMaps.ContainsKey(map);
 
     /// <summary>
     /// Determines whether the player fulfills what the map of the boss asks for.
@@ -154,6 +168,7 @@ public abstract class MuNormalBossRoom
             MuNormalHellMaineRoom.Order => (MuNormalHellMaineRoom.MapNumber, MuNormalHellMaineRoom.Monster),
             MuNormalDarkPhoenixRoom.Order => (MuNormalDarkPhoenixRoom.MapNumber, MuNormalDarkPhoenixRoom.Monster),
             MuNormalSelupanRoom.Order => (MuNormalSelupanRoom.MapNumber, MuNormalSelupanRoom.Monster),
+            MuNormalRedDragonRoom.Order => (MuNormalRedDragonRoom.MapNumber, MuNormalRedDragonRoom.Monster),
             _ => ((ushort)0, (short)0),
         };
         var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
@@ -170,8 +185,14 @@ public abstract class MuNormalBossRoom
             MuNormalZaikanRoom.Order => new MuNormalZaikanRoom(gameContext, rules, map, rank),
             MuNormalHellMaineRoom.Order => new MuNormalHellMaineRoom(gameContext, rules, map, rank),
             MuNormalDarkPhoenixRoom.Order => new MuNormalDarkPhoenixRoom(gameContext, rules, map, rank),
+            MuNormalRedDragonRoom.Order => new MuNormalRedDragonRoom(gameContext, rules, map, rank),
             _ => new MuNormalSelupanRoom(gameContext, rules, map, rank),
         };
+        if (room.IsPvp)
+        {
+            PvpMaps[map] = 0;
+        }
+
         await room.SpawnBossAsync(definition).ConfigureAwait(false);
         return room;
     }
@@ -299,6 +320,7 @@ public abstract class MuNormalBossRoom
         }
 
         this._players.Clear();
+        PvpMaps.TryRemove(this.Map, out _);
         await this.GameContext.RemoveInstanceMapAsync(this.Map).ConfigureAwait(false);
     }
 

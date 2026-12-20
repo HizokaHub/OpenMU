@@ -45,6 +45,7 @@ public static class MuNormalPvp
         }
 
         if (attackerPlayer.DuelRoom is not null
+            || MuNormalBossRoom.IsPvpMap(defender.CurrentMap)
             || defender.CurrentMiniGame?.AllowPlayerKilling is true
             || defender.CurrentMap?.Definition.Number == ValleyOfLorenMapNumber
             || defender.SelectedCharacter?.State >= HeroState.PlayerKiller1stStage

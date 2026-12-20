@@ -22,7 +22,7 @@ public sealed class MuNormalBossVault
 
     private readonly string? _path;
 
-    private readonly Data _data = new(new(), new(), new(), new(), new());
+    private readonly Data _data = new(new(), new(), new(), new(), new(), new());
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalBossVault"/> class.
@@ -41,7 +41,7 @@ public sealed class MuNormalBossVault
             if (File.Exists(this._path) && JsonSerializer.Deserialize<Data>(File.ReadAllText(this._path)) is { } data)
             {
                 // Older files don't have all of these.
-                this._data = data with { DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new(), BossFruitPoints = data.BossFruitPoints ?? new() };
+                this._data = data with { DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new(), BossFruitPoints = data.BossFruitPoints ?? new(), DragonSlayers = data.DragonSlayers ?? new() };
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -222,6 +222,33 @@ public sealed class MuNormalBossVault
     public double GetDamageTakenFactor(string character) => this.GetDefenseBuffSeconds(character) > 0 ? 0.9 : 1;
 
     /// <summary>
+    /// Sets the title of the dragon slayer of a character (red aura and more zen); a new one renews the time.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <param name="seconds">The duration.</param>
+    public void SetDragonSlayer(string character, int seconds)
+    {
+        lock (this._lock)
+        {
+            this._data.DragonSlayers![character] = Math.Max(seconds, this._data.DragonSlayers.GetValueOrDefault(character));
+            this.Save();
+        }
+    }
+
+    /// <summary>
+    /// Gets the remaining seconds of the title of the dragon slayer.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <returns>The seconds; 0 if the character doesn't have the title.</returns>
+    public int GetDragonSlayerSeconds(string character)
+    {
+        lock (this._lock)
+        {
+            return this._data.DragonSlayers!.GetValueOrDefault(character);
+        }
+    }
+
+    /// <summary>
     /// Lets the time of the buffs of an online character pass.
     /// </summary>
     /// <param name="character">The character.</param>
@@ -238,7 +265,8 @@ public sealed class MuNormalBossVault
             var experienceChanged = Pass(this._data.ExperienceBuffs, character, seconds);
             var damageChanged = Pass(this._data.DamageBuffs!, character, seconds);
             var defenseChanged = Pass(this._data.DefenseBuffs!, character, seconds);
-            if (experienceChanged || damageChanged || defenseChanged)
+            var slayerChanged = Pass(this._data.DragonSlayers!, character, seconds);
+            if (experienceChanged || damageChanged || defenseChanged || slayerChanged)
             {
                 this.Save();
             }
@@ -297,5 +325,5 @@ public sealed class MuNormalBossVault
     /// <param name="Level">The item level.</param>
     public sealed record Prize(byte Group, short Number, int LastsHours, byte Level = 0);
 
-    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints);
+    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints, Dictionary<string, int>? DragonSlayers = null);
 }

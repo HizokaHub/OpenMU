@@ -44,6 +44,29 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
     internal double DamageTakenShare { get; set; } = 1;
 
     /// <summary>
+    /// Gets a value indicating whether this monster flies: in the air it takes no damage and doesn't act.
+    /// </summary>
+    internal bool IsFlying { get; private set; }
+
+    /// <summary>
+    /// Lifts this monster into the air or brings it down again.
+    /// </summary>
+    /// <param name="isFlying">Whether it flies.</param>
+    internal void SetFlying(bool isFlying)
+    {
+        this.IsFlying = isFlying;
+        this.DamageTakenShare = isFlying ? 0 : 1;
+        if (isFlying)
+        {
+            this._intelligence.Pause();
+        }
+        else if (this.IsAlive)
+        {
+            this._intelligence.Start();
+        }
+    }
+
+    /// <summary>
     /// The power up elements of the monster skill.
     /// These are "cached" elements which will be created on demand and can be applied multiple times.
     /// </summary>

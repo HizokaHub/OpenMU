@@ -432,3 +432,10 @@ Programado **Selupan** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **
 - Habilidades: trueno y tormenta de hielo, congelar, caer encima, teletransporte, llamar arañas (<75 %), curarse 5 % (<50 %), enfurecer una vez (<30 %).
 - Fases propias: charcos de veneno (>2/3 de vida), huevos con 12 s para romperlos (2/3 a 1/3), las dos cosas (<1/3).
 - Premio: 1 **amuleto protector** por sala (talismán 14/53 con nivel 1): en +10 a +15, si falla el objeto queda igual; se gasta; no se junta con el talismán. Pide la actualización «MU normal: talisman».
+
+**Dragón Rojo (jefe 8, 2026-12-20, servidor programado; falta todo el cliente):**
+- Sala = copia de Lorencia (claro abierto al norte, centro (112,28)), 20 min, máx. 10 por sala, **PvP libre** dentro (ataques sin la regla de progreso, sin estado PK; el zen se mueve según §28). La invasión vieja ya estaba apagada.
+- Pelea: en tierra usa su ataque normal (bolas de fuego y lluvia: ya dibujadas en el cliente). Al perder 80, 60, 40 y 20 % de vida **despega**: en el aire no recibe daño ni actúa, tira líneas de fuego marcadas 2 s antes (3 a 6 líneas, 30 % de la vida) y llama Budge Dragon (4 + 1 por cada 3 jugadores). Aterriza al morir todos o a los 20 s, en otro punto, y quita los que queden.
+- Premio B: título «Cazadragones» y aura roja, +10 % de zen, 72 h, para el primero en daño (`vault.SetDragonSlayer`; el zen extra está en `MoneyDistribution.TryPay`). Se puede quitar poniendo `RedDragonExtraZen` en 0 y sin dibujar el aura. El reparto PvP 60/20/10/10 de §36 **no** está: usa el sorteo por daño de los otros jefes (queda por decidir, «Dudas abiertas» de §24).
+- Paquete nuevo servidor→cliente `C1 07 D5 3A <vuela 0/1> <id alto> <id bajo>` (`IShowBossFlightPlugIn`); se manda cada segundo mientras vuela. El cliente aún no lo recibe.
+- Prueba rápida: `/jefeahora 8`.
