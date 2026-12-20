@@ -966,6 +966,14 @@ Hoy: nivel 98, 50.000 de vida, ataca a 5 casillas, 3 en Aida, reaparece a los 15
 | Mecánica | Embiste al más lejano, marcando antes la línea | Arrastra al más lejano hacia él y explota alrededor | Se vuelve más rápido mientras más dura la pelea | A |
 | Premio propio | Fruta del jefe: +200 puntos al stat que se elija, no falla, no pide quitarse el equipo, se puede tradear; tope 10.000 puntos por personaje; 1 por sala, sorteo por daño | La fruta de hoy, varias de una vez | Buff para todos los de la sala: +5 % a todos los stats por 1 h, con icono | A |
 
+**Detalle aprobado el 2026-12-20 (sin programar):**
+
+- Sala: copia de Aida en (123,103), banner, rango, máximo 10, 20 minutos. Los Hell Maine comunes dejan de salir.
+- Embestida cada 8 s al más lejano, línea marcada 2 s antes, quita 35 % de la vida.
+- Fruta del jefe al `/baul`; se usa con `/fruta fuerza` (o agilidad, vitalidad, energia, comando).
+- **Cuerno de Hell Maine (opción C, decidida por el usuario):** al empezar la misión de 3.ª clase sale en Aida un Hell Maine para ese personaje, que da solo el objeto de la misión (sin EXP, zen ni otras caídas). Propuesto, a confirmar al probar: solo ese personaje puede pegarle y recoger el cuerno; lo suelta seguro; vuelve a salir al entrar a Aida si la misión sigue y no tiene el cuerno; fuerza pensada para uno solo.
+- Dónde mirar: caída actual del cuerno en `Persistence/Initialization/VersionSeasonSix/Quests.cs:189` (`evidenceOfStrength`, monstruo 309, 4 %); sitios actuales en `Maps/Aida.cs:205-207`; lista de reemplazados en `GameLogic/MuNormal/MuNormalBosses.cs`; base de sala y ejemplo en `MuNormalBossRoom.cs` y `MuNormalZaikanRoom.cs`; línea en el suelo en `MuNormalBurstLines.cs`.
+
 ## 34. Jefe 6: Fénix Oscuro (aprobado el 2026-12-12: B en la pelea y B en el premio)
 
 Hoy («Dark Phoenix», `Icarus.cs`): nivel 108, 95.000 de vida, ataca a 6 casillas, 1 en Icarus, reaparece a los 15 s, sin mecánica; existe aparte «Dark Phoenix Shield» (nivel 106, 73.000). La Pluma de Loch y la Cresta caen en Icarus con 0,1 % por monstruo de nivel 82 o más; las alas nivel 2 piden ala nivel 1, Chaos y pluma (máximo 90 %, si falla se pierde todo); las de nivel 3 piden la Pluma de Cóndor. Salas de §30; zen, EXP y joyas, los comunes. Común a las opciones: fase 1, bombardea zonas marcadas en el suelo.

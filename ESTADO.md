@@ -22,7 +22,7 @@
 
 ## Pendiente, en orden
 1. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego: el banner (Anotarme / Anotado / Entrar, y que no tape ventanas), Reina de Hielo (`/jefeahora`), Balrog (`/jefeahora 2`; mirar que el fuego se vea bien) Hydra (`/jefeahora 3`; sitio (20,228), líneas e icono del buff) y Zaikan (`/jefeahora 4`; ayudantes, mitad de daño, talismán en `/baul` y +15 en la Chaos Machine).
-2. Siguiente jefe: Hell Maine (mapa-de-temas §33). Decir antes cómo aparece.
+2. **Programar Hell Maine** (mapa-de-temas §33, «Detalle aprobado»): ya se dijo cómo aparece y está aprobado. Incluye el Hell Maine personal de la misión de 3.ª clase. Después: Fénix Oscuro (§34; ojo, también suelta objetos de esa misión).
 3. Marcas en el suelo de los anillos de la Reina de Hielo (se puede usar el dibujo del fuego, `World/MuNormal/GroundFire.cpp`) y ventana del Baúl.
 4. Recordar probar en el notebook, con datos móviles, que el inventario ya no se traba.
 5. Revisión de bugs sin cubrir: ver `docs/REVISION_BUGS_2026-12-19.md`.
