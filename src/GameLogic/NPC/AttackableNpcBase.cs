@@ -371,6 +371,12 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
 
         await this.ForEachWorldObserverAsync<IObjectGotKilledPlugIn>(p => p.ObjectGotKilledAsync(this, attacker), true).ConfigureAwait(false);
 
+        // The own monster of a quest gives nothing by itself.
+        if (this is Monster { QuestOwner: not null })
+        {
+            return;
+        }
+
         var player = this.GetHitNotificationTarget(attacker);
         if (player is { })
         {

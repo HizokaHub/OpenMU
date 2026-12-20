@@ -410,3 +410,10 @@ Programado **Zaikan** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **s
 - Premio propio: 1 talismán de la suerte (objeto 14/53) por sala, sorteado según daño, al `/baul`. +15 de éxito en una combinación de la Chaos Machine, tope 95 %, se gasta, se puede tradear.
 - Antes de usarlo: aplicar en `/config-updates` «MU normal: talisman» (208) y reiniciar.
 - Prueba rápida para el GM: `/jefeahora 4`.
+
+Programado **Hell Maine** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Copia de Aida en (123,103). Los Hell Maine comunes ya no salen. `/jefeahora 5`.
+- Embestida cada 8 s al más lejano que esté a 15 casillas o menos: línea de fuego marcada 2 s antes, el jefe salta al final y quita 35 % de la vida.
+- Premio: 1 **fruta del jefe** por sala, sorteo por daño, al `/baul`. Es el objeto fruta (13,15) con nivel 15: clic derecho, +200 a un stat al azar de la clase, no falla, con el equipo puesto, se puede tradear, tope 10.000 por personaje (contado en `boss-vault.json`, por nombre).
+- **Hell Maine personal** (`MuNormalQuestHellMaine`): sale en Aida (uno de sus tres sitios de antes) a quien tiene la misión y no tiene el cuerno; avisa las coordenadas. Solo él puede pegarle y recoger el cuerno; lo suelta seguro; no da EXP ni zen. Vida: 20 monstruos del nivel de su rango. Vuelve a salir al salir de Aida y entrar otra vez.

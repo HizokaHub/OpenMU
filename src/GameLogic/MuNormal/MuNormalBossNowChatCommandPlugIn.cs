@@ -11,7 +11,7 @@ using MUnique.OpenMU.PlugIns;
 
 /// <summary>
 /// The chat command <c>/jefeahora</c>: the game master calls a boss at once, to test its room.
-/// <c>/jefeahora</c> calls the Ice Queen, <c>/jefeahora 2</c> the Balrog, <c>/jefeahora 3</c> the Hydra, <c>/jefeahora 4</c> Zaikan.
+/// <c>/jefeahora</c> calls the Ice Queen, <c>/jefeahora 2</c> the Balrog, <c>/jefeahora 3</c> the Hydra, <c>/jefeahora 4</c> Zaikan, <c>/jefeahora 5</c> Hell Maine.
 /// </summary>
 [Guid("5B02E7A9-41C6-4D8F-A3E0-7F95B12D08C4")]
 [PlugIn]

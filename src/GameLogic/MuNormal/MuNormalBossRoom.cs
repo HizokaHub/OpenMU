@@ -123,6 +123,7 @@ public abstract class MuNormalBossRoom
             MuNormalBalrogRoom.Order => (MuNormalBalrogRoom.MapNumber, MuNormalBalrogRoom.Monster),
             MuNormalHydraRoom.Order => (MuNormalHydraRoom.MapNumber, MuNormalHydraRoom.Monster),
             MuNormalZaikanRoom.Order => (MuNormalZaikanRoom.MapNumber, MuNormalZaikanRoom.Monster),
+            MuNormalHellMaineRoom.Order => (MuNormalHellMaineRoom.MapNumber, MuNormalHellMaineRoom.Monster),
             _ => ((ushort)0, (short)0),
         };
         var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
@@ -136,7 +137,8 @@ public abstract class MuNormalBossRoom
             MuNormalIceQueenRoom.Order => new MuNormalIceQueenRoom(gameContext, rules, map, rank),
             MuNormalBalrogRoom.Order => new MuNormalBalrogRoom(gameContext, rules, map, rank),
             MuNormalHydraRoom.Order => new MuNormalHydraRoom(gameContext, rules, map, rank),
-            _ => new MuNormalZaikanRoom(gameContext, rules, map, rank),
+            MuNormalZaikanRoom.Order => new MuNormalZaikanRoom(gameContext, rules, map, rank),
+            _ => new MuNormalHellMaineRoom(gameContext, rules, map, rank),
         };
         await room.SpawnBossAsync(definition).ConfigureAwait(false);
         return room;

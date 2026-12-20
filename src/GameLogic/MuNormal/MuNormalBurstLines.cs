@@ -97,6 +97,30 @@ public sealed class MuNormalBurstLines
     }
 
     /// <summary>
+    /// Marks one line from a place to another one, both ends included except the start.
+    /// </summary>
+    /// <param name="from">The start of the line.</param>
+    /// <param name="to">The end of the line.</param>
+    /// <param name="utcNow">The current time.</param>
+    public void MarkPath(Point from, Point to, DateTime utcNow)
+    {
+        lock (this._lock)
+        {
+            this._tiles.Clear();
+            var steps = Math.Max(Math.Abs(to.X - from.X), Math.Abs(to.Y - from.Y));
+            for (var step = 1; step <= steps; step++)
+            {
+                var x = from.X + (int)Math.Round((to.X - from.X) * step / (double)steps);
+                var y = from.Y + (int)Math.Round((to.Y - from.Y) * step / (double)steps);
+                this._tiles.Add(new Point((byte)x, (byte)y));
+            }
+
+            this._hitsAt = utcNow + Warning;
+            this._hasHit = false;
+        }
+    }
+
+    /// <summary>
     /// Lets the marked burst hit, once, when its time has come.
     /// </summary>
     /// <param name="utcNow">The current time.</param>

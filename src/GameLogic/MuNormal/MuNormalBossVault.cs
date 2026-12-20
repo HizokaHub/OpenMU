@@ -22,7 +22,7 @@ public sealed class MuNormalBossVault
 
     private readonly string? _path;
 
-    private readonly Data _data = new(new(), new(), new(), new());
+    private readonly Data _data = new(new(), new(), new(), new(), new());
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalBossVault"/> class.
@@ -40,8 +40,8 @@ public sealed class MuNormalBossVault
         {
             if (File.Exists(this._path) && JsonSerializer.Deserialize<Data>(File.ReadAllText(this._path)) is { } data)
             {
-                // Files of before the damage and defense buffs don't have them.
-                this._data = data with { DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new() };
+                // Older files don't have all of these.
+                this._data = data with { DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new(), BossFruitPoints = data.BossFruitPoints ?? new() };
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -103,6 +103,33 @@ public sealed class MuNormalBossVault
             {
                 this.Save();
             }
+        }
+    }
+
+    /// <summary>
+    /// Gets the points which a character got from the fruits of the boss.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <returns>The points.</returns>
+    public int GetBossFruitPoints(string character)
+    {
+        lock (this._lock)
+        {
+            return this._data.BossFruitPoints!.GetValueOrDefault(character);
+        }
+    }
+
+    /// <summary>
+    /// Counts points which a character got from a fruit of the boss.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <param name="points">The points.</param>
+    public void AddBossFruitPoints(string character, int points)
+    {
+        lock (this._lock)
+        {
+            this._data.BossFruitPoints![character] = this._data.BossFruitPoints.GetValueOrDefault(character) + points;
+            this.Save();
         }
     }
 
@@ -267,7 +294,8 @@ public sealed class MuNormalBossVault
     /// <param name="Group">The item group.</param>
     /// <param name="Number">The item number.</param>
     /// <param name="LastsHours">How long it lasts from the claim on; 0 for items which stay.</param>
-    public sealed record Prize(byte Group, short Number, int LastsHours);
+    /// <param name="Level">The item level.</param>
+    public sealed record Prize(byte Group, short Number, int LastsHours, byte Level = 0);
 
-    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs);
+    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints);
 }

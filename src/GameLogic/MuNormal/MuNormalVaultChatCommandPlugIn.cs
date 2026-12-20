@@ -57,6 +57,7 @@ public class MuNormalVaultChatCommandPlugIn : IChatCommandPlugIn
             var item = player.PersistenceContext.CreateNew<Item>();
             item.Definition = definition;
             item.Durability = Math.Max(1, (int)definition.Durability);
+            item.Level = prize.Level;
             if (MuNormalEventTickets.IsTicket(events, definition))
             {
                 item.Level = 1;

@@ -132,6 +132,9 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         }
 
         await ShowBannersAsync(gameContext, state, now).ConfigureAwait(false);
+
+        // Last: if it fails, the rooms already moved on.
+        await MuNormalQuestHellMaine.TickAsync(gameContext, rules).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
