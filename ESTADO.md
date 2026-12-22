@@ -14,7 +14,7 @@
 - Commit y push al terminar.
 
 ## Estado (2026-12-22)
-- **Un solo servidor de juego** (decidido el 2026-12-22): se quitaron de la base los servidores 1 y 2; queda el 0 (puertos 55901 y 55902). El servidor en marcha sigue con los 3 hasta reiniciar. Para volver a tenerlos: `backups/servidores_de_juego_20261222_2012.sql` (copia completa: `openmu_20261222_2012.dump`).
+- **Un solo servidor de juego** (decidido el 2026-12-22): se quitaron de la base los servidores 1 y 2; queda el 0 (puertos 55901 y 55902). En marcha desde el reinicio del 2026-12-22. Para volver a tenerlos: `backups/servidores_de_juego_20261222_2012.sql` (copia completa: `openmu_20261222_2012.dump`).
 - En marcha (2026-12-22 noche): **un solo servidor con el MOBA y el MU normal** (carpeta `openmu-aram`, `mu-normal` unido en `032418e53`), misma base `openmu`, con 8 actualizaciones «MU normal: ...» aplicadas (todas menos «pets», que no hace falta). Cliente publicado 2612221859. 1502 pruebas correctas. **Nada del MU normal probado en juego.**
 - Copia de la base antes de activar el MU normal: `backups/openmu_20261222_1937.dump` (y en `E:\Respaldos MU MOBA`). Restaurar: ver `tools/backup-db.ps1`; después habría que compilar sin `mu-normal`. Ojo: la rotación la borra a los 14 días.
 - Trabajo del MU normal: se sigue haciendo en `mu-normal` y se une a `moba/f10-balance` para ponerlo en marcha.
