@@ -40,6 +40,7 @@ public static class MuNormalBosses
         309, // Hell Maine; who needs the horn of the quest gets an own one, see MuNormalQuestBosses
         77, // Dark Phoenix; the same with the feather of the quest
         44, // Red Dragon
+        295, // Erohim
         459, // Selupan
         460, // and the eggs of his nest
         461,

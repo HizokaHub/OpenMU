@@ -283,7 +283,8 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
 
                 // Sent again and again, so the icon is there after a login too.
                 var defense = vault.GetDefenseBuffSeconds(player.Name);
-                await player.InvokeViewPlugInAsync<IShowBossBuffPlugIn>(p => p.ShowBossBuffAsync(defense)).ConfigureAwait(false);
+                var blessing = vault.GetGuildBlessingSeconds(player.Name);
+                await player.InvokeViewPlugInAsync<IShowBossBuffPlugIn>(p => p.ShowBossBuffAsync(defense, blessing)).ConfigureAwait(false);
                 await MuNormalTimedItems.RemoveExpiredAsync(player).ConfigureAwait(false);
             }
         }

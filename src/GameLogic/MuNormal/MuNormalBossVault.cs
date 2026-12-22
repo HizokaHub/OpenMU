@@ -22,7 +22,7 @@ public sealed class MuNormalBossVault
 
     private readonly string? _path;
 
-    private readonly Data _data = new(new(), new(), new(), new(), new(), new(), new());
+    private readonly Data _data = new(new(), new(), new(), new(), new(), new(), new(), new());
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalBossVault"/> class.
@@ -41,7 +41,7 @@ public sealed class MuNormalBossVault
             if (File.Exists(this._path) && JsonSerializer.Deserialize<Data>(File.ReadAllText(this._path)) is { } data)
             {
                 // Older files don't have all of these.
-                this._data = data with { PkKills = data.PkKills ?? new(), DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new(), BossFruitPoints = data.BossFruitPoints ?? new(), DragonSlayers = data.DragonSlayers ?? new() };
+                this._data = data with { PkKills = data.PkKills ?? new(), GuildBlessings = data.GuildBlessings ?? new(), DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new(), BossFruitPoints = data.BossFruitPoints ?? new(), DragonSlayers = data.DragonSlayers ?? new() };
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
@@ -236,6 +236,33 @@ public sealed class MuNormalBossVault
     }
 
     /// <summary>
+    /// Sets the guild blessing of Erohim of a character; a new one renews the time, it doesn't add up.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <param name="seconds">The seconds.</param>
+    public void SetGuildBlessing(string character, int seconds)
+    {
+        lock (this._lock)
+        {
+            this._data.GuildBlessings![character] = Math.Max(seconds, this._data.GuildBlessings.GetValueOrDefault(character));
+            this.Save();
+        }
+    }
+
+    /// <summary>
+    /// Gets the remaining seconds of the guild blessing.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <returns>The seconds.</returns>
+    public int GetGuildBlessingSeconds(string character)
+    {
+        lock (this._lock)
+        {
+            return this._data.GuildBlessings!.GetValueOrDefault(character);
+        }
+    }
+
+    /// <summary>
     /// Counts a kill of a player by another one in the room of a boss, for the PK ranking of that boss.
     /// </summary>
     /// <param name="boss">The order number of the boss.</param>
@@ -302,7 +329,8 @@ public sealed class MuNormalBossVault
             var damageChanged = Pass(this._data.DamageBuffs!, character, seconds);
             var defenseChanged = Pass(this._data.DefenseBuffs!, character, seconds);
             var slayerChanged = Pass(this._data.DragonSlayers!, character, seconds);
-            if (experienceChanged || damageChanged || defenseChanged || slayerChanged)
+            var blessingChanged = Pass(this._data.GuildBlessings!, character, seconds);
+            if (experienceChanged || damageChanged || defenseChanged || slayerChanged || blessingChanged)
             {
                 this.Save();
             }
@@ -363,5 +391,5 @@ public sealed class MuNormalBossVault
     /// <param name="Level">The item level.</param>
     public sealed record Prize(byte Group, short Number, int LastsHours, byte Level = 0);
 
-    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints, Dictionary<string, int>? DragonSlayers = null, Dictionary<string, int>? PkKills = null);
+    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints, Dictionary<string, int>? DragonSlayers = null, Dictionary<string, int>? PkKills = null, Dictionary<string, int>? GuildBlessings = null);
 }

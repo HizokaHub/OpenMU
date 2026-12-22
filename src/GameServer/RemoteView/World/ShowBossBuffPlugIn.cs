@@ -11,17 +11,17 @@ using MUnique.OpenMU.Network;
 using MUnique.OpenMU.PlugIns;
 
 /// <summary>
-/// Sends the buff of a boss to the client, which draws its icon. Layout:
+/// Sends the buffs of the bosses to the client, which draws their icons. Layout:
 /// <code>
-/// C1 06 D5 44  seconds (2 bytes, high first)
+/// C1 08 D5 44  defense seconds, blessing seconds (2 bytes each, high first)
 /// </code>
 /// </summary>
 [PlugIn]
-[Display(Name = "MU normal: boss buffs", Description = "Shows the icon of the defense buff of the Hydra.")]
+[Display(Name = "MU normal: boss buffs", Description = "Shows the icons of the buffs of the bosses.")]
 [Guid("8C1E4D27-3B9A-4F61-A0D5-72F4C9B8E316")]
 public class ShowBossBuffPlugIn : IShowBossBuffPlugIn
 {
-    private const int Length = 6;
+    private const int Length = 8;
 
     private readonly RemotePlayer _player;
 
@@ -30,7 +30,7 @@ public class ShowBossBuffPlugIn : IShowBossBuffPlugIn
     public ShowBossBuffPlugIn(RemotePlayer player) => this._player = player;
 
     /// <inheritdoc />
-    public async ValueTask ShowBossBuffAsync(int defenseSeconds)
+    public async ValueTask ShowBossBuffAsync(int defenseSeconds, int blessingSeconds)
     {
         if (this._player.Connection is not { Connected: true } connection)
         {
@@ -38,6 +38,7 @@ public class ShowBossBuffPlugIn : IShowBossBuffPlugIn
         }
 
         var seconds = Math.Clamp(defenseSeconds, 0, ushort.MaxValue);
+        var blessing = Math.Clamp(blessingSeconds, 0, ushort.MaxValue);
 
         int Write()
         {
@@ -48,6 +49,8 @@ public class ShowBossBuffPlugIn : IShowBossBuffPlugIn
             span[3] = 0x44;
             span[4] = (byte)(seconds >> 8);
             span[5] = (byte)seconds;
+            span[6] = (byte)(blessing >> 8);
+            span[7] = (byte)blessing;
             return Length;
         }
 

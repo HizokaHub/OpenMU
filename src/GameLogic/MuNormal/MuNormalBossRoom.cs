@@ -177,6 +177,7 @@ public abstract class MuNormalBossRoom
             MuNormalDarkPhoenixRoom.Order => (MuNormalDarkPhoenixRoom.MapNumber, MuNormalDarkPhoenixRoom.Monster),
             MuNormalSelupanRoom.Order => (MuNormalSelupanRoom.MapNumber, MuNormalSelupanRoom.Monster),
             MuNormalRedDragonRoom.Order => (MuNormalRedDragonRoom.MapNumber, MuNormalRedDragonRoom.Monster),
+            MuNormalErohimRoom.Order => (MuNormalErohimRoom.MapNumber, MuNormalErohimRoom.Monster),
             _ => ((ushort)0, (short)0),
         };
         var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
@@ -194,6 +195,7 @@ public abstract class MuNormalBossRoom
             MuNormalHellMaineRoom.Order => new MuNormalHellMaineRoom(gameContext, rules, map, rank),
             MuNormalDarkPhoenixRoom.Order => new MuNormalDarkPhoenixRoom(gameContext, rules, map, rank),
             MuNormalRedDragonRoom.Order => new MuNormalRedDragonRoom(gameContext, rules, map, rank),
+            MuNormalErohimRoom.Order => new MuNormalErohimRoom(gameContext, rules, map, rank),
             _ => new MuNormalSelupanRoom(gameContext, rules, map, rank),
         };
         if (room.IsPvp)
@@ -390,6 +392,18 @@ public abstract class MuNormalBossRoom
     protected abstract void GiveOwnPrizes(IReadOnlyList<((string Name, string Account) Fighter, double Damage)> eligible, MuNormalBossVault vault);
 
     /// <summary>
+    /// Gives the own prize of a boss which needs more than the vault; by default <see cref="GiveOwnPrizes"/>.
+    /// </summary>
+    /// <param name="eligible">The fighters who get prizes, with their damage.</param>
+    /// <param name="vault">The vault of the prizes.</param>
+    /// <returns>A task.</returns>
+    protected virtual ValueTask GiveOwnPrizesAsync(IReadOnlyList<((string Name, string Account) Fighter, double Damage)> eligible, MuNormalBossVault vault)
+    {
+        this.GiveOwnPrizes(eligible, vault);
+        return ValueTask.CompletedTask;
+    }
+
+    /// <summary>
     /// Shows a golden message to the players of the room.
     /// </summary>
     /// <param name="message">The message.</param>
@@ -582,7 +596,7 @@ public abstract class MuNormalBossRoom
                 vault.Add(winner.Account, new(group, number, 0));
             }
 
-            this.GiveOwnPrizes(eligible, vault);
+            await this.GiveOwnPrizesAsync(eligible, vault).ConfigureAwait(false);
             for (var i = 0; i < eligible.Count; i++)
             {
                 if (this.GameContext.GetPlayerByCharacterName(eligible[i].Fighter.Name) is { } player)

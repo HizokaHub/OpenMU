@@ -124,6 +124,11 @@ internal sealed class PlayerExperience
             experience *= 1.5;
         }
 
+        if (rules is not null && MuNormal.MuNormalBossVault.Of(this._player.GameContext).GetGuildBlessingSeconds(this._player.Name) > 0)
+        {
+            experience *= MuNormal.MuNormalGuildBlessing.Factor;
+        }
+
         if (this._player.GameContext.PlugInManager.GetPlugInPoint<IExperienceCalculationPlugIn>() is { } plugInPoint)
         {
             var args = new ExperienceCalculationArgs(killedObject, isMasterExperience, experience);

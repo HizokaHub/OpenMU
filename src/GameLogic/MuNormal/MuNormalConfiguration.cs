@@ -269,6 +269,30 @@ public class MuNormalConfiguration
     public double RedDragonExtraZen { get; set; } = 0.1;
 
     /// <summary>
+    /// Gets or sets the column of Erohim in his copy of the Land of Trials.
+    /// </summary>
+    [Display(Name = "Bosses: Erohim X")]
+    public int ErohimRoomX { get; set; } = 220;
+
+    /// <summary>
+    /// Gets or sets the row of Erohim in his copy of the Land of Trials.
+    /// </summary>
+    [Display(Name = "Bosses: Erohim Y")]
+    public int ErohimRoomY { get; set; } = 211;
+
+    /// <summary>
+    /// Gets or sets the life of one protector of Erohim, in monsters of the level of the room.
+    /// </summary>
+    [Display(Name = "Bosses: Erohim protector life (monsters)")]
+    public double ErohimProtectorLifeInMonsters { get; set; } = 3;
+
+    /// <summary>
+    /// Gets or sets how many hours the guild blessing of Erohim lasts.
+    /// </summary>
+    [Display(Name = "Bosses: Erohim blessing hours")]
+    public int ErohimBlessingHours { get; set; } = 2;
+
+    /// <summary>
     /// Gets or sets the column of the Dark Phoenix in her copy of Icarus.
     /// </summary>
     [Display(Name = "Bosses: Dark Phoenix X")]

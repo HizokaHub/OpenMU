@@ -49,6 +49,8 @@ public class DefaultDropGenerator : IDropGenerator
     /// </summary>
     private CharacterClass? _ancientItemClass;
 
+    private double _dropChanceFactor = 1.0;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="DefaultDropGenerator" /> class.
     /// </summary>
@@ -104,7 +106,12 @@ public class DefaultDropGenerator : IDropGenerator
 
         uint money = 0;
         this._ancientItemClass = player.IsMobaClone || player.GameContext.GetMuNormalRules() is null ? null : character.CharacterClass;
+        // The blessing of Erohim makes the drops by chance more likely.
+        var isBlessed = !player.IsMobaClone && player.GameContext.GetMuNormalRules() is not null
+            && MuNormal.MuNormalBossVault.Of(player.GameContext).GetGuildBlessingSeconds(player.Name) > 0;
+        this._dropChanceFactor = isBlessed ? MuNormal.MuNormalGuildBlessing.Factor : 1.0;
         var (droppedItems, moneyResult) = this.GenerateDrops(monster, moneyBase ?? gainedExperience);
+        this._dropChanceFactor = 1.0;
         this._ancientItemClass = null;
         if (moneyResult > 0)
         {
@@ -334,7 +341,7 @@ public class DefaultDropGenerator : IDropGenerator
 
             for (int i = 0; i < remainingDrops; i++)
             {
-                var group = this.SelectRandomGroup(this._chanceDropGroups, totalChance);
+                var group = this.SelectRandomGroup(this._chanceDropGroups, totalChance, this._dropChanceFactor);
                 if (group is null)
                 {
                     continue;
@@ -603,13 +610,16 @@ public class DefaultDropGenerator : IDropGenerator
         };
     }
 
-    private DropItemGroup? SelectRandomGroup(IEnumerable<DropItemGroup> groups, double totalChance)
+    private DropItemGroup? SelectRandomGroup(IEnumerable<DropItemGroup> groups, double totalChance, double chanceFactor = 1.0)
     {
+        // A factor above 1 makes every group that much more likely, as far as there is room for it.
         var remainingThreshold = this._randomizer.NextDouble();
-        if (totalChance > 1.0)
+        if (totalChance * chanceFactor > 1.0)
         {
-            remainingThreshold *= totalChance;
+            remainingThreshold *= totalChance * chanceFactor;
         }
+
+        remainingThreshold /= chanceFactor;
 
         foreach (var group in groups)
         {

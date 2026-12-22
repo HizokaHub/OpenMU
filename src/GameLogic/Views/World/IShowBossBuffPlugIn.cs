@@ -10,9 +10,10 @@ namespace MUnique.OpenMU.GameLogic.Views.World;
 public interface IShowBossBuffPlugIn : IViewPlugIn
 {
     /// <summary>
-    /// Shows the defense buff of the Hydra with its remaining time.
+    /// Shows the defense buff of the Hydra and the blessing of Erohim with their remaining time.
     /// </summary>
     /// <param name="defenseSeconds">The remaining seconds; 0 removes the icon.</param>
+    /// <param name="blessingSeconds">The remaining seconds; 0 removes the icon.</param>
     /// <returns>A task.</returns>
-    ValueTask ShowBossBuffAsync(int defenseSeconds);
+    ValueTask ShowBossBuffAsync(int defenseSeconds, int blessingSeconds);
 }
