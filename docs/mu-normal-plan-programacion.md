@@ -441,3 +441,10 @@ Programado **Selupan** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **
 - **Ranking PK por jefe:** cada muerte de un jugador por otro dentro de una sala de PvP suma 1 al asesino, por jefe (`vault.AddPkKill`; usa el mismo freno de la misma víctima que el zen, para que no se pueda repetir). Se ve con `/rankpk` (10 mejores del Dragón Rojo). Es acumulado y **sin premio por ahora**; falta el borrado por temporada.
 - Paquete nuevo servidor→cliente `C1 07 D5 3A <vuela 0/1> <id alto> <id bajo>` (`IShowBossFlightPlugIn`); se manda cada segundo mientras vuela. El cliente (`mu-main` `4e8bcce9`) lo recibe: despega, vuela y aterriza.
 - Prueba rápida: `/jefeahora 8`.
+
+**Kundun (jefe 10, 2026-12-22, programado, sin probar en juego; solo servidor, `MuNormalKundunRoom`):**
+
+- Copia de Kalima 7 en (26,76), PvP libre, máximo 10 por sala. Usa el monstruo 275. La «Illusion of Kundun» del mapa normal **no** se quita (suelta cajas; decidido 2026-12-16).
+- Fases por cada 25 % de vida, sin volver atrás: 1 anillos de hielo; 2 fuego y ráfagas (3 líneas, para que quepan en un paquete); 3 cuatro protectores (−20 % de daño cada uno vivo, vuelven a los 40 s) y una oleada de ayudantes que solo atacan; 4 embestidas. Al morir renace una vez con la mitad de la vida y sigue en la fase 4.
+- Bendición del servidor: +20 % de EXP y drop para todos por 1 h; cada otra sala que lo mate suma 10 min (máximo 2 h). Por reloj, se guarda en el baúl y sobrevive al reinicio. Se multiplica con la de Erohim. Aviso global con el nombre del ganador; sin icono (se ve el texto al abrir `/baul`).
+- `/rankpk` muestra también a Kundun. Prueba rápida: `/jefeahora 10`.

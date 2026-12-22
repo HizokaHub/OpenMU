@@ -293,6 +293,18 @@ public class MuNormalConfiguration
     public int ErohimBlessingHours { get; set; } = 2;
 
     /// <summary>
+    /// Gets or sets the column of Kundun in his copy of Kalima 7.
+    /// </summary>
+    [Display(Name = "Bosses: Kundun X")]
+    public int KundunRoomX { get; set; } = 26;
+
+    /// <summary>
+    /// Gets or sets the row of Kundun in his copy of Kalima 7.
+    /// </summary>
+    [Display(Name = "Bosses: Kundun Y")]
+    public int KundunRoomY { get; set; } = 76;
+
+    /// <summary>
     /// Gets or sets the column of the Dark Phoenix in her copy of Icarus.
     /// </summary>
     [Display(Name = "Bosses: Dark Phoenix X")]

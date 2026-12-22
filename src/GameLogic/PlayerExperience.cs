@@ -124,9 +124,9 @@ internal sealed class PlayerExperience
             experience *= 1.5;
         }
 
-        if (rules is not null && MuNormal.MuNormalBossVault.Of(this._player.GameContext).GetGuildBlessingSeconds(this._player.Name) > 0)
+        if (rules is not null)
         {
-            experience *= MuNormal.MuNormalGuildBlessing.Factor;
+            experience *= MuNormal.MuNormalBossVault.Of(this._player.GameContext).GetBlessingFactor(this._player.Name);
         }
 
         if (this._player.GameContext.PlugInManager.GetPlugInPoint<IExperienceCalculationPlugIn>() is { } plugInPoint)

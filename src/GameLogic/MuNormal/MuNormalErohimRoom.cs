@@ -179,7 +179,7 @@ public sealed class MuNormalErohimRoom : MuNormalBossRoom
         }
     }
 
-    private sealed class StandingIntelligence : BasicMonsterIntelligence
+    internal sealed class StandingIntelligence : BasicMonsterIntelligence
     {
         public override bool CanWalkOn(Point target) => false;
     }

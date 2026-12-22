@@ -37,7 +37,7 @@ public class MuNormalPkRankingChatCommandPlugIn : IChatCommandPlugIn
 
         var vault = MuNormalBossVault.Of(player.GameContext);
         var isEmpty = true;
-        foreach (var boss in new[] { MuNormalRedDragonRoom.Order, MuNormalErohimRoom.Order })
+        foreach (var boss in new[] { MuNormalRedDragonRoom.Order, MuNormalErohimRoom.Order, MuNormalKundunRoom.Order })
         {
             var ranking = vault.GetPkRanking(boss, Places);
             if (ranking.Count == 0)

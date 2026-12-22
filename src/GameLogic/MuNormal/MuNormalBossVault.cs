@@ -22,7 +22,7 @@ public sealed class MuNormalBossVault
 
     private readonly string? _path;
 
-    private readonly Data _data = new(new(), new(), new(), new(), new(), new(), new(), new());
+    private Data _data = new(new(), new(), new(), new(), new(), new(), new(), new());
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalBossVault"/> class.
@@ -263,6 +263,54 @@ public sealed class MuNormalBossVault
     }
 
     /// <summary>
+    /// Gives the whole server the blessing of Kundun. The first kill gives one hour; each further kill while it
+    /// lasts adds ten minutes, up to two hours from the first one.
+    /// </summary>
+    /// <param name="utcNow">The current time.</param>
+    /// <returns>The remaining time of the blessing.</returns>
+    public TimeSpan AddServerBlessing(DateTime utcNow)
+    {
+        lock (this._lock)
+        {
+            if (this._data.ServerBlessingStart is { } start && this._data.ServerBlessingEnd is { } end && end > utcNow)
+            {
+                var longer = end + TimeSpan.FromMinutes(10);
+                var latest = start + TimeSpan.FromHours(2);
+                this._data = this._data with { ServerBlessingEnd = longer < latest ? longer : latest };
+            }
+            else
+            {
+                this._data = this._data with { ServerBlessingStart = utcNow, ServerBlessingEnd = utcNow + TimeSpan.FromHours(1) };
+            }
+
+            this.Save();
+            return this._data.ServerBlessingEnd!.Value - utcNow;
+        }
+    }
+
+    /// <summary>
+    /// Gets the remaining time of the blessing of Kundun.
+    /// </summary>
+    /// <param name="utcNow">The current time.</param>
+    /// <returns>The remaining time; zero without a blessing.</returns>
+    public TimeSpan GetServerBlessing(DateTime utcNow)
+    {
+        lock (this._lock)
+        {
+            return this._data.ServerBlessingEnd is { } end && end > utcNow ? end - utcNow : TimeSpan.Zero;
+        }
+    }
+
+    /// <summary>
+    /// Gets the factor on experience and on the chance of drops of a character from the blessings.
+    /// </summary>
+    /// <param name="character">The character.</param>
+    /// <returns>The factor; 1 without a blessing.</returns>
+    public double GetBlessingFactor(string character)
+        => (this.GetGuildBlessingSeconds(character) > 0 ? MuNormalGuildBlessing.Factor : 1.0)
+            * (this.GetServerBlessing(DateTime.UtcNow) > TimeSpan.Zero ? MuNormalKundunRoom.BlessingFactor : 1.0);
+
+    /// <summary>
     /// Counts a kill of a player by another one in the room of a boss, for the PK ranking of that boss.
     /// </summary>
     /// <param name="boss">The order number of the boss.</param>
@@ -391,5 +439,5 @@ public sealed class MuNormalBossVault
     /// <param name="Level">The item level.</param>
     public sealed record Prize(byte Group, short Number, int LastsHours, byte Level = 0);
 
-    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints, Dictionary<string, int>? DragonSlayers = null, Dictionary<string, int>? PkKills = null, Dictionary<string, int>? GuildBlessings = null);
+    private sealed record Data(Dictionary<string, List<Prize>> Prizes, Dictionary<string, int> ExperienceBuffs, Dictionary<string, int>? DamageBuffs, Dictionary<string, int>? DefenseBuffs, Dictionary<string, int>? BossFruitPoints, Dictionary<string, int>? DragonSlayers = null, Dictionary<string, int>? PkKills = null, Dictionary<string, int>? GuildBlessings = null, DateTime? ServerBlessingStart = null, DateTime? ServerBlessingEnd = null);
 }

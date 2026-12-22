@@ -106,10 +106,10 @@ public class DefaultDropGenerator : IDropGenerator
 
         uint money = 0;
         this._ancientItemClass = player.IsMobaClone || player.GameContext.GetMuNormalRules() is null ? null : character.CharacterClass;
-        // The blessing of Erohim makes the drops by chance more likely.
-        var isBlessed = !player.IsMobaClone && player.GameContext.GetMuNormalRules() is not null
-            && MuNormal.MuNormalBossVault.Of(player.GameContext).GetGuildBlessingSeconds(player.Name) > 0;
-        this._dropChanceFactor = isBlessed ? MuNormal.MuNormalGuildBlessing.Factor : 1.0;
+        // The blessings of Erohim and Kundun make the drops by chance more likely.
+        this._dropChanceFactor = !player.IsMobaClone && player.GameContext.GetMuNormalRules() is not null
+            ? MuNormal.MuNormalBossVault.Of(player.GameContext).GetBlessingFactor(player.Name)
+            : 1.0;
         var (droppedItems, moneyResult) = this.GenerateDrops(monster, moneyBase ?? gainedExperience);
         this._dropChanceFactor = 1.0;
         this._ancientItemClass = null;

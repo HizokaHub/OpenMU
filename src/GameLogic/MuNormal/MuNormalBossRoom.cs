@@ -178,6 +178,7 @@ public abstract class MuNormalBossRoom
             MuNormalSelupanRoom.Order => (MuNormalSelupanRoom.MapNumber, MuNormalSelupanRoom.Monster),
             MuNormalRedDragonRoom.Order => (MuNormalRedDragonRoom.MapNumber, MuNormalRedDragonRoom.Monster),
             MuNormalErohimRoom.Order => (MuNormalErohimRoom.MapNumber, MuNormalErohimRoom.Monster),
+            MuNormalKundunRoom.Order => (MuNormalKundunRoom.MapNumber, MuNormalKundunRoom.Monster),
             _ => ((ushort)0, (short)0),
         };
         var definition = gameContext.Configuration.Monsters.FirstOrDefault(m => m.Number == monsterNumber);
@@ -196,6 +197,7 @@ public abstract class MuNormalBossRoom
             MuNormalDarkPhoenixRoom.Order => new MuNormalDarkPhoenixRoom(gameContext, rules, map, rank),
             MuNormalRedDragonRoom.Order => new MuNormalRedDragonRoom(gameContext, rules, map, rank),
             MuNormalErohimRoom.Order => new MuNormalErohimRoom(gameContext, rules, map, rank),
+            MuNormalKundunRoom.Order => new MuNormalKundunRoom(gameContext, rules, map, rank),
             _ => new MuNormalSelupanRoom(gameContext, rules, map, rank),
         };
         if (room.IsPvp)

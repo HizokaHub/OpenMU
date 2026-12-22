@@ -42,7 +42,7 @@ public static class MuNormalBossSchedule
     /// </summary>
     /// <param name="boss">The number of the boss, from 1 to 10.</param>
     /// <returns><c>true</c>, if so.</returns>
-    public static bool IsProgrammed(int boss) => boss is MuNormalIceQueenRoom.Order or MuNormalBalrogRoom.Order or MuNormalHydraRoom.Order or MuNormalZaikanRoom.Order or MuNormalHellMaineRoom.Order or MuNormalDarkPhoenixRoom.Order or MuNormalSelupanRoom.Order or MuNormalRedDragonRoom.Order or MuNormalErohimRoom.Order;
+    public static bool IsProgrammed(int boss) => boss is MuNormalIceQueenRoom.Order or MuNormalBalrogRoom.Order or MuNormalHydraRoom.Order or MuNormalZaikanRoom.Order or MuNormalHellMaineRoom.Order or MuNormalDarkPhoenixRoom.Order or MuNormalSelupanRoom.Order or MuNormalRedDragonRoom.Order or MuNormalErohimRoom.Order or MuNormalKundunRoom.Order;
 
     /// <summary>
     /// Gets the boss of an hour. One boss comes per hour, so each one returns every ten hours.
