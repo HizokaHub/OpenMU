@@ -32,19 +32,23 @@ public sealed class MuNormalIceQueenRoom : MuNormalBossRoom
 
     private const int IceStorm = 39;
 
-    private const int NearRing = 3;
-
-    private const int FarRing = 7;
-
     private static readonly TimeSpan RingInterval = TimeSpan.FromSeconds(9);
 
     private static readonly TimeSpan RingWarning = TimeSpan.FromSeconds(3);
+
+    private static readonly TimeSpan RingFlash = TimeSpan.FromSeconds(1);
 
     private DateTime _nextRing = DateTime.UtcNow + RingInterval;
 
     private DateTime? _ringHits;
 
     private bool _ringIsNear;
+
+    private Point _ringCenter;
+
+    private DateTime _ringFlashEnds;
+
+    private bool _isRingShown;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MuNormalIceQueenRoom"/> class.
@@ -75,6 +79,7 @@ public sealed class MuNormalIceQueenRoom : MuNormalBossRoom
             if (utcNow >= hits)
             {
                 this._ringHits = null;
+                this._ringFlashEnds = utcNow + RingFlash;
                 await this.HitRingAsync(boss).ConfigureAwait(false);
             }
         }
@@ -83,6 +88,7 @@ public sealed class MuNormalIceQueenRoom : MuNormalBossRoom
             this._nextRing = utcNow + RingInterval;
             this._ringHits = utcNow + RingWarning;
             this._ringIsNear = Rand.NextRandomBool();
+            this._ringCenter = boss.Position;
             var warning = this._ringIsNear ? "\u00a1Anillo de hielo CERCA: al\u00e9jate de la Reina!" : "\u00a1Anillo de hielo LEJOS: ac\u00e9rcate a la Reina!";
             await this.TellAsync(warning).ConfigureAwait(false);
         }
@@ -90,6 +96,16 @@ public sealed class MuNormalIceQueenRoom : MuNormalBossRoom
         {
             // waiting for the next ring
         }
+
+        await this.ShowRingAsync(utcNow).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    protected override async ValueTask OnFightOverAsync()
+    {
+        this._ringHits = null;
+        this._ringFlashEnds = DateTime.MinValue;
+        await this.ShowRingAsync(DateTime.UtcNow).ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -110,9 +126,8 @@ public sealed class MuNormalIceQueenRoom : MuNormalBossRoom
         var skill = this.GameContext.Configuration.Skills.FirstOrDefault(s => s.Number == IceStorm);
         foreach (var player in this.Players)
         {
-            var distance = player.GetDistanceTo(boss.Position);
-            var isHit = this._ringIsNear ? distance <= NearRing : distance > NearRing && distance <= FarRing;
-            if (player.CurrentMap != this.Map || !player.IsAlive || !isHit)
+            // The ring hits where it was marked, even if she walked away meanwhile.
+            if (player.CurrentMap != this.Map || !player.IsAlive || !MuNormalIceRing.IsHit(player.GetDistanceTo(this._ringCenter), this._ringIsNear))
             {
                 continue;
             }
@@ -124,6 +139,25 @@ public sealed class MuNormalIceQueenRoom : MuNormalBossRoom
 
             var damage = this.GetMechanicDamage(player, this.Rules.BossRingLifeShare);
             await player.ApplyBleedingDamageAsync(boss, damage).ConfigureAwait(false);
+        }
+    }
+
+    private async ValueTask ShowRingAsync(DateTime utcNow)
+    {
+        IReadOnlyList<GroundFire> marks = this._ringHits is not null
+            ? MuNormalIceRing.Show(this._ringCenter, this._ringIsNear, false)
+            : utcNow < this._ringFlashEnds ? MuNormalIceRing.Show(this._ringCenter, this._ringIsNear, true) : [];
+
+        // The client forgets the marks by itself, so nothing is sent while there are none (except to put them out once).
+        if (marks.Count == 0 && !this._isRingShown)
+        {
+            return;
+        }
+
+        this._isRingShown = marks.Count > 0;
+        foreach (var player in this.Players)
+        {
+            await player.InvokeViewPlugInAsync<IShowGroundFirePlugIn>(p => p.ShowGroundFireAsync(marks)).ConfigureAwait(false);
         }
     }
 }
