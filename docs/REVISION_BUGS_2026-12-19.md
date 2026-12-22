@@ -47,6 +47,17 @@ Riesgos menores sin cambiar: al morir un jefe, la limpieza de la sala puede cruz
 
 Cliente del MU normal (banner, baúl, marcas, iconos, vuelo, título, nombre de Kundun): revisado por lectura, sin hallazgos. 1506 pruebas correctas. Sin probar en juego.
 
+## MOBA, pasada del 2026-12-22 (parcial)
+
+| Bug | Efecto |
+|---|---|
+| La regla de zen al morir no excluía a los campeones | Cada muerte por súbdito, torre o monstruo quitaba 3 % del oro de la partida |
+| Matar campeones contaba como PK | Los campeones quedaban marcados como asesinos |
+
+Sin hallazgos: permisos de las órdenes de prueba, fin de partida, rendición, regreso a base, buffs/combo/reaparición del MU normal sobre la arena. 1506 pruebas correctas.
+
+**Sin revisar en esta pasada:** el MOBA tiene unas 49.000 líneas. Faltan bots, habilidades una por una, IA de súbditos y torres, jungla, jefes de la arena (Golden, Selupan), tienda y oro, cola y castigos, salas, comandantes y la parte de cliente.
+
 ## Revisado sin hallazgos
 
 - Tamaños de los 619 objetos: iguales en cliente y servidor.
