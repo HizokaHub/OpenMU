@@ -35,7 +35,17 @@ Probado en el PC con el bot: quitar arrastrando, equipar y quitar con clic derec
 
 1505 pruebas correctas. Sin probar en juego.
 
-Riesgos menores sin cambiar: al morir un jefe, la limpieza de la sala puede cruzarse con su turno de ese segundo (podría quedar un ayudante o una marca hasta que la sala se cierre, 30 s); la espera contra matar varias veces a la misma víctima es por servidor. No revisados: comandos de chat, `MuNormalCombat.cs` y el cliente del MU normal.
+Riesgos menores sin cambiar: al morir un jefe, la limpieza de la sala puede cruzarse con su turno de ese segundo (podría quedar un ayudante o una marca hasta que la sala se cierre, 30 s); la espera contra matar varias veces a la misma víctima es por servidor. Comandos de chat, combate y cliente: ver la quinta pasada.
+
+### MU normal, quinta pasada (2026-12-22): chat, combate y cliente
+
+| Bug | Efecto |
+|---|---|
+| Selupan está en Raklion, mapa «fuerte»: sus golpes usaban los valores de final de juego | 90.000 de daño por golpe incluso en la sala de principiantes |
+| El Dragón Rojo en su 4.º vuelo marcaba hasta 72 casillas y el mensaje lleva 62 | Casillas que pegaban sin verse. Ahora las 6 líneas son algo más cortas |
+| `/reportar` y `/sugerencia` sin freno | Se podía llenar el registro |
+
+Cliente del MU normal (banner, baúl, marcas, iconos, vuelo, título, nombre de Kundun): revisado por lectura, sin hallazgos. 1506 pruebas correctas. Sin probar en juego.
 
 ## Revisado sin hallazgos
 

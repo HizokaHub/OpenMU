@@ -19,6 +19,11 @@ public sealed class MuNormalBurstLines
     public const int Length = 12;
 
     /// <summary>
+    /// The most tiles which fit into one packet to the client; more would hit without being shown.
+    /// </summary>
+    public const int MaximumTiles = 62;
+
+    /// <summary>
     /// The time between the marking of the lines and their hit.
     /// </summary>
     public static readonly TimeSpan Warning = TimeSpan.FromSeconds(2);
@@ -78,9 +83,13 @@ public sealed class MuNormalBurstLines
         lock (this._lock)
         {
             this._tiles.Clear();
-            foreach (var angle in angles)
+            var lines = angles.ToList();
+
+            // With many lines they get shorter.
+            var length = Math.Min(Length, MaximumTiles / Math.Max(1, lines.Count));
+            foreach (var angle in lines)
             {
-                for (var distance = 1; distance <= Length; distance++)
+                for (var distance = 1; distance <= length; distance++)
                 {
                     var x = center.X + (int)Math.Round(Math.Cos(angle) * distance);
                     var y = center.Y + (int)Math.Round(Math.Sin(angle) * distance);

@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Tests;
 using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.MuNormal;
+using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
 /// Tests for the room of the Red Dragon.
@@ -71,5 +72,20 @@ public class MuNormalRedDragonTest
     public void OnlyTheDragonRoomIsPvp()
     {
         Assert.That(MuNormalBossRoom.IsPvpMap(null), Is.False);
+    }
+
+    /// <summary>
+    /// Every tile which hits fits into the packet which shows it.
+    /// </summary>
+    [Test]
+    public void EveryLineOfFireIsShown()
+    {
+        var lines = new MuNormalBurstLines();
+        var center = new Point(100, 100);
+        var count = MuNormalRedDragonRoom.GetFireLines(4);
+        var now = DateTime.UtcNow;
+        lines.Mark(center, MuNormalBurstLines.GetAngles(center, [], count, 0), now);
+
+        Assert.That(lines.Show(now), Has.Count.LessThanOrEqualTo(MuNormalBurstLines.MaximumTiles));
     }
 }
