@@ -24,7 +24,8 @@
 - También subido y sin poner en marcha: **Dragón Rojo** (servidor `mu-normal` `f0e22ef5d`, cliente `4e8bcce9`): sala en Lorencia, PvP libre, ciclo de vuelo, título «Cazadragones» con +10 % de zen. Detalle: plan §6.18. Servidor y cliente hechos (ver pendiente 2).
 - También subido y sin poner en marcha (2026-12-21): **marcas en el suelo del anillo de hielo** de la Reina de Hielo (solo servidor `mu-normal`, sin cambios de cliente; usa el dibujo de la Hydra: aviso amarillo 3 s y golpe azul 1 s). El anillo ahora golpea donde se marcó, aunque ella se mueva.
 - También subida y sin poner en marcha: la **ventana del Baúl** (servidor `mu-normal` `ec1a0aed6`, cliente `33f7861a`, compilado en Release). `/baul` ya no saca todo: abre la lista con «Sacar» y «Sacar todo».
-- Pruebas correctas: 1329 (MOBA) y 1494 (MU normal). Nada probado en juego.
+- También subido y sin poner en marcha: **Erohim** (servidor `mu-normal` `1faca64db`, cliente `60deb8a5`, compilado en Release): sala en Land of Trials (220,211), PvP, 4 protectores (Fire Golem, 3 monstruos de vida) y bendición +15 % EXP/drop 2 h al gremio con más daño.
+- Pruebas correctas: 1329 (MOBA) y 1499 (MU normal). Nada probado en juego.
 
 ## Pendiente, en orden
 1. Con permiso: reiniciar el servidor, publicar el cliente y probar en juego: el banner (Anotarme / Anotado / Entrar, y que no tape ventanas), Reina de Hielo (`/jefeahora`; que se vea el anillo azul cerca o lejos y que dañe justo donde está marcado), Balrog (`/jefeahora 2`; mirar que el fuego se vea bien) Hydra (`/jefeahora 3`; sitio (20,228), líneas e icono del buff), Zaikan (`/jefeahora 4`; ayudantes, mitad de daño, talismán en `/baul` y +15 en la Chaos Machine) y Hell Maine (`/jefeahora 5`; la línea de la embestida, el salto, la fruta con clic derecho; y con un personaje en la misión de 3.ª clase, su Hell Maine en Aida: que solo él le pegue y recoja el cuerno) y Fénix Oscuro (`/jefeahora 6`; con y sin alas; que las zonas se vean en Icarus; que renazca; la Pluma de Loch en `/baul`; y el Fénix personal de la pluma), Dragón Rojo (`/jefeahora 8`; PvP, vuelo, líneas de fuego, dragones chicos, título), Selupan (`/jefeahora 7`; huevos, arañas, aparición, habilidades con su dibujo, charcos verdes, huevos a tiempo y el amuleto en la Chaos Machine).
@@ -34,6 +35,8 @@
 5. Revisión de bugs sin cubrir: ver `docs/REVISION_BUGS_2026-12-19.md`.
 6. **Revisión general de todo lo programado** (pedida el 2026-12-20; cuando el usuario diga). Incluye una prueba automática de punta a punta de la misión de 3.ª clase (tomarla, matar el Hell Maine y el Fénix personales, recoger cuerno y pluma, entregar y cambiar de clase): ni el simulador ni los bots prueban misiones. El simulador `tools/mu_sim` además usa 0,05 % para la Pluma de Loch (decidido 0,5 %) y un jefe cada 30 min (hoy uno por hora).
 
-**Jefes sin programar:** 9 Erohim y 10 Kundun (aprobados el 2026-12-12; mapa-de-temas §37 y §38, rama `mu-normal`). Hechos: del 1 al 8.
+**Jefes sin programar:** 10 Kundun (aprobado el 2026-12-12; mapa-de-temas §38, rama `mu-normal`). Hechos: del 1 al 9.
+
+**Probar Erohim** (`/jefeahora 9`): sitio y protectores en las esquinas, que no caminen, daño al jefe con y sin ellos, que revivan a los 40 s, icono de la bendición y `/rankpk`.
 
 Ya decidido: el MU Helper no ataca campeones enemigos. Detalle de los jefes: plan §6.18 (rama `mu-normal`).
