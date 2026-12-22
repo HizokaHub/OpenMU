@@ -325,7 +325,7 @@ public static class MuNormalCombat
     /// <param name="monster">The monster.</param>
     /// <returns>Life, defense share and damage per hit.</returns>
     public static (double Life, double Defense, double Damage) GetMonsterValues(MuNormalConfiguration rules, Monster monster)
-        => IsStrongMap(rules, monster.CurrentMap.MapId)
+        => monster.MuNormalBossDamage <= 0 && IsStrongMap(rules, monster.CurrentMap.MapId)
             ? (rules.StrongMonsterLife, rules.StrongMonsterDefense, rules.StrongMonsterDamage)
             : GetMonsterValues(rules, monster.Attributes[Stats.Level]);
 

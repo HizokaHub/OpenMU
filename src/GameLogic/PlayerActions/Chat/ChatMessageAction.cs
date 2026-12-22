@@ -71,7 +71,11 @@ public class ChatMessageAction
             return;
         }
 
-        var isPublic = messageType != ChatMessageType.Command || message.StartsWith("/post ", StringComparison.OrdinalIgnoreCase);
+        // Also the commands which others see or which write to the journal: without the brake they could fill the disk.
+        var isPublic = messageType != ChatMessageType.Command
+            || message.StartsWith("/post ", StringComparison.OrdinalIgnoreCase)
+            || message.StartsWith("/reportar ", StringComparison.OrdinalIgnoreCase)
+            || message.StartsWith("/sugerencia ", StringComparison.OrdinalIgnoreCase);
         if (isPublic && !MuNormalChatGuard.Allow(sender, message, DateTime.UtcNow))
         {
             await sender.ShowBlueMessageAsync("Espera un momento antes de enviar más mensajes.").ConfigureAwait(false);
