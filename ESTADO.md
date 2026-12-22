@@ -34,4 +34,6 @@
 5. Revisión de bugs sin cubrir: ver `docs/REVISION_BUGS_2026-12-19.md`.
 6. **Revisión general de todo lo programado** (pedida el 2026-12-20; cuando el usuario diga). Incluye una prueba automática de punta a punta de la misión de 3.ª clase (tomarla, matar el Hell Maine y el Fénix personales, recoger cuerno y pluma, entregar y cambiar de clase): ni el simulador ni los bots prueban misiones. El simulador `tools/mu_sim` además usa 0,05 % para la Pluma de Loch (decidido 0,5 %) y un jefe cada 30 min (hoy uno por hora).
 
+**Jefes sin programar:** 9 Erohim y 10 Kundun (aprobados el 2026-12-12; mapa-de-temas §37 y §38, rama `mu-normal`). Hechos: del 1 al 8.
+
 Ya decidido: el MU Helper no ataca campeones enemigos. Detalle de los jefes: plan §6.18 (rama `mu-normal`).
