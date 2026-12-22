@@ -71,8 +71,6 @@ public static class MobaGold
     /// </summary>
     public const double ClockStretchGold = 0.871;
 
-    private static readonly ConditionalWeakTable<Player, Streak> Streaks = new();
-
     /// <summary>Gets the clock-stretch factor of a gold source: 1 for the gold paid per level, per inhibitor or by a command, <see cref="ClockStretchGold"/> for the rest.</summary>
     /// <param name="reason">The reason tag of the grant.</param>
     /// <returns>The factor.</returns>
@@ -140,15 +138,15 @@ public static class MobaGold
     /// </summary>
     /// <param name="killer">The killer.</param>
     /// <param name="victim">The victim.</param>
+    /// <param name="victimStreak">The streak which the victim had before this death, see <see cref="ResetStreak"/>.</param>
     /// <param name="assisters">Nearby allied champions of the killer sharing the kill.</param>
-    public static async ValueTask GrantChampionKillAsync(Player killer, Player victim, IEnumerable<Player> assisters)
+    public static async ValueTask GrantChampionKillAsync(Player killer, Player victim, int victimStreak, IEnumerable<Player> assisters)
     {
-        var victimStreak = Streaks.GetOrCreateValue(victim);
         var gold = ChampionKillGoldBase + (victim.MobaLevel * ChampionKillGoldPerVictimLevel);
-        var isShutdown = victimStreak.Count >= ShutdownStreakThreshold;
+        var isShutdown = victimStreak >= ShutdownStreakThreshold;
         if (isShutdown)
         {
-            gold += (victimStreak.Count - ShutdownStreakThreshold + 1) * ShutdownGoldPerStreakKill;
+            gold += (victimStreak - ShutdownStreakThreshold + 1) * ShutdownGoldPerStreakKill;
         }
 
         await GrantAsync(killer, gold, isShutdown ? "shutdown" : "champion", scaleByPhase: false).ConfigureAwait(false);
@@ -158,16 +156,16 @@ public static class MobaGold
             await GrantAsync(assister, AssistGold, "assist").ConfigureAwait(false);
         }
 
-        victimStreak.Count = 0;
-        Streaks.GetOrCreateValue(killer).Count++;
+        killer.MobaState.KillStreak++;
     }
 
     /// <summary>Resets a champion's kill streak (call on death, even without a valid killer).</summary>
     /// <param name="champion">The champion.</param>
-    public static void ResetStreak(Player champion) => Streaks.GetOrCreateValue(champion).Count = 0;
-
-    private sealed class Streak
+    /// <returns>The streak which ended.</returns>
+    public static int ResetStreak(Player champion)
     {
-        public int Count;
+        var streak = champion.MobaState.KillStreak;
+        champion.MobaState.KillStreak = 0;
+        return streak;
     }
 }

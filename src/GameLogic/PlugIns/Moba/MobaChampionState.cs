@@ -57,6 +57,9 @@ public sealed class MobaChampionState
     /// <summary>Gets or sets the kills of this match.</summary>
     public int Kills { get; set; }
 
+    /// <summary>Gets or sets the champion kills without dying (see <see cref="MobaPk"/>).</summary>
+    public int KillStreak { get; set; }
+
     /// <summary>Gets or sets the deaths of this match.</summary>
     public int Deaths { get; set; }
 

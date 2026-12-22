@@ -188,8 +188,9 @@ public static class MobaExperience
             MobaTelemetry.NoteDeath(victim, string.IsNullOrEmpty(death.KillerName) ? null : death.KillerName);
 
             // Any death breaks the victim's own kill streak, not just one at an enemy champion's hands.
-            MobaGold.ResetStreak(victim);
+            var victimStreak = MobaGold.ResetStreak(victim);
             MobaAnnouncer.NoteDeath(victim);
+            await MobaPk.ApplyAsync(victim).ConfigureAwait(false);
 
             if (MobaSummons.CreditedChampion(map.GetObject(death.KillerId)) is not { } killer
                 || !killer.IsMobaClone
@@ -225,7 +226,8 @@ public static class MobaExperience
                 await GrantAsync(assister, MobaLevels.AssistExp, "assist").ConfigureAwait(false);
             }
 
-            await MobaGold.GrantChampionKillAsync(killer, victim, assisters).ConfigureAwait(false);
+            await MobaGold.GrantChampionKillAsync(killer, victim, victimStreak, assisters).ConfigureAwait(false);
+            await MobaPk.ApplyAsync(killer).ConfigureAwait(false);
             await MobaAnnouncer.NoteChampionKillAsync(map, killer, victim).ConfigureAwait(false);
         }
         catch
