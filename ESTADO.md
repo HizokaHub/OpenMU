@@ -37,7 +37,7 @@
 3. Baúl: probar la ventana con `/baul` (sacar uno, sacar todo, inventario lleno, páginas con más de 10, cerrar con X). Sin iconos de los objetos, solo nombres.
 4. Recordar probar en el notebook, con datos móviles, que el inventario ya no se traba.
 5. Revisión de bugs sin cubrir: ver `docs/REVISION_BUGS_2026-12-19.md`.
-6. **Revisión general de todo lo programado** (pedida el 2026-12-20). Hecho el 2026-12-22: prueba de la misión de Hell Maine y Fénix, dos números del simulador (falta volver a generar sus resultados) y **MU normal: salas de jefe, baúl, premios y horas de caza** (6 fallos arreglados, `mu-normal` `34b5b913b`, 1505 pruebas; detalle en `docs/REVISION_BUGS_2026-12-19.md`). **Unido a `moba/f10-balance` pero el servidor en marcha no lo tiene: falta compilar y reiniciar (preguntar antes).** Importa hacerlo antes de repartir premios (ver «un solo servidor de juego»). Falta revisar: comandos de chat, `MuNormalCombat.cs`, cliente del MU normal y el resto del MOBA.
+6. **Revisión general de todo lo programado** (pedida el 2026-12-20). **MU normal ya revisado** (2026-12-22: salas, baúl, premios, caza, chat, combate y cliente; 9 fallos arreglados, 1506 pruebas; detalle en `docs/REVISION_BUGS_2026-12-19.md`). **Unido a `moba/f10-balance` pero el servidor en marcha no lo tiene: falta compilar y reiniciar (preguntar antes).** Sin cambios de cliente. Falta: el resto del MOBA y volver a generar los resultados del simulador.
 
 **Jefes:** los diez programados.
 
