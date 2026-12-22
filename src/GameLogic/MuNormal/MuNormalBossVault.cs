@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.MuNormal;
 
+using System.Collections.Concurrent;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
@@ -18,7 +19,12 @@ public sealed class MuNormalBossVault
 
     private static readonly ConditionalWeakTable<IGameContext, MuNormalBossVault> Vaults = new();
 
+    private static readonly ConcurrentDictionary<string, Lazy<MuNormalBossVault>> SharedVaults = new(StringComparer.OrdinalIgnoreCase);
+
     private readonly object _lock = new();
+
+    // Only in memory: on which game server an account fought in the current round.
+    private readonly Dictionary<string, (DateTime Round, object Server)> _bossRounds = new();
 
     private readonly string? _path;
 
@@ -44,7 +50,12 @@ public sealed class MuNormalBossVault
                 this._data = data with { PkKills = data.PkKills ?? new(), GuildBlessings = data.GuildBlessings ?? new(), DamageBuffs = data.DamageBuffs ?? new(), DefenseBuffs = data.DefenseBuffs ?? new(), BossFruitPoints = data.BossFruitPoints ?? new(), DragonSlayers = data.DragonSlayers ?? new() };
             }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+        catch (JsonException)
+        {
+            // It starts empty then, but the damaged file is kept: the next save would overwrite it.
+            KeepDamaged(this._path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // It starts empty then.
         }
@@ -55,8 +66,39 @@ public sealed class MuNormalBossVault
     /// </summary>
     /// <param name="gameContext">The game.</param>
     /// <returns>The vault.</returns>
+    /// <remarks>
+    /// All game servers of this process which keep it in the same folder share one vault. With one vault each, every
+    /// save would overwrite the prizes of the others.
+    /// </remarks>
     public static MuNormalBossVault Of(IGameContext gameContext)
-        => Vaults.GetValue(gameContext, context => new(context.GetMuNormalRules()?.JournalDirectory));
+        => Vaults.GetValue(gameContext, context =>
+        {
+            var directory = context.GetMuNormalRules()?.JournalDirectory;
+            return string.IsNullOrWhiteSpace(directory)
+                ? new(directory)
+                : SharedVaults.GetOrAdd(Path.GetFullPath(directory), path => new(() => new MuNormalBossVault(path))).Value;
+        });
+
+    /// <summary>
+    /// Notes that an account fights the boss of a round on a game server. Changing the server doesn't give a second prize.
+    /// </summary>
+    /// <param name="account">The account.</param>
+    /// <param name="round">The moment at which the boss appears.</param>
+    /// <param name="server">The game server.</param>
+    /// <returns><c>false</c>, if the account already fought it on another game server.</returns>
+    public bool TryClaimBossRound(string account, DateTime round, object server)
+    {
+        lock (this._lock)
+        {
+            if (this._bossRounds.TryGetValue(account, out var claim) && claim.Round == round)
+            {
+                return ReferenceEquals(claim.Server, server);
+            }
+
+            this._bossRounds[account] = (round, server);
+            return true;
+        }
+    }
 
     /// <summary>
     /// Puts a prize into the vault of an account.
@@ -412,6 +454,18 @@ public sealed class MuNormalBossVault
 
     private static string GetPkKey(int boss, string character) => $"{boss}:{character}";
 
+    private static void KeepDamaged(string path)
+    {
+        try
+        {
+            File.Copy(path, $"{path}.{DateTime.UtcNow:yyyyMMdd-HHmmss}.bad", true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Nothing else to do.
+        }
+    }
+
     private void Save()
     {
         if (this._path is null)
@@ -422,7 +476,10 @@ public sealed class MuNormalBossVault
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(this._path)!);
-            File.WriteAllText(this._path, JsonSerializer.Serialize(this._data));
+            // Written aside and then moved over: a cut in the middle of writing must not lose the prizes.
+            var temporary = this._path + ".tmp";
+            File.WriteAllText(temporary, JsonSerializer.Serialize(this._data));
+            File.Move(temporary, this._path, true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

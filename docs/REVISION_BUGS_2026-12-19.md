@@ -22,6 +22,21 @@ Además queda `[ITEM-MOVE]` en el registro cuando se rechaza un movimiento.
 
 Probado en el PC con el bot: quitar arrastrando, equipar y quitar con clic derecho, doble clic derecho. **Sin probar:** con conexión lenta real, la muerte con la tienda abierta en partida, las compras rechazadas.
 
+### MU normal, cuarta pasada (2026-12-22): salas de jefe, baúl y caza
+
+| Bug | Efecto |
+|---|---|
+| Hay 3 servidores de juego y cada uno guardaba su propio baúl en el mismo archivo | Un servidor borraba los premios, buffs y ranking guardados por otro |
+| Lo mismo con las horas de caza del día, y cambiando de servidor empezaban de cero | Límite diario sin efecto |
+| Cambiando de servidor se peleaba otra vez el mismo jefe | Hasta 3 premios por cuenta y hora |
+| El baúl se escribía directo sobre el archivo | Un corte a media escritura lo dejaba vacío y se perdía todo |
+| Tocar «Entrar» muerto o cambiando de mapa | La cuenta quedaba como «ya peleó» |
+| Volver desde una copia de mapa al cerrar la sala | Usaba el número del mapa de la sala |
+
+1505 pruebas correctas. Sin probar en juego.
+
+Riesgos menores sin cambiar: al morir un jefe, la limpieza de la sala puede cruzarse con su turno de ese segundo (podría quedar un ayudante o una marca hasta que la sala se cierre, 30 s); la espera contra matar varias veces a la misma víctima es por servidor. No revisados: comandos de chat, `MuNormalCombat.cs` y el cliente del MU normal.
+
 ## Revisado sin hallazgos
 
 - Tamaños de los 619 objetos: iguales en cliente y servidor.

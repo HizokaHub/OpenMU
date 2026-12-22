@@ -153,6 +153,7 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
     {
         state.Boss = boss;
         state.OpensAt = opens;
+        state.Round = opens;
         await gameContext.SendGlobalMessageAsync($"{MuNormalBossSchedule.GetTitle(boss)} aparece {when}. An\u00f3tate en el aviso de la derecha.", MessageType.GoldenCenter).ConfigureAwait(false);
     }
 
@@ -204,7 +205,8 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
 
     private static async ValueTask EnterAsync(Player player, int rank, BossState state)
     {
-        if (rank == 0 || player.GameContext.GetMuNormalRules() is not { } rules)
+        // Dead or between two maps the room wouldn't take the player, and the account would count as used.
+        if (rank == 0 || player.GameContext.GetMuNormalRules() is not { } rules || !player.IsAlive || player.CurrentMap is null)
         {
             return;
         }
@@ -232,7 +234,8 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         // One room, and so one prize, per account and appearance.
         var account = player.Account?.LoginName ?? player.Name;
         state.Fought.TryGetValue(account, out var room);
-        if (room is not null && (room.IsOver || !room.Knows(player.Name)))
+        if ((room is not null && (room.IsOver || !room.Knows(player.Name)))
+            || !MuNormalBossVault.Of(player.GameContext).TryClaimBossRound(account, state.Round, player.GameContext))
         {
             await player.ShowBlueMessageAsync("Tu cuenta ya pele\u00f3 contra este jefe.").ConfigureAwait(false);
             return;
@@ -305,6 +308,9 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         public DateTime? OpensAt { get; set; }
 
         public DateTime ClosesAt { get; set; }
+
+        // The moment the current boss appears; the same on every game server for the hourly ones.
+        public DateTime Round { get; set; }
 
         public DateTime AnnouncedHour { get; set; }
 

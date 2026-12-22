@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.MuNormal;
 
+using System.Collections.Concurrent;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
@@ -20,6 +21,8 @@ public static class MuNormalHunting
     private static readonly TimeSpan SaveInterval = TimeSpan.FromMinutes(1);
 
     private static readonly ConditionalWeakTable<IGameContext, HuntState> States = new();
+
+    private static readonly ConcurrentDictionary<string, Lazy<HuntState>> SharedStates = new(StringComparer.OrdinalIgnoreCase);
 
     private static readonly TimeZoneInfo Zone = GetZone();
 
@@ -118,8 +121,12 @@ public static class MuNormalHunting
         }
     }
 
+    // Game servers which keep the day in the same folder share it: otherwise changing the server would start the
+    // hours again, and each save would overwrite the others.
     private static HuntState GetState(IGameContext gameContext, MuNormalConfiguration rules)
-        => States.GetValue(gameContext, _ => Load(rules));
+        => States.GetValue(gameContext, _ => string.IsNullOrWhiteSpace(rules.JournalDirectory)
+            ? Load(rules)
+            : SharedStates.GetOrAdd(Path.GetFullPath(rules.JournalDirectory), path => new(() => Load(rules))).Value);
 
     private static HuntState Load(MuNormalConfiguration rules)
     {
