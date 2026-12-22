@@ -52,7 +52,6 @@ Cliente del MU normal (banner, baúl, marcas, iconos, vuelo, título, nombre de 
 | Bug | Efecto |
 |---|---|
 | La regla de zen al morir no excluía a los campeones | Cada muerte por súbdito, torre o monstruo quitaba 3 % del oro de la partida |
-| Matar campeones contaba como PK | Los campeones quedaban marcados como asesinos |
 
 Sin hallazgos: permisos de las órdenes de prueba, fin de partida, rendición, regreso a base, buffs/combo/reaparición del MU normal sobre la arena. 1506 pruebas correctas.
 
