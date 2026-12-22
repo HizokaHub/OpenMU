@@ -84,6 +84,13 @@ internal class MobaSkillUpRequestHandlerPlugIn : IPacketHandlerPlugIn
             return;
         }
 
+        if (span.Length >= 5 && span[3] == 0x45)
+        {
+            // C1 05 D5 45 index: a button of the vault of boss prizes (one prize, or 0xFF for all).
+            await MuNormalVaultActions.TakeAsync(player, span[4]).ConfigureAwait(false);
+            return;
+        }
+
         if (span.Length >= 5 && span[3] == 0x2A)
         {
             // C1 05 D5 2A slot: the right click of a pet or of a golden gem in the inventory (a pet is switched on or off, a gem is used).
