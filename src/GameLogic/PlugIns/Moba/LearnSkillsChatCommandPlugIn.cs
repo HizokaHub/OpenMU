@@ -19,7 +19,7 @@ using MUnique.OpenMU.PlugIns;
 [Guid("B5E20C71-9A4D-4F38-8C61-2D7A0B6E5F14")]
 [PlugIn]
 [Display(Name = "MOBA: learn loadout skills command", Description = "Dev command '/learnskills' - learn your class MOBA loadout skills.")]
-[ChatCommandHelp(Command, "Learn your class MOBA loadout skills at level 1.", null)]
+[ChatCommandHelp(Command, "Learn your class MOBA loadout skills at level 1.", null, CharacterStatus.GameMaster)]
 public class LearnSkillsChatCommandPlugIn : IChatCommandPlugIn
 {
     private const string Command = "/learnskills";
@@ -28,7 +28,7 @@ public class LearnSkillsChatCommandPlugIn : IChatCommandPlugIn
     public string Key => Command;
 
     /// <inheritdoc />
-    public CharacterStatus MinCharacterStatusRequirement => CharacterStatus.Normal;
+    public CharacterStatus MinCharacterStatusRequirement => CharacterStatus.GameMaster;
 
     /// <inheritdoc />
     public async ValueTask HandleCommandAsync(Player player, string command)

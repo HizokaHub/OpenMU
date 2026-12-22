@@ -22,7 +22,7 @@ using MUnique.OpenMU.PlugIns;
 [Guid("7F3C1A96-2E84-4D0B-9C57-6A1B8E2F4D30")]
 [PlugIn]
 [Display(Name = "MOBA: make character command", Description = "Dev command '/makechar <class> <name>' - create a character of any class on your account.")]
-[ChatCommandHelp(Command, "Create a character of any class on your account: /makechar <rf|sum|dw|...> <name>", typeof(MakeCharChatCommandArgs))]
+[ChatCommandHelp(Command, "Create a character of any class on your account: /makechar <rf|sum|dw|...> <name>", typeof(MakeCharChatCommandArgs), CharacterStatus.GameMaster)]
 public class MakeCharChatCommandPlugIn : ChatCommandPlugInBase<MakeCharChatCommandArgs>
 {
     private const string Command = "/makechar";
@@ -31,7 +31,7 @@ public class MakeCharChatCommandPlugIn : ChatCommandPlugInBase<MakeCharChatComma
     public override string Key => Command;
 
     /// <inheritdoc />
-    public override CharacterStatus MinCharacterStatusRequirement => CharacterStatus.Normal;
+    public override CharacterStatus MinCharacterStatusRequirement => CharacterStatus.GameMaster;
 
     /// <inheritdoc />
     protected override async ValueTask DoHandleCommandAsync(Player player, MakeCharChatCommandArgs arguments)
