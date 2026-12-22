@@ -44,6 +44,9 @@ public class MapInitializer : IMapInitializer
     /// </summary>
     public PlugInManager? PlugInManager { get; set; }
 
+    /// <inheritdoc />
+    public Func<MonsterDefinition, bool>? SpawnFilter { get; set; }
+
     /// <summary>
     /// Gets or sets the path finder pool.
     /// </summary>
@@ -91,7 +94,9 @@ public class MapInitializer : IMapInitializer
         this._logger.LogDebug("Start creating monster instances for map {createdMap}", createdMap.Definition.Name);
         var automaticSpawns = createdMap.Definition.MonsterSpawns
             .Where(m => m.MonsterDefinition is not null)
-            .Where(m => m.SpawnTrigger is SpawnTrigger.Automatic);
+            .Where(m => m.SpawnTrigger is SpawnTrigger.Automatic)
+            .Where(m => !createdMap.WithoutMonsters || m.MonsterDefinition!.ObjectKind != NpcObjectKind.Monster)
+            .Where(m => this.SpawnFilter?.Invoke(m.MonsterDefinition!) != false);
         foreach (var spawnArea in automaticSpawns)
         {
             for (int i = 0; i < spawnArea.Quantity; i++)

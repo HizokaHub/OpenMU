@@ -140,7 +140,7 @@ public interface IGameContext
     /// </summary>
     /// <param name="mapNumber">The map number.</param>
     /// <returns>The new instance, or <see langword="null"/> if the map is not configured.</returns>
-    ValueTask<GameMap?> CreateInstanceMapAsync(ushort mapNumber);
+    ValueTask<GameMap?> CreateInstanceMapAsync(ushort mapNumber, bool withoutMonsters = false);
 
     /// <summary>
     /// Forgets an instance created with <see cref="CreateInstanceMapAsync"/>. Its players have to be moved away first.

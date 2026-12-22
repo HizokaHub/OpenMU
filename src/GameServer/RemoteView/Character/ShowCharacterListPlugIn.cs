@@ -5,8 +5,10 @@
 namespace MUnique.OpenMU.GameServer.RemoteView.Character;
 
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameServer.RemoteView.Guild;
 using MUnique.OpenMU.Interfaces;
@@ -41,7 +43,11 @@ public class ShowCharacterListPlugIn : IShowCharacterListPlugIn
             return;
         }
 
-        var unlockFlags = CreateUnlockFlags(account);
+        // In the MU normal game, all classes can be created from the start.
+        var unlockedClasses = this._player.GameContext.GetMuNormalRules() is null
+            ? account.UnlockedCharacterClasses
+            : this._player.GameContext.Configuration.CharacterClasses;
+        var unlockFlags = CreateUnlockFlags(unlockedClasses);
         await this.SendCharacterListAsync(connection, account, unlockFlags).ConfigureAwait(false);
         if (unlockFlags > CharacterCreationUnlockFlags.None)
         {
@@ -49,10 +55,10 @@ public class ShowCharacterListPlugIn : IShowCharacterListPlugIn
         }
     }
 
-    private static CharacterCreationUnlockFlags CreateUnlockFlags(Account account)
+    private static CharacterCreationUnlockFlags CreateUnlockFlags(IEnumerable<CharacterClass>? unlockedClasses)
     {
         byte aggregatedFlags = 0;
-        var result = account.UnlockedCharacterClasses?
+        var result = unlockedClasses?
             .Select(c => c.CreationAllowedFlag)
             .Aggregate(aggregatedFlags, (current, flag) => (byte)(current | flag)) ?? 0;
         return (CharacterCreationUnlockFlags)result;

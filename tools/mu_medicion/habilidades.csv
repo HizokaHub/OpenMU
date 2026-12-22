@@ -1,0 +1,160 @@
+grupo;numero;objeto;habilidad;nombre_habilidad;ancho;alto;clases;nivel;precio;cae
+0;3;Katache;20;Lunge;1;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;1500;True
+0;4;Sword of Assassin;21;Uppercut;1;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;820;True
+0;5;Blade;22;Cyclone;1;3;Grand Master,Soul Master,Dark Wizard,Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;9900;True
+0;6;Gladius;20;Lunge;1;3;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;2400;True
+0;7;Falchion;21;Uppercut;1;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;3700;True
+0;8;Serpent Sword;21;Uppercut;1;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;6300;True
+0;9;Sword of Salamander;20;Lunge;2;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;9300;True
+0;10;Light Saber;22;Cyclone;2;4;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;16100;True
+0;11;Legendary Sword;20;Lunge;2;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;20400;True
+0;12;Heliacal Sword;19;Falling Slash;2;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;37700;True
+0;13;Double Blade;22;Cyclone;1;3;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;20300;True
+0;14;Lighting Sword;22;Cyclone;1;3;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;34500;True
+0;15;Giant Sword;23;Slash;2;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;31100;True
+0;16;Sword of Destruction;22;Cyclone;1;4;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;82100;True
+0;17;Dark Breaker;23;Slash;2;4;Blade Master,Blade Knight,Dark Knight;;194700;True
+0;18;Thunder Blade;23;Slash;2;3;Duel Master,Magic Gladiator;;199900;True
+0;19;Divine Sword of Archangel;22;Cyclone;1;4;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;93200;False
+0;20;Knight Blade;22;Cyclone;1;4;Blade Master,Blade Knight,Dark Knight;;352800;True
+0;21;Dark Reign Blade;56;Power Slash;2;4;Duel Master,Magic Gladiator;;441100;True
+0;22;Bone Blade;22;Cyclone;1;4;Blade Master,Blade Knight,Dark Knight;380;404100;True
+0;23;Explosion Blade;56;Power Slash;2;4;Duel Master,Magic Gladiator;380;505200;True
+0;24;Daybreak;22;Cyclone;2;4;Blade Master,Blade Knight,Dark Knight;;256300;True
+0;25;Sword Dancer;56;Power Slash;2;4;Duel Master,Magic Gladiator;;256300;True
+0;26;Flamberge;22;Cyclone;1;4;Blade Master,Blade Knight,Dark Knight;380;332200;True
+0;27;Sword Breaker;22;Cyclone;1;4;Blade Master,Blade Knight,Dark Knight;380;306000;True
+0;28;Imperial Sword;56;Power Slash;1;4;Duel Master,Magic Gladiator;380;345900;True
+0;31;Rune Blade;56;Power Slash;2;4;Duel Master,Magic Gladiator;;175100;True
+0;32;Sacred Glove;260;Killing Blow;1;2;Fist Master,Rage Fighter;;24900;True
+0;33;Storm Hard Glove;261;Beast Uppercut;1;2;Fist Master,Rage Fighter;;82100;True
+0;34;Piercing Blade Glove;260;Killing Blow;1;2;Fist Master,Rage Fighter;;159900;True
+0;35;Phoenix Soul Star;270;Phoenix Shot;1;2;Fist Master,Rage Fighter;380;404100;False
+1;2;Double Axe;19;Falling Slash;1;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;1100;True
+1;3;Tomahawk;19;Falling Slash;1;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord,Fist Master,Rage Fighter;;1900;True
+1;5;Battle Axe;19;Falling Slash;2;3;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;7900;True
+1;6;Nikkea Axe;19;Falling Slash;2;3;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;10700;True
+1;7;Larkan Axe;19;Falling Slash;2;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;22800;True
+1;8;Crescent Axe;19;Falling Slash;2;3;Grand Master,Soul Master,Dark Wizard,Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;34300;True
+2;1;Morning Star;19;Falling Slash;1;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord,Fist Master,Rage Fighter;;970;True
+2;3;Great Hammer;19;Falling Slash;2;3;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Fist Master,Rage Fighter;;14100;True
+2;4;Crystal Morning Star;19;Falling Slash;2;3;Grand Master,Soul Master,Dark Wizard,Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Fist Master,Rage Fighter;;57800;True
+2;5;Crystal Sword;23;Slash;2;4;Grand Master,Soul Master,Dark Wizard,Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;72600;True
+2;6;Chaos Dragon Axe;23;Slash;2;4;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;80900;False
+2;8;Battle Scepter;66;Force Wave;1;3;Lord Emperor,Dark Lord;;27400;True
+2;9;Master Scepter;66;Force Wave;1;3;Lord Emperor,Dark Lord;;58100;True
+2;10;Great Scepter;66;Force Wave;1;4;Lord Emperor,Dark Lord;;82100;True
+2;11;Lord Scepter;66;Force Wave;1;4;Lord Emperor,Dark Lord;;132600;True
+2;12;Great Lord Scepter;66;Force Wave;1;4;Lord Emperor,Dark Lord;;352800;True
+2;13;Divine Scepter of Archangel;66;Force Wave;1;4;Lord Emperor,Dark Lord;;427500;False
+2;14;Soleil Scepter;66;Force Wave;1;4;Lord Emperor,Dark Lord;380;396500;True
+2;15;Shining Scepter;66;Force Wave;1;4;Lord Emperor,Dark Lord;;181500;True
+2;17;Absolute Scepter;66;Force Wave;1;4;Lord Emperor,Dark Lord;;319000;True
+2;18;Stryker Scepter;66;Force Wave;1;4;Lord Emperor,Dark Lord;;404100;False
+3;0;Light Spear;22;Cyclone;2;4;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;18100;True
+3;4;Serpent Spear;20;Lunge;2;4;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;22800;True
+3;7;Berdysh;22;Cyclone;2;4;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;13200;True
+3;8;Great Scythe;22;Cyclone;2;4;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;34300;True
+3;9;Bill of Balrog;22;Cyclone;2;4;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator;;51200;True
+3;10;Dragon Spear;22;Cyclone;2;4;Blade Master,Blade Knight,Dark Knight;;139700;True
+3;11;Beuroba;22;Cyclone;2;4;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;505200;False
+4;0;Short Bow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;120;True
+4;1;Bow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;480;True
+4;2;Elven Bow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;1800;True
+4;3;Battle Bow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;5600;True
+4;4;Tiger Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;16100;True
+4;5;Silver Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;37700;True
+4;6;Chaos Nature Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;80900;False
+4;8;Crossbow;24;Triple Shot;2;2;High Elf,Muse Elf,Fairy Elf;;180;True
+4;9;Golden Crossbow;24;Triple Shot;2;2;High Elf,Muse Elf,Fairy Elf;;1000;True
+4;10;Arquebus;24;Triple Shot;2;2;High Elf,Muse Elf,Fairy Elf;;3100;True
+4;11;Light Crossbow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;9300;True
+4;12;Serpent Crossbow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;25400;True
+4;13;Bluewing Crossbow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;62500;True
+4;14;Aquagold Crossbow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;72600;True
+4;16;Saint Crossbow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;109400;True
+4;17;Celestial Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;139700;True
+4;18;Divine Crossbow of Archangel;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;175100;False
+4;19;Great Reign Crossbow;24;Triple Shot;2;3;High Elf,Muse Elf,Fairy Elf;;175100;True
+4;20;Arrow Viper Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;398700;True
+4;21;Sylph Wind Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;380;505200;True
+4;22;Albatross Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;226900;True
+4;23;Stinger Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;390600;True
+4;24;Air Lyn Bow;24;Triple Shot;2;4;High Elf,Muse Elf,Fairy Elf;;505200;False
+5;21;Book of Sahamutt;223;Explosion;1;2;Dimension Master,Bloody Summoner,Summoner;;24900;True
+5;22;Book of Neil;224;Requiem;1;2;Dimension Master,Bloody Summoner,Summoner;;34500;True
+5;23;Book of Lagle;225;Pollution;1;2;Dimension Master,Bloody Summoner,Summoner;;44400;True
+6;4;Buckler;18;Defense;2;2;Grand Master,Soul Master,Dark Wizard,Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;240;True
+6;5;Dragon Slayer Shield;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;9200;True
+6;6;Skull Shield;18;Defense;2;2;Grand Master,Soul Master,Dark Wizard,Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;1300;True
+6;7;Spiked Shield;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;6300;True
+6;8;Tower Shield;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;12800;True
+6;9;Plate Shield;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;4100;True
+6;10;Big Round Shield;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;1900;True
+6;11;Serpent Shield;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord;;17200;True
+6;12;Bronze Shield;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;27400;True
+6;13;Dragon Shield;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;;36000;True
+6;17;Crimson Glory;18;Defense;2;2;Blade Master,Blade Knight,Dark Knight;;155800;True
+6;18;Salamander Shield;18;Defense;2;2;Duel Master,Magic Gladiator;;147800;True
+6;21;Cross Shield;18;Defense;2;2;Lord Emperor,Dark Lord;;53900;True
+12;7;Orb of Twisting Slash;41;Twisting Slash;1;1;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;80;29000;True
+12;8;Orb of Healing;26;Heal;1;1;High Elf,Muse Elf,Fairy Elf;;800;True
+12;9;Orb of Greater Defense;27;Greater Defense;1;1;High Elf,Muse Elf,Fairy Elf;;3000;True
+12;10;Orb of Greater Damage;28;Greater Damage;1;1;High Elf,Muse Elf,Fairy Elf;;7000;True
+12;11;Orb of Summoning;30;Summon Goblin;1;1;High Elf,Muse Elf,Fairy Elf;;150;True
+12;12;Orb of Rageful Blow;42;Rageful Blow;1;1;Blade Master,Blade Knight,Dark Knight;170;150000;True
+12;13;Orb of Impale;47;Impale;1;1;Blade Master,Blade Knight,Dark Knight,Duel Master,Magic Gladiator;28;10000;True
+12;14;Orb of Greater Fortitude;48;Swell Life;1;1;Blade Master,Blade Knight,Dark Knight;120;43000;True
+12;16;Orb of Fire Slash;55;Fire Slash;1;1;Duel Master,Magic Gladiator;;51000;True
+12;17;Orb of Penetration;52;Penetration;1;1;High Elf,Muse Elf,Fairy Elf;130;72000;True
+12;18;Orb of Ice Arrow;51;Ice Arrow;1;1;High Elf,Muse Elf,Fairy Elf;;195000;True
+12;19;Orb of Death Stab;43;Death Stab;1;1;Blade Master,Blade Knight,Dark Knight;160;85000;True
+12;21;Scroll of FireBurst;61;Fire Burst;1;2;Lord Emperor,Dark Lord;;115000;True
+12;22;Scroll of Summon;63;Summon;1;2;Lord Emperor,Dark Lord;;375000;True
+12;23;Scroll of Critical Damage;64;Increase Critical Damage;1;2;Lord Emperor,Dark Lord;;220000;True
+12;24;Scroll of Electric Spark;65;Electric Spike;1;2;Lord Emperor,Dark Lord;;295000;True
+12;35;Scroll of Fire Scream;78;Fire Scream;1;2;Lord Emperor,Dark Lord;;300000;True
+12;44;Crystal of Destruction;232;Strike of Destruction;1;1;Blade Master,Blade Knight,Dark Knight;220;380000;True
+12;45;Crystal of Multi-Shot;235;Multi-Shot;1;1;High Elf,Muse Elf,Fairy Elf;220;380000;True
+12;46;Crystal of Recovery;234;Recovery;1;1;High Elf,Muse Elf,Fairy Elf;220;250000;True
+12;47;Crystal of Flame Strike;236;Flame Strike;1;1;Duel Master,Magic Gladiator;220;380000;True
+12;48;Scroll of Chaotic Diseier;238;Chaotic Diseier;1;2;Lord Emperor,Dark Lord;220;380000;True
+13;3;Horn of Dinorant;49;Fire Breath;1;1;Grand Master,Soul Master,Dark Wizard,Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord,Dimension Master,Bloody Summoner,Summoner,Fist Master,Rage Fighter;110;960000;False
+13;4;Dark Horse;62;Earthshake;1;1;Lord Emperor,Dark Lord;218;0;False
+13;37;Horn of Fenrir;76;Plasma Storm;2;2;Grand Master,Soul Master,Dark Wizard,Blade Master,Blade Knight,Dark Knight,High Elf,Muse Elf,Fairy Elf,Duel Master,Magic Gladiator,Lord Emperor,Dark Lord,Dimension Master,Bloody Summoner,Summoner,Fist Master,Rage Fighter;300;150000;False
+15;0;Scroll of Poison;1;Poison;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;17000;True
+15;1;Scroll of Meteorite;2;Meteorite;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator,Dimension Master,Bloody Summoner,Summoner;;11000;True
+15;2;Scroll of Lighting;3;Lightning;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;3000;True
+15;3;Scroll of Fire Ball;4;Fire Ball;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator,Dimension Master,Bloody Summoner,Summoner;;300;True
+15;4;Scroll of Flame;5;Flame;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;21000;True
+15;5;Scroll of Teleport;6;Teleport;1;2;Grand Master,Soul Master,Dark Wizard;;5000;True
+15;6;Scroll of Ice;7;Ice;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator,Dimension Master,Bloody Summoner,Summoner;;14000;True
+15;7;Scroll of Twister;8;Twister;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;25000;True
+15;8;Scroll of Evil Spirit;9;Evil Spirit;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;35000;True
+15;9;Scroll of Hellfire;10;Hellfire;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;60000;True
+15;10;Scroll of Power Wave;11;Power Wave;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator,Dimension Master,Bloody Summoner,Summoner;;1100;True
+15;11;Scroll of Aqua Beam;12;Aqua Beam;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;100000;True
+15;12;Scroll of Cometfall;13;Cometfall;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;175000;True
+15;13;Scroll of Inferno;14;Inferno;1;2;Grand Master,Soul Master,Dark Wizard,Duel Master,Magic Gladiator;;265000;True
+15;14;Scroll of Teleport Ally;15;Teleport Ally;1;2;Grand Master,Soul Master,Dark Wizard;;245000;True
+15;15;Scroll of Soul Barrier;16;Soul Barrier;1;2;Grand Master,Soul Master,Dark Wizard;;135000;True
+15;16;Scroll of Decay;38;Decay;1;2;Grand Master,Soul Master,Dark Wizard;;345000;True
+15;17;Scroll of Ice Storm;39;Ice Storm;1;2;Grand Master,Soul Master,Dark Wizard;;315000;True
+15;18;Scroll of Nova;40;Nova;1;2;Grand Master,Soul Master,Dark Wizard;;410000;True
+15;19;Chain Lightning Parchment;215;Chain Lightning;1;2;Dimension Master,Bloody Summoner,Summoner;;175000;True
+15;20;Drain Life Parchment;214;Drain Life;1;2;Dimension Master,Bloody Summoner,Summoner;;100000;True
+15;21;Lightning Shock Parchment;230;Lightning Shock;1;2;Dimension Master,Bloody Summoner,Summoner;;315000;True
+15;22;Damage Reflection Parchment;217;Damage Reflection;1;2;Dimension Master,Bloody Summoner,Summoner;;245000;True
+15;23;Berserker Parchment;218;Berserker;1;2;Dimension Master,Bloody Summoner,Summoner;;265000;True
+15;24;Sleep Parchment;219;Sleep;1;2;Dimension Master,Bloody Summoner,Summoner;;135000;True
+15;26;Weakness Parchment;221;Weakness;1;2;Dimension Master,Bloody Summoner,Summoner;;410000;True
+15;27;Innovation Parchment;222;Innovation;1;2;Dimension Master,Bloody Summoner,Summoner;;450000;True
+15;28;Scroll of Wizardry Enhance;233;Expansion of Wizardry;1;2;Grand Master,Soul Master,Dark Wizard;220;425000;True
+15;29;Scroll of Gigantic Storm;237;Gigantic Storm;1;2;Duel Master,Magic Gladiator;220;380000;True
+15;30;Chain Drive Parchment;262;Chain Drive;1;2;Fist Master,Rage Fighter;150;175000;True
+15;31;Dark Side Parchment;263;Dark Side;1;2;Fist Master,Rage Fighter;180;345000;True
+15;32;Dragon Roar Parchment;264;Dragon Roar;1;2;Fist Master,Rage Fighter;150;265000;True
+15;33;Dragon Slasher Parchment;265;Dragon Slasher;1;2;Fist Master,Rage Fighter;200;345000;True
+15;34;Ignore Defense Parchment;266;Ignore Defense;1;2;Fist Master,Rage Fighter;120;345000;True
+15;35;Increase Health Parchment;267;Increase Health;1;2;Fist Master,Rage Fighter;80;265000;True
+15;36;Increase Block Parchment;268;Increase Block;1;2;Fist Master,Rage Fighter;50;60000;True

@@ -29,6 +29,12 @@ public static class PlayerItemExtensions
             return item.Definition.QualifiedCharacters.Contains(player.SelectedCharacter!.CharacterClass!);
         }
 
+        // MU normal: the pieces of the welcome kit only ask for the class.
+        if (MuNormal.MuNormalKit.IsKitPiece(item))
+        {
+            return item.Definition.QualifiedCharacters.Contains(player.SelectedCharacter!.CharacterClass!);
+        }
+
         foreach (var requirement in item.Definition.Requirements.Select(item.GetRequirement))
         {
             if (player.Attributes![requirement.Attr] < requirement.Value)

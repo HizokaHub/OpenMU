@@ -194,6 +194,12 @@ public class GuildServer : IGuildServer
                     await guild.DatabaseContext.SaveChangesAsync().ConfigureAwait(false);
                     var listEntry = guild.Members[characterId];
                     listEntry.PlayerPosition = role;
+
+                    // The player, if he is playing, gets to know his new role.
+                    if (listEntry.ServerId != OfflineServerId && listEntry.PlayerName is { } name)
+                    {
+                        await this._changePublisher.AssignGuildToPlayerAsync(listEntry.ServerId, name, new GuildMemberStatus(guildId, role)).ConfigureAwait(false);
+                    }
                 }
             }
         }

@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Guild;
 
 using MUnique.OpenMU.GameLogic.Views.Guild;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.Interfaces;
 
 /// <summary>
@@ -41,7 +42,8 @@ public class GuildRequestAnswerAction
             return;
         }
 
-        if (player.GuildStatus?.Position != GuildPosition.GuildMaster)
+        if (player.GuildStatus is not { } answererStatus
+            || !MuNormal.MuNormalGuildRoles.CanAcceptMembers(answererStatus.Position, MuNormal.MuNormalGuildRoles.GetRules(player) is not null))
         {
             player.Logger.LogWarning("Suspicious request for player with name: {0} (player is not a guild master), could be hack attempt.", player.Name);
             await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.NotTheGuildMaster)).ConfigureAwait(false);
@@ -52,6 +54,15 @@ public class GuildRequestAnswerAction
             || lastGuildRequester.PlayerState.CurrentState != PlayerState.EnteredWorld)
         {
             await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.GuildMasterOrRequesterIsBusy)).ConfigureAwait(false);
+            return;
+        }
+
+        if (accept
+            && player.GameContext.GetMuNormalRules() is { MaximumGuildMembers: > 0 } rules
+            && (await guildServer.GetGuildListAsync(player.GuildStatus.GuildId).ConfigureAwait(false)).Count >= rules.MaximumGuildMembers)
+        {
+            await lastGuildRequester.InvokeViewPlugInAsync<IGuildJoinResponsePlugIn>(p => p.ShowGuildJoinResponseAsync(GuildRequestAnswerResult.GuildFull)).ConfigureAwait(false);
+            player.LastGuildRequester = null;
             return;
         }
 

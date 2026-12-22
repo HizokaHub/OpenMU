@@ -67,6 +67,12 @@ public static class AttackableExtensions
     /// </returns>
     public static async ValueTask<HitInfo> CalculateDamageAsync(this IAttacker attacker, IAttackable defender, SkillEntry? skill, bool isCombo, double damageFactor = 1.0)
     {
+        // MU normal: with its new formulas switched on, players and hunting monsters fight by their own rules.
+        if (MuNormal.MuNormalCombat.GetCombatRules(attacker, defender) is { } muNormalRules)
+        {
+            return CalculateMuNormalDamage(muNormalRules, attacker, defender, skill, isCombo, damageFactor);
+        }
+
         if (!attacker.IsAttackSuccessfulTo(defender))
         {
             return new HitInfo(0, 0, DamageAttributes.Undefined);
@@ -476,6 +482,7 @@ public static class AttackableExtensions
         }
 
         float chance = target is Player ? skillEntry.PowerUpChancePvp!.Value : skillEntry.PowerUpChance!.Value;
+        chance = MuNormal.MuNormalBuffs.GetChance(attacker, skillEntry.Skill!.MagicEffectDef!.Number, chance);
         if (!Rand.NextRandomBool(chance))
         {
             return;
@@ -483,6 +490,11 @@ public static class AttackableExtensions
 
         var duration = target is Player ? skillEntry.PowerUpDurationPvp! : skillEntry.PowerUpDuration!;
         var powerUps = target is Player ? skillEntry.PowerUpsPvp! : skillEntry.PowerUps!;
+        if (!MuNormal.MuNormalBuffs.Prepare(attacker, target, skillEntry.Skill!.MagicEffectDef!.Number, ref duration, ref powerUps))
+        {
+            return;
+        }
+
         await target.ApplyMagicEffectAsync(attacker, skillEntry.Skill!.MagicEffectDef!, duration, hitInfo, powerUps).ConfigureAwait(false);
     }
 
@@ -509,7 +521,15 @@ public static class AttackableExtensions
             {
                 var regenerationValue = player.Attributes.CreateElement(powerUpDefinition);
                 var value = regenerationValue.Value + (skillEntry.Level == 0 ? 0 : regenerationValue.Value * skillEntry.CalculateValue() / 100);
-                if (regeneration.CurrentAttribute == Stats.CurrentHealth && player.IsMobaClone && skill.Number == PlugIns.Moba.MobaBuffPower.HealSkill)
+                if (regeneration.CurrentAttribute == Stats.CurrentHealth && skill.Number == MuNormal.MuNormalBuffs.HealSkill && MuNormal.MuNormalBuffs.GetRules(player) is { } rules)
+                {
+                    // MU normal with the new formulas: a share of the maximum life of the target, once in two seconds.
+                    value = MuNormal.MuNormalBuffs.TryTakeHeal(target)
+                        ? (float)(target.Attributes[Stats.MaximumHealth] * MuNormal.MuNormalBuffs.GetHealShare(rules, player.Attributes[Stats.TotalEnergy])
+                            * (target is Player healed && MuNormal.MuNormalCombat.IsFightingPlayer(healed) ? rules.PlayerFightHealFactor : 1))
+                        : 0;
+                }
+                else if (regeneration.CurrentAttribute == Stats.CurrentHealth && player.IsMobaClone && skill.Number == PlugIns.Moba.MobaBuffPower.HealSkill)
                 {
                     // MOBA: Heal gives back a share of the MAXIMUM life of the target (15 % at rank 1, 30 % at rank 5), not energy / 5.
                     value = (float)PlugIns.Moba.MobaItemTraits.ScaleHealing(target, target.Attributes[Stats.MaximumHealth] * PlugIns.Moba.MobaBuffPower.HealShare(skillEntry.Level) * PlugIns.Moba.MobaArchetype.HealPowerFactorOf(player));
@@ -888,6 +908,209 @@ public static class AttackableExtensions
         }
 
         return hitChance;
+    }
+
+    private static HitInfo CalculateMuNormalDamage(MuNormal.MuNormalConfiguration rules, IAttacker attacker, IAttackable defender, SkillEntry? skill, bool isCombo, double damageFactor)
+    {
+        if (attacker is NPC.Monster attackingMonster)
+        {
+            MuNormal.MuNormalCombat.EnsureMonsterLife(rules, attackingMonster);
+        }
+
+        if (defender is NPC.Monster defendingMonster)
+        {
+            MuNormal.MuNormalCombat.EnsureMonsterLife(rules, defendingMonster);
+        }
+
+        var raven = attacker as AttackerSurrogate;
+        var attackerPlayer = attacker as Player ?? raven?.Owner;
+        var defenderPlayer = defender as Player;
+        var attributes = DamageAttributes.Undefined;
+        if (attackerPlayer is not null && defenderPlayer is not null)
+        {
+            MuNormal.MuNormalCombat.NotePlayerFight(attackerPlayer, defenderPlayer);
+        }
+
+        double hitChance = attackerPlayer is null ? rules.MonsterHitChance : MuNormal.MuNormalCombat.GetPlayerHitChance(rules, attackerPlayer.Attributes![Stats.TotalAgility]);
+        if (defenderPlayer is not null)
+        {
+            var dodge = MuNormal.MuNormalCombat.GetDodgeChance(rules, defenderPlayer.Attributes![Stats.TotalAgility]);
+            hitChance *= 1 - (dodge * (1 + MuNormal.MuNormalBuffs.ValueOn(defender, MuNormal.MuNormalBuffs.IncreaseBlock)));
+        }
+
+        if (!Rand.NextRandomBool(hitChance))
+        {
+            return new HitInfo(0, 0, DamageAttributes.Undefined);
+        }
+
+        double damage;
+        if (attackerPlayer is null)
+        {
+            damage = attacker is NPC.Monster hitter ? MuNormal.MuNormalCombat.GetMonsterValues(rules, hitter).Damage * (hitter.MuNormalBossDamage > 0 ? hitter.MuNormalBossDamage : 1) : 0;
+            damage *= Rand.NextInt(85, 116) / 100.0;
+        }
+        else
+        {
+            var stats = attackerPlayer.Attributes!;
+            var classNumber = attackerPlayer.SelectedCharacter!.CharacterClass!.Number;
+            // A Magic Gladiator is of strength or of energy: the skill decides the stat and the weapon which counts.
+            bool? isSpell = classNumber / 4 == 3 ? skill?.Skill?.DamageType == DamageType.Wizardry : null;
+            damage = MuNormal.MuNormalCombat.GetStatDamage(
+                rules,
+                classNumber,
+                new MuNormal.StatPoints(stats[Stats.TotalStrength], stats[Stats.TotalAgility], stats[Stats.TotalVitality], stats[Stats.TotalEnergy], stats[Stats.TotalLeadership]),
+                isSpell);
+            damage *= 1 + MuNormal.MuNormalCombat.GetWeaponQuality(rules, attackerPlayer, isSpell);
+            if (isSpell is { } forSpell && MuNormal.MuNormalCombat.HasWeaponFor(attackerPlayer, forSpell))
+            {
+                damage *= rules.MagicGladiatorWeaponFactor;
+            }
+
+            if (raven is null)
+            {
+                // Skills with several hits do the damage of one skill, split over the hits.
+                damage *= MuNormal.MuNormalCombat.GetSkillFactor(rules, skill) / Math.Max(1, (int)(skill?.Skill?.NumberOfHitsPerAttack ?? 1));
+            }
+            damage = raven is null
+                ? damage * MuNormal.MuNormalCombat.GetOwnDamageShare(rules, classNumber, stats[Stats.IsHorseEquipped] > 0)
+                : MuNormal.MuNormalCombat.GetRavenDamage(rules, damage, Pet.RavenCommandManager.GetAttackDelay(raven.Attributes[Stats.AttackSpeed]));
+
+            var criticalBonus = 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.CriticalDamage);
+            if (Rand.NextRandomBool(attacker.Attributes[Stats.ExcellentDamageChance]))
+            {
+                damage *= 1.2 * criticalBonus;
+                attributes |= DamageAttributes.Excellent;
+            }
+            else if (Rand.NextRandomBool(attacker.Attributes[Stats.CriticalDamageChance]))
+            {
+                damage *= 1.1 * criticalBonus;
+                attributes |= DamageAttributes.Critical;
+            }
+            else
+            {
+                damage *= Rand.NextInt(90, 101) / 100.0;
+            }
+        }
+
+        // Buffs and curses on the attacker.
+        if (attacker is IAttackable weakened)
+        {
+            damage *= 1 - Math.Max(
+                MuNormal.MuNormalBuffs.ValueOn(weakened, MuNormal.MuNormalBuffs.WeaknessSummoner),
+                MuNormal.MuNormalBuffs.ValueOn(weakened, MuNormal.MuNormalBuffs.Weakness));
+        }
+
+        if (attackerPlayer is not null)
+        {
+            var classNumber = attackerPlayer.SelectedCharacter!.CharacterClass!.Number;
+            damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.GreaterDamage);
+            damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.Berserker);
+            if (classNumber / 4 == 0)
+            {
+                damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.Expansion);
+            }
+
+            // The buff of the Balrog.
+            if (MuNormal.MuNormalBossVault.Of(attackerPlayer.GameContext).GetDamageBuffSeconds(attackerPlayer.Name) > 0)
+            {
+                damage *= 1.1;
+            }
+
+        }
+
+        // The buff of the Hydra, against monsters and players.
+        if (defenderPlayer is not null)
+        {
+            damage *= MuNormal.MuNormalBossVault.Of(defenderPlayer.GameContext).GetDamageTakenFactor(defenderPlayer.Name);
+        }
+
+        if (attackerPlayer is not null && defenderPlayer is not null)
+        {
+            damage *= rules.PlayerDamageFactor * MuNormal.MuNormalCombat.GetDuelFactor(
+                rules,
+                (byte)attackerPlayer.SelectedCharacter!.CharacterClass!.Number,
+                (byte)defenderPlayer.SelectedCharacter!.CharacterClass!.Number,
+                (attackerPlayer.Attributes![Stats.Resets] * 400) + attackerPlayer.Attributes[Stats.Level],
+                (defenderPlayer.Attributes![Stats.Resets] * 400) + defenderPlayer.Attributes[Stats.Level]);
+            if (attackerPlayer.SelectedCharacter!.CharacterClass!.Number / 4 == 5)
+            {
+                damage *= rules.SummonerDuelFactor;
+            }
+        }
+
+        double defense = 0;
+        if (defenderPlayer is not null)
+        {
+            defense = MuNormal.MuNormalCombat.GetPlayerDefense(rules, defenderPlayer.Attributes![Stats.TotalAgility], MuNormal.MuNormalCombat.GetArmorQuality(rules, defenderPlayer));
+        }
+        else if (defender is NPC.Monster target)
+        {
+            defense = MuNormal.MuNormalCombat.GetMonsterValues(rules, target).Defense;
+        }
+
+        defense *= MuNormal.MuNormalCombo.GetDefenseFactor(defender);
+
+        // Wizards and summoners: the strength ignores a part of the defense.
+        if (attackerPlayer?.SelectedCharacter?.CharacterClass?.Number / 4 is 0 or 5)
+        {
+            defense *= 1 - (rules.StrengthDefenseIgnoreMaximum * MuNormal.MuNormalCombat.Curve(rules, attackerPlayer!.Attributes![Stats.TotalStrength]));
+        }
+
+        if (MuNormal.MuNormalCombo.IgnoresDefense(skill, isCombo) || Rand.NextRandomBool(attacker.Attributes[Stats.DefenseIgnoreChance]))
+        {
+            defense = 0;
+            attributes |= DamageAttributes.IgnoreDefense;
+        }
+
+        // Defense, wings, pets and item options together never take away more than the maximum of the design.
+        var remaining = 1 - Math.Clamp(defense, 0, 1);
+        remaining *= 1 - defender.Attributes[Stats.ArmorDamageDecrease];
+        if (defenderPlayer is not null)
+        {
+            remaining *= defender.Attributes[Stats.DamageReceiveDecrement] * MuNormal.MuNormalPets.GetReceiveFactor(rules, defenderPlayer);
+        }
+
+        damage *= Math.Max(remaining, 1 - rules.MaximumDamageReduction);
+
+        // Buffs are not part of that maximum.
+        damage /= 1 + MuNormal.MuNormalBuffs.ValueOn(defender, MuNormal.MuNormalBuffs.GreaterDefense);
+        damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(defender, MuNormal.MuNormalBuffs.Innovation);
+        if (attackerPlayer is not null)
+        {
+            damage *= attackerPlayer.Attributes![Stats.AttackDamageIncrease] * MuNormal.MuNormalPets.GetDamageFactor(rules, attackerPlayer) * damageFactor;
+        }
+
+        if (isCombo)
+        {
+            damage *= rules.ComboDamageFactor;
+            attributes |= DamageAttributes.Combo;
+        }
+
+        if (Rand.NextRandomBool(attacker.Attributes[Stats.DoubleDamageChance]))
+        {
+            damage *= 2;
+            attributes |= DamageAttributes.Double;
+        }
+
+        float manaToll = 0;
+        var soulBarrierManaToll = defender.Attributes[Stats.SoulBarrierManaTollPerHit];
+        if (soulBarrierManaToll > 0 && defender.Attributes[Stats.CurrentMana] > soulBarrierManaToll)
+        {
+            manaToll = soulBarrierManaToll;
+            damage *= 1 - Math.Clamp(defender.Attributes[Stats.SoulBarrierReceiveDecrement], 0f, 0.9f);
+        }
+
+        if (attackerPlayer is not null && defenderPlayer is not null && attackerPlayer.CurrentMiniGame?.Definition.Type == MiniGameType.ChaosCastle)
+        {
+            damage /= 2;
+        }
+
+        if (attackerPlayer is not null && raven is null && isCombo)
+        {
+            MuNormal.MuNormalCombo.AfterFinisher(attackerPlayer, defender, skill, damage);
+        }
+
+        return defender.GetHitInfo((uint)Math.Clamp(damage, 1, int.MaxValue), attributes, attacker, (uint)manaToll);
     }
 
     private static float MobaProgressionDefense(Player champion)

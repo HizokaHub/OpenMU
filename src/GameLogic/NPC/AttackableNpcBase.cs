@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.NPC;
 using System.Diagnostics;
 using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.PlugIns.Moba;
@@ -243,6 +244,15 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
             return;
         }
 
+        if (this is Monster { DamageTakenShare: < 1 } guarded)
+        {
+            hitInfo = hitInfo with
+            {
+                HealthDamage = (uint)(hitInfo.HealthDamage * guarded.DamageTakenShare),
+                ShieldDamage = (uint)(hitInfo.ShieldDamage * guarded.DamageTakenShare),
+            };
+        }
+
         var killed = this.TryHit(hitInfo.HealthDamage + hitInfo.ShieldDamage, attacker);
 
         var player = this.GetHitNotificationTarget(attacker);
@@ -343,11 +353,13 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
     {
         if (this.ShouldRespawn)
         {
+            var respawnDelay = (attacker as Player)?.GameContext.GetMuNormalRules()?.GetRespawnDelay(this.SpawnArea, this.Definition.RespawnDelay)
+                               ?? this.Definition.RespawnDelay;
             _ = Task.Run(async () =>
             {
                 try
                 {
-                    await Task.Delay(this.Definition.RespawnDelay).ConfigureAwait(false);
+                    await Task.Delay(respawnDelay).ConfigureAwait(false);
                     await this.RespawnAsync().ConfigureAwait(false);
                 }
                 catch (Exception ex)
@@ -359,12 +371,23 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
 
         await this.ForEachWorldObserverAsync<IObjectGotKilledPlugIn>(p => p.ObjectGotKilledAsync(this, attacker), true).ConfigureAwait(false);
 
+        // The own monster of a quest gives nothing by itself.
+        if (this is Monster { QuestOwner: not null })
+        {
+            return;
+        }
+
         var player = this.GetHitNotificationTarget(attacker);
         if (player is { })
         {
             var experienceShares = player.Party is { } party
                 ? await party.DistributeExperienceAfterKillAsync(this, player).ConfigureAwait(false)
                 : [new ExperienceShare(player, await player.AddExpAfterKillAsync(this).ConfigureAwait(false))];
+            if (MuNormalHunting.GetRules(player) is { } huntRules && MuNormalHunting.IsHunting(player, this.Definition, this.SpawnArea))
+            {
+                await MuNormalHunting.RecordKillAsync(player, huntRules).ConfigureAwait(false);
+            }
+
             if (attacker == player)
             {
                 await player.AfterKilledMonsterAsync().ConfigureAwait(false);
@@ -484,8 +507,20 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
         }
 
         var firstItem = !droppedMoney.HasValue;
+        var lootRules = MuNormalHunting.GetRules(killer) is { } huntRules && MuNormalHunting.IsHunting(killer, this.Definition, this.SpawnArea) ? huntRules : null;
         foreach (var item in generatedItems)
         {
+            // MU normal: after the hours of full loot of the day, jewels and items drop much less.
+            if (lootRules is not null && item.Definition?.IsQuestItem != true && MuNormalHunting.IsDropLost(killer, lootRules, Random.Shared.NextDouble()))
+            {
+                continue;
+            }
+
+            if (!killer.IsMobaClone && IsWorthRecording(item))
+            {
+                MuNormalJournal.Write(killer.GameContext, "drop", new { character = killer.Name, map = this.CurrentMap.Definition.Number, monster = this.Definition.Number, item = item.ToString() });
+            }
+
             Point dropCoordinates;
             if (firstItem)
             {
@@ -502,6 +537,11 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
             await this.CurrentMap.AddAsync(droppedItem).ConfigureAwait(false);
         }
     }
+
+    private static bool IsWorthRecording(Item item)
+        => item.Definition is { Group: 12 or 14, Number: 13 or 14 or 15 or 16 or 22 or 31 or 42 }
+           || item.ItemOptions.Any(o => object.Equals(o.ItemOption?.OptionType, DataModel.Configuration.Items.ItemOptionTypes.Excellent))
+           || item.ItemSetGroups.Any(s => s.AncientSetDiscriminator != 0);
 
     private async ValueTask DropItemDelayedAsync(Player player, IReadOnlyList<ExperienceShare> experienceShares)
     {

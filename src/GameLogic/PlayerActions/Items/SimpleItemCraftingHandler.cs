@@ -6,6 +6,8 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.GameLogic.MuNormal;
+using MUnique.OpenMU.GameLogic.PlayerActions.Craftings;
 using MUnique.OpenMU.GameLogic.Views.NPC;
 
 /// <summary>
@@ -34,6 +36,12 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
         long totalCraftingPrice = 0;
         items = new List<CraftingRequiredItemLink>(this._settings.RequiredItems.Count);
         var storage = player.TemporaryStorage?.Items.ToList() ?? new List<Item>();
+
+        // The talisman of the "MU normal" game isn't part of any recipe, it fits into all of them.
+        var talismans = storage.Where(MuNormalTalisman.IsTalisman).ToList();
+        talismans.ForEach(t => storage.Remove(t));
+        var amulets = storage.Where(MuNormalAmulet.IsAmulet).ToList();
+        amulets.ForEach(a => storage.Remove(a));
         foreach (var requiredItem in this._settings.RequiredItems.OrderByDescending(i => i.MinimumAmount))
         {
             var foundItems = storage.Where(item => this.RequiredItemMatches(item, requiredItem)).ToList();
@@ -114,6 +122,63 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
         if (this._settings.MaximumSuccessPercent > 0)
         {
             rate = Math.Min(this._settings.MaximumSuccessPercent, rate);
+        }
+
+        if (talismans.Count > 0)
+        {
+            if (talismans.Count > 1)
+            {
+                return CraftingResult.TooManyItems;
+            }
+
+            // It's not used up where it couldn't help.
+            if (rate >= MuNormalTalisman.MaximumRate)
+            {
+                return CraftingResult.IncorrectMixItems;
+            }
+
+            rate = Math.Min(MuNormalTalisman.MaximumRate, rate + MuNormalTalisman.Points);
+            items.Add(new CraftingRequiredItemLink(talismans, new TransientItemCraftingRequiredItem
+            {
+                MinimumAmount = 1,
+                MaximumAmount = 1,
+                SuccessResult = MixResult.Disappear,
+                FailResult = MixResult.Disappear,
+            }));
+        }
+
+        if (amulets.Count > 0)
+        {
+            // One amulet, and not together with the talisman.
+            if (amulets.Count > 1 || talismans.Count > 0)
+            {
+                return CraftingResult.TooManyItems;
+            }
+
+            // It's not used up where it couldn't help.
+            var index = items.ToList().FindIndex(i => MuNormalAmulet.CanProtect(i.ItemRequirement));
+            if (index < 0)
+            {
+                return CraftingResult.IncorrectMixItems;
+            }
+
+            var requirement = items[index].ItemRequirement;
+            items[index] = new CraftingRequiredItemLink(items[index].Items, new TransientItemCraftingRequiredItem
+            {
+                MinimumAmount = requirement.MinimumAmount,
+                MaximumAmount = requirement.MaximumAmount,
+                MinimumItemLevel = requirement.MinimumItemLevel,
+                MaximumItemLevel = requirement.MaximumItemLevel,
+                SuccessResult = requirement.SuccessResult,
+                FailResult = MixResult.StaysAsIs,
+            });
+            items.Add(new CraftingRequiredItemLink(amulets, new TransientItemCraftingRequiredItem
+            {
+                MinimumAmount = 1,
+                MaximumAmount = 1,
+                SuccessResult = MixResult.Disappear,
+                FailResult = MixResult.Disappear,
+            }));
         }
 
         successRate = (byte)Math.Min(100, rate);

@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns;
 
 using System.Runtime.InteropServices;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.PlugIns;
@@ -31,6 +32,12 @@ public class PlayerLosesMoneyAfterDeathPlugIn : IAttackableGotKilledPlugIn, ISup
                                   || player.SelectedCharacter is not { } selectedCharacter
                                   || selectedCharacter.CharacterClass is not { } characterClass
                                   || player.Attributes is not { } attributes)
+        {
+            return;
+        }
+
+        // In the MU normal game, a death by the summoned monster of a player is a player kill (MuNormalPvpZenPlugIn).
+        if (((Monster)killer).SummonedBy is not null && player.GameContext.GetMuNormalRules() is not null)
         {
             return;
         }

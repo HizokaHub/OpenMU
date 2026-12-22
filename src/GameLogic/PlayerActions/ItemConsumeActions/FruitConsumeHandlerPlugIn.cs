@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.PlugIns;
 
@@ -27,6 +28,11 @@ public class FruitConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
         if (!this.CheckPreconditions(player, item))
         {
             return false;
+        }
+
+        if (item.Level == MuNormalBossFruit.Level && player.GameContext.GetMuNormalRules() is not null)
+        {
+            return await this.ConsumeBossFruitAsync(player, item).ConfigureAwait(false);
         }
 
         var isAdding = fruitUsage != FruitUsage.RemovePoints;
@@ -93,6 +99,21 @@ public class FruitConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
         }
 
         await this.ConsumeSourceItemAsync(player, item).ConfigureAwait(false);
+        return true;
+    }
+
+    private async ValueTask<bool> ConsumeBossFruitAsync(Player player, Item item)
+    {
+        if (MuNormalBossFruit.TryApply(player) is not { } added)
+        {
+            await player.ShowBlueMessageAsync($"Ya no puedes recibir m\u00e1s puntos de la fruta del jefe (tope {MuNormalBossFruit.MaximumPoints}).").ConfigureAwait(false);
+            return false;
+        }
+
+        await this.ConsumeSourceItemAsync(player, item).ConfigureAwait(false);
+        await player.InvokeViewPlugInAsync<IFruitConsumptionResponsePlugIn>(p => p.ShowResponseAsync(FruitConsumptionResult.PlusSuccess, (byte)added.Points, added.Stat)).ConfigureAwait(false);
+        var total = MuNormalBossVault.Of(player.GameContext).GetBossFruitPoints(player.Name);
+        await player.ShowBlueMessageAsync($"Fruta del jefe: llevas {total} de {MuNormalBossFruit.MaximumPoints} puntos.").ConfigureAwait(false);
         return true;
     }
 

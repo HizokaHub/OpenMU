@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
@@ -40,6 +41,7 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
         await player.InvokeViewPlugInAsync<IUpdateMoneyPlugIn>(p => p.UpdateMoneyAsync()).ConfigureAwait(false);
 
         var success = Rand.NextRandomBool(successRate);
+        MuNormalJournal.Write(player.GameContext, "crafting", new { character = player.Name, mix = this.GetType().Name, items = items.SelectMany(i => i.Items).Select(i => i.ToString()).ToList(), successRate, success });
         if (success)
         {
             player.Logger.LogInformation("Crafting succeeded with success chance: {successRate} %", successRate);
@@ -126,8 +128,22 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
         switch (mixResult)
         {
             case MixResult.Disappear:
+            case MixResult.ExcellentOrAncientKeptAtLevelSix:
                 var point = player.GameContext.PlugInManager.GetPlugInPoint<IItemDestroyedPlugIn>();
-                foreach (var item in itemLink.Items)
+                var lostItems = itemLink.Items.ToList();
+                if (mixResult == MixResult.ExcellentOrAncientKeptAtLevelSix)
+                {
+                    lostItems = lostItems.Where(item => !item.IsExcellent() && !item.IsAncient()).ToList();
+                    foreach (var item in itemLink.Items.Except(lostItems))
+                    {
+                        var previousLevel = item.Level;
+                        item.Level = 6;
+                        item.Durability = item.GetMaximumDurabilityOfOnePiece();
+                        player.Logger.LogDebug("Item {0} was downgraded from level {1} to 6.", item, previousLevel);
+                    }
+                }
+
+                foreach (var item in lostItems)
                 {
                     player.Logger.LogDebug("Item {0} is getting destroyed.", item);
                     await player.TemporaryStorage!.RemoveItemAsync(item).ConfigureAwait(false);

@@ -38,8 +38,16 @@ public abstract class MiniGameStartBasePlugIn<TConfiguration, TGameState> : Peri
             return TimeSpan.Zero;
         }
 
-        var timeNow = new TimeOnly(DateTime.UtcNow.TimeOfDay.Ticks);
-        var nextRun = this.Configuration?.Timetable.Where(time => time > timeNow).Order().FirstOrDefault();
+        // The timetable is in the time zone of the server, like the start of the event.
+        var timeNow = TimeOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, gameContext.ServerTimeZone));
+        var timetable = this.Configuration?.Timetable;
+        if (timetable is not { Count: > 0 })
+        {
+            return null;
+        }
+
+        var laterToday = timetable.Where(time => time > timeNow).Order().ToList();
+        var nextRun = laterToday.Count > 0 ? laterToday[0] : timetable.Min();
         return nextRun - timeNow;
     }
 

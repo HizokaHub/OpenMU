@@ -54,6 +54,13 @@ public abstract class RecoverConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn, IS
     public abstract object CreateDefaultConfig();
 
     /// <summary>
+    /// Gets the size of the potion under the rules of the "MU normal" game: 1 for the large one.
+    /// </summary>
+    /// <param name="configuration">The configuration.</param>
+    /// <returns>The size.</returns>
+    protected virtual double MuNormalSize(RecoverConsumeHandlerConfiguration configuration) => configuration.TotalRecoverPercentage / 100;
+
+    /// <summary>
     /// Recovers the attributes of the specified player.
     /// </summary>
     /// <param name="player">The player.</param>
@@ -75,6 +82,21 @@ public abstract class RecoverConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn, IS
         if (player.IsMobaClone && this.CurrentAttribute == Stats.CurrentHealth)
         {
             totalRecoverAmount *= MobaHealthPotionScale;
+        }
+
+        // MU normal with the new formulas: a potion gives back the same share of the maximum life and shield, one per
+        // second, and only a tenth of it while fighting against a player.
+        if (MuNormal.MuNormalBuffs.GetRules(player) is { } rules && this.CurrentAttribute != Stats.CurrentMana)
+        {
+            var isFighting = MuNormal.MuNormalCombat.IsFightingPlayer(player);
+            var size = this.MuNormalSize(configuration);
+            totalRecoverAmount = (player.Attributes[this.MaximumAttribute] * MuNormal.MuNormalCombat.GetPotionShare(rules, size, isFighting))
+                + (isFighting ? 0 : additionalRecover);
+
+            player.Attributes[this.CurrentAttribute] = (uint)Math.Min(player.Attributes[this.MaximumAttribute], player.Attributes[this.CurrentAttribute] + totalRecoverAmount);
+            await this.OnAfterRecoverAsync(player).ConfigureAwait(false);
+            player.PotionCooldownUntil = DateTime.UtcNow.AddSeconds(1);
+            return;
         }
 
         var delayReduction = configuration.RecoverDelayReductionByPotionLevel * item.Level;
@@ -144,6 +166,9 @@ public abstract class RecoverConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn, IS
         /// Gets the multiplier of 50 for the additional recover.
         /// </summary>
         protected abstract int Multiplier { get; }
+
+        /// <inheritdoc />
+        protected override double MuNormalSize(RecoverConsumeHandlerConfiguration configuration) => Math.Max(0.5, this.Multiplier) / 3.0;
 
         /// <inheritdoc />
         public override object CreateDefaultConfig()

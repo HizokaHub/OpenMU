@@ -6,6 +6,8 @@ namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
+using MUnique.OpenMU.PlugIns;
 using Nito.AsyncEx;
 
 /// <summary>
@@ -19,6 +21,8 @@ public class DefaultDropGenerator : IDropGenerator
     private const int BaseMoneyDrop = 7;
     private const int DropLevelMaxGap = 12;
     private const int SkillDropChancePercent = 50;
+
+    private readonly MuNormalConfiguration? _muNormalRules;
 
     private const byte DefaultMaxItemOptionLevelDrop = 3;
     private const byte MinItemOptionLevelDrop = 1;
@@ -41,6 +45,13 @@ public class DefaultDropGenerator : IDropGenerator
     private readonly byte _excellentItemDropLevelDelta;
 
     /// <summary>
+    /// The class of the killer, when ancient items shall be usable by it (MU normal game).
+    /// </summary>
+    private CharacterClass? _ancientItemClass;
+
+    private double _dropChanceFactor = 1.0;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="DefaultDropGenerator" /> class.
     /// </summary>
     /// <param name="config">The configuration.</param>
@@ -48,6 +59,10 @@ public class DefaultDropGenerator : IDropGenerator
     public DefaultDropGenerator(GameConfiguration config, IRandomizer randomizer)
     {
         this._excellentItemDropLevelDelta = config.ExcellentItemDropLevelDelta;
+        var muNormalPlugInId = typeof(MuNormalFeaturePlugIn).GUID;
+        this._muNormalRules = config.PlugInConfigurations?
+            .FirstOrDefault(c => c.TypeId == muNormalPlugInId && c.IsActive)?
+            .GetConfiguration<MuNormalConfiguration>(null);
         this._randomizer = randomizer;
         this._maxItemOptionLevelDrop = IsValidOptionLevelDrop(config.MaximumItemOptionLevelDrop)
             ? config.MaximumItemOptionLevelDrop
@@ -86,8 +101,18 @@ public class DefaultDropGenerator : IDropGenerator
             this.PartitionDropGroups(await GetQuestItemGroupsAsync(player).ConfigureAwait(false) ?? [], monster);
         }
 
+        // In the MU normal game, the money of a drop depends on the monster, not on the experience.
+        var moneyBase = player.IsMobaClone ? null : player.GameContext.GetMuNormalRules()?.GetMoneyDrop(monster[Stats.Level]);
+
         uint money = 0;
-        var (droppedItems, moneyResult) = this.GenerateDrops(monster, gainedExperience);
+        this._ancientItemClass = player.IsMobaClone || player.GameContext.GetMuNormalRules() is null ? null : character.CharacterClass;
+        // The blessings of Erohim and Kundun make the drops by chance more likely.
+        this._dropChanceFactor = !player.IsMobaClone && player.GameContext.GetMuNormalRules() is not null
+            ? MuNormal.MuNormalBossVault.Of(player.GameContext).GetBlessingFactor(player.Name)
+            : 1.0;
+        var (droppedItems, moneyResult) = this.GenerateDrops(monster, moneyBase ?? gainedExperience);
+        this._dropChanceFactor = 1.0;
+        this._ancientItemClass = null;
         if (moneyResult > 0)
         {
             money = moneyResult;
@@ -142,7 +167,9 @@ public class DefaultDropGenerator : IDropGenerator
             return null;
         }
 
-        item.Level = GetItemLevelByMonsterLevel(item.Definition!, monsterLevel);
+        item.Level = !isSocketItem && this._muNormalRules?.GetDroppedItemLevel(this._randomizer.NextInt(0, 10000) / 10000.0) is { } level
+            ? Math.Min(level, item.Definition!.MaximumItemLevel)
+            : GetItemLevelByMonsterLevel(item.Definition!, monsterLevel);
         item.Durability = item.GetMaximumDurabilityOfOnePiece();
         return item;
     }
@@ -194,6 +221,7 @@ public class DefaultDropGenerator : IDropGenerator
         item.HasSkill = item.CanHaveSkill(); // every excellent item got skill
 
         this.AddRandomExcOptions(item);
+        this.AddExcellentLuck(item);
         item.Durability = item.GetMaximumDurabilityOfOnePiece();
         return item;
     }
@@ -204,7 +232,10 @@ public class DefaultDropGenerator : IDropGenerator
     /// <returns>A random ancient item.</returns>
     protected Item? GenerateRandomAncient()
     {
-        var item = this.GenerateRandomItem(this._ancientItems);
+        var possible = this._ancientItemClass is { } characterClass
+            ? this._ancientItems.Where(i => i.QualifiedCharacters.Contains(characterClass)).ToList()
+            : this._ancientItems;
+        var item = this.GenerateRandomItem(possible);
         if (item is null)
         {
             return null;
@@ -310,7 +341,7 @@ public class DefaultDropGenerator : IDropGenerator
 
             for (int i = 0; i < remainingDrops; i++)
             {
-                var group = this.SelectRandomGroup(this._chanceDropGroups, totalChance);
+                var group = this.SelectRandomGroup(this._chanceDropGroups, totalChance, this._dropChanceFactor);
                 if (group is null)
                 {
                     continue;
@@ -372,6 +403,12 @@ public class DefaultDropGenerator : IDropGenerator
             item.Durability = item.GetMaximumDurabilityOfOnePiece();
         }
 
+        // MU normal: the potions fall in small stacks.
+        if (this._muNormalRules is { } rules && MuNormalPotions.IsPotion(item.Definition) && item.Definition!.Durability >= rules.PotionsPerDrop)
+        {
+            item.Durability = rules.PotionsPerDrop;
+        }
+
         if (selectedGroup is ItemDropItemGroup itemDropItemGroup)
         {
             item.Level = (byte)this._randomizer.NextInt(itemDropItemGroup.MinimumLevel, itemDropItemGroup.MaximumLevel + 1);
@@ -416,6 +453,27 @@ public class DefaultDropGenerator : IDropGenerator
                 };
                 item.ItemOptions.Add(itemOptionLink);
             }
+        }
+    }
+
+    /// <summary>
+    /// Adds the luck option with the extra chance which excellent items have in the MU normal game.
+    /// </summary>
+    /// <param name="item">The excellent item, which already had the normal chance to get luck.</param>
+    private void AddExcellentLuck(Item item)
+    {
+        if (this._muNormalRules is not { ExcellentLuckChance: > 0 } rules
+            || item.ItemOptions.Any(link => object.Equals(link.ItemOption?.OptionType, ItemOptionTypes.Luck))
+            || item.Definition!.PossibleItemOptions.FirstOrDefault(o => o.PossibleOptions.Any(p => object.Equals(p.OptionType, ItemOptionTypes.Luck))) is not { } luck
+            || luck.AddChance >= 1)
+        {
+            return;
+        }
+
+        var extraChance = (rules.ExcellentLuckChance - luck.AddChance) / (1 - luck.AddChance);
+        if (extraChance > 0 && this._randomizer.NextRandomBool((double)extraChance))
+        {
+            item.ItemOptions.Add(new ItemOptionLink { ItemOption = luck.PossibleOptions.First() });
         }
     }
 
@@ -552,13 +610,16 @@ public class DefaultDropGenerator : IDropGenerator
         };
     }
 
-    private DropItemGroup? SelectRandomGroup(IEnumerable<DropItemGroup> groups, double totalChance)
+    private DropItemGroup? SelectRandomGroup(IEnumerable<DropItemGroup> groups, double totalChance, double chanceFactor = 1.0)
     {
+        // A factor above 1 makes every group that much more likely, as far as there is room for it.
         var remainingThreshold = this._randomizer.NextDouble();
-        if (totalChance > 1.0)
+        if (totalChance * chanceFactor > 1.0)
         {
-            remainingThreshold *= totalChance;
+            remainingThreshold *= totalChance * chanceFactor;
         }
+
+        remainingThreshold /= chanceFactor;
 
         foreach (var group in groups)
         {

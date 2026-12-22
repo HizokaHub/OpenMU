@@ -37,6 +37,12 @@ public class PostChatCommandPlugIn : IChatCommandPlugIn
             return;
         }
 
+        // A muted player must not be able to speak to the whole server either.
+        if (player.Account?.ChatBanUntil is { } chatBanUntil && chatBanUntil > DateTime.UtcNow)
+        {
+            return;
+        }
+
         message = $"{player.SelectedCharacter?.Name}: {message}";
         await player.GameContext.SendGlobalChatMessageAsync("[POST]", message, ChatMessageType.Gens).ConfigureAwait(false);
     }

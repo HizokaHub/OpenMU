@@ -9,6 +9,7 @@ using System.Globalization;
 using System.Threading;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.MiniGames;
 using MUnique.OpenMU.GameLogic.MuHelper;
@@ -819,6 +820,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             return null;
         }
 
+        if (!this.IsMuNormalAttackAllowed(attacker))
+        {
+            return null;
+        }
+
         if (PlugIns.Moba.MobaCommanderBody.IsParked(this))
         {
             // The parked body of a commander (MOBA commanders mode) cannot be hurt.
@@ -1016,6 +1022,14 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <param name="killedObject">The killed object.</param>
     /// <returns>The gained experience.</returns>
     public ValueTask<int> AddExpAfterKillAsync(IAttackable killedObject) => this._experience.AddAfterKillAsync(killedObject);
+
+    /// <summary>
+    /// Adds the experience of many kills of the same monster at once, as a prize of a boss.
+    /// </summary>
+    /// <param name="killedObject">The monster.</param>
+    /// <param name="kills">The number of kills.</param>
+    /// <returns>A task.</returns>
+    internal ValueTask AddExperienceOfKillsAsync(IAttackable killedObject, int kills) => this._experience.AddOfKillsAsync(killedObject, kills);
 
     /// <summary>
     /// Calculates the amount of experience gained after a kill, without applying it to the character.
@@ -1953,6 +1967,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         this.Attributes = new ItemAwareAttributeSystem(this.Account!, selectedCharacter, this.GameContext.Configuration);
         this.Attributes[Stats.NearbyPartyMemberCount] = 0;
         this.Attributes[Stats.IsResting] = 0;
+        MuNormal.MuNormalCombat.AttachCurveLife(this);
         this.LogInvalidInventoryItems();
 
         this._storages.CreateForCharacter(selectedCharacter);
@@ -2108,6 +2123,19 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
                 if (randomArmorItem.DecreaseDurability(randomArmorItem.GetMaximumDurabilityOfOnePiece() * this.Attributes![Stats.DurabilityReductionFactor]))
                 {
                     await this.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(randomArmorItem, false)).ConfigureAwait(false);
+                }
+            }
+        }
+
+        // MU normal: the pets carried in the inventory wear like the one in the pet slot.
+        if (MuNormal.MuNormalBuffs.GetRules(this) is not null)
+        {
+            foreach (var carried in MuNormal.MuNormalPets.GetCarriedPets(this))
+            {
+                await this.DecreaseDefenseItemDurabilityAsync(carried, hitInfo).ConfigureAwait(false);
+                if (carried.Durability == 0.0)
+                {
+                    await this.DestroyInventoryItemAsync(carried).ConfigureAwait(false);
                 }
             }
         }

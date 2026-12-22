@@ -9,7 +9,7 @@ using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 /// <summary>
 /// Provides ready-to-use default configurations for the built-in invasion types.
 /// </summary>
-internal static class InvasionConfigurationDefaults
+public static class InvasionConfigurationDefaults
 {
     /// <summary>
     /// Gets the default configuration for the Golden Invasion event.

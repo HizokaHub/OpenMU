@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameLogic.Views.World;
@@ -68,6 +69,35 @@ internal sealed class PlayerExperience
     /// </summary>
     /// <param name="killedObject">The killed monster.</param>
     /// <returns>The calculated experience amount.</returns>
+    public async ValueTask AddOfKillsAsync(IAttackable killedObject, int kills)
+    {
+        if (!this.TryGetExperienceKind(out var isMasterExperience))
+        {
+            return;
+        }
+
+        var one = await this.CalculateAfterKillAsync(killedObject).ConfigureAwait(false);
+        var experience = (int)Math.Min((long)one * kills, int.MaxValue);
+        if (experience <= 0)
+        {
+            return;
+        }
+
+        if (isMasterExperience)
+        {
+            await this.AddMasterExperienceAsync(experience, killedObject).ConfigureAwait(false);
+        }
+        else
+        {
+            await this.AddExperienceAsync(experience, killedObject).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Calculates the experience of a kill.
+    /// </summary>
+    /// <param name="killedObject">The killed object.</param>
+    /// <returns>The experience.</returns>
     public async ValueTask<int> CalculateAfterKillAsync(IAttackable killedObject)
     {
         if (!this.TryGetExperienceKind(out var isMasterExperience)
@@ -79,10 +109,25 @@ internal sealed class PlayerExperience
         var expRateAttribute = isMasterExperience ? Stats.MasterExperienceRate : Stats.ExperienceRate;
         var gameRate = isMasterExperience ? this._player.GameContext.MasterExperienceRate : this._player.GameContext.ExperienceRate;
 
-        var experience = killedObject.CalculateBaseExperience(attributes[Stats.TotalLevel]);
-        experience *= gameRate;
-        experience *= attributes[expRateAttribute] + attributes[Stats.BonusExperienceRate];
+        var rules = this._player.IsMobaClone ? null : this._player.GameContext.GetMuNormalRules();
+
+        // In the MU normal game, the master level doesn't reduce the normal experience after a reset.
+        var killerLevel = rules is null || isMasterExperience ? attributes[Stats.TotalLevel] : attributes[Stats.Level];
+        var experience = killedObject.CalculateBaseExperience(killerLevel);
+        var playerRate = attributes[expRateAttribute] + attributes[Stats.BonusExperienceRate];
+        experience *= rules?.GetExperienceMultiplier(gameRate, playerRate * rules.GetPlayerKillerFactor(this._player), DateTime.UtcNow) ?? gameRate * playerRate;
         experience *= this._player.CurrentMap?.Definition.ExpMultiplier ?? 1;
+
+        // The buff of a boss of the MU normal game.
+        if (rules is not null && MuNormal.MuNormalBossVault.Of(this._player.GameContext).GetExperienceBuffSeconds(this._player.Name) > 0)
+        {
+            experience *= 1.5;
+        }
+
+        if (rules is not null)
+        {
+            experience *= MuNormal.MuNormalBossVault.Of(this._player.GameContext).GetBlessingFactor(this._player.Name);
+        }
 
         if (this._player.GameContext.PlugInManager.GetPlugInPoint<IExperienceCalculationPlugIn>() is { } plugInPoint)
         {
@@ -144,7 +189,7 @@ internal sealed class PlayerExperience
 
         var currentLevel = (short)attributes[Stats.Level];
         var isMaxLevel = currentLevel == this._player.GameContext.Configuration.MaximumLevel;
-        isMasterExperience = characterClass.IsMasterClass && isMaxLevel;
+        isMasterExperience = characterClass.IsMasterClass && isMaxLevel && this._player.IsMasterExperienceUnlocked();
         return true;
     }
 

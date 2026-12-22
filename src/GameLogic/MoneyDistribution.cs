@@ -140,6 +140,13 @@ internal static class MoneyDistribution
         // The rate is applied in double precision: a float multiplication would round money amounts
         // above the ~16.7M the float mantissa can represent exactly, before the cast to long.
         var scaled = (long)(amount * (double)(player.Attributes?[Stats.MoneyAmountRate] ?? 1.0f));
+        if (MuNormal.MuNormalRules.GetMuNormalRules(player.GameContext) is { } muNormalRules
+            && MuNormal.MuNormalBossVault.Of(player.GameContext).GetDragonSlayerSeconds(player.Name) > 0)
+        {
+            // The title of the slayer of the Red Dragon: a bit more zen while it lasts.
+            scaled = (long)(scaled * (1 + muNormalRules.RedDragonExtraZen));
+        }
+
         if (scaled <= 0)
         {
             return false;

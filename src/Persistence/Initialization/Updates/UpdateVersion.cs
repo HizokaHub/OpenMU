@@ -554,4 +554,50 @@ public enum UpdateVersion
     /// The version of the <see cref="AddRushMasterNodePlugIn"/>.
     /// </summary>
     AddRushMasterNode = 109,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalRulesUpdatePlugIn"/>. The MU normal updates start at 200,
+    /// to stay apart from the numbers of the MOBA updates until both are merged.
+    /// </summary>
+    MuNormalRules = 200,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalDropsUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalDrops = 201,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalSocialUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalSocial = 202,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalZonesUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalZones = 203,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalEventsUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalEvents = 204,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalPotionsUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalPotions = 205,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalPetsUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalPets = 206,
+    
+    /// <summary>
+    /// The version of the <see cref="MuNormalShopsUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalShops = 207,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalTalismanUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalTalisman = 208,
 }

@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlugIns;
 
 using System;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.PlugIns;
@@ -49,7 +50,8 @@ public class SelfDefensePlugIn : IPeriodicTaskPlugIn, IAttackableGotHitPlugIn, I
             return;
         }
 
-        if (defender.SelectedCharacter?.State >= HeroState.PlayerKiller1stStage)
+        if (defender.SelectedCharacter?.State >= HeroState.PlayerKiller1stStage
+            && defender.GameContext.GetMuNormalRules() is null)
         {
             // PKs have no right to self-defense.
             return;

@@ -46,7 +46,15 @@ public class RavenCommandManager : Disposable, IPetCommandManager
 
     private TimeSpan AttackDelay => this._owner.IsMobaClone
         ? TimeSpan.FromSeconds(PlugIns.Moba.MobaPets.RavenAttackSeconds)
-        : TimeSpan.FromMilliseconds(Math.Max(100, 1500 - (this._petAttackerSurrogate.Attributes[Stats.AttackSpeed] * 10)));
+        : GetAttackDelay(this._petAttackerSurrogate.Attributes[Stats.AttackSpeed]);
+
+    /// <summary>
+    /// Gets the time between two attacks of a Raven outside of the MOBA.
+    /// </summary>
+    /// <param name="attackSpeed">The attack speed of the Raven.</param>
+    /// <returns>The delay.</returns>
+    internal static TimeSpan GetAttackDelay(float attackSpeed)
+        => TimeSpan.FromMilliseconds(Math.Max(100, 1500 - (attackSpeed * 10)));
 
     // MOBA: the Raven hits like its owner's basic attack (through the MOBA damage pipeline) times a factor.
     private IAttacker Attacker => this._owner.IsMobaClone ? this._owner : this._petAttackerSurrogate;

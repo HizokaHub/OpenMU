@@ -2279,7 +2279,7 @@ Sin decidir. Recomendado: subir a 5 con dos metas (set full con cualquier númer
 **Opciones de socket (DECIDIDO 2026-12-16: A). A programar.** Todas en **porcentaje y parejas**: el set completo con esferas 5 da ≈+20 % de daño y ≈+20 % de aguante sobre el mejor excelente +15, sin repetir opción en una pieza; las esferas 1 a 4, menos en proporción. Los números por opción se calculan al programar y se comprueban con bots.
 
 **Detalles chicos (DECIDIDO 2026-12-16). A programar.**
-- **Kit de bienvenida:** arma y el primer set de su clase +4, 50 pociones de vida y 50 de maná.
+- **Kit de bienvenida:** arma y el primer set de su clase +4, 50 pociones de vida y 50 de maná. Las pociones sí se venden y traspasan (usuario, 2026-12-19); el arma y el set no.
 - **Tiendas:** todos los sets del primer escalón de cada clase, con sus armas (regla de §64, 7).
 - **Poción grande:** cura SD igual que vida (10 % contra monstruos, 5 % entre jugadores); maná grande 5.000; pila 255; reparar un set completo ≈1,5 millones.
 - **Box of Luck:** 50 % objeto +0 a +4, 15 % Bless o Soul, 35 % 10.000 de zen.
@@ -2327,3 +2327,5 @@ Reemplaza en §9 a §16 y en §12 (R1): quedan fuera la cadena elemental del Gra
 ## 78. Jefes: calendario de uno por hora (2026-12-19)
 
 Cambia lo dicho antes sobre los jefes: un jefe por hora en este orden, Reina de Hielo, Balrog, Hydra, Zaikan, Hell Maine, Fénix Oscuro, Selupan, Dragón Rojo, Erohim y Kundun. No quedan versiones comunes en los mapas (se quitan al programar cada uno). Selupan sigue como evento en su sala de Raklion. Detalle y lo programado: plan §6.18.
+
+**Recordado por el usuario (2026-12-19):** **a los diez jefes** se entra por el banner (§30), no con comando. El `/jefe` programado para la Reina de Hielo es provisional y se reemplaza. **Balrog aprobado:** en la copia de Lost Tower, cerca de (30,212), donde están hoy los dos comunes (que se quitan).

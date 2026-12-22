@@ -23,6 +23,50 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
     private readonly Walker _walker;
 
     /// <summary>
+    /// Gets or sets a value indicating whether this monster already got the life of the table of the "MU normal" game.
+    /// </summary>
+    internal bool HasMuNormalLife { get; set; }
+
+    /// <summary>
+    /// Gets or sets the damage factor of a boss of a "MU normal" boss room; 0 for all other monsters.
+    /// </summary>
+    internal double MuNormalBossDamage { get; set; }
+
+    /// <summary>
+    /// Gets or sets the only player who can hit this monster of a quest; it gives him no experience, money or drops
+    /// besides what the quest drops itself. <c>null</c> for all other monsters.
+    /// </summary>
+    internal Player? QuestOwner { get; set; }
+
+    /// <summary>
+    /// Gets or sets the share of the damage which this monster takes; less than 1 while something guards it.
+    /// </summary>
+    internal double DamageTakenShare { get; set; } = 1;
+
+    /// <summary>
+    /// Gets a value indicating whether this monster flies: in the air it takes no damage and doesn't act.
+    /// </summary>
+    internal bool IsFlying { get; private set; }
+
+    /// <summary>
+    /// Lifts this monster into the air or brings it down again.
+    /// </summary>
+    /// <param name="isFlying">Whether it flies.</param>
+    internal void SetFlying(bool isFlying)
+    {
+        this.IsFlying = isFlying;
+        this.DamageTakenShare = isFlying ? 0 : 1;
+        if (isFlying)
+        {
+            this._intelligence.Pause();
+        }
+        else if (this.IsAlive)
+        {
+            this._intelligence.Start();
+        }
+    }
+
+    /// <summary>
     /// The power up elements of the monster skill.
     /// These are "cached" elements which will be created on demand and can be applied multiple times.
     /// </summary>
@@ -325,6 +369,13 @@ public sealed class Monster : AttackableNpcBase, IAttackable, IAttacker, ISuppor
             summonedMonsterIntelligence.Owner.SummonDied();
         }
     }
+
+    /// <inheritdoc />
+    protected override bool CanBeAttackedBy(IAttacker attacker)
+        => this.QuestOwner is not { } owner
+           || attacker == owner
+           || (attacker as Monster)?.SummonedBy == owner
+           || (attacker as IPlayerSurrogate)?.Owner == owner;
 
     /// <inheritdoc />
     protected override void RegisterHit(IAttacker attacker)

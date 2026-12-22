@@ -88,7 +88,12 @@ public sealed class DroppedItem : AsyncDisposable, ILocateable
     /// <summary>
     /// Gets a value indicating whether the owner-pickup priority period is still active.
     /// </summary>
-    public bool IsOwnerPickupPriorityActive => DateTime.UtcNow < this._dropTimestamp.Add(TimeUntilDropIsFree);
+    public bool IsOwnerPickupPriorityActive => this.IsOnlyForOwners || DateTime.UtcNow < this._dropTimestamp.Add(TimeUntilDropIsFree);
+
+    /// <summary>
+    /// Gets a value indicating whether it never becomes free for others.
+    /// </summary>
+    public bool IsOnlyForOwners { get; init; }
 
     /// <summary>
     /// Tries to pick the item up by the specified player.
@@ -130,7 +135,7 @@ public sealed class DroppedItem : AsyncDisposable, ILocateable
         }
 
         if (!this.IsPlayerAnOwner(player)
-            && DateTime.UtcNow < this._dropTimestamp.Add(TimeUntilDropIsFree))
+            && this.IsOwnerPickupPriorityActive)
         {
             return (false, stackTarget);
         }

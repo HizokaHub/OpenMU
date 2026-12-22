@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.MiniGames;
 
 using MUnique.OpenMU.DataModel.Configuration.Items;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.MiniGames;
@@ -148,7 +149,7 @@ public class EnterMiniGameAction
 
     private bool CheckPlayerKillState(MiniGameDefinition miniGameDefinition, Player player)
     {
-        if (miniGameDefinition.ArePlayerKillersAllowedToEnter)
+        if (miniGameDefinition.ArePlayerKillersAllowedToEnter || player.GameContext.GetMuNormalRules() is not null)
         {
             return true;
         }
@@ -218,7 +219,7 @@ public class EnterMiniGameAction
         return ticketItem is not null
             && requiredItemDefinition.Equals(ticketItem.Definition)
             && ticketItem.Durability > 0
-            && ticketItem.Level == miniGameDefinition.TicketItemLevel;
+            && MuNormalEventTickets.FitsEvent(ticketItem, miniGameDefinition.TicketItemLevel);
     }
 
     private bool CheckEntranceFee(MiniGameDefinition miniGameDefinition, Player player, out int entranceFee)

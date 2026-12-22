@@ -37,6 +37,16 @@ public sealed class ItemBoxDroppedPlugIn : IItemDropPlugIn
 
         cancelArgs.Success = true;
         var (item, droppedMoneyAmount, dropEffect) = player.GameContext.DropGenerator.GenerateItemDrop(itemDropGroups);
+
+        // MU normal: the Ring of Warrior gives a piece of the class of the one who opens it. The pieces which are rolled
+        // and don't fit are only temporary items, so rolling again costs nothing.
+        if (MuNormal.MuNormalKit.RingGivesPiecesOfTheClass(player, sourceItem))
+        {
+            for (var attempt = 0; attempt < MuNormal.MuNormalKit.RingAttempts && item is { Definition: { } definition } && !definition.QualifiedCharacters.Contains(player.SelectedCharacter!.CharacterClass!); attempt++)
+            {
+                (item, droppedMoneyAmount, dropEffect) = player.GameContext.DropGenerator.GenerateItemDrop(itemDropGroups);
+            }
+        }
         if (droppedMoneyAmount is not null)
         {
             var droppedMoney = new DroppedMoney(droppedMoneyAmount.Value, player.Position, player.CurrentMap!);

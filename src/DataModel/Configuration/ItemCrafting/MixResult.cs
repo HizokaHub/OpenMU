@@ -28,4 +28,9 @@ public enum MixResult
     /// The item will be downgraded 2 or 3 levels and its item option will be removed.
     /// </summary>
     ThirdWingsDowngradedRandom = 3,
+
+    /// <summary>
+    /// Excellent and ancient items are kept and go back to level 6, other items disappear.
+    /// </summary>
+    ExcellentOrAncientKeptAtLevelSix = 4,
 }

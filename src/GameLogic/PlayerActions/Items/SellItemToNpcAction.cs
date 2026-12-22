@@ -5,6 +5,7 @@
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
 using MUnique.OpenMU.GameLogic;
+using MUnique.OpenMU.GameLogic.MuNormal;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 
@@ -47,7 +48,9 @@ public class SellItemToNpcAction
             return false;
         }
 
-        if (item.Definition is null || (item.Definition.IsBoundToCharacter && (item.Definition.Durability == 0 || item.Durability > 0)))
+        if (item.Definition is null
+            || MuNormalKit.IsBound(item)
+            || (item.Definition.IsBoundToCharacter && (item.Definition.Durability == 0 || item.Durability > 0)))
         {
             await player.InvokeViewPlugInAsync<IItemSoldToNpcPlugIn>(p => p.ItemSoldToNpcAsync(false)).ConfigureAwait(false);
             return false;
@@ -61,7 +64,8 @@ public class SellItemToNpcAction
         var isMobaSale = PlugIns.Moba.MobaShop.TryGetSellPrice(player, item, out var mobaPrice);
         var sellingPrice = isMobaSale
             ? mobaPrice
-            : (int)this._itemPriceCalculator.CalculateSellingPrice(item, item.Durability());
+            : (int)((MuNormalPotions.GetPrice(player.GameContext.GetMuNormalRules(), item) / 3 ?? this._itemPriceCalculator.CalculateSellingPrice(item, item.Durability()))
+                    * (double)(player.GameContext.GetMuNormalRules()?.MerchantPayFactor ?? 1));
         player.Logger.LogDebug("Calculated selling price {0} for item {1}", sellingPrice, item);
         if (!player.TryAddMoney(sellingPrice))
         {

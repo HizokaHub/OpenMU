@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic;
 
+using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Views.World;
@@ -18,6 +19,8 @@ public class InventoryStorage : Storage, IInventoryStorage
     private readonly IGameContext _gameContext;
 
     private readonly Player _player;
+
+    private readonly Dictionary<Item, List<PowerUpWrapper>> _carriedPetPowerUps = new();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="InventoryStorage" /> class.
@@ -50,11 +53,22 @@ public class InventoryStorage : Storage, IInventoryStorage
             this.Extensions = extensions;
         }
 
+        if (MuNormal.MuNormalBuffs.GetRules(player) is not null)
+        {
+            // MU normal: the pet in the pet slot gives the same as the same pet carried (in memory, the database is not touched).
+            MuNormal.MuNormalPets.EnsureConfigured(context.Configuration);
+        }
+
         this.InitializePowerUps();
     }
 
     /// <inheritdoc/>
     public event AsyncEventHandler<ItemEventArgs>? EquippedItemsChanged;
+
+    /// <summary>
+    /// Gets the pets which work by being carried in the inventory, in the "MU normal" game.
+    /// </summary>
+    public IReadOnlyList<Item> CarriedPets { get; private set; } = [];
 
     /// <inheritdoc/>
     public IEnumerable<Item> EquippedItems
@@ -113,12 +127,25 @@ public class InventoryStorage : Storage, IInventoryStorage
             {
                 await eventHandler(new ItemEventArgs(convertedItem ?? item, true)).ConfigureAwait(false);
             }
+
+            this.UpdateCarriedPets(convertedItem ?? item);
         }
 
         return success;
     }
 
     /// <inheritdoc />
+    public override async ValueTask<bool> AddItemAsync(Item item)
+    {
+        var success = await base.AddItemAsync(item).ConfigureAwait(false);
+        if (success)
+        {
+            this.UpdateCarriedPets(item);
+        }
+
+        return success;
+    }
+
     public override async ValueTask RemoveItemAsync(Item item)
     {
         var isEquippedItem = this.IsWearingSlot(item.ItemSlot);
@@ -127,6 +154,8 @@ public class InventoryStorage : Storage, IInventoryStorage
         {
             await eventHandler(new ItemEventArgs(item, false)).ConfigureAwait(false);
         }
+
+        this.UpdateCarriedPets(item);
     }
 
     private bool IsWearingSlot(int slot)
@@ -171,6 +200,33 @@ public class InventoryStorage : Storage, IInventoryStorage
         }
     }
 
+    // MU normal: the bonuses of the carried pets which are not damage (experience, zen, life, attack speed).
+    // The damage and the damage reduction are counted in the damage formula, where all pets share one maximum.
+    private void UpdateCarriedPets(Item? changed)
+    {
+        if (this._player.Attributes is not { } attributes || changed is { Definition.Group: not 13 })
+        {
+            return;
+        }
+
+        this.CarriedPets = MuNormal.MuNormalPets.FindCarriedPets(this._player, this);
+        var pets = MuNormal.MuNormalBuffs.GetRules(this._player) is null ? [] : this.CarriedPets;
+        foreach (var gone in this._carriedPetPowerUps.Keys.Where(item => !pets.Contains(item)).ToList())
+        {
+            this._carriedPetPowerUps.Remove(gone, out var powerUps);
+            powerUps?.ForEach(powerUp => powerUp.Dispose());
+        }
+
+        foreach (var pet in pets.Where(item => !this._carriedPetPowerUps.ContainsKey(item)))
+        {
+            this._carriedPetPowerUps.Add(
+                pet,
+                MuNormal.MuNormalPets.GetOtherBonuses(pet)
+                    .Select(p => new PowerUpWrapper(new SimpleElement(p.Value, p.Aggregate), p.Attribute, attributes))
+                    .ToList());
+        }
+    }
+
     private void InitializePowerUps()
     {
         if (this._player.Attributes is null)
@@ -192,6 +248,7 @@ public class InventoryStorage : Storage, IInventoryStorage
             }
 
             this.UpdateSetPowerUps();
+            this.UpdateCarriedPets(null);
         }
         else
         {

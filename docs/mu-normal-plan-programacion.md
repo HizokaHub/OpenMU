@@ -385,3 +385,66 @@ Programado para la Reina de Hielo (rama `mu-normal`, **sin probar en juego**):
 - Las 75 Reinas de Hielo comunes de Devias dejan de salir con las reglas del MU normal. Las demás versiones actuales se quitan cuando toque cada jefe (ojo: Hell Maine y Fénix Oscuro sueltan objetos de la misión de 3.ª clase).
 - Prueba rápida para el GM: `/jefeahora`.
 - Falta en el cliente: marcas en el suelo de los anillos, pancarta y ventana del Baúl.
+
+Programado el **Balrog** (2026-12-19, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Aparece en la copia de Lost Tower, en (30,212), en la hora que le toca (la siguiente a la Reina de Hielo). Los 2 Balrog comunes ya no salen. Se entra con `/jefe` (provisional).
+- Fuego: cada 8 s aparece bajo los jugadores (1 parche, y 1 más cada 3 jugadores), avisa 2 s en amarillo y después quema 8 % de la vida por segundo. No se apaga; con más de 14 parches se apaga el más viejo. Cada parche es de 3x3. Números configurables.
+- El cliente dibuja el fuego (`World/MuNormal/GroundFire.cpp`, paquete `D5 39`). Sirve de base para los anillos de la Reina de Hielo.
+- Premio común: EXP, zen y joyas. Premio propio: daño +10 % por 1 h a quien hizo al menos el 2 %, y 2 entradas (Devil Square y Blood Castle) sorteadas según daño a uno por sala.
+- Las entradas de premio sirven para cualquier nivel: el nivel del personaje se mira recién al entrar al evento (corregido a pedido del usuario; marca `PetExperience = 1`, solo servidor).
+- Prueba rápida para el GM: `/jefeahora 2`.
+
+Programada la **Hydra** (2026-12-19, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Aparece en la copia de Atlans, en (20,228), en la hora siguiente a la de Balrog. Las 4 Hydras comunes ya no salen.
+- Ráfagas: cada 7 s marca 3 líneas de 12 casillas (4 con menos de 66 % de vida, 5 con menos de 33 %), apuntadas a jugadores; 2 s después pegan 25 % de la vida máxima, una sola vez.
+- Premio común: EXP, zen y joyas. Premio propio: **recibir 10 % menos de daño por 30 min** (monstruos, jugadores y mecánicas de jefe) a quien hizo al menos el 2 %.
+- Cliente: icono del escudo en la fila de los buffs (`World/MuNormal/BossBuff.cpp`, paquete `D5 44`); las líneas usan `D5 39` marcadas como agua (amarillo al avisar, azul al pegar).
+- Prueba rápida para el GM: `/jefeahora 3`.
+
+Programado **Zaikan** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Copia de Tarkan, en (11,241). El Zaikan común ya no sale. Se entra con el banner.
+- A 75, 50 y 25 % de vida llama 4 Beam Knight (+1 cada 3 jugadores), con vida de 10 monstruos del nivel de la sala; mientras vivan recibe la mitad del daño. El daño a los ayudantes cuenta para el premio. Números configurables.
+- Premio propio: 1 talismán de la suerte (objeto 14/53) por sala, sorteado según daño, al `/baul`. +15 de éxito en una combinación de la Chaos Machine, tope 95 %, se gasta, se puede tradear.
+- Antes de usarlo: aplicar en `/config-updates` «MU normal: talisman» (208) y reiniciar.
+- Prueba rápida para el GM: `/jefeahora 4`.
+
+Programado **Hell Maine** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Copia de Aida en (123,103). Los Hell Maine comunes ya no salen. `/jefeahora 5`.
+- Embestida cada 8 s al más lejano que esté a 15 casillas o menos: línea de fuego marcada 2 s antes, el jefe salta al final y quita 35 % de la vida.
+- Premio: 1 **fruta del jefe** por sala, sorteo por daño, al `/baul`. Es el objeto fruta (13,15) con nivel 15: clic derecho, +200 a un stat al azar de la clase, no falla, con el equipo puesto, se puede tradear, tope 10.000 por personaje (contado en `boss-vault.json`, por nombre).
+- **Hell Maine personal** (`MuNormalQuestHellMaine`): sale en Aida (uno de sus tres sitios de antes) a quien tiene la misión y no tiene el cuerno; avisa las coordenadas. Solo él puede pegarle y recoger el cuerno; lo suelta seguro; no da EXP ni zen. Vida: 20 monstruos del nivel de su rango. Vuelve a salir al salir de Aida y entrar otra vez.
+
+Programado **Fénix Oscuro** (2026-12-20, rama `mu-normal`, sin cambios de cliente, **sin probar en juego**):
+
+- Copia de Icarus en (34,238). El Fénix común ya no sale. `/jefeahora 6`. Solo se entra pudiendo volar (alas, Dinorant o Fenrir).
+- Cada 7 s marca 3 zonas de 5×5 bajo los jugadores; a los 2 s explotan y quitan 30 % de vida. Al morir renace una vez a los 3 s con la mitad de la vida y marca 6 zonas.
+- Premio: 1 Pluma de Loch por sala, sorteo por daño, al `/baul`. La caída de 0,5 % en Icarus ya estaba en la actualización de drops.
+- **Fénix personal** para la pluma de la misión de 3.ª clase, igual que el Hell Maine del cuerno (`MuNormalQuestBosses`).
+
+Programado **Selupan** (2026-12-20, rama `mu-normal` y cliente `moba-camera`, **sin probar en juego**):
+
+- Copia de su nido de Raklion (mapa 58), una sala por rango. El Selupan común y sus huevos ya no salen. `/jefeahora 7`.
+- Evento: 15 huevos en sus sitios; cada huevo roto suelta 1-3 arañas (Coolutin). Al romperlos todos aparece Selupan (mensaje a todos).
+- Habilidades: trueno y tormenta de hielo, congelar, caer encima, teletransporte, llamar arañas (<75 %), curarse 5 % (<50 %), enfurecer una vez (<30 %).
+- Fases propias: charcos de veneno (>2/3 de vida), huevos con 12 s para romperlos (2/3 a 1/3), las dos cosas (<1/3).
+- Premio: 1 **amuleto protector** por sala (talismán 14/53 con nivel 1): en +10 a +15, si falla el objeto queda igual; se gasta; no se junta con el talismán. Pide la actualización «MU normal: talisman».
+
+**Dragón Rojo (jefe 8, 2026-12-20, servidor y cliente programados, sin probar en juego):**
+- Sala = copia de Lorencia (claro abierto al norte, centro (112,28)), 20 min, máx. 10 por sala, **PvP libre** dentro (ataques sin la regla de progreso). **Aprobado el 2026-12-20: PK real** (matar a alguien que no es PK te pone en estado PK con las reglas normales; el zen se mueve según §28; el PK puede entrar a la sala y a los eventos). La invasión vieja ya estaba apagada.
+- Pelea: en tierra usa su ataque normal (bolas de fuego y lluvia: ya dibujadas en el cliente). Al perder 80, 60, 40 y 20 % de vida **despega**: en el aire no recibe daño ni actúa, tira líneas de fuego marcadas 2 s antes (3 a 6 líneas, 30 % de la vida) y llama Budge Dragon (4 + 1 por cada 3 jugadores). Aterriza al morir todos o a los 20 s, en otro punto, y quita los que queden.
+- Premio B: título «Cazadragones» y aura roja, +10 % de zen, 72 h, para el primero en **daño al dragón** (no al del ranking PK; `vault.SetDragonSlayer`; el zen extra está en `MoneyDistribution.TryPay`). Se puede quitar poniendo `RedDragonExtraZen` en 0 y sin dibujar el aura. El servidor manda la lista de titulados cada 10 s a todos los jugadores (`D5 3B`, `MuNormalBossPlugIn.TickPlayersAsync`); el cliente la borra a los 15 s sin noticias.
+- **Reparto 60/20/10/10** (`MuNormalPvpShares`, solo en salas de PvP): 60 % por daño, 20 % al grupo (party) con más daño a partes iguales, 10 % a quien dio el último golpe y 10 % por participar; si no hay grupo o último golpe entre los premiados, esa parte se reparte entre los demás. Vale para las joyas (cada una es un sorteo con esos pesos) y para el zen (el total de la sala no cambia; cada uno recibe su parte). La EXP es igual para todos.
+- **Ranking PK por jefe:** cada muerte de un jugador por otro dentro de una sala de PvP suma 1 al asesino, por jefe (`vault.AddPkKill`; usa el mismo freno de la misma víctima que el zen, para que no se pueda repetir). Se ve con `/rankpk` (10 mejores del Dragón Rojo). Es acumulado y **sin premio por ahora**; falta el borrado por temporada.
+- Paquete nuevo servidor→cliente `C1 07 D5 3A <vuela 0/1> <id alto> <id bajo>` (`IShowBossFlightPlugIn`); se manda cada segundo mientras vuela. El cliente (`mu-main` `4e8bcce9`) lo recibe: despega, vuela y aterriza.
+- Prueba rápida: `/jefeahora 8`.
+
+**Kundun (jefe 10, 2026-12-22, programado, sin probar en juego; solo servidor, `MuNormalKundunRoom`):**
+
+- Copia de Kalima 7 en (26,76), PvP libre, máximo 10 por sala. Usa el monstruo 275. La «Illusion of Kundun» del mapa normal **no** se quita (suelta cajas; decidido 2026-12-16).
+- Fases por cada 25 % de vida, sin volver atrás: 1 anillos de hielo; 2 fuego y ráfagas (3 líneas, para que quepan en un paquete); 3 cuatro protectores (−20 % de daño cada uno vivo, vuelven a los 40 s) y una oleada de ayudantes que solo atacan; 4 embestidas. Al morir renace una vez con la mitad de la vida y sigue en la fase 4.
+- Bendición del servidor: +20 % de EXP y drop para todos por 1 h; cada otra sala que lo mate suma 10 min (máximo 2 h). Por reloj, se guarda en el baúl y sobrevive al reinicio. Se multiplica con la de Erohim. Aviso global con el nombre del ganador; sin icono (se ve el texto al abrir `/baul`).
+- `/rankpk` muestra también a Kundun. Prueba rápida: `/jefeahora 10`.

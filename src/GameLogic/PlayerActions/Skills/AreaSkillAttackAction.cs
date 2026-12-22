@@ -305,6 +305,13 @@ public class AreaSkillAttackAction
             }
         }
 
+        // MU normal with the new formulas: one cast hits each target once, so that the damage of the skills can be compared.
+        var hitOnce = MuNormal.MuNormalBuffs.GetRules(player) is not null ? new HashSet<IAttackable>() : null;
+        if (hitOnce is not null)
+        {
+            attackRounds = 1;
+        }
+
         // Process each projectile separately
         for (int projectileIndex = 0; projectileIndex < projectileCount; projectileIndex++)
         {
@@ -344,8 +351,17 @@ public class AreaSkillAttackAction
                         continue; // This projectile cannot hit this target
                     }
 
+                    if (hitOnce is not null && !hitOnce.Add(target))
+                    {
+                        continue;
+                    }
+
                     double hitChance;
-                    if (attackRound >= areaSkillSettings.MinimumNumberOfHitsPerTarget)
+                    if (hitOnce is not null)
+                    {
+                        hitChance = 1.0;
+                    }
+                    else if (attackRound >= areaSkillSettings.MinimumNumberOfHitsPerTarget)
                     {
                         hitChance = Math.Pow(areaSkillSettings.HitChancePerDistanceMultiplier, player.GetDistanceTo(target));
                     }

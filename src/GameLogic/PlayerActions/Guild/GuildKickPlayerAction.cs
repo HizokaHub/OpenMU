@@ -51,7 +51,16 @@ public class GuildKickPlayerAction
         }
 
         var isKickingHimself = player.SelectedCharacter!.Name == nickname;
-        if (!isKickingHimself && player.GuildStatus?.Position != GuildPosition.GuildMaster)
+        var targetPosition = GuildPosition.Undefined;
+        if (!isKickingHimself && player.GuildStatus is { } kickerStatus)
+        {
+            // MU normal: the assistant and the officers expel too, but only those below them.
+            targetPosition = (await guildServer.GetGuildListAsync(kickerStatus.GuildId).ConfigureAwait(false))
+                .FirstOrDefault(m => m.PlayerName == nickname)?.PlayerPosition ?? GuildPosition.Undefined;
+        }
+
+        if (!isKickingHimself
+            && !MuNormal.MuNormalGuildRoles.CanKick(player.GuildStatus?.Position ?? GuildPosition.Undefined, targetPosition, MuNormal.MuNormalGuildRoles.GetRules(player) is not null))
         {
             player.Logger.LogWarning("Suspicious kick request for player with name: {0} (player is not a guild master) to kick {1}, could be hack attempt.", player.Name, nickname);
             await player.InvokeViewPlugInAsync<IGuildKickResultPlugIn>(p => p.GuildKickResultAsync(GuildKickSuccess.FailedBecausePlayerIsNotGuildMaster)).ConfigureAwait(false);
