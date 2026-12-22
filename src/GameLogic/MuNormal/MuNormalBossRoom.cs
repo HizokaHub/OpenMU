@@ -323,7 +323,7 @@ public abstract class MuNormalBossRoom
             player.BoundMap = null;
             if (player.CurrentMap == this.Map)
             {
-                var back = origin.Map.IsInstance ? await this.GameContext.GetMapAsync(this.Map.MapId).ConfigureAwait(false) : origin.Map;
+                var back = origin.Map.IsInstance ? await this.GameContext.GetMapAsync(origin.Map.MapId).ConfigureAwait(false) : origin.Map;
                 if (back is not null)
                 {
                     await player.TeleportToMapAsync(back, origin.Position).ConfigureAwait(false);
