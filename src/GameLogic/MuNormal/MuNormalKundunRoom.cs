@@ -140,6 +140,12 @@ public sealed class MuNormalKundunRoom : MuNormalBossRoom
             return;
         }
 
+        // Every second, so who just came in and the boss born again have the name too.
+        foreach (var player in this.Players)
+        {
+            await player.InvokeViewPlugInAsync<IShowKundunPlugIn>(p => p.ShowKundunAsync(boss.Id)).ConfigureAwait(false);
+        }
+
         var phase = GetPhase(boss.Health / (double)boss.Attributes[Stats.MaximumHealth], this._phase);
         if (phase != this._phase)
         {
