@@ -36,6 +36,12 @@ public class PlayerLosesMoneyAfterDeathPlugIn : IAttackableGotKilledPlugIn, ISup
             return;
         }
 
+        // A MOBA champion keeps the gold of the match, and his account isn't touched.
+        if (player.IsMobaClone)
+        {
+            return;
+        }
+
         // In the MU normal game, a death by the summoned monster of a player is a player kill (MuNormalPvpZenPlugIn).
         if (((Monster)killer).SummonedBy is not null && player.GameContext.GetMuNormalRules() is not null)
         {
