@@ -166,7 +166,7 @@ zen_ala1 = 3_000_000               # [S]
 exito_ala1 = 0.60                  # [S]
 zen_ala2 = 5_000_000               # [C]
 exito_ala2 = 0.90                  # [C]
-pluma_en_icarus = 0.0005           # [D §34] 0,05 % por muerte en la zona de Aida/Kanturu [S: solo quien va a Icarus]
+pluma_en_icarus = 0.005            # [D 2026-12-16] 0,5 % por muerte en la zona de Aida/Kanturu [S: solo quien va a Icarus]
 
 [mercado]                           # [D §49]
 comision = 0.05

@@ -220,7 +220,7 @@ class Eventos(unittest.TestCase):
 class Calendario(unittest.TestCase):
     def test_esquema_a_alterna_en_bloques_de_2_horas(self):
         self.assertEqual(eventos_de_la_hora("A", 0, 2),
-                         [(0, "jefe"), (5, "blood_castle"), (30, "jefe"), (35, "chaos_castle")])
+                         [(0, "jefe"), (5, "blood_castle"), (35, "chaos_castle")])
         self.assertIn((5, "devil_square"), eventos_de_la_hora("A", 0, 3))
         self.assertIn((35, "illusion_temple"), eventos_de_la_hora("A", 0, 3))
 

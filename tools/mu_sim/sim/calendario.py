@@ -11,7 +11,7 @@ def eventos_de_la_hora(esquema, dia_semana, hora):
         return [(0, "crywolf")]
     if esquema not in ("A", "B", "C"):
         raise ValueError(f"Calendario desconocido: {esquema}")
-    lista = [(0, "jefe"), (30, "jefe")]
+    lista = [(0, "jefe")]  # uno por hora (mapa §78)
     if esquema == "B":
         # cada evento cada hora: chocan de a dos; el que se anuncia primero se turna
         primero = [(5, "blood_castle"), (5, "chaos_castle"), (35, "devil_square"), (35, "illusion_temple")]
