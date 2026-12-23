@@ -121,7 +121,7 @@ internal sealed class PlayerMapTransitions
                     Y2 = targetPoint.Y,
                 };
 
-                await this.WarpToAsync(tempGate).ConfigureAwait(false);
+                await this.MoveThroughGateAsync(tempGate).ConfigureAwait(false);
             }
         }
         catch (Exception e)
@@ -136,7 +136,19 @@ internal sealed class PlayerMapTransitions
     /// Moves the player to the specified gate.
     /// </summary>
     /// <param name="gate">The gate to which the player should be moved.</param>
-    public async ValueTask WarpToAsync(ExitGate gate)
+    public ValueTask WarpToAsync(ExitGate gate)
+    {
+        // Travelling leaves a room which is a copy of a map (MU normal boss rooms): without this, going to the map of
+        // the same number would keep the player inside of the copy. A MOBA champion stays bound to his arena.
+        if (!this._player.IsMobaClone && this._player.CurrentMap?.IsInstance == true)
+        {
+            this._player.BoundMap = null;
+        }
+
+        return this.MoveThroughGateAsync(gate);
+    }
+
+    private async ValueTask MoveThroughGateAsync(ExitGate gate)
     {
         var player = this._player;
         var isRespawnOnSameMap = IsSameMap(player, gate);

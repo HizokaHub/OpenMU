@@ -24,6 +24,11 @@ public sealed class MuNormalBurstLines
     public const int MaximumTiles = 62;
 
     /// <summary>
+    /// The minimum number of tiles of a path (<see cref="MarkPath"/>).
+    /// </summary>
+    public const int MinimumPathLength = 8;
+
+    /// <summary>
     /// The time between the marking of the lines and their hit.
     /// </summary>
     public static readonly TimeSpan Warning = TimeSpan.FromSeconds(2);
@@ -117,11 +122,18 @@ public sealed class MuNormalBurstLines
         {
             this._tiles.Clear();
             var steps = Math.Max(Math.Abs(to.X - from.X), Math.Abs(to.Y - from.Y));
-            for (var step = 1; step <= steps; step++)
+
+            // Past the target up to a minimum length: a line to somebody standing next to the boss would be hidden
+            // under both of them.
+            var length = steps == 0 ? 0 : Math.Max(steps, MinimumPathLength);
+            for (var step = 1; step <= length; step++)
             {
                 var x = from.X + (int)Math.Round((to.X - from.X) * step / (double)steps);
                 var y = from.Y + (int)Math.Round((to.Y - from.Y) * step / (double)steps);
-                this._tiles.Add(new Point((byte)x, (byte)y));
+                if (x is >= 0 and <= byte.MaxValue && y is >= 0 and <= byte.MaxValue)
+                {
+                    this._tiles.Add(new Point((byte)x, (byte)y));
+                }
             }
 
             this._hitsAt = utcNow + Warning;

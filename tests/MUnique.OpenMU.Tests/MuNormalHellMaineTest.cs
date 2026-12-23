@@ -33,7 +33,8 @@ public class MuNormalHellMaineTest
         line.MarkPath(boss, new Point(104, 102), now);
         Assert.That(line.TryHit(now), Is.Null);
         var hit = line.TryHit(now + MuNormalBurstLines.Warning)!;
-        Assert.That(hit, Has.Count.EqualTo(4));
+        Assert.That(hit, Has.Count.EqualTo(MuNormalBurstLines.MinimumPathLength));
+        Assert.That(hit, Does.Contain(new Point(108, 104)));
         Assert.That(hit, Does.Contain(new Point(104, 102)));
         Assert.That(hit, Does.Not.Contain(boss));
     }
