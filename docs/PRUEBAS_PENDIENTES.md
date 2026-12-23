@@ -8,16 +8,20 @@ Comandos con «(GM)» necesitan un personaje administrador.
 
 ## Revisado por Claude con el bot (2026-12-22, noche)
 
-Grabado en el juego, los 10 jefes. **Falta tu mirada** (y lo que aparece solo al bajarle vida al jefe: ayudantes de Zaikan, dragones chicos y líneas del Dragón Rojo, protectores al revivir, fases 2-4 de Kundun, y Selupan, que sale más tarde).
+Las casillas de abajo siguen sin marcar a propósito: **las marcas las pones tú** después de jugarlo. Esto es lo que ya se vio en el juego.
 
-Arreglado:
-- Entrar a una sala te dejaba en el mapa normal (fallaban los 10 jefes).
-- Viajar al mismo mapa desde una sala te dejaba atrapado en la sala.
-- La línea de embestida de Hell Maine no se veía estando pegado al jefe (ahora llega a 8 casillas; Kundun igual).
-- Las marcas del suelo casi no se veían (nieve) o no se veían (Atlans y Kalima): ahora tienen color fuerte y borde. **Cambio de cliente, sin publicar.**
-- La sala de la Reina de Hielo estaba en el borde del mapa; ahora está en un claro de Devias.
+**Jefes (los 10 grabados).** Falta lo que solo sale al bajarles vida: ayudantes de Zaikan, dragones chicos y líneas del Dragón Rojo, protectores al revivir, fases 2-4 de Kundun, y Selupan (sale más tarde).
+- Arreglado: entrar a la sala te dejaba en el mapa normal; viajar desde una sala te dejaba atrapado; la embestida de Hell Maine no se veía; las marcas del suelo no se veían en nieve ni en agua; la sala de la Reina de Hielo estaba en el borde del mapa.
 
-Los personajes de prueba `testgmDw` y `testgmDk` quedaron con vitalidad 30.000 (antes 15 y 25).
+**MU normal.** Vistos funcionando: `/baul` (vacío), `/horas`, `/rankpk`, `/sugerencia`, `/reportar`, `/bloquear`, lista de viaje y ficha del personaje.
+- Arreglado: Esc no cerraba el baúl; textos mal traducidos (Cerca, CV, Restablecimientos encimado).
+
+**MOBA (partida de una sola persona).** Vistos funcionando: entrar y salir, tienda y compra, súbditos, fuego del Soul Master, subir de nivel, ward, volver a base, marcador (mantener Tab).
+- Arreglado: cartel «Crywolf» en la arena; el oro pasivo llenaba el chat; nombres cortados en la tienda; tildes; avisos en inglés.
+
+**No se pudo probar solo:** todo lo que necesita dos personas (PK por racha y sus colores, intercambio, gremios, grupo, duelos), el sonido, las otras clases, jugar contra bots y el final de una partida.
+
+**Visto y no cambiado:** el arma comprada queda en la mochila, no se equipa sola; los avisos del chat pasan por encima del marcador; el aviso de puntos de stats es muy largo; el golem del medio mata a un campeón de nivel bajo en unos 2 segundos (revisar si es lo que quieres); el cuadro negro «28» arriba es el icono de GM (solo lo ves tú).
 
 ## 1. Lo de hoy (empezar por aquí)
 
