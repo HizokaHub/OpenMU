@@ -100,6 +100,10 @@ public class TradeButtonAction : BaseTradeAction
             this.AttachItemsToPersistenceContext(tradePartnerItems, trader.PersistenceContext);
             trader.Money += trader.TradingPartner.TradingMoney;
             trader.TradingPartner.Money += trader.TradingMoney;
+
+            // It's handed over: nothing of it may come back with a later cancel.
+            trader.TradingMoney = 0;
+            trader.TradingPartner.TradingMoney = 0;
             await trader.TradingPartner.InvokeViewPlugInAsync<IChangeTradeButtonStatePlugIn>(p => p.ChangeTradeButtonStateAsync(TradeButtonState.Checked)).ConfigureAwait(false);
             this.ResetTradeState(trader.TradingPartner);
             this.ResetTradeState(trader);

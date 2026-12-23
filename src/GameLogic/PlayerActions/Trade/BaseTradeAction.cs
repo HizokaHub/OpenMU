@@ -45,7 +45,14 @@ public class BaseTradeAction
                 return;
             }
 
-            trader.TradingMoney = 0;
+            // The offered zen was already taken out of the inventory, so it has to go back by hand. The money of the
+            // backup is not it: the storage of the inventory of a player doesn't hold the money of his character.
+            if (trader.TradingMoney > 0)
+            {
+                trader.Money += trader.TradingMoney;
+                trader.TradingMoney = 0;
+            }
+
             if (trader.BackupInventory != null)
             {
                 trader.Inventory!.Clear();
@@ -73,7 +80,6 @@ public class BaseTradeAction
                     }
                 }
 
-                trader.Inventory.ItemStorage.Money = trader.BackupInventory.Money;
                 trader.BackupInventory = null;
             }
         }

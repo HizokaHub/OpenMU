@@ -1633,7 +1633,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         var currentCharacter = this._selectedCharacter;
         if (currentCharacter?.StateRemainingSeconds > 0)
         {
-            var secondsSinceLastRegenerate = this._lastRegenerate.Subtract(DateTime.UtcNow).TotalSeconds;
+            var secondsSinceLastRegenerate = DateTime.UtcNow.Subtract(this._lastRegenerate).TotalSeconds;
             currentCharacter.StateRemainingSeconds -= (int)Math.Round(secondsSinceLastRegenerate);
             if (currentCharacter.StateRemainingSeconds <= 0)
             {
