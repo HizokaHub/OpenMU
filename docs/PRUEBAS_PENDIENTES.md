@@ -6,6 +6,19 @@ Comandos con «(GM)» necesitan un personaje administrador.
 
 ---
 
+## Revisado por Claude con el bot (2026-12-22, noche)
+
+Grabado en el juego, los 10 jefes. **Falta tu mirada** (y lo que aparece solo al bajarle vida al jefe: ayudantes de Zaikan, dragones chicos y líneas del Dragón Rojo, protectores al revivir, fases 2-4 de Kundun, y Selupan, que sale más tarde).
+
+Arreglado:
+- Entrar a una sala te dejaba en el mapa normal (fallaban los 10 jefes).
+- Viajar al mismo mapa desde una sala te dejaba atrapado en la sala.
+- La línea de embestida de Hell Maine no se veía estando pegado al jefe (ahora llega a 8 casillas; Kundun igual).
+- Las marcas del suelo casi no se veían (nieve) o no se veían (Atlans y Kalima): ahora tienen color fuerte y borde. **Cambio de cliente, sin publicar.**
+- La sala de la Reina de Hielo estaba en el borde del mapa; ahora está en un claro de Devias.
+
+Los personajes de prueba `testgmDw` y `testgmDk` quedaron con vitalidad 30.000 (antes 15 y 25).
+
 ## 1. Lo de hoy (empezar por aquí)
 
 - [ ] PK del MOBA: 3 muertes de campeones sin morir = nombre amarillo, 5 = naranja, 7 = rojo
