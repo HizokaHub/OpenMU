@@ -199,7 +199,8 @@ public sealed class MuNormalKundunRoom : MuNormalBossRoom
             .ToList());
         var side = winner.GuildId is not null ? $"{winner.Name} y su gremio" : winner.Party is not null ? $"{winner.Name} y su grupo" : winner.Name;
         var minutes = (int)Math.Ceiling(vault.AddServerBlessing(DateTime.UtcNow).TotalMinutes);
-        await this.GameContext.SendGlobalMessageAsync($"\u00a1{side} derrotaron a Kundun! EXP y drop +20 % para todos por {minutes} minutos.", MessageType.GoldenCenter).ConfigureAwait(false);
+        var defeated = winner.GuildId is not null || winner.Party is not null ? "derrotaron" : "derrot\u00f3";
+        await this.GameContext.SendGlobalMessageAsync($"\u00a1{side} {defeated} a Kundun! EXP y drop +20 % para todos por {minutes} minutos.", MessageType.GoldenCenter).ConfigureAwait(false);
     }
 
     private async ValueTask BeginPhaseAsync(NPC.Monster boss, int phase, int fighters, DateTime utcNow)

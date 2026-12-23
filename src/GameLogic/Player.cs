@@ -1799,7 +1799,9 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         await this.ForEachWorldObserverAsync<IObjectGotKilledPlugIn>(p => p.ObjectGotKilledAsync(this, killer), true).ConfigureAwait(false);
 
         // Champions have their own PK, by their kill streak (MobaPk).
-        if (killer is Player killerAfterKilled
+        // A kill by the summoned monster of a player is his kill, too.
+        if ((killer as Player ?? (killer as Monster)?.SummonedBy) is { } killerAfterKilled
+            && killerAfterKilled != this
             && !this.IsMobaClone
             && !(killerAfterKilled.GuildWarContext?.Score is { } score && score == this.GuildWarContext?.Score)
             && this.CurrentMiniGame?.AllowPlayerKilling is not true)

@@ -193,6 +193,23 @@ public class BotSocialSimulationTest
         Assert.That(master.State, Is.LessThanOrEqualTo(HeroState.Normal), "killing a rival gave PK");
     }
 
+    /// <summary>
+    /// Guild war: both masters agree, and a kill in the war gives no PK.
+    /// </summary>
+    [Test]
+    public async Task GuildWarGivesNoPkAsync()
+    {
+        var one = await this.FoundAsync("Capitan1", "Rojos").ConfigureAwait(false);
+        var two = await this.FoundAsync("Capitan2", "Azules").ConfigureAwait(false);
+        await new GuildWarRequestAction().RequestWarAsync(one.Player, "Azules").ConfigureAwait(false);
+        await new GuildWarAnswerAction().ProcessAnswerAsync(two.Player, true).ConfigureAwait(false);
+        Assert.That(one.Player.GuildWarContext, Is.Not.Null, "no war: " + string.Join(" | ", one.Messages));
+
+        await one.KillAsync(two).ConfigureAwait(false);
+        Assert.That(two.Player.IsAlive, Is.False);
+        Assert.That(one.State, Is.LessThanOrEqualTo(HeroState.Normal), "a kill in a guild war gave PK");
+    }
+
     private async Task<(Bot Seller, Bot Buyer, Item Jewel)> OpenTradeAsync()
     {
         var seller = await this._world.AddBotAsync("Vende").ConfigureAwait(false);

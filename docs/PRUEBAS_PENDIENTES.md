@@ -23,6 +23,20 @@ Las casillas de abajo siguen sin marcar a propósito: **las marcas las pones tú
 
 **Visto y no cambiado:** el arma comprada queda en la mochila, no se equipa sola; los avisos del chat pasan por encima del marcador; el aviso de puntos de stats es muy largo; el golem del medio mata a un campeón de nivel bajo en unos 2 segundos (revisar si es lo que quieres); el cuadro negro «28» arriba es el icono de GM (solo lo ves tú).
 
+## Simulado con bots de prueba (2026-12-23)
+
+`tests/MUnique.OpenMU.Tests/Simulation`: un juego en memoria con los datos reales, donde los bots pelean sin tocar el servidor. **No mira la pantalla ni el sonido**, ni si la dificultad se siente bien. Para repetirlo: `dotnet test tests/MUnique.OpenMU.Tests -c Release --filter "FullyQualifiedName~Simulation."`
+
+**Funciona (37 casos):** los 10 jefes (entrar, bajarles vida, ayudantes, fases, renacer, caer, premios, zen y volver); huevos, arañas y llegada de Selupan; morir y volver a la sala; sin premio con menos del 2 % de daño; se acaba el tiempo; inscripción y entrada por reloj; PK (colores, defensa propia, matar a un PK, zen, protegidos, duelo, sala PvP, guerra y enemistad de gremios, racha del MOBA y oro por cortarla); intercambio; grupo; gremio.
+
+**Fallos encontrados y arreglados** (hace falta compilar y reiniciar el servidor):
+- El color de PK no se borraba nunca con el tiempo (el contador subía en vez de bajar). Los personajes que ya tienen color pueden tener un tiempo inflado.
+- Al cancelar un intercambio (o morir o desconectarse en él) el zen ofrecido se perdía.
+- Matar con una invocación no daba PK.
+- Kundun: «Fulano derrotaron a Kundun» cuando gana uno solo.
+
+**Visto y no cambiado:** en Selupan las arañas de los huevos se acumulan sin tope si nadie las mata (51 en la prueba); al caer Selupan salen dos avisos casi iguales.
+
 ## 1. Lo de hoy (empezar por aquí)
 
 - [ ] PK del MOBA: 3 muertes de campeones sin morir = nombre amarillo, 5 = naranja, 7 = rojo

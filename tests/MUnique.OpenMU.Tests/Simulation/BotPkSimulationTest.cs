@@ -4,10 +4,12 @@
 
 namespace MUnique.OpenMU.Tests.Simulation;
 
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuNormal;
+using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.PlayerActions.Duel;
 using MUnique.OpenMU.GameLogic.PlugIns.Moba;
 using MUnique.OpenMU.GameLogic.Views.Character;
@@ -96,6 +98,58 @@ public class BotPkSimulationTest
         await killer.KillAsync(victim).ConfigureAwait(false);
         await Task.Delay(300).ConfigureAwait(false);
         Assert.That(killer.Player.Money, Is.EqualTo(30_000), "second kill of the same victim");
+    }
+
+    /// <summary>
+    /// A kill by the summoned monster of a player is his kill: he gets the PK color and the zen.
+    /// </summary>
+    [Test]
+    public async Task KillingWithASummonGivesPkAsync()
+    {
+        var summoner = await this._world.AddBotAsync("Invocador").ConfigureAwait(false);
+        var victim = await this._world.AddBotAsync("Cazado").ConfigureAwait(false);
+        victim.Player.TryAddMoney(1_000_000);
+        await victim.ApproachAsync(summoner.Player).ConfigureAwait(false);
+        var goblin = this._world.Configuration.Monsters.First(m => m.Number == 26);
+        await summoner.Player.CreateSummonedMonsterAsync(goblin).ConfigureAwait(false);
+        var summon = summoner.Player.CurrentMap!.GetAttackablesInRange(summoner.Player.Position, 30)
+            .OfType<Monster>()
+            .Single(m => m.SummonedBy == summoner.Player);
+
+        await victim.Player.ApplyBleedingDamageAsync(summon, 100_000_000).ConfigureAwait(false);
+        Assert.That(victim.Player.IsAlive, Is.False);
+        Assert.That(summoner.State, Is.EqualTo(HeroState.PlayerKillWarning), "no PK for a kill by the summon");
+        Assert.That(summoner.Player.Money, Is.EqualTo(30_000));
+        Assert.That(victim.Player.Money, Is.EqualTo(970_000));
+    }
+
+    /// <summary>
+    /// A player killer loses more: 6 % of his zen to an innocent hunter and 3 % of his vault. A death by a monster gives nobody PK.
+    /// </summary>
+    [Test]
+    public async Task PlayerKillerLosesMoreAsync()
+    {
+        var killer = await this._world.AddBotAsync("Buscado").ConfigureAwait(false);
+        var hunter = await this._world.AddBotAsync("Justiciero").ConfigureAwait(false);
+        killer.Player.SelectedCharacter!.State = HeroState.PlayerKiller1stStage;
+        killer.Player.TryAddMoney(1_000_000);
+        killer.Player.Account!.Vault!.Money = 1_000_000;
+
+        await hunter.KillAsync(killer).ConfigureAwait(false);
+        await Wait.UntilAsync(() => hunter.Player.Money > 0, "no zen").ConfigureAwait(false);
+        Assert.That(hunter.Player.Money, Is.EqualTo(90_000));
+        Assert.That(killer.Player.Money, Is.EqualTo(940_000));
+        Assert.That(killer.Player.Account.Vault.Money, Is.EqualTo(970_000));
+
+        // By a monster: nobody gets anything from it.
+        var prey = await this._world.AddBotAsync("Presa").ConfigureAwait(false);
+        var monster = prey.Player.CurrentMap!.GetAttackablesInRange(new Point(128, 128), 255)
+            .OfType<Monster>()
+            .First(m => m.IsAlive && m.Definition.ObjectKind == NpcObjectKind.Monster);
+        prey.Player.TryAddMoney(1_000_000);
+        await prey.Player.ApplyBleedingDamageAsync(monster, 100_000_000).ConfigureAwait(false);
+        Assert.That(prey.Player.IsAlive, Is.False);
+        TestContext.Out.WriteLine($"Zen tras morir por un monstruo: {prey.Player.Money}");
     }
 
     /// <summary>

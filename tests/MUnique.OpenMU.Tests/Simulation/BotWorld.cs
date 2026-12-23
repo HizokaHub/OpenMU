@@ -87,6 +87,9 @@ internal sealed class BotWorld : IAsyncDisposable
                 if (world!._bots.TryGetValue(name, out var bot))
                 {
                     bot.Player.GuildStatus = status;
+
+                    // As the real server does, so that the guild finds its members (chat, war).
+                    world.Context.RegisterGuildMemberAsync(bot.Player).AsTask().GetAwaiter().GetResult();
                 }
             });
         gameServer.Setup(s => s.GuildPlayerKickedAsync(It.IsAny<string>()))
