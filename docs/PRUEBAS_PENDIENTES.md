@@ -27,7 +27,7 @@ Las casillas de abajo siguen sin marcar a propósito: **las marcas las pones tú
 
 `tests/MUnique.OpenMU.Tests/Simulation`: un juego en memoria con los datos reales, donde los bots pelean sin tocar el servidor. **No mira la pantalla ni el sonido**, ni si la dificultad se siente bien. Para repetirlo: `dotnet test tests/MUnique.OpenMU.Tests -c Release --filter "FullyQualifiedName~Simulation."`
 
-**Funciona (37 casos):** los 10 jefes (entrar, bajarles vida, ayudantes, fases, renacer, caer, premios, zen y volver); huevos, arañas y llegada de Selupan; morir y volver a la sala; sin premio con menos del 2 % de daño; se acaba el tiempo; inscripción y entrada por reloj; PK (colores, defensa propia, matar a un PK, zen, protegidos, duelo, sala PvP, guerra y enemistad de gremios, racha del MOBA y oro por cortarla); intercambio; grupo; gremio.
+**Funciona (35 casos):** los 10 jefes (entrar, bajarles vida, ayudantes, fases, renacer, caer, premios, zen y volver); huevos, arañas y llegada de Selupan; morir y volver a la sala; sin premio con menos del 2 % de daño; se acaba el tiempo; inscripción y entrada por reloj; PK (colores, defensa propia, matar a un PK, zen, protegidos, duelo, sala PvP, guerra y enemistad de gremios, racha del MOBA y oro por cortarla); intercambio; grupo; gremio.
 
 **Fallos encontrados y arreglados** (hace falta compilar y reiniciar el servidor):
 - El color de PK no se borraba nunca con el tiempo (el contador subía en vez de bajar). Los personajes que ya tienen color pueden tener un tiempo inflado.
