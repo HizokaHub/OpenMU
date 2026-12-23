@@ -224,6 +224,18 @@ public abstract class MuNormalBossRoom
     public bool IsInside(Player player) => player.CurrentMap == this.Map;
 
     /// <summary>
+    /// Determines whether a player of the room is not in it anymore: a dead one returns to the normal map (with the
+    /// banner he comes back). While the client loads a map, the player is on no map and counts as not alive; that is
+    /// not leaving, otherwise he would end up on the normal map instead of the room.
+    /// </summary>
+    /// <param name="current">The map of the player.</param>
+    /// <param name="isAlive">Whether he is alive.</param>
+    /// <param name="room">The map of the room.</param>
+    /// <returns><see langword="true"/> if he left.</returns>
+    public static bool HasLeft(GameMap? current, bool isAlive, GameMap room)
+        => current is not null && (current != room || !isAlive);
+
+    /// <summary>
     /// Brings a player into the room. The boss gets more life for each new fighter.
     /// </summary>
     /// <param name="player">The player.</param>
@@ -257,8 +269,7 @@ public abstract class MuNormalBossRoom
     {
         foreach (var player in this._players.Keys)
         {
-            // A dead player returns to the normal map; with the banner he comes back.
-            if (!player.IsAlive || (player.CurrentMap is { } map && map != this.Map))
+            if (HasLeft(player.CurrentMap, player.IsAlive, this.Map))
             {
                 player.BoundMap = null;
                 this._players.TryRemove(player, out _);

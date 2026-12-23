@@ -1,4 +1,4 @@
-// <copyright file="MuNormalRedDragonTest.cs" company="MUnique">
+﻿// <copyright file="MuNormalRedDragonTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -87,5 +87,14 @@ public class MuNormalRedDragonTest
         lines.Mark(center, MuNormalBurstLines.GetAngles(center, [], count, 0), now);
 
         Assert.That(lines.Show(now), Has.Count.LessThanOrEqualTo(MuNormalBurstLines.MaximumTiles));
+    }
+
+    /// <summary>
+    /// A player whose client is still loading the room (on no map, not alive yet) stays in the room.
+    /// </summary>
+    [Test]
+    public void LoadingTheRoomIsNotLeavingIt()
+    {
+        Assert.That(MuNormalBossRoom.HasLeft(null, false, null!), Is.False);
     }
 }
