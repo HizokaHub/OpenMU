@@ -164,13 +164,13 @@ public class MuNormalConfiguration
     /// Gets or sets the column of the Ice Queen in her copy of Devias.
     /// </summary>
     [Display(Name = "Bosses: Ice Queen X")]
-    public int IceQueenRoomX { get; set; } = 60;
+    public int IceQueenRoomX { get; set; } = 86;
 
     /// <summary>
     /// Gets or sets the row of the Ice Queen in her copy of Devias.
     /// </summary>
     [Display(Name = "Bosses: Ice Queen Y")]
-    public int IceQueenRoomY { get; set; } = 190;
+    public int IceQueenRoomY { get; set; } = 160;
 
     /// <summary>
     /// Gets or sets the column of the Balrog in his copy of Lost Tower.
