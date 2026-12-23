@@ -39,7 +39,7 @@ public class MobaLeaveChatCommandPlugIn : ChatCommandPlugInBase<EmptyChatCommand
     {
         if (player.Account is not { } account || !MobaMatchRegistry.IsInMatch(account.GetId()))
         {
-            await player.ShowBlueMessageAsync("[MOBA] You are not in a match.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync("[MOBA] No estás en una partida.").ConfigureAwait(false);
             return;
         }
 
@@ -49,7 +49,7 @@ public class MobaLeaveChatCommandPlugIn : ChatCommandPlugInBase<EmptyChatCommand
             MobaCloneFactory.DetachClone(player, clone);
         }
 
-        await player.ShowBlueMessageAsync("[MOBA] Match ended - reconnecting you as your real character...").ConfigureAwait(false);
+        await player.ShowBlueMessageAsync("[MOBA] Fin de la partida: volviendo a tu personaje...").ConfigureAwait(false);
         await player.DisconnectAsync().ConfigureAwait(false);
     }
 }

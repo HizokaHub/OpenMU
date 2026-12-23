@@ -141,7 +141,7 @@ public class SelectCharacterAction
             }
 
             var seconds = (int)Math.Ceiling(victim.MobaState.LastRespawnDelay.TotalSeconds);
-            await victim.ShowBlueMessageAsync($"[MOBA] You respawn in {seconds} s.").ConfigureAwait(false);
+            await victim.ShowBlueMessageAsync($"[MOBA] Reapareces en {seconds} s.").ConfigureAwait(false);
         }
         catch
         {

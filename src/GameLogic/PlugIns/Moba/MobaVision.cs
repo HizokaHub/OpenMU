@@ -210,7 +210,7 @@ public static class MobaVision
     {
         if (!champion.IsMobaClone || champion.CurrentMap is not { } map)
         {
-            return "[MOBA] You need to be in a match.";
+            return "[MOBA] Tienes que estar en una partida.";
         }
 
         if (!champion.IsAlive)
@@ -225,7 +225,7 @@ public static class MobaVision
             var left = WardChargesLeft.GetValueOrDefault(champion, ChargesPerTrip);
             if (!free && left <= 0)
             {
-                return "[MOBA] No wards left: step into the green zone next to your blacksmith to get 5 more.";
+                return "[MOBA] No te quedan wards: entra en la zona verde junto a tu herrero para recargar 5.";
             }
 
             if (!free)
@@ -241,7 +241,7 @@ public static class MobaVision
             }
 
             Wards.Add(new Ward(champion, MobaTeams.GetTeam(champion), map, champion.Position, DateTime.UtcNow.AddSeconds(WardSeconds)));
-            return $"[MOBA] Ward placed ({WardSeconds} s, radius {WardRadius}); {left} left.";
+            return $"[MOBA] Ward puesto ({WardSeconds} s, radio {WardRadius}); te quedan {left}.";
         }
     }
 
@@ -252,7 +252,7 @@ public static class MobaVision
     {
         if (!champion.IsMobaClone || champion.CurrentMap is not { } map)
         {
-            return "[MOBA] You need to be in a match.";
+            return "[MOBA] Tienes que estar en una partida.";
         }
 
         if (!champion.IsAlive)
@@ -266,14 +266,14 @@ public static class MobaVision
             var left = SweepChargesLeft.GetValueOrDefault(champion, ChargesPerTrip);
             if (left <= 0)
             {
-                return "[MOBA] No sweeper uses left: step into the green zone next to your blacksmith to get 5 more.";
+                return "[MOBA] No te quedan usos del barredor: entra en la zona verde junto a tu herrero para recargar 5.";
             }
 
             SweepChargesLeft[champion] = --left;
             var team = MobaTeams.GetTeam(champion);
             var removed = Wards.RemoveAll(w => w.ExpiresUtc > DateTime.UtcNow && w.Team != team && ReferenceEquals(w.Map, map)
                                                && w.Position.EuclideanDistanceTo(champion.Position) <= SweepRadius);
-            return removed > 0 ? $"[MOBA] Sweeper destroyed {removed} ward(s); {left} left." : $"[MOBA] No enemy wards nearby; {left} left.";
+            return removed > 0 ? $"[MOBA] El barredor destruyó {removed} ward(s); te quedan {left}." : $"[MOBA] No hay wards enemigos cerca; te quedan {left}.";
         }
     }
 

@@ -53,7 +53,7 @@ public class MobaEnterChatCommandPlugIn : ChatCommandPlugInBase<MobaEnterChatCom
 
         if (MobaMatchRegistry.IsInMatch(account.GetId()))
         {
-            await player.ShowBlueMessageAsync("[MOBA] You are already in a match. Use /mobaleave to end it.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync("[MOBA] Ya estás en una partida. Usa /mobaleave para salir.").ConfigureAwait(false);
             return;
         }
 
@@ -66,7 +66,7 @@ public class MobaEnterChatCommandPlugIn : ChatCommandPlugInBase<MobaEnterChatCom
         player.SuppressPersistence = true;
 
         MobaMatchRegistry.Enter(account.GetId(), clone);
-        await player.ShowBlueMessageAsync("[MOBA] Match starting - reconnecting you as a clone...").ConfigureAwait(false);
+        await player.ShowBlueMessageAsync("[MOBA] Empieza la partida: reconectando con tu campeón...").ConfigureAwait(false);
         await player.DisconnectAsync().ConfigureAwait(false);
     }
 }
