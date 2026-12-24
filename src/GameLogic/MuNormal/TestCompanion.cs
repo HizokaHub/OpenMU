@@ -231,6 +231,7 @@ public sealed class TestCompanion : OfflinePlayer
                 await Task.Delay(700, cancellationToken).ConfigureAwait(false);
                 await this.AnswerAsync().ConfigureAwait(false);
                 await this.StrikeAsync().ConfigureAwait(false);
+                this.GiveInIfHurt();
             }
             catch (OperationCanceledException)
             {
@@ -240,6 +241,20 @@ public sealed class TestCompanion : OfflinePlayer
             {
                 this.Logger.LogError(ex, "The test companion failed.");
             }
+        }
+    }
+
+    /// <summary>
+    /// A mirror with the gear of an equipped player takes hundreds of blows to die. Once somebody hurt it while it
+    /// isn't fighting itself, the next blow kills it.
+    /// </summary>
+    private void GiveInIfHurt()
+    {
+        if (this.Target is null && this.IsAlive && this.Attributes is { } attributes
+            && (attributes[Stats.CurrentHealth] < attributes[Stats.MaximumHealth] || attributes[Stats.CurrentShield] < attributes[Stats.MaximumShield]))
+        {
+            attributes[Stats.CurrentShield] = 0;
+            attributes[Stats.CurrentHealth] = 1;
         }
     }
 
@@ -310,7 +325,7 @@ public sealed class TestCompanion : OfflinePlayer
         // of the life, so that the death which is to be tested comes in a few seconds.
         if (target.IsAlive && !target.IsAtSafezone())
         {
-            await target.ApplyBleedingDamageAsync(this, (uint)(target.Attributes![Stats.MaximumHealth] / BlowsToKill)).ConfigureAwait(false);
+            await target.ApplyBleedingDamageAsync(this, (uint)((target.Attributes![Stats.MaximumHealth] + target.Attributes[Stats.MaximumShield]) / BlowsToKill)).ConfigureAwait(false);
         }
     }
 

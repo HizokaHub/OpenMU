@@ -55,8 +55,19 @@ internal class TestCompanionSimulationTest
         await command.HandleCommandAsync(owner.Player, "/compa pega").ConfigureAwait(false);
         await Wait.UntilAsync(() => !owner.Player.IsAlive, "it didn't kill: " + owner.Health + "/" + owner.MaximumHealth + " target " + companion.Target + " " + companion.PlayerState.CurrentState + " dist " + companion.GetDistanceTo(owner.Player) + " | " + string.Join(" | ", owner.Messages), 30).ConfigureAwait(false);
 
-        // Calling it again replaces it with a new mirror, without doubles.
+        // Hurt while it is quiet, it dies with the next blow.
         await owner.WaitRespawnAsync().ConfigureAwait(false);
+        await command.HandleCommandAsync(owner.Player, "/compa quieto").ConfigureAwait(false);
+        await owner.ApproachAsync(companion).ConfigureAwait(false);
+        for (var i = 0; i < 20 && companion.Attributes![GameLogic.Attributes.Stats.CurrentHealth] > 1; i++)
+        {
+            await owner.AttackAsync(companion).ConfigureAwait(false);
+            await Task.Delay(800).ConfigureAwait(false);
+        }
+
+        Assert.That(companion.Attributes![GameLogic.Attributes.Stats.CurrentHealth], Is.LessThanOrEqualTo(1), "still tough");
+
+        // Calling it again replaces it with a new mirror, without doubles.
         await command.HandleCommandAsync(owner.Player, "/compa fuera").ConfigureAwait(false);
         await command.HandleCommandAsync(owner.Player, "/compa").ConfigureAwait(false);
         Assert.That(TestCompanion.Of(this._world.Context), Is.Not.Null.And.Not.SameAs(companion), string.Join(" | ", owner.Messages));

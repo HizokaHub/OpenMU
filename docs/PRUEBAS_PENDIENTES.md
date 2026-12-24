@@ -43,9 +43,12 @@ Con un personaje GM, fuera del MOBA: `/compa` lo crea igual a ti (clase, nivel, 
 
 - [x] Intercambio (dar y recibir objetos y zen; cancelar) — visto bien el 23/12 (zen y cancelar)
 - [x] Grupo (invitar, lista, experiencia, salir) — visto bien el 23/12
-- [ ] PK: matarlo, defensa propia, color del nombre y que se borre con el tiempo
-- [ ] Duelo
+- [ ] PK: matarlo tú, color de tu nombre y que se borre con el tiempo
+- [x] PK: que Compa te mate (visto con el bot el 23/12: nombre de Compa naranja, zen perdido exacto 3 %)
+- [x] Duelo (visto con el bot el 23/12: invitación, Coliseo, marcador, se cancela si el rival sale). Falta una partida completa
 - [ ] Gremio (crear, invitarlo, expulsarlo)
+
+Visto y sin cambiar (23/12): en inglés «You got killed by…», «Self defense is initiated…», «entered the game», «The battle begins in N seconds», «You already reached maximum Level.» (se repite mucho); «Self defense of X against  diminishes» sale sin nombre si el otro ya se fue; «El duelo ha sido cancelado» sale dos veces.
 
 ## 1. Lo de hoy (empezar por aquí)
 
