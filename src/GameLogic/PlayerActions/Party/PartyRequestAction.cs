@@ -51,7 +51,7 @@ public class PartyRequestAction
             return;
         }
 
-        if (toRequest is Offline.OfflinePlayer)
+        if (toRequest is Offline.OfflinePlayer and not MuNormal.TestCompanion)
         {
             if (await PartyRequestHandler.TryAutoAcceptPartyRequestAsync(toRequest, player).ConfigureAwait(false))
             {

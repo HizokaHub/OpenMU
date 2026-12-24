@@ -37,6 +37,16 @@ Las casillas de abajo siguen sin marcar a propósito: **las marcas las pones tú
 
 **Visto y no cambiado:** en Selupan las arañas de los huevos se acumulan sin tope si nadie las mata (51 en la prueba); al caer Selupan salen dos avisos casi iguales.
 
+## Con Compa (el segundo jugador)
+
+Con un personaje GM, fuera del MOBA: `/compa` lo crea igual a ti (clase, nivel, stats y equipo). `/compa ven` lo trae; `pega` te ataca hasta matarte; `quieto` para; `grupo`, `trato` y `duelo` te lo piden a ti; `fuera` lo saca. Acepta solo lo que tú le pidas (grupo, intercambio, duelo, gremio).
+
+- [ ] Intercambio (dar y recibir objetos y zen; cancelar)
+- [ ] Grupo (invitar, lista, experiencia, salir)
+- [ ] PK: matarlo, defensa propia, color del nombre y que se borre con el tiempo
+- [ ] Duelo
+- [ ] Gremio (crear, invitarlo, expulsarlo)
+
 ## 1. Lo de hoy (empezar por aquí)
 
 - [ ] PK del MOBA: 3 muertes de campeones sin morir = nombre amarillo, 5 = naranja, 7 = rojo

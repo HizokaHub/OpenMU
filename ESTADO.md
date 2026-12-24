@@ -32,6 +32,7 @@
 - Pruebas correctas: 1503 (todo junto). Nada probado en juego (el usuario avisará cuándo lo hace).
 
 ## Pendiente, en orden
+0. **Revisar junto al usuario** con `/compa` (segundo jugador de pruebas, `MuNormal/TestCompanion.cs`; lista en `docs/PRUEBAS_PENDIENTES.md` «Con Compa»). Orden: lo de dos personas, luego jefes.
 0. Servidor compilado y reiniciado el 2026-12-23 con los arreglos de PK, zen de intercambios, PK por invocación y aviso de Kundun (arrancar con `tools\iniciar-todo.ps1`). Falta probarlos en juego. Bots de prueba en `tests/MUnique.OpenMU.Tests/Simulation`; detalle al principio de `docs/PRUEBAS_PENDIENTES.md`.
 **Lista completa de pruebas en juego:** `docs/PRUEBAS_PENDIENTES.md` (marcar ahí lo que se vaya viendo).
 **Revisión con el bot (2026-12-22 noche):** hecha (jefes, MU normal y partida MOBA de una persona). Detalle y lo no probado al principio de `docs/PRUEBAS_PENDIENTES.md`. Servidor reiniciado con los cambios; los cambios de cliente están compilados en `mu-main` y **sin publicar**.
