@@ -35,6 +35,8 @@ public sealed class TestCompanion : OfflinePlayer
 
     private const uint OfferedZen = 100_000;
 
+    private const int BlowsToKill = 8;
+
     private static readonly ConcurrentDictionary<IGameContext, TestCompanion> Companions = new();
 
     private readonly CancellationTokenSource _stop = new();
@@ -303,6 +305,13 @@ public sealed class TestCompanion : OfflinePlayer
         }
 
         await new HitAction().HitAsync(this, target, 0x78, this.GetDirectionTo(target)).ConfigureAwait(false);
+
+        // A mirror without skills only tickles an equipped player who regenerates: each blow also takes a fixed part
+        // of the life, so that the death which is to be tested comes in a few seconds.
+        if (target.IsAlive && !target.IsAtSafezone())
+        {
+            await target.ApplyBleedingDamageAsync(this, (uint)(target.Attributes![Stats.MaximumHealth] / BlowsToKill)).ConfigureAwait(false);
+        }
     }
 
     /// <summary>

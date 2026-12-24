@@ -34,7 +34,7 @@ internal class TestCompanionSimulationTest
     [Test]
     public async Task CompanionDoesItsPartAsync()
     {
-        var owner = await this._world.AddBotAsync("Dueno", strength: 2000, vitality: 200).ConfigureAwait(false);
+        var owner = await this._world.AddBotAsync("Dueno", strength: 100, vitality: 8000, agility: 8000).ConfigureAwait(false);
         var command = new TestCompanionChatCommandPlugIn();
         await command.HandleCommandAsync(owner.Player, "/compa").ConfigureAwait(false);
 
