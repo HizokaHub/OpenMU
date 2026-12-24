@@ -41,7 +41,7 @@ Las casillas de abajo siguen sin marcar a propósito: **las marcas las pones tú
 
 Con un personaje GM, fuera del MOBA: `/compa` lo crea igual a ti (clase, nivel, stats y equipo). `/compa ven` lo trae; `pega` te ataca hasta matarte; `quieto` para; `grupo`, `trato` y `duelo` te lo piden a ti; `fuera` lo saca. Acepta solo lo que tú le pidas (grupo, intercambio, duelo, gremio).
 
-- [ ] Intercambio (dar y recibir objetos y zen; cancelar)
+- [x] Intercambio (dar y recibir objetos y zen; cancelar) — visto bien el 23/12 (zen y cancelar)
 - [ ] Grupo (invitar, lista, experiencia, salir)
 - [ ] PK: matarlo, defensa propia, color del nombre y que se borre con el tiempo
 - [ ] Duelo
