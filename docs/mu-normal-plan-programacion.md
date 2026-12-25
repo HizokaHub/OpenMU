@@ -196,7 +196,7 @@ Con lo decidido (poción 5 % por segundo, cura y buffs completos), en 11 de 49 c
 
 ### 6.7 Fórmulas de combate y tabla de monstruos (2026-12-17)
 
-Programado en `MuNormalCombat`, **apagado**: se enciende en el panel (regla del MU normal, «Use the new combat formulas») y reiniciando. No cambia el MOBA. Sin probar en juego.
+Programado en `MuNormalCombat`, **apagado**: se enciende en el panel (regla del MU normal, «Use the new combat formulas») y reiniciando. No cambia el MOBA. Sin probar en juego. **Encendido en la base de este servidor el 2026-12-25**; monstruos sin probar en juego.
 
 **Lo que decidí (se puede cambiar, casi todo en el panel):**
 - Daño = 12.500 × curva(stat principal) × (1 + curva(segundo)) × (1 + calidad del arma). Calidad = (nivel de caída + 4 × nivel +N, + 10 si es excelente) / 200.
