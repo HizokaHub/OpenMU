@@ -1,6 +1,6 @@
 # Estado del MOBA y del MU normal (para retomar)
 
-> **25/12 — Balance por duelos en vivo (MU normal):** tabla de daño nueva (cada clase gana 40-60 %, duelos de 18-19 s), sin requisito de energía y golpe repartido en habilidades de área; ver `docs/mu-normal-duelos-en-vivo.md`. Falta: reiniciar el servidor y publicar el cliente (preguntar).
+> **25/12 — Balance por duelos en vivo (MU normal):** tabla de daño nueva (cada clase gana 40-60 %, duelos de 18-19 s), sin requisito de energía y golpe repartido en habilidades de área; ver `docs/mu-normal-duelos-en-vivo.md`. En marcha: servidor reiniciado y cliente 2612251323 publicado. Sin probar en juego.
 
 **Conversación nueva: lee solo este archivo.** `GAMEDESIGN.md` pesa 1 MB: no leerlo entero, buscar (Grep) la parte que haga falta. Al terminar una tarea, actualizar este archivo (dejarlo corto: quitar lo que ya no sirva).
 
