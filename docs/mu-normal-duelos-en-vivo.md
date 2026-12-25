@@ -33,6 +33,10 @@ Meta: ninguna gana más de 60 y el duelo dura 17 s o más. 672 duelos por nivel.
 
 Es el total de cada clase contra las otras seis. En un cruce suelto puede haber más diferencia.
 
+## Actualización del 25/12 (noche): equipo de la simulación y un solo golpe
+
+La tabla de arriba es la anterior. La actual se ajustó con el equipo que consigue un jugador (`tools/mu_sim/equipo.py`), todos los buffs propios en todo nivel, DK con combo y Summoner con maldiciones. 18 niveles, 128 duelos por cruce: cada clase gana entre 40 y 62 %, duelos de 17 a 19 s, 6 cruces de 378 pasan de 70 %. Con el set +15 (`EQUIPO15=1`) en 132 resets no queda parejo: Dk 28 %, Dl 72 %, Rf 64 %.
+
 ## Cómo ajustar de nuevo
 
 ```powershell
