@@ -41,6 +41,20 @@ La tabla de arriba es la anterior. La actual se ajustó con el equipo que consig
 
 Además de la tabla, `MuNormalDuelTable.TopGear` corrige cada cruce según cuánto sube el equipo de los dos entre +4 y +15 (promedio de armadura y arma). Vale desde 70 resets, con una fila por 70, 80, 90 y 132. Con todo +15 cada clase gana 43-58 % entre 60 y 132 resets (110 resets: 45-55 %). Ajustar: `EQUIPO15=1 mu_medicion vivo-ajustar-equipo 64 6 <reset:nivel>` por cada fila.
 
+## Duelos por equipos (25/12)
+
+`mu_medicion equipos <duelos> [reset:nivel] [--sin-compartir] [--tamanos 2,3,4,5]`: todos los cruces de equipos de razas distintas, en party, pegando al enemigo con menos vida. % de victorias de los equipos que tienen la clase:
+
+| Full (132 resets), 5v5 | Dw | Dk | Elf | Mg | Dl | Sum | Rf |
+|---|---|---|---|---|---|---|---|
+| con buffs compartidos | 95 | 67 | 61 | 23 | 18 | 42 | 44 |
+| sin compartir | 49 | 71 | 50 | 53 | 40 | 42 | 45 |
+
+- El Soul Barrier compartido decide el duelo (el Dw pasa de 49 a 95 %). A 8 resets decide el Dk (99 %, Swell Life).
+- Electric Spike quita 20 % de vida a toda la party en cada uso: en estas pruebas el Dl usa Fire Burst.
+- Las habilidades de área golpean también a los compañeros: 1-5 % de las muertes las causa uno del propio equipo.
+- Cerca de 1,5 % de los duelos se perdió por «Collection was modified» (sin investigar).
+
 ## Cómo ajustar de nuevo
 
 ```powershell
