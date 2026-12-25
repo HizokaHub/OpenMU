@@ -235,6 +235,8 @@ Programado en `MuNormalCombat`, **apagado**: se enciende en el panel (regla del 
 
 Los monstruos de Raklion pegan más lento que los de Vulcanus, por eso se aguanta más. En Aida un personaje lleno mata de un golpe y no muere: ahí se resetea rápido; los fuertes son para el botín. Las pociones todavía no están programadas.
 
+**25/12:** el golpe de los mapas fuertes bajó de 30.000 a **9.000** (pedido del usuario: que un personaje lleno cace solo). Medido con `mu_medicion caza`: con 132 resets no muere nadie contra 8 monstruos (contra 12, ≈1 de cada 5); con 70 resets muere el 7 %, con 50 el 64 %.
+
 ### 6.9 Buffs y combo (2026-12-17)
 
 Programado en `MuNormalBuffs` y `MuNormalCombo`; solo corre con «Use the new combat formulas». No toca el MOBA. Sin probar en juego.

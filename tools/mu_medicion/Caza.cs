@@ -33,9 +33,10 @@ internal static class Caza
 
     private static readonly SemaphoreSlim Building = new(1, 1);
 
-    public static async Task RunAsync(GameConfiguration configuration, GameContext gameContext, MapInitializer initializer, int seconds, int atOnce, int perBot, bool onlyStrong)
+    public static async Task RunAsync(GameConfiguration configuration, GameContext gameContext, MapInitializer initializer, int seconds, int atOnce, int perBot, bool onlyStrong, float? strongDamage = null)
     {
         var rules = LiveDuels.SetUp(gameContext);
+        rules.StrongMonsterDamage = strongDamage ?? rules.StrongMonsterDamage;
         var potion = rules.PotionHealPercent / 100;
         var results = new ConcurrentBag<Result>();
         var errors = new ConcurrentQueue<string>();

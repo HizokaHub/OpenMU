@@ -99,7 +99,7 @@ if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar" or "vivo-afinar" or "
     {
         var at = Array.IndexOf(args, "--segundos");
         var many = Array.IndexOf(args, "--a-la-vez");
-        await Caza.RunAsync(configuration, gameContext, realInitializer, at >= 0 ? int.Parse(args[at + 1]) : 45, many >= 0 ? int.Parse(args[many + 1]) : 200, Array.IndexOf(args, "--monstruos") is var per and >= 0 ? int.Parse(args[per + 1]) : 8, args.Contains("--fuertes"));
+        await Caza.RunAsync(configuration, gameContext, realInitializer, at >= 0 ? int.Parse(args[at + 1]) : 45, many >= 0 ? int.Parse(args[many + 1]) : 200, Array.IndexOf(args, "--monstruos") is var per and >= 0 ? int.Parse(args[per + 1]) : 8, args.Contains("--fuertes"), Array.IndexOf(args, "--dano") is var dmg and >= 0 ? float.Parse(args[dmg + 1]) : null);
         return 0;
     }
 

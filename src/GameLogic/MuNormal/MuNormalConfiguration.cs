@@ -718,8 +718,8 @@ public class MuNormalConfiguration
 
     /// <summary>
     /// Gets or sets the damage per hit of the monsters of the strong maps, before defense. A full character
-    /// takes 40 % of it, which is 12.000.
+    /// takes 40 % of it, which is 3.600: alone against 8 it survives.
     /// </summary>
     [Display(Name = "Strong maps: monster damage")]
-    public float StrongMonsterDamage { get; set; } = 30000;
+    public float StrongMonsterDamage { get; set; } = 9000;
 }
