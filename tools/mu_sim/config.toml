@@ -4,8 +4,10 @@
 #         [S]    = supuesto del simulador (sin medir en el juego). Cambiarlo y volver a correr.
 
 [simulacion]
-dias = 180                       # [D spec §3]
-jugadores = 100                  # [D spec §1] se compara con 200
+dias = 90                        # pedido del 25/12: 3 meses
+jugadores = 100                  # al abrir
+jugadores_finales = 300          # llegan repartidos en los días de abajo (pedido del 25/12)
+dias_de_llegadas = 90
 semillas = [1, 2, 3]             # [S]
 dia_inicial_semana = 0           # 0 = lunes
 
@@ -68,51 +70,82 @@ horas_botin_completo = 10        # [D §59] horas de caza al día con joyas y ob
 botin_despues_del_tope = 0.15    # [D §59] después caen un 85 % menos (EXP y zen igual)
 copia_de_pares = 0.2             # [S] cuánto copia cada semana a quien avanza más
 
-# Zonas: nivel de monstruo (para la EXP), vida, defensa, escalón de objetos (§45).
+# Zonas como están en el servidor (25/12): tabla de monstruos de MuNormalConfiguration y mapas fuertes.
+# escalon = mejor set que puede caer ahí (nivel de caída de la armadura <= nivel del monstruo): 1 hasta 48 (sets de tienda),
+# 2 de 59 a 90, 3 de 100 a 126, 4 de 128 a 132, 5 Dragon Knight y similares (140). resets_min [S]: antes no se aguanta.
 [[zonas]]
 nombre = "Lorencia/Noria"
 nivel = 15
-vida = 700                       # [D §39]
-defensa = 0.05
+vida = 1100
+defensa = 0.07
 escalon = 1
+resets_min = 0
 [[zonas]]
 nombre = "Devias/Dungeon"
 nivel = 40
-vida = 1900
-defensa = 0.10
+vida = 2800
+defensa = 0.12
 escalon = 1
+resets_min = 0
 [[zonas]]
 nombre = "Lost Tower/Atlans"
 nivel = 60
-vida = 2900
-defensa = 0.15
+vida = 4400
+defensa = 0.17
 escalon = 2
+resets_min = 0
 [[zonas]]
 nombre = "Tarkan"
-nivel = 85
-vida = 4500
-defensa = 0.20
-escalon = 2
-[[zonas]]
-nombre = "Aida/Kanturu"
-nivel = 105
+nivel = 80
 vida = 10000
-defensa = 0.25
+defensa = 0.22
+escalon = 2
+resets_min = 0
+[[zonas]]
+nombre = "Aida/Kanturu bajo"
+nivel = 100
+vida = 18200
+defensa = 0.27
 escalon = 3
+resets_min = 0
 [[zonas]]
-nombre = "Karutan/Swamp"
-nivel = 118                      # [S]
-vida = 14000                     # [S] entre Aida y Raklion
-defensa = 0.28
+nombre = "Aida/Kanturu alto"
+nivel = 120
+vida = 26600
+defensa = 0.3
+escalon = 3
+resets_min = 0
+[[zonas]]
+nombre = "Kanturu profundo"
+nivel = 128
+vida = 29900
+defensa = 0.31
 escalon = 4
+resets_min = 0
 [[zonas]]
-nombre = "Raklion"
-nivel = 130                      # [S]
-vida = 19000                     # [D §39]
-defensa = 0.30
+nombre = "Karutan (fuerte)"
+nivel = 117
+vida = 390000
+defensa = 0.3
+escalon = 3
+resets_min = 40
+[[zonas]]
+nombre = "Swamp (fuerte)"
+nivel = 137
+vida = 390000
+defensa = 0.3
+escalon = 4
+resets_min = 40
+[[zonas]]
+nombre = "Raklion (fuerte)"
+nivel = 145
+vida = 390000
+defensa = 0.3
 escalon = 5
+resets_min = 40
 
 [jaulas]                          # [D §43]
+activas = false                   # 25/12: todavía no están programadas en el servidor
 rangos = [[1, 5], [6, 10], [11, 20], [21, 30], [31, 40], [41, 55], [56, 70], [71, 90], [91, 110], [111, 130]]
 fuerza = [1.7, 2.7, 3.9, 5.4, 6.9, 8.8, 10.2, 10.8, 11.0, 11.0]   # vida respecto de Raklion
 fuerza_super = 12.0               # [S] súper spot 131+

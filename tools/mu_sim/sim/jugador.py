@@ -1,5 +1,5 @@
 """Jugadores simulados: clase, VIP, personalidad, horario, aprendizaje."""
-from .objetos import Inventario
+from .objetos import Inventario, Pieza
 from .progresion import rango
 
 FRANJAS = [(9, 0.15), (14, 0.25), (18, 0.30), (21, 0.25), (1, 0.05)]   # hora de inicio preferida
@@ -36,6 +36,8 @@ class Jugador:
         self.minutos_caza_hoy = 0.0
         self.zen = 0.0
         self.inv = Inventario(config["sets"]["piezas"])
+        # kit de bienvenida (§6.15): set del primer escalón puesto, con suerte, +0
+        self.inv.piezas = [Pieza(1, False, True, 0) for _ in range(config["sets"]["piezas"])]
         self.valores = {}                                # aprendizaje: utilidad por minuto
         self.zona = None
         self.activo = True

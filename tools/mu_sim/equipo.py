@@ -8,8 +8,14 @@ puntos = [(0,50),(0,100),(0,150),(0,200),(0,250),(0,300),(0,350),(0,400),(1,200)
 fotos = collections.defaultdict(list)
 vistos = set()
 original = Mundo.cazar
-def cazar(self, j, *a, **k):
-    original(self, j, *a, **k)
+def cazar(self, j, minutos, *a):
+    while minutos > 0:  # de a 10 minutos, para ver los niveles del primer reset
+        paso = min(10, minutos)
+        minutos -= paso
+        original(self, j, paso, *a)
+        foto(self, j)
+
+def foto(self, j):
     if j.vip_pagado != 'gratis': return
     ahora = j.resets * 400 + j.nivel(self.prog)
     for r, n in puntos:

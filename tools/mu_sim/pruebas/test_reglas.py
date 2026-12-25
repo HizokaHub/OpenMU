@@ -76,7 +76,7 @@ class Progresion(unittest.TestCase):
             self.assertEqual(rango(resets, nivel), esperado)
 
     def test_jaulas_cierran_al_que_tiene_mas_resets(self):
-        prog = mundo().prog
+        prog = mundo(**{"jaulas.activas": True}).prog
         nombres = lambda r: [z.nombre for z in prog.zonas_posibles(r)]
         self.assertIn("Jaula 11-20", nombres(15))
         self.assertNotIn("Jaula 6-10", nombres(15))

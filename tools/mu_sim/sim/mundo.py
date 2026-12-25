@@ -550,10 +550,12 @@ class Mundo:
                 j.dia_salida = self.dia
 
     def _entradas_nuevas(self):
-        a = self.config["abandono"]
-        self.nuevos_pendientes += a["nuevos_por_semana"] * self.config["simulacion"]["jugadores"]
-        while self.nuevos_pendientes >= 1:
-            self.nuevos_pendientes -= 1
+        """Llegan parejo desde la población inicial hasta la final. Se llama al cerrar cada semana."""
+        sim = self.config["simulacion"]
+        inicial = sim["jugadores"]
+        avance = min(1.0, (self.dia + 1) / sim["dias_de_llegadas"])
+        total = inicial + round((sim["jugadores_finales"] - inicial) * avance)
+        while len(self.jugadores) < total:
             self.jugadores.append(Jugador(len(self.jugadores), self.config, self.rng, self.prog,
                                           dia_ingreso=self.dia + 1, nuevo=True))
 
@@ -565,6 +567,8 @@ class Mundo:
             self.jugar_dia()
             if dia % 7 == 6:
                 self.cerrar_semana(dia // 7 + 1)
+        self.dia = dias - 1
+        self._entradas_nuevas()  # los que faltan de la última semana incompleta
         resultado = self.metricas.resultado()
         resultado["mercado_volumen"] = dict(self.mercado.volumen)
         resultado["jugadores"] = [{

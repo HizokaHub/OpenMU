@@ -72,7 +72,7 @@ class Progresion:
         # zen por muerte = factor × EXP base: así un reset gratis deja «por_reset» de zen.
         self.factor_zen = config["zen"]["por_reset"] * p["exp_normal"] / self.exp_de_un_reset
         self._acumulado = {}
-        self.zonas = [Zona(z["nombre"], z["nivel"], z["vida"], z["defensa"], z["escalon"])
+        self.zonas = [Zona(z["nombre"], z["nivel"], z["vida"], z["defensa"], z["escalon"], resets_min=z.get("resets_min", 0))
                       for z in config["zonas"]]
         self.zona_alta = self.zonas[-1]
         self.jaulas = self._crear_jaulas()
@@ -180,8 +180,8 @@ class Progresion:
 
         Quien tiene MÁS resets que el rango de una jaula no puede entrar (§43).
         """
-        posibles = list(self.zonas)
-        mias = [j for j in self.jaulas if resets <= j.resets_max]
+        posibles = [z for z in self.zonas if resets >= z.resets_min]
+        mias = [j for j in self.jaulas if resets <= j.resets_max] if self.c["jaulas"]["activas"] else []
         if mias and resets >= 1:
             posibles.append(mias[0])
         if dueno_castillo:
