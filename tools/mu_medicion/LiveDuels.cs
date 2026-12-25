@@ -1,4 +1,4 @@
-// "vivo <duelos por cruce> [reset:nivel ...]": bots de cada clase se pelean en tiempo real con las habilidades del juego.
+﻿// "vivo <duelos por cruce> [reset:nivel ...]": bots de cada clase se pelean en tiempo real con las habilidades del juego.
 // A diferencia de "verificar", cada golpe pasa por la accion real de la habilidad (fallos, efectos, mana, mascotas,
 // reglas entre jugadores). Siguen siendo supuestos: 1,2 ataques por segundo, sin combo, sin moverse y la pocion del 1 %.
 using System.Collections.Concurrent;
@@ -151,11 +151,69 @@ internal static class LiveDuels
         }
     }
 
+    /// <summary>Ajusta la correccion del equipo +15 (49 factores, clase contra clase) con duelos en vivo; necesita EQUIPO15=1.</summary>
+    public static async Task CalibrateGearAsync(GameConfiguration configuration, GameContext gameContext, int duels, int rounds, IReadOnlyList<(int Resets, int Level)> points, int atOnce, string file)
+    {
+        const double TargetSeconds = 19.0;
+        var rules = SetUp(gameContext);
+        var count = Calibration.Names.Length;
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        var start = File.Exists(file) ? await File.ReadAllTextAsync(file) : string.Empty;
+        var factors = start.Length == 0 ? Enumerable.Repeat(1.0, count * count).ToArray() : start.Split(',').Select(v => double.Parse(v, culture)).ToArray();
+        string Write() => string.Join(',', factors.Select(f => f.ToString("0.####", culture)));
+
+        for (var round = 1; round <= rounds; round++)
+        {
+            rules.TopGearDuelTable = "1:1:" + Write();
+            var results = await BatchAsync(configuration, gameContext, duels, points, atOnce);
+            var damping = round <= rounds / 2 ? 0.7 : 0.4;
+            var changes = Enumerable.Range(0, count).Select(_ => new List<double>()).ToArray();
+            foreach (var cross in results.GroupBy(r => (r.A, r.B)))
+            {
+                var wins = cross.Average(r => r.Win);
+                var seconds = cross.Sum(r => r.Seconds);
+
+                void Correct(int attacker, int defender, double part, double won)
+                {
+                    var rate = Math.Max(0.005, part / seconds);
+                    var wanted = ((1 / TargetSeconds) + PotionShare) / (rate + PotionShare);
+                    var change = Math.Clamp(Math.Pow(wanted, damping), 0.6, 1.6) * (1 - (0.08 * damping * (won - 0.5)));
+                    var index = (attacker * count) + defender;
+                    factors[index] = Math.Clamp(factors[index] * change, 0.3, 2.5);
+                    changes[attacker].Add(change);
+                }
+
+                Correct(cross.Key.A, cross.Key.B, cross.Sum(r => r.PartA), wins);
+                Correct(cross.Key.B, cross.Key.A, cross.Sum(r => r.PartB), 1 - wins);
+            }
+
+            for (var i = 0; i < count; i++)
+            {
+                if (changes[i].Count > 0)
+                {
+                    factors[(i * count) + i] *= Math.Exp(changes[i].Average(Math.Log));
+                }
+            }
+
+            await File.WriteAllTextAsync(file, Write());
+            var ordered = results.Select(r => r.Seconds).Order().ToList();
+            var perClass = Enumerable.Range(0, count).Select(i => results.Where(r => r.A == i || r.B == i).Select(r => r.A == i ? r.Win : 1 - r.Win).Average()).ToList();
+            Console.WriteLine($"vuelta {round}/{rounds}: {results.Count} duelos; mediano {ordered[ordered.Count / 2]:0.0} s; "
+                              + string.Join(' ', perClass.Select((w, i) => $"{Calibration.Names[i]} {100 * w:0}")));
+            PrintErrors();
+        }
+    }
+
     internal static MuNormalConfiguration SetUp(GameContext gameContext)
     {
         gameContext.PlugInManager.ActivatePlugIn(typeof(MuNormalFeaturePlugIn));
         var feature = gameContext.FeaturePlugIns.GetPlugIn<MuNormalFeaturePlugIn>() ?? throw new InvalidOperationException("sin reglas del MU normal");
         var rules = new MuNormalConfiguration { UseStatCurve = true, JournalDirectory = string.Empty, BossRooms = false };
+        if (Environment.GetEnvironmentVariable("SIN_CORRECCION") == "1")
+        {
+            rules.TopGearDuelTable = string.Empty;
+        }
+
         feature.Configuration = rules;
         return rules;
     }

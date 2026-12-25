@@ -621,6 +621,13 @@ public class MuNormalConfiguration
     public string DuelTable { get; set; } = MuNormalDuelTable.Default;
 
     /// <summary>
+    /// Gets or sets the correction of the duels between players with everything at +15, in the format of
+    /// <see cref="DuelTable"/> (the length is not used). With less gear only part of it applies.
+    /// </summary>
+    [Display(Name = "Duel correction for +15 gear", Description = "Rows as in the duel balance table. Empty: no correction.")]
+    public string TopGearDuelTable { get; set; } = MuNormalDuelTable.TopGear;
+
+    /// <summary>
     /// Gets or sets the most damage which all pets together add.
     /// </summary>
     [Display(Name = "Pets: most added damage")]

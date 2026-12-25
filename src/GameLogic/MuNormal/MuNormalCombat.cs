@@ -143,8 +143,9 @@ public static class MuNormalCombat
     /// <param name="defenderClass">The class number of the defender.</param>
     /// <param name="attackerProgress">The progress of the attacker: resets * 400 + level.</param>
     /// <param name="defenderProgress">The progress of the defender.</param>
+    /// <param name="gearShare">How far the gear of both is between the usual one (0) and everything at +15 (1).</param>
     /// <returns>The factor; 1 without a table.</returns>
-    public static double GetDuelFactor(MuNormalConfiguration rules, byte attackerClass, byte defenderClass, double attackerProgress, double defenderProgress)
+    public static double GetDuelFactor(MuNormalConfiguration rules, byte attackerClass, byte defenderClass, double attackerProgress, double defenderProgress, double gearShare = 0)
     {
         var table = DuelTables.GetOrAdd(rules.DuelTable ?? string.Empty, ParseDuelTable);
         if (table.Length == 0)
@@ -153,8 +154,34 @@ public static class MuNormalCombat
         }
 
         var pair = ((int)GetFamily(attackerClass) * ClassCount) + (int)GetFamily(defenderClass);
-        return Interpolate(table, (attackerProgress + defenderProgress) / 2, row => row.Length)
-               * Interpolate(table, attackerProgress, row => row.Pairs[pair]);
+        var factor = Interpolate(table, (attackerProgress + defenderProgress) / 2, row => row.Length)
+                     * Interpolate(table, attackerProgress, row => row.Pairs[pair]);
+        var topGear = gearShare > 0 ? DuelTables.GetOrAdd(rules.TopGearDuelTable ?? string.Empty, ParseDuelTable) : [];
+        return topGear.Length == 0
+            ? factor
+            : factor * Math.Pow(Interpolate(topGear, (attackerProgress + defenderProgress) / 2, row => row.Pairs[pair]), Math.Min(gearShare, 1));
+    }
+
+    /// <summary>
+    /// Gets how far the armor and the weapons of a player are between the usual level (+4 or less, 0) and +15 (1).
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>The share.</returns>
+    public static double GetGearShare(Player player)
+    {
+        var total = 0;
+        var count = 0;
+        foreach (var item in player.Inventory?.EquippedItems ?? [])
+        {
+            // Armor and weapons; ammunition doesn't count.
+            if (item.Definition is { } definition && definition.Group <= 11 && !(definition.Group == 4 && definition.Number is 7 or 15))
+            {
+                total += item.Level;
+                count++;
+            }
+        }
+
+        return count == 0 ? 0 : Math.Clamp((((double)total / count) - 4) / 11, 0, 1);
     }
 
     /// <summary>

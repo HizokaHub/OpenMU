@@ -1031,7 +1031,8 @@ public static class AttackableExtensions
                 (byte)attackerPlayer.SelectedCharacter!.CharacterClass!.Number,
                 (byte)defenderPlayer.SelectedCharacter!.CharacterClass!.Number,
                 (attackerPlayer.Attributes![Stats.Resets] * 400) + attackerPlayer.Attributes[Stats.Level],
-                (defenderPlayer.Attributes![Stats.Resets] * 400) + defenderPlayer.Attributes[Stats.Level]);
+                (defenderPlayer.Attributes![Stats.Resets] * 400) + defenderPlayer.Attributes[Stats.Level],
+                (MuNormal.MuNormalCombat.GetGearShare(attackerPlayer) + MuNormal.MuNormalCombat.GetGearShare(defenderPlayer)) / 2);
             if (attackerPlayer.SelectedCharacter!.CharacterClass!.Number / 4 == 5)
             {
                 damage *= rules.SummonerDuelFactor;

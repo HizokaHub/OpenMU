@@ -204,8 +204,8 @@ internal static class Calibration
             _ => (140, 4, 2, 4),
         };
 
-        // EQUIPO15=1: el mejor caso del nivel full, todo en +15.
-        if (progress >= 28000 && Environment.GetEnvironmentVariable("EQUIPO15") == "1")
+        // EQUIPO15=1: todo en +15, con cinco piezas excelentes.
+        if (Environment.GetEnvironmentVariable("EQUIPO15") == "1")
         {
             (itemLevel, excellent) = (15, 5);
         }

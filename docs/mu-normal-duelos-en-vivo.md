@@ -37,6 +37,10 @@ Es el total de cada clase contra las otras seis. En un cruce suelto puede haber 
 
 La tabla de arriba es la anterior. La actual se ajustó con el equipo que consigue un jugador (`tools/mu_sim/equipo.py`), todos los buffs propios en todo nivel, DK con combo y Summoner con maldiciones. 18 niveles, 128 duelos por cruce: cada clase gana entre 40 y 62 %, duelos de 17 a 19 s, 6 cruces de 378 pasan de 70 %. Con el set +15 (`EQUIPO15=1`) en 132 resets no queda parejo: Dk 28 %, Dl 72 %, Rf 64 %.
 
+## Corrección para equipo +15 (25/12)
+
+Además de la tabla, `MuNormalDuelTable.TopGear` corrige cada cruce según cuánto sube el equipo de los dos entre +4 y +15 (promedio de armadura y arma). Vale desde 70 resets, con una fila por 70, 80, 90 y 132. Con todo +15 cada clase gana 43-58 % entre 60 y 132 resets (110 resets: 45-55 %). Ajustar: `EQUIPO15=1 mu_medicion vivo-ajustar-equipo 64 6 <reset:nivel>` por cada fila.
+
 ## Cómo ajustar de nuevo
 
 ```powershell

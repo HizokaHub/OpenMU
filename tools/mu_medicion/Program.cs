@@ -81,7 +81,7 @@ if (args.ElementAtOrDefault(0) is "calibrar" or "verificar")
     return 0;
 }
 
-if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar" or "vivo-afinar" or "caza")
+if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar" or "vivo-afinar" or "vivo-ajustar-equipo" or "caza")
 {
     // Con los datos que el servidor del MU normal tiene aplicados.
     foreach (var update in new MUnique.OpenMU.Persistence.Initialization.Updates.UpdatePlugInBase[]
@@ -114,6 +114,12 @@ if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar" or "vivo-afinar" or "
 
     var option = Array.IndexOf(args, "--a-la-vez");
     var atOnce = option >= 0 ? int.Parse(args[option + 1]) : 4000;
+    if (args[0] == "vivo-ajustar-equipo")
+    {
+        await LiveDuels.CalibrateGearAsync(configuration, gameContext, int.Parse(args[1]), int.Parse(args[2]), points, atOnce, "duel_gear_vivo.txt");
+        return 0;
+    }
+
     if (args[0] is "vivo-ajustar" or "vivo-afinar")
     {
         var fine = args[0] == "vivo-afinar";
