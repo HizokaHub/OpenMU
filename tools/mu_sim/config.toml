@@ -72,7 +72,7 @@ copia_de_pares = 0.2             # [S] cuánto copia cada semana a quien avanza 
 
 # Zonas como están en el servidor (25/12): tabla de monstruos de MuNormalConfiguration y mapas fuertes.
 # escalon = mejor set que puede caer ahí (nivel de caída de la armadura <= nivel del monstruo): 1 hasta 48 (sets de tienda),
-# 2 de 59 a 90, 3 de 100 a 126, 4 de 128 a 132, 5 Dragon Knight y similares (140). resets_min [S]: antes no se aguanta.
+# 2 de 59 a 90, 3 de 100 a 126, 4 de 128 a 132, 5 Dragon Knight y similares (140). resets_min medido con "mu_medicion caza" (25/12): antes de 70 resets se muere.
 [[zonas]]
 nombre = "Lorencia/Noria"
 nivel = 15
@@ -128,21 +128,21 @@ nivel = 117
 vida = 390000
 defensa = 0.3
 escalon = 3
-resets_min = 40
+resets_min = 70
 [[zonas]]
 nombre = "Swamp (fuerte)"
 nivel = 137
 vida = 390000
 defensa = 0.3
 escalon = 4
-resets_min = 40
+resets_min = 70
 [[zonas]]
 nombre = "Raklion (fuerte)"
 nivel = 145
 vida = 390000
 defensa = 0.3
 escalon = 5
-resets_min = 40
+resets_min = 70
 
 [jaulas]                          # [D §43]
 activas = false                   # 25/12: todavía no están programadas en el servidor

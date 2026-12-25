@@ -151,7 +151,7 @@ internal static class LiveDuels
         }
     }
 
-    private static MuNormalConfiguration SetUp(GameContext gameContext)
+    internal static MuNormalConfiguration SetUp(GameContext gameContext)
     {
         gameContext.PlugInManager.ActivatePlugIn(typeof(MuNormalFeaturePlugIn));
         var feature = gameContext.FeaturePlugIns.GetPlugIn<MuNormalFeaturePlugIn>() ?? throw new InvalidOperationException("sin reglas del MU normal");
@@ -383,7 +383,7 @@ internal static class LiveDuels
         }
     }
 
-    private static async Task PerformAsync(OfflinePlayer bot, OfflinePlayer target, Skill skill)
+    internal static async Task PerformAsync(OfflinePlayer bot, IAttackable target, Skill skill)
     {
         bot.Rotation = bot.GetDirectionTo(target);
         if (skill.SkillType is SkillType.AreaSkillAutomaticHits or SkillType.AreaSkillExplicitTarget or SkillType.AreaSkillExplicitHits)
@@ -397,7 +397,7 @@ internal static class LiveDuels
         await strategy.PerformSkillAsync(bot, target, (ushort)skill.Number);
     }
 
-    private static async Task<Fighter> CreateAsync(GameConfiguration configuration, GameContext gameContext, int family, int resets, int level, GameMapDefinition map, Point point)
+    internal static async Task<Fighter> CreateAsync(GameConfiguration configuration, GameContext gameContext, int family, int resets, int level, GameMapDefinition map, Point point)
     {
         var progress = (resets * 400) + level;
         var name = "V" + Interlocked.Increment(ref created);
@@ -502,7 +502,7 @@ internal static class LiveDuels
 
     private sealed record Result(int Resets, int Level, int A, int B, double Win, double Seconds, double PartA, double PartB, double RateA, double RateB);
 
-    private sealed record Fighter(OfflinePlayer Bot, Skill Skill, Skill[] Curses, bool HasRaven) : IAsyncDisposable
+    internal sealed record Fighter(OfflinePlayer Bot, Skill Skill, Skill[] Curses, bool HasRaven) : IAsyncDisposable
     {
         public int Casts { get; set; }
 

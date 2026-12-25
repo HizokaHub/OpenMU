@@ -1,0 +1,2017 @@
+resets;nivel;mapa;monstruo;nivel_monstruo;clase;segundos;muertos;murio;vida_minima
+0;50;0;Elite Bull Fighter;12;Dw;45.0;14;0;0.95
+0;50;0;Elite Bull Fighter;12;Rf;45.0;14;0;0.96
+0;50;0;Elite Bull Fighter;12;Dk;45.0;11;0;0.96
+0;50;0;Elite Bull Fighter;12;Dl;45.0;16;0;0.95
+0;50;0;Elite Bull Fighter;12;Sum;45.0;15;0;0.85
+0;50;0;Elite Bull Fighter;12;Elf;45.0;19;0;0.95
+0;50;0;Elite Bull Fighter;12;Mg;45.0;15;0;0.95
+0;50;1;Hell Spider;40;Rf;45.0;5;0;0.89
+0;50;1;Hell Spider;40;Dk;45.0;4;0;0.89
+0;50;1;Hell Spider;40;Mg;45.0;5;0;0.86
+0;50;1;Hell Spider;40;Dw;45.0;4;0;0.91
+0;50;1;Hell Spider;40;Sum;45.0;5;0;0.28
+0;50;1;Hell Spider;40;Elf;45.0;5;0;0.79
+0;50;1;Hell Spider;40;Dl;45.0;5;0;0.83
+0;50;2;Assassin;26;Mg;45.0;9;0;0.95
+0;50;2;Assassin;26;Dk;45.0;6;0;0.95
+0;50;2;Assassin;26;Dw;45.0;8;0;0.94
+0;50;2;Assassin;26;Sum;45.0;8;0;0.84
+0;50;2;Assassin;26;Dl;45.0;8;0;0.92
+0;50;2;Assassin;26;Rf;45.0;8;0;0.94
+0;50;2;Assassin;26;Elf;45.0;10;0;0.92
+0;50;4;Death Cow;57;Dw;45.0;3;0;0.75
+0;50;4;Death Cow;57;Mg;45.0;3;0;0.76
+0;50;4;Death Cow;57;Sum;45.0;3;0;0.35
+0;50;4;Death Cow;57;Dk;45.0;2;0;0.92
+0;50;4;Death Cow;57;Dl;45.0;3;0;0.48
+0;50;4;Death Cow;57;Elf;45.0;5;0;0.52
+0;50;4;Death Cow;57;Rf;45.0;3;0;0.73
+0;50;7;Great Bahamut;66;Dk;45.0;2;0;0.88
+0;50;7;Great Bahamut;66;Rf;45.0;2;0;0.43
+0;50;7;Great Bahamut;66;Sum;15.0;0;1;0.00
+0;50;7;Great Bahamut;66;Mg;45.0;2;0;0.52
+0;50;7;Great Bahamut;66;Elf;36.7;2;1;0.00
+0;50;7;Great Bahamut;66;Dw;45.0;2;0;0.52
+0;50;7;Great Bahamut;66;Dl;45.0;2;0;0.27
+0;50;8;Iron Wheel;80;Sum;7.5;0;1;0.00
+0;50;8;Iron Wheel;80;Dl;10.0;0;1;0.00
+0;50;8;Iron Wheel;80;Rf;11.7;0;1;0.00
+0;50;8;Iron Wheel;80;Dw;5.8;0;1;0.00
+0;50;8;Iron Wheel;80;Dk;45.0;1;0;0.35
+0;50;8;Iron Wheel;80;Mg;10.0;0;1;0.00
+0;50;8;Iron Wheel;80;Elf;9.2;0;1;0.00
+0;50;33;Death Tree;72;Mg;45.0;2;0;0.52
+0;50;33;Death Tree;72;Sum;11.7;0;1;0.00
+0;50;33;Death Tree;72;Rf;17.5;0;1;0.00
+0;50;33;Death Tree;72;Elf;14.2;0;1;0.00
+0;50;33;Death Tree;72;Dk;45.0;1;0;0.85
+0;50;33;Death Tree;72;Dl;8.3;0;1;0.00
+0;50;33;Death Tree;72;Dw;21.7;0;1;0.00
+0;50;33;Death Rider;78;Mg;30.0;0;1;0.00
+0;50;33;Death Rider;78;Dl;10.0;0;1;0.00
+0;50;33;Death Rider;78;Dw;14.2;0;1;0.00
+0;50;33;Death Rider;78;Elf;11.7;0;1;0.00
+0;50;33;Death Rider;78;Dk;45.0;1;0;0.61
+0;50;33;Death Rider;78;Rf;13.3;0;1;0.00
+0;50;33;Death Rider;78;Sum;10.0;0;1;0.00
+0;50;33;Bloody Orc;114;Rf;6.7;0;1;0.00
+0;50;33;Bloody Orc;114;Dl;6.7;0;1;0.00
+0;50;33;Bloody Orc;114;Sum;5.0;0;1;0.00
+0;50;33;Bloody Orc;114;Dw;8.3;0;1;0.00
+0;50;33;Bloody Orc;114;Mg;8.3;0;1;0.00
+0;50;33;Bloody Orc;114;Dk;16.7;0;1;0.00
+0;50;33;Bloody Orc;114;Elf;5.0;0;1;0.00
+0;50;33;Bloody Witch Queen;120;Dl;5.8;0;1;0.00
+0;50;33;Bloody Witch Queen;120;Mg;10.8;0;1;0.00
+0;50;33;Bloody Witch Queen;120;Rf;5.8;0;1;0.00
+0;50;33;Bloody Witch Queen;120;Dw;5.8;0;1;0.00
+0;50;33;Bloody Witch Queen;120;Sum;5.8;0;1;0.00
+0;50;33;Bloody Witch Queen;120;Elf;5.8;0;1;0.00
+0;50;33;Bloody Witch Queen;120;Dk;18.3;0;1;0.00
+0;50;37;Splinter Wolf;80;Rf;15.8;0;1;0.00
+0;50;37;Splinter Wolf;80;Dk;45.0;1;0;0.65
+0;50;37;Splinter Wolf;80;Dl;10.8;0;1;0.00
+0;50;37;Splinter Wolf;80;Mg;23.3;0;1;0.00
+0;50;37;Splinter Wolf;80;Sum;9.2;0;1;0.00
+0;50;37;Splinter Wolf;80;Elf;12.5;0;1;0.00
+0;50;37;Splinter Wolf;80;Dw;12.5;0;1;0.00
+0;50;37;Gigantis Warrior;128;Mg;18.3;0;1;0.00
+0;50;37;Gigantis Warrior;128;Dw;10.8;0;1;0.00
+0;50;37;Gigantis Warrior;128;Elf;8.3;0;1;0.00
+0;50;37;Gigantis Warrior;128;Dk;13.3;0;1;0.00
+0;50;37;Gigantis Warrior;128;Rf;10.8;0;1;0.00
+0;50;37;Gigantis Warrior;128;Sum;8.3;0;1;0.00
+0;50;37;Gigantis Warrior;128;Dl;8.3;0;1;0.00
+0;50;56;Sapi-Unus;95;Dk;1.7;0;1;0.00
+0;50;56;Sapi-Unus;95;Dl;1.7;0;1;0.00
+0;50;56;Sapi-Unus;95;Rf;1.7;0;1;0.00
+0;50;56;Sapi-Unus;95;Mg;1.7;0;1;0.00
+0;50;56;Sapi-Unus;95;Elf;1.7;0;1;0.00
+0;50;56;Sapi-Unus;95;Sum;1.7;0;1;0.00
+0;50;56;Sapi-Unus;95;Dw;1.7;0;1;0.00
+0;50;56;Ice Napin;135;Elf;3.3;0;1;0.00
+0;50;56;Ice Napin;135;Mg;3.3;0;1;0.00
+0;50;56;Ice Napin;135;Sum;3.3;0;1;0.00
+0;50;56;Ice Napin;135;Dk;3.3;0;1;0.00
+0;50;56;Ice Napin;135;Dl;3.3;0;1;0.00
+0;50;56;Ice Napin;135;Rf;3.3;0;1;0.00
+0;50;56;Ice Napin;135;Dw;3.3;0;1;0.00
+0;50;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+0;50;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+0;50;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+0;50;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+0;50;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+0;50;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+0;50;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+0;50;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+0;50;57;Dark Iron Knight;148;Rf;2.5;0;1;0.00
+0;50;57;Dark Iron Knight;148;Dk;2.5;0;1;0.00
+0;50;57;Dark Iron Knight;148;Mg;2.5;0;1;0.00
+0;50;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+0;50;57;Dark Iron Knight;148;Sum;3.3;0;1;0.00
+0;50;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+0;50;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+0;50;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+0;50;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+0;50;80;Bone Scorpion;103;Dk;1.7;0;1;0.00
+0;50;80;Bone Scorpion;103;Rf;1.7;0;1;0.00
+0;50;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+0;50;80;Bone Scorpion;103;Dw;1.7;0;1;0.00
+0;50;81;Narcondra;120;Dl;2.5;0;1;0.00
+0;50;81;Narcondra;120;Rf;2.5;0;1;0.00
+0;50;81;Narcondra;120;Dk;2.5;0;1;0.00
+0;50;81;Narcondra;120;Elf;2.5;0;1;0.00
+0;50;81;Narcondra;120;Mg;2.5;0;1;0.00
+0;50;81;Narcondra;120;Dw;2.5;0;1;0.00
+0;50;81;Narcondra;120;Sum;2.5;0;1;0.00
+0;150;0;Elite Bull Fighter;12;Rf;45.0;24;0;0.98
+0;150;0;Elite Bull Fighter;12;Dw;45.0;22;0;0.98
+0;150;0;Elite Bull Fighter;12;Dl;45.0;25;0;0.97
+0;150;0;Elite Bull Fighter;12;Mg;45.0;20;0;0.98
+0;150;0;Elite Bull Fighter;12;Dk;45.0;24;0;0.99
+0;150;0;Elite Bull Fighter;12;Sum;45.0;23;0;0.99
+0;150;0;Elite Bull Fighter;12;Elf;45.0;34;0;0.98
+0;150;1;Hell Spider;40;Elf;45.0;13;0;0.93
+0;150;1;Hell Spider;40;Mg;45.0;12;0;0.94
+0;150;1;Hell Spider;40;Sum;45.0;9;0;0.84
+0;150;1;Hell Spider;40;Dk;45.0;8;0;0.96
+0;150;1;Hell Spider;40;Dw;45.0;8;0;0.95
+0;150;1;Hell Spider;40;Rf;45.0;9;0;0.93
+0;150;1;Hell Spider;40;Dl;45.0;9;0;0.93
+0;150;2;Assassin;26;Dl;45.0;14;0;0.97
+0;150;2;Assassin;26;Sum;45.0;16;0;0.96
+0;150;2;Assassin;26;Rf;45.0;14;0;0.97
+0;150;2;Assassin;26;Elf;45.0;17;0;0.96
+0;150;2;Assassin;26;Dk;45.0;10;0;0.98
+0;150;2;Assassin;26;Dw;45.0;11;0;0.98
+0;150;2;Assassin;26;Mg;45.0;16;0;0.97
+0;150;4;Death Cow;57;Mg;45.0;7;0;0.91
+0;150;4;Death Cow;57;Dl;45.0;6;0;0.91
+0;150;4;Death Cow;57;Elf;45.0;7;0;0.90
+0;150;4;Death Cow;57;Dk;45.0;5;0;0.95
+0;150;4;Death Cow;57;Sum;45.0;6;0;0.89
+0;150;4;Death Cow;57;Rf;45.0;5;0;0.92
+0;150;4;Death Cow;57;Dw;45.0;5;0;0.92
+0;150;7;Great Bahamut;66;Elf;45.0;6;0;0.84
+0;150;7;Great Bahamut;66;Dw;45.0;4;0;0.90
+0;150;7;Great Bahamut;66;Rf;45.0;4;0;0.90
+0;150;7;Great Bahamut;66;Dl;45.0;4;0;0.86
+0;150;7;Great Bahamut;66;Dk;45.0;3;0;0.93
+0;150;7;Great Bahamut;66;Mg;45.0;5;0;0.91
+0;150;7;Great Bahamut;66;Sum;45.0;4;0;0.82
+0;150;8;Iron Wheel;80;Rf;10.0;0;1;0.00
+0;150;8;Iron Wheel;80;Sum;15.8;1;1;0.00
+0;150;8;Iron Wheel;80;Dw;45.0;2;0;0.34
+0;150;8;Iron Wheel;80;Mg;45.0;2;0;0.48
+0;150;8;Iron Wheel;80;Dl;26.7;1;1;0.00
+0;150;8;Iron Wheel;80;Elf;18.3;0;1;0.00
+0;150;8;Iron Wheel;80;Dk;45.0;2;0;0.80
+0;150;33;Death Tree;72;Rf;21.7;1;1;0.00
+0;150;33;Death Tree;72;Dk;45.0;2;0;0.90
+0;150;33;Death Tree;72;Dw;45.0;3;0;0.82
+0;150;33;Death Tree;72;Elf;45.0;5;0;0.42
+0;150;33;Death Tree;72;Sum;26.7;2;1;0.00
+0;150;33;Death Tree;72;Mg;45.0;4;0;0.82
+0;150;33;Death Tree;72;Dl;24.2;2;1;0.00
+0;150;33;Death Rider;78;Sum;13.3;0;1;0.00
+0;150;33;Death Rider;78;Dl;32.5;2;1;0.00
+0;150;33;Death Rider;78;Dk;45.0;2;0;0.84
+0;150;33;Death Rider;78;Rf;11.7;0;1;0.00
+0;150;33;Death Rider;78;Dw;43.3;2;1;0.00
+0;150;33;Death Rider;78;Elf;28.3;2;1;0.00
+0;150;33;Death Rider;78;Mg;45.0;3;0;0.79
+0;150;33;Bloody Orc;114;Elf;10.8;0;1;0.00
+0;150;33;Bloody Orc;114;Dl;10.8;0;1;0.00
+0;150;33;Bloody Orc;114;Dk;45.0;0;0;0.24
+0;150;33;Bloody Orc;114;Mg;15.8;0;1;0.00
+0;150;33;Bloody Orc;114;Rf;9.2;0;1;0.00
+0;150;33;Bloody Orc;114;Dw;12.5;0;1;0.00
+0;150;33;Bloody Orc;114;Sum;8.3;0;1;0.00
+0;150;33;Bloody Witch Queen;120;Dl;10.8;0;1;0.00
+0;150;33;Bloody Witch Queen;120;Sum;8.3;0;1;0.00
+0;150;33;Bloody Witch Queen;120;Dk;45.0;0;0;0.52
+0;150;33;Bloody Witch Queen;120;Dw;16.7;0;1;0.00
+0;150;33;Bloody Witch Queen;120;Elf;10.8;0;1;0.00
+0;150;33;Bloody Witch Queen;120;Rf;18.3;0;1;0.00
+0;150;33;Bloody Witch Queen;120;Mg;13.3;0;1;0.00
+0;150;37;Splinter Wolf;80;Dw;45.0;2;0;0.61
+0;150;37;Splinter Wolf;80;Mg;45.0;3;0;0.90
+0;150;37;Splinter Wolf;80;Dk;45.0;2;0;0.84
+0;150;37;Splinter Wolf;80;Sum;20.0;1;1;0.00
+0;150;37;Splinter Wolf;80;Dl;31.7;1;1;0.00
+0;150;37;Splinter Wolf;80;Elf;25.8;1;1;0.00
+0;150;37;Splinter Wolf;80;Rf;15.9;0;1;0.00
+0;150;37;Gigantis Warrior;128;Rf;15.8;0;1;0.00
+0;150;37;Gigantis Warrior;128;Elf;18.3;0;1;0.00
+0;150;37;Gigantis Warrior;128;Dk;45.0;0;0;0.50
+0;150;37;Gigantis Warrior;128;Mg;45.0;0;0;0.29
+0;150;37;Gigantis Warrior;128;Dl;18.3;0;1;0.00
+0;150;37;Gigantis Warrior;128;Dw;23.3;0;1;0.00
+0;150;37;Gigantis Warrior;128;Sum;10.8;0;1;0.00
+0;150;56;Sapi-Unus;95;Dk;1.7;0;1;0.00
+0;150;56;Sapi-Unus;95;Sum;3.3;0;1;0.00
+0;150;56;Sapi-Unus;95;Mg;1.7;0;1;0.00
+0;150;56;Sapi-Unus;95;Dl;1.7;0;1;0.00
+0;150;56;Sapi-Unus;95;Dw;1.7;0;1;0.00
+0;150;56;Sapi-Unus;95;Rf;1.7;0;1;0.00
+0;150;56;Sapi-Unus;95;Elf;1.7;0;1;0.00
+0;150;56;Ice Napin;135;Elf;3.3;0;1;0.00
+0;150;56;Ice Napin;135;Sum;3.3;0;1;0.00
+0;150;56;Ice Napin;135;Dl;3.3;0;1;0.00
+0;150;56;Ice Napin;135;Mg;3.3;0;1;0.00
+0;150;56;Ice Napin;135;Rf;3.3;0;1;0.00
+0;150;56;Ice Napin;135;Dk;3.3;0;1;0.00
+0;150;56;Ice Napin;135;Dw;3.3;0;1;0.00
+0;150;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+0;150;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+0;150;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+0;150;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+0;150;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+0;150;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+0;150;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+0;150;57;Dark Iron Knight;148;Dw;2.5;0;1;0.00
+0;150;57;Dark Iron Knight;148;Mg;3.3;0;1;0.00
+0;150;57;Dark Iron Knight;148;Sum;3.3;0;1;0.00
+0;150;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+0;150;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+0;150;57;Dark Iron Knight;148;Dk;3.3;0;1;0.00
+0;150;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+0;150;80;Bone Scorpion;103;Dw;1.7;0;1;0.00
+0;150;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+0;150;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+0;150;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+0;150;80;Bone Scorpion;103;Rf;1.7;0;1;0.00
+0;150;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+0;150;80;Bone Scorpion;103;Dk;1.7;0;1;0.00
+0;150;81;Narcondra;120;Dl;2.5;0;1;0.00
+0;150;81;Narcondra;120;Elf;2.5;0;1;0.00
+0;150;81;Narcondra;120;Sum;2.5;0;1;0.00
+0;150;81;Narcondra;120;Dw;2.5;0;1;0.00
+0;150;81;Narcondra;120;Mg;2.5;0;1;0.00
+0;150;81;Narcondra;120;Dk;2.5;0;1;0.00
+0;150;81;Narcondra;120;Rf;2.5;0;1;0.00
+0;300;0;Elite Bull Fighter;12;Rf;45.0;24;0;0.99
+0;300;0;Elite Bull Fighter;12;Dw;45.0;82;0;1.00
+0;300;0;Elite Bull Fighter;12;Mg;45.0;73;0;1.00
+0;300;0;Elite Bull Fighter;12;Dl;45.0;73;0;1.00
+0;300;0;Elite Bull Fighter;12;Dk;45.0;88;0;1.00
+0;300;0;Elite Bull Fighter;12;Sum;45.0;78;0;1.00
+0;300;0;Elite Bull Fighter;12;Elf;45.0;81;0;0.99
+0;300;1;Hell Spider;40;Elf;45.0;34;0;0.97
+0;300;1;Hell Spider;40;Dw;45.0;59;0;0.99
+0;300;1;Hell Spider;40;Mg;45.0;41;0;0.97
+0;300;1;Hell Spider;40;Sum;45.0;31;0;0.95
+0;300;1;Hell Spider;40;Dk;45.0;51;0;0.98
+0;300;1;Hell Spider;40;Rf;45.0;8;0;0.97
+0;300;1;Hell Spider;40;Dl;45.0;27;0;0.97
+0;300;2;Assassin;26;Sum;45.0;54;0;0.99
+0;300;2;Assassin;26;Mg;45.0;48;0;0.99
+0;300;2;Assassin;26;Rf;45.0;12;0;0.98
+0;300;2;Assassin;26;Dw;45.0;75;0;1.00
+0;300;2;Assassin;26;Elf;45.0;53;0;0.99
+0;300;2;Assassin;26;Dk;45.0;68;0;1.00
+0;300;2;Assassin;26;Dl;45.0;50;0;0.99
+0;300;4;Death Cow;57;Sum;45.0;24;0;0.96
+0;300;4;Death Cow;57;Mg;45.0;37;0;0.97
+0;300;4;Death Cow;57;Elf;45.0;29;0;0.97
+0;300;4;Death Cow;57;Rf;45.0;5;0;0.96
+0;300;4;Death Cow;57;Dk;45.0;47;0;0.97
+0;300;4;Death Cow;57;Dl;45.0;31;0;0.95
+0;300;4;Death Cow;57;Dw;45.0;55;0;0.98
+0;300;7;Great Bahamut;66;Elf;45.0;24;0;0.94
+0;300;7;Great Bahamut;66;Dw;45.0;43;0;0.96
+0;300;7;Great Bahamut;66;Mg;45.0;16;0;0.94
+0;300;7;Great Bahamut;66;Dl;45.0;19;0;0.94
+0;300;7;Great Bahamut;66;Dk;45.0;36;0;0.97
+0;300;7;Great Bahamut;66;Sum;45.0;22;0;0.94
+0;300;7;Great Bahamut;66;Rf;45.0;4;0;0.94
+0;300;8;Iron Wheel;80;Dk;45.0;17;0;0.92
+0;300;8;Iron Wheel;80;Mg;45.0;7;0;0.89
+0;300;8;Iron Wheel;80;Rf;45.0;2;0;0.85
+0;300;8;Iron Wheel;80;Dl;45.0;7;0;0.83
+0;300;8;Iron Wheel;80;Sum;45.0;11;0;0.56
+0;300;8;Iron Wheel;80;Elf;18.3;4;1;0.00
+0;300;8;Iron Wheel;80;Dw;45.0;28;0;0.93
+0;300;33;Death Tree;72;Dw;45.0;40;0;0.95
+0;300;33;Death Tree;72;Dl;45.0;20;0;0.93
+0;300;33;Death Tree;72;Dk;45.0;34;0;0.96
+0;300;33;Death Tree;72;Rf;45.0;3;0;0.75
+0;300;33;Death Tree;72;Elf;45.0;17;0;0.90
+0;300;33;Death Tree;72;Mg;45.0;24;0;0.92
+0;300;33;Death Tree;72;Sum;45.0;16;0;0.91
+0;300;33;Death Rider;78;Rf;45.0;2;0;0.41
+0;300;33;Death Rider;78;Elf;45.0;16;0;0.84
+0;300;33;Death Rider;78;Dw;45.0;32;0;0.94
+0;300;33;Death Rider;78;Mg;45.0;17;0;0.92
+0;300;33;Death Rider;78;Sum;45.0;10;0;0.63
+0;300;33;Death Rider;78;Dk;45.0;24;0;0.93
+0;300;33;Death Rider;78;Dl;45.0;19;0;0.88
+0;300;33;Bloody Orc;114;Dw;41.7;8;1;0.00
+0;300;33;Bloody Orc;114;Mg;15.8;0;1;0.00
+0;300;33;Bloody Orc;114;Elf;18.3;0;1;0.00
+0;300;33;Bloody Orc;114;Rf;15.8;0;1;0.00
+0;300;33;Bloody Orc;114;Sum;9.2;0;1;0.00
+0;300;33;Bloody Orc;114;Dk;45.0;8;0;0.56
+0;300;33;Bloody Orc;114;Dl;16.7;0;1;0.00
+0;300;33;Bloody Witch Queen;120;Dk;45.0;8;0;0.84
+0;300;33;Bloody Witch Queen;120;Elf;23.3;0;1;0.00
+0;300;33;Bloody Witch Queen;120;Dw;45.0;8;0;0.73
+0;300;33;Bloody Witch Queen;120;Mg;45.0;2;0;0.46
+0;300;33;Bloody Witch Queen;120;Sum;23.3;1;1;0.00
+0;300;33;Bloody Witch Queen;120;Dl;45.0;2;0;0.47
+0;300;33;Bloody Witch Queen;120;Rf;25.8;0;1;0.00
+0;300;37;Splinter Wolf;80;Dl;45.0;10;0;0.90
+0;300;37;Splinter Wolf;80;Elf;45.0;9;0;0.87
+0;300;37;Splinter Wolf;80;Dw;45.0;29;0;0.94
+0;300;37;Splinter Wolf;80;Mg;45.0;14;0;0.91
+0;300;37;Splinter Wolf;80;Rf;45.0;2;0;0.55
+0;300;37;Splinter Wolf;80;Sum;45.0;9;0;0.59
+0;300;37;Splinter Wolf;80;Dk;45.0;19;0;0.92
+0;300;37;Gigantis Warrior;128;Rf;45.0;0;0;0.39
+0;300;37;Gigantis Warrior;128;Dl;33.3;1;1;0.00
+0;300;37;Gigantis Warrior;128;Dk;45.0;8;0;0.82
+0;300;37;Gigantis Warrior;128;Mg;43.3;2;1;0.00
+0;300;37;Gigantis Warrior;128;Sum;23.3;0;1;0.00
+0;300;37;Gigantis Warrior;128;Dw;45.0;8;0;0.82
+0;300;37;Gigantis Warrior;128;Elf;25.8;0;1;0.00
+0;300;56;Sapi-Unus;95;Dl;1.7;0;1;0.00
+0;300;56;Sapi-Unus;95;Rf;1.7;0;1;0.00
+0;300;56;Sapi-Unus;95;Mg;1.7;0;1;0.00
+0;300;56;Sapi-Unus;95;Sum;3.3;0;1;0.00
+0;300;56;Sapi-Unus;95;Elf;1.7;0;1;0.00
+0;300;56;Sapi-Unus;95;Dw;3.3;0;1;0.00
+0;300;56;Sapi-Unus;95;Dk;1.7;0;1;0.00
+0;300;56;Ice Napin;135;Rf;3.3;0;1;0.00
+0;300;56;Ice Napin;135;Dk;3.3;0;1;0.00
+0;300;56;Ice Napin;135;Sum;3.3;0;1;0.00
+0;300;56;Ice Napin;135;Elf;3.3;0;1;0.00
+0;300;56;Ice Napin;135;Dl;3.3;0;1;0.00
+0;300;56;Ice Napin;135;Dw;3.3;0;1;0.00
+0;300;56;Ice Napin;135;Mg;3.3;0;1;0.00
+0;300;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+0;300;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+0;300;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+0;300;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+0;300;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+0;300;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+0;300;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+0;300;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+0;300;57;Dark Iron Knight;148;Sum;3.3;0;1;0.00
+0;300;57;Dark Iron Knight;148;Mg;3.4;0;1;0.00
+0;300;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+0;300;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+0;300;57;Dark Iron Knight;148;Dk;3.3;0;1;0.00
+0;300;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+0;300;80;Bone Scorpion;103;Rf;1.7;0;1;0.00
+0;300;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+0;300;80;Bone Scorpion;103;Dk;1.7;0;1;0.00
+0;300;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+0;300;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+0;300;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+0;300;80;Bone Scorpion;103;Dw;1.7;0;1;0.00
+0;300;81;Narcondra;120;Dl;2.5;0;1;0.00
+0;300;81;Narcondra;120;Elf;2.5;0;1;0.00
+0;300;81;Narcondra;120;Mg;2.5;0;1;0.00
+0;300;81;Narcondra;120;Rf;2.5;0;1;0.00
+0;300;81;Narcondra;120;Dk;2.5;0;1;0.00
+0;300;81;Narcondra;120;Sum;2.5;0;1;0.00
+0;300;81;Narcondra;120;Dw;2.5;0;1;0.00
+0;400;0;Elite Bull Fighter;12;Sum;45.0;105;0;1.00
+0;400;0;Elite Bull Fighter;12;Dk;45.0;78;0;1.00
+0;400;0;Elite Bull Fighter;12;Dl;45.0;78;0;1.00
+0;400;0;Elite Bull Fighter;12;Elf;45.0;46;0;0.99
+0;400;0;Elite Bull Fighter;12;Rf;45.0;80;0;1.00
+0;400;0;Elite Bull Fighter;12;Dw;45.0;87;0;1.00
+0;400;0;Elite Bull Fighter;12;Mg;45.0;86;0;1.00
+0;400;1;Hell Spider;40;Mg;45.0;53;0;0.99
+0;400;1;Hell Spider;40;Dk;45.0;27;0;0.98
+0;400;1;Hell Spider;40;Sum;45.0;83;0;0.99
+0;400;1;Hell Spider;40;Dw;45.0;75;0;0.99
+0;400;1;Hell Spider;40;Elf;45.0;22;0;0.98
+0;400;1;Hell Spider;40;Rf;45.0;54;0;0.99
+0;400;1;Hell Spider;40;Dl;45.0;40;0;0.98
+0;400;2;Assassin;26;Rf;45.0;64;0;1.00
+0;400;2;Assassin;26;Sum;45.0;88;0;1.00
+0;400;2;Assassin;26;Dw;45.0;78;0;1.00
+0;400;2;Assassin;26;Dk;45.0;55;0;1.00
+0;400;2;Assassin;26;Mg;45.0;84;0;1.00
+0;400;2;Assassin;26;Elf;45.0;21;0;0.98
+0;400;2;Assassin;26;Dl;45.0;53;0;0.99
+0;400;4;Death Cow;57;Dk;45.0;37;0;0.98
+0;400;4;Death Cow;57;Mg;45.0;42;0;0.98
+0;400;4;Death Cow;57;Dl;45.0;38;0;0.98
+0;400;4;Death Cow;57;Dw;45.0;66;0;0.99
+0;400;4;Death Cow;57;Sum;45.0;66;0;0.98
+0;400;4;Death Cow;57;Elf;45.0;15;0;0.96
+0;400;4;Death Cow;57;Rf;45.0;45;0;0.98
+0;400;7;Great Bahamut;66;Elf;45.0;12;0;0.96
+0;400;7;Great Bahamut;66;Sum;45.0;54;0;0.97
+0;400;7;Great Bahamut;66;Rf;45.0;40;0;0.97
+0;400;7;Great Bahamut;66;Dw;45.0;56;0;0.98
+0;400;7;Great Bahamut;66;Mg;45.0;43;0;0.97
+0;400;7;Great Bahamut;66;Dl;45.0;25;0;0.97
+0;400;7;Great Bahamut;66;Dk;45.0;18;0;0.97
+0;400;8;Iron Wheel;80;Mg;45.0;21;0;0.93
+0;400;8;Iron Wheel;80;Dk;45.0;11;0;0.93
+0;400;8;Iron Wheel;80;Dw;45.0;35;0;0.95
+0;400;8;Iron Wheel;80;Dl;45.0;10;0;0.54
+0;400;8;Iron Wheel;80;Rf;45.0;16;0;0.93
+0;400;8;Iron Wheel;80;Elf;45.0;6;0;0.90
+0;400;8;Iron Wheel;80;Sum;45.0;33;0;0.91
+0;400;33;Death Tree;72;Rf;45.0;30;0;0.94
+0;400;33;Death Tree;72;Dk;45.0;30;0;0.96
+0;400;33;Death Tree;72;Dw;45.0;47;0;0.95
+0;400;33;Death Tree;72;Elf;45.0;9;0;0.92
+0;400;33;Death Tree;72;Dl;45.0;26;0;0.96
+0;400;33;Death Tree;72;Sum;45.0;47;0;0.96
+0;400;33;Death Tree;72;Mg;45.0;38;0;0.97
+0;400;33;Death Rider;78;Rf;45.0;26;0;0.95
+0;400;33;Death Rider;78;Dl;45.0;18;0;0.93
+0;400;33;Death Rider;78;Mg;16.7;4;1;0.00
+0;400;33;Death Rider;78;Dk;45.0;22;0;0.94
+0;400;33;Death Rider;78;Sum;45.0;40;0;0.95
+0;400;33;Death Rider;78;Elf;45.0;6;0;0.90
+0;400;33;Death Rider;78;Dw;45.0;38;0;0.96
+0;400;33;Bloody Orc;114;Elf;24.2;1;1;0.00
+0;400;33;Bloody Orc;114;Dw;45.0;16;0;0.81
+0;400;33;Bloody Orc;114;Rf;45.0;7;0;0.43
+0;400;33;Bloody Orc;114;Mg;35.0;5;1;0.00
+0;400;33;Bloody Orc;114;Sum;14.2;1;1;0.00
+0;400;33;Bloody Orc;114;Dl;31.7;3;1;0.00
+0;400;33;Bloody Orc;114;Dk;45.0;3;0;0.81
+0;400;33;Bloody Witch Queen;120;Sum;36.7;8;1;0.00
+0;400;33;Bloody Witch Queen;120;Rf;20.8;1;1;0.00
+0;400;33;Bloody Witch Queen;120;Elf;41.7;2;1;0.00
+0;400;33;Bloody Witch Queen;120;Dl;45.0;3;0;0.45
+0;400;33;Bloody Witch Queen;120;Dk;45.0;5;0;0.85
+0;400;33;Bloody Witch Queen;120;Dw;45.0;16;0;0.89
+0;400;33;Bloody Witch Queen;120;Mg;45.0;6;1;0.00
+0;400;37;Splinter Wolf;80;Elf;45.0;7;0;0.90
+0;400;37;Splinter Wolf;80;Sum;45.0;36;0;0.92
+0;400;37;Splinter Wolf;80;Mg;45.0;25;0;0.88
+0;400;37;Splinter Wolf;80;Dl;45.0;17;0;0.91
+0;400;37;Splinter Wolf;80;Rf;45.0;20;0;0.95
+0;400;37;Splinter Wolf;80;Dw;45.0;38;0;0.96
+0;400;37;Splinter Wolf;80;Dk;45.0;13;0;0.91
+0;400;37;Gigantis Warrior;128;Rf;45.0;5;0;0.72
+0;400;37;Gigantis Warrior;128;Mg;45.0;5;0;0.81
+0;400;37;Gigantis Warrior;128;Dk;45.0;3;0;0.86
+0;400;37;Gigantis Warrior;128;Sum;36.7;8;1;0.00
+0;400;37;Gigantis Warrior;128;Dl;43.3;2;1;0.00
+0;400;37;Gigantis Warrior;128;Dw;45.0;8;0;0.86
+0;400;37;Gigantis Warrior;128;Elf;45.0;2;0;0.60
+0;400;56;Sapi-Unus;95;Mg;5.0;0;1;0.00
+0;400;56;Sapi-Unus;95;Sum;3.3;0;1;0.00
+0;400;56;Sapi-Unus;95;Dw;1.7;0;1;0.00
+0;400;56;Sapi-Unus;95;Dl;1.7;0;1;0.00
+0;400;56;Sapi-Unus;95;Dk;1.7;0;1;0.00
+0;400;56;Sapi-Unus;95;Rf;3.3;0;1;0.00
+0;400;56;Sapi-Unus;95;Elf;1.7;0;1;0.00
+0;400;56;Ice Napin;135;Elf;3.3;0;1;0.00
+0;400;56;Ice Napin;135;Dk;3.3;0;1;0.00
+0;400;56;Ice Napin;135;Dw;3.3;0;1;0.00
+0;400;56;Ice Napin;135;Mg;3.3;0;1;0.00
+0;400;56;Ice Napin;135;Sum;3.3;0;1;0.00
+0;400;56;Ice Napin;135;Rf;3.3;0;1;0.00
+0;400;56;Ice Napin;135;Dl;3.3;0;1;0.00
+0;400;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+0;400;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+0;400;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+0;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+0;400;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+0;400;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+0;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+0;400;57;Dark Iron Knight;148;Sum;2.5;0;1;0.00
+0;400;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+0;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+0;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+0;400;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+0;400;57;Dark Iron Knight;148;Dk;3.3;0;1;0.00
+0;400;57;Dark Iron Knight;148;Mg;2.5;0;1;0.00
+0;400;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+0;400;80;Bone Scorpion;103;Dk;1.7;0;1;0.00
+0;400;80;Bone Scorpion;103;Dw;1.7;0;1;0.00
+0;400;80;Bone Scorpion;103;Rf;1.7;0;1;0.00
+0;400;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+0;400;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+0;400;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+0;400;81;Narcondra;120;Rf;2.5;0;1;0.00
+0;400;81;Narcondra;120;Elf;2.5;0;1;0.00
+0;400;81;Narcondra;120;Mg;2.5;0;1;0.00
+0;400;81;Narcondra;120;Dk;2.5;0;1;0.00
+0;400;81;Narcondra;120;Dw;2.5;0;1;0.00
+0;400;81;Narcondra;120;Sum;2.5;0;1;0.00
+0;400;81;Narcondra;120;Dl;2.5;0;1;0.00
+1;400;0;Elite Bull Fighter;12;Dl;45.0;82;0;1.00
+1;400;0;Elite Bull Fighter;12;Dw;45.0;98;0;1.00
+1;400;0;Elite Bull Fighter;12;Mg;45.0;85;0;1.00
+1;400;0;Elite Bull Fighter;12;Dk;45.0;76;0;1.00
+1;400;0;Elite Bull Fighter;12;Elf;45.0;50;0;1.00
+1;400;0;Elite Bull Fighter;12;Sum;45.0;108;0;1.00
+1;400;0;Elite Bull Fighter;12;Rf;45.0;83;0;1.00
+1;400;1;Hell Spider;40;Elf;45.0;23;0;0.98
+1;400;1;Hell Spider;40;Dw;45.0;78;0;1.00
+1;400;1;Hell Spider;40;Mg;45.0;80;0;0.99
+1;400;1;Hell Spider;40;Dl;45.0;52;0;0.99
+1;400;1;Hell Spider;40;Rf;45.0;57;0;0.99
+1;400;1;Hell Spider;40;Sum;45.0;95;0;1.00
+1;400;1;Hell Spider;40;Dk;45.0;31;0;0.99
+1;400;2;Assassin;26;Sum;45.0;106;0;1.00
+1;400;2;Assassin;26;Dk;45.0;75;0;1.00
+1;400;2;Assassin;26;Rf;45.0;82;0;1.00
+1;400;2;Assassin;26;Dw;45.0;103;0;1.00
+1;400;2;Assassin;26;Elf;45.0;51;0;1.00
+1;400;2;Assassin;26;Mg;45.0;79;0;1.00
+1;400;2;Assassin;26;Dl;45.0;75;0;1.00
+1;400;4;Death Cow;57;Dw;45.0;80;0;1.00
+1;400;4;Death Cow;57;Elf;45.0;24;0;0.98
+1;400;4;Death Cow;57;Sum;45.0;80;0;1.00
+1;400;4;Death Cow;57;Rf;45.0;57;0;0.99
+1;400;4;Death Cow;57;Mg;45.0;56;0;0.98
+1;400;4;Death Cow;57;Dk;45.0;43;0;0.99
+1;400;4;Death Cow;57;Dl;45.0;54;0;0.99
+1;400;7;Great Bahamut;66;Rf;45.0;50;0;0.99
+1;400;7;Great Bahamut;66;Dw;45.0;65;0;0.99
+1;400;7;Great Bahamut;66;Elf;45.0;16;0;0.97
+1;400;7;Great Bahamut;66;Sum;45.0;68;0;0.98
+1;400;7;Great Bahamut;66;Dk;45.0;26;0;0.98
+1;400;7;Great Bahamut;66;Dl;45.0;33;0;0.98
+1;400;7;Great Bahamut;66;Mg;45.0;63;0;0.98
+1;400;8;Iron Wheel;80;Dw;45.0;44;0;0.97
+1;400;8;Iron Wheel;80;Mg;45.0;31;0;0.96
+1;400;8;Iron Wheel;80;Elf;45.0;10;0;0.94
+1;400;8;Iron Wheel;80;Rf;45.0;24;0;0.96
+1;400;8;Iron Wheel;80;Dk;45.0;14;0;0.96
+1;400;8;Iron Wheel;80;Sum;45.0;48;0;0.95
+1;400;8;Iron Wheel;80;Dl;45.0;14;0;0.93
+1;400;33;Death Tree;72;Elf;45.0;16;0;0.96
+1;400;33;Death Tree;72;Mg;45.0;46;0;0.98
+1;400;33;Death Tree;72;Dw;45.0;66;0;0.99
+1;400;33;Death Tree;72;Dk;45.0;33;0;0.98
+1;400;33;Death Tree;72;Dl;45.0;32;0;0.92
+1;400;33;Death Tree;72;Sum;45.0;66;0;0.98
+1;400;33;Death Tree;72;Rf;45.0;47;0;0.98
+1;400;33;Death Rider;78;Sum;45.0;56;0;0.96
+1;400;33;Death Rider;78;Elf;45.0;10;0;0.93
+1;400;33;Death Rider;78;Dl;45.0;28;0;0.96
+1;400;33;Death Rider;78;Rf;45.0;37;0;0.97
+1;400;33;Death Rider;78;Dk;45.0;36;0;0.95
+1;400;33;Death Rider;78;Dw;45.0;49;0;0.98
+1;400;33;Death Rider;78;Mg;45.0;37;0;0.97
+1;400;33;Bloody Orc;114;Dk;45.0;10;0;0.92
+1;400;33;Bloody Orc;114;Dl;45.0;8;0;0.75
+1;400;33;Bloody Orc;114;Dw;45.0;23;0;0.94
+1;400;33;Bloody Orc;114;Sum;45.0;24;0;0.81
+1;400;33;Bloody Orc;114;Mg;45.0;17;0;0.89
+1;400;33;Bloody Orc;114;Rf;45.0;14;0;0.93
+1;400;33;Bloody Orc;114;Elf;45.0;4;0;0.57
+1;400;33;Bloody Witch Queen;120;Mg;45.0;8;0;0.93
+1;400;33;Bloody Witch Queen;120;Dk;45.0;4;0;0.90
+1;400;33;Bloody Witch Queen;120;Dl;45.0;5;0;0.89
+1;400;33;Bloody Witch Queen;120;Sum;45.0;24;0;0.79
+1;400;33;Bloody Witch Queen;120;Dw;45.0;16;0;0.93
+1;400;33;Bloody Witch Queen;120;Elf;45.0;3;0;0.90
+1;400;33;Bloody Witch Queen;120;Rf;45.0;7;0;0.93
+1;400;37;Splinter Wolf;80;Dk;45.0;15;0;0.94
+1;400;37;Splinter Wolf;80;Sum;45.0;49;0;0.96
+1;400;37;Splinter Wolf;80;Mg;45.0;32;0;0.95
+1;400;37;Splinter Wolf;80;Rf;45.0;33;0;0.97
+1;400;37;Splinter Wolf;80;Dw;45.0;47;0;0.98
+1;400;37;Splinter Wolf;80;Elf;45.0;9;0;0.92
+1;400;37;Splinter Wolf;80;Dl;45.0;20;0;0.95
+1;400;37;Gigantis Warrior;128;Elf;45.0;2;0;0.87
+1;400;37;Gigantis Warrior;128;Rf;45.0;6;0;0.71
+1;400;37;Gigantis Warrior;128;Mg;45.0;10;0;0.91
+1;400;37;Gigantis Warrior;128;Sum;45.0;21;0;0.89
+1;400;37;Gigantis Warrior;128;Dl;45.0;3;0;0.89
+1;400;37;Gigantis Warrior;128;Dw;45.0;16;0;0.93
+1;400;37;Gigantis Warrior;128;Dk;45.0;3;0;0.93
+1;400;56;Sapi-Unus;95;Mg;1.7;0;1;0.00
+1;400;56;Sapi-Unus;95;Sum;1.7;0;1;0.00
+1;400;56;Sapi-Unus;95;Dl;1.7;0;1;0.00
+1;400;56;Sapi-Unus;95;Elf;1.7;0;1;0.00
+1;400;56;Sapi-Unus;95;Dk;3.3;0;1;0.00
+1;400;56;Sapi-Unus;95;Rf;1.7;0;1;0.00
+1;400;56;Sapi-Unus;95;Dw;1.7;0;1;0.00
+1;400;56;Ice Napin;135;Rf;3.3;0;1;0.00
+1;400;56;Ice Napin;135;Dw;3.3;0;1;0.00
+1;400;56;Ice Napin;135;Dl;3.3;0;1;0.00
+1;400;56;Ice Napin;135;Elf;3.3;0;1;0.00
+1;400;56;Ice Napin;135;Dk;3.3;0;1;0.00
+1;400;56;Ice Napin;135;Mg;3.3;0;1;0.00
+1;400;56;Ice Napin;135;Sum;3.3;0;1;0.00
+1;400;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+1;400;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+1;400;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+1;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+1;400;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+1;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+1;400;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+1;400;57;Dark Iron Knight;148;Dk;3.3;0;1;0.00
+1;400;57;Dark Iron Knight;148;Sum;2.5;0;1;0.00
+1;400;57;Dark Iron Knight;148;Mg;3.3;0;1;0.00
+1;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+1;400;57;Dark Iron Knight;148;Dl;2.5;0;1;0.00
+1;400;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+1;400;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+1;400;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+1;400;80;Bone Scorpion;103;Dw;1.7;0;1;0.00
+1;400;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+1;400;80;Bone Scorpion;103;Dk;3.3;0;1;0.00
+1;400;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+1;400;80;Bone Scorpion;103;Rf;1.7;0;1;0.00
+1;400;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+1;400;81;Narcondra;120;Rf;4.2;0;1;0.00
+1;400;81;Narcondra;120;Mg;2.5;0;1;0.00
+1;400;81;Narcondra;120;Elf;2.5;0;1;0.00
+1;400;81;Narcondra;120;Dk;2.5;0;1;0.00
+1;400;81;Narcondra;120;Sum;2.5;0;1;0.00
+1;400;81;Narcondra;120;Dw;4.2;0;1;0.00
+1;400;81;Narcondra;120;Dl;2.5;0;1;0.00
+3;400;0;Elite Bull Fighter;12;Sum;45.0;109;0;1.00
+3;400;0;Elite Bull Fighter;12;Mg;45.0;86;0;1.00
+3;400;0;Elite Bull Fighter;12;Elf;45.0;43;0;1.00
+3;400;0;Elite Bull Fighter;12;Dk;45.0;76;0;1.00
+3;400;0;Elite Bull Fighter;12;Rf;45.0;88;0;1.00
+3;400;0;Elite Bull Fighter;12;Dw;45.0;105;0;1.00
+3;400;0;Elite Bull Fighter;12;Dl;45.0;73;0;1.00
+3;400;1;Hell Spider;40;Dl;45.0;70;0;0.99
+3;400;1;Hell Spider;40;Dw;45.0;108;0;1.00
+3;400;1;Hell Spider;40;Dk;45.0;72;0;0.99
+3;400;1;Hell Spider;40;Mg;45.0;73;0;1.00
+3;400;1;Hell Spider;40;Rf;45.0;88;0;1.00
+3;400;1;Hell Spider;40;Sum;45.0;106;0;1.00
+3;400;1;Hell Spider;40;Elf;45.0;48;0;0.99
+3;400;2;Assassin;26;Elf;45.0;46;0;1.00
+3;400;2;Assassin;26;Dw;45.0;103;0;1.00
+3;400;2;Assassin;26;Mg;45.0;83;0;1.00
+3;400;2;Assassin;26;Dk;45.0;67;0;1.00
+3;400;2;Assassin;26;Sum;45.0;109;0;1.00
+3;400;2;Assassin;26;Rf;45.0;88;0;1.00
+3;400;2;Assassin;26;Dl;45.0;80;0;1.00
+3;400;4;Death Cow;57;Dw;45.0;80;0;1.00
+3;400;4;Death Cow;57;Mg;45.0;91;0;1.00
+3;400;4;Death Cow;57;Elf;45.0;24;0;0.99
+3;400;4;Death Cow;57;Sum;45.0;91;0;1.00
+3;400;4;Death Cow;57;Dk;45.0;58;0;0.99
+3;400;4;Death Cow;57;Rf;45.0;62;0;1.00
+3;400;4;Death Cow;57;Dl;45.0;56;0;0.99
+3;400;7;Great Bahamut;66;Sum;45.0;84;0;0.99
+3;400;7;Great Bahamut;66;Dk;45.0;40;0;0.99
+3;400;7;Great Bahamut;66;Dl;45.0;40;0;0.99
+3;400;7;Great Bahamut;66;Rf;45.0;60;0;0.99
+3;400;7;Great Bahamut;66;Mg;45.0;63;0;0.99
+3;400;7;Great Bahamut;66;Elf;45.0;24;0;0.98
+3;400;7;Great Bahamut;66;Dw;45.0;77;0;1.00
+3;400;8;Iron Wheel;80;Dw;45.0;69;0;0.98
+3;400;8;Iron Wheel;80;Dk;45.0;18;0;0.96
+3;400;8;Iron Wheel;80;Mg;45.0;30;0;0.97
+3;400;8;Iron Wheel;80;Rf;45.0;25;0;0.98
+3;400;8;Iron Wheel;80;Sum;45.0;65;0;0.96
+3;400;8;Iron Wheel;80;Elf;45.0;17;0;0.96
+3;400;8;Iron Wheel;80;Dl;45.0;25;0;0.97
+3;400;33;Death Tree;72;Rf;45.0;56;0;0.99
+3;400;33;Death Tree;72;Dw;45.0;80;0;1.00
+3;400;33;Death Tree;72;Mg;45.0;54;0;0.99
+3;400;33;Death Tree;72;Dl;45.0;48;0;0.99
+3;400;33;Death Tree;72;Sum;45.0;83;0;0.99
+3;400;33;Death Tree;72;Dk;45.0;48;0;0.98
+3;400;33;Death Tree;72;Elf;45.0;24;0;0.96
+3;400;33;Death Rider;78;Elf;45.0;16;0;0.94
+3;400;33;Death Rider;78;Dk;45.0;39;0;0.97
+3;400;33;Death Rider;78;Mg;45.0;46;0;0.97
+3;400;33;Death Rider;78;Dl;45.0;43;0;0.98
+3;400;33;Death Rider;78;Dw;45.0;63;0;0.99
+3;400;33;Death Rider;78;Sum;45.0;68;0;0.99
+3;400;33;Death Rider;78;Rf;45.0;45;0;0.99
+3;400;33;Bloody Orc;114;Dk;45.0;17;0;0.95
+3;400;33;Bloody Orc;114;Dw;45.0;32;0;0.95
+3;400;33;Bloody Orc;114;Rf;45.0;23;0;0.95
+3;400;33;Bloody Orc;114;Sum;45.0;39;0;0.93
+3;400;33;Bloody Orc;114;Mg;45.0;24;0;0.94
+3;400;33;Bloody Orc;114;Elf;45.0;5;0;0.49
+3;400;33;Bloody Orc;114;Dl;45.0;12;0;0.94
+3;400;33;Bloody Witch Queen;120;Dk;45.0;7;0;0.95
+3;400;33;Bloody Witch Queen;120;Dw;45.0;30;0;0.96
+3;400;33;Bloody Witch Queen;120;Dl;45.0;6;0;0.89
+3;400;33;Bloody Witch Queen;120;Rf;45.0;18;0;0.95
+3;400;33;Bloody Witch Queen;120;Mg;45.0;21;0;0.95
+3;400;33;Bloody Witch Queen;120;Sum;45.0;34;0;0.94
+3;400;33;Bloody Witch Queen;120;Elf;45.0;5;0;0.93
+3;400;37;Splinter Wolf;80;Sum;45.0;69;0;0.98
+3;400;37;Splinter Wolf;80;Mg;45.0;44;0;0.98
+3;400;37;Splinter Wolf;80;Rf;45.0;44;0;0.98
+3;400;37;Splinter Wolf;80;Dw;45.0;65;0;0.99
+3;400;37;Splinter Wolf;80;Elf;45.0;13;0;0.95
+3;400;37;Splinter Wolf;80;Dk;45.0;28;0;0.96
+3;400;37;Splinter Wolf;80;Dl;45.0;33;0;0.97
+3;400;37;Gigantis Warrior;128;Sum;45.0;31;0;0.95
+3;400;37;Gigantis Warrior;128;Dw;45.0;24;0;0.96
+3;400;37;Gigantis Warrior;128;Dk;45.0;9;0;0.95
+3;400;37;Gigantis Warrior;128;Elf;45.0;4;0;0.92
+3;400;37;Gigantis Warrior;128;Rf;45.0;18;0;0.95
+3;400;37;Gigantis Warrior;128;Mg;45.0;17;0;0.95
+3;400;37;Gigantis Warrior;128;Dl;45.0;14;0;0.94
+3;400;56;Sapi-Unus;95;Dk;3.3;0;1;0.00
+3;400;56;Sapi-Unus;95;Dl;3.3;0;1;0.00
+3;400;56;Sapi-Unus;95;Dw;5.0;0;1;0.00
+3;400;56;Sapi-Unus;95;Rf;3.3;0;1;0.00
+3;400;56;Sapi-Unus;95;Elf;3.3;0;1;0.00
+3;400;56;Sapi-Unus;95;Sum;1.7;0;1;0.00
+3;400;56;Sapi-Unus;95;Mg;1.7;0;1;0.00
+3;400;56;Ice Napin;135;Rf;3.3;0;1;0.00
+3;400;56;Ice Napin;135;Dk;3.3;0;1;0.00
+3;400;56;Ice Napin;135;Mg;3.3;0;1;0.00
+3;400;56;Ice Napin;135;Sum;3.3;0;1;0.00
+3;400;56;Ice Napin;135;Dl;3.3;0;1;0.00
+3;400;56;Ice Napin;135;Elf;3.3;0;1;0.00
+3;400;56;Ice Napin;135;Dw;3.3;0;1;0.00
+3;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+3;400;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+3;400;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+3;400;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+3;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+3;400;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+3;400;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+3;400;57;Dark Iron Knight;148;Sum;2.5;0;1;0.00
+3;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+3;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+3;400;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+3;400;57;Dark Iron Knight;148;Dk;2.5;0;1;0.00
+3;400;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+3;400;57;Dark Iron Knight;148;Mg;3.3;0;1;0.00
+3;400;80;Bone Scorpion;103;Rf;1.7;0;1;0.00
+3;400;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+3;400;80;Bone Scorpion;103;Dk;1.7;0;1;0.00
+3;400;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+3;400;80;Bone Scorpion;103;Dw;3.3;0;1;0.00
+3;400;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+3;400;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+3;400;81;Narcondra;120;Elf;2.5;0;1;0.00
+3;400;81;Narcondra;120;Rf;2.5;0;1;0.00
+3;400;81;Narcondra;120;Dl;2.5;0;1;0.00
+3;400;81;Narcondra;120;Mg;2.5;0;1;0.00
+3;400;81;Narcondra;120;Dk;2.5;0;1;0.00
+3;400;81;Narcondra;120;Dw;2.5;0;1;0.00
+3;400;81;Narcondra;120;Sum;2.5;0;1;0.00
+5;400;0;Elite Bull Fighter;12;Dk;45.0;72;0;1.00
+5;400;0;Elite Bull Fighter;12;Mg;45.0;86;0;1.00
+5;400;0;Elite Bull Fighter;12;Sum;45.0;112;0;1.00
+5;400;0;Elite Bull Fighter;12;Dl;45.0;73;0;1.00
+5;400;0;Elite Bull Fighter;12;Rf;45.0;91;0;1.00
+5;400;0;Elite Bull Fighter;12;Dw;45.0;105;0;1.00
+5;400;0;Elite Bull Fighter;12;Elf;45.0;45;0;1.00
+5;400;1;Hell Spider;40;Dl;45.0;71;0;1.00
+5;400;1;Hell Spider;40;Rf;45.0;93;0;1.00
+5;400;1;Hell Spider;40;Mg;45.0;81;0;1.00
+5;400;1;Hell Spider;40;Sum;45.0;105;0;1.00
+5;400;1;Hell Spider;40;Dw;45.0;103;0;1.00
+5;400;1;Hell Spider;40;Elf;45.0;49;0;1.00
+5;400;1;Hell Spider;40;Dk;45.0;80;0;1.00
+5;400;2;Assassin;26;Dw;45.0;102;0;1.00
+5;400;2;Assassin;26;Sum;45.0;106;0;1.00
+5;400;2;Assassin;26;Elf;45.0;47;0;1.00
+5;400;2;Assassin;26;Dk;45.0;61;0;1.00
+5;400;2;Assassin;26;Rf;45.0;90;0;1.00
+5;400;2;Assassin;26;Mg;45.0;87;0;1.00
+5;400;2;Assassin;26;Dl;45.0;77;0;1.00
+5;400;4;Death Cow;57;Dw;45.0;104;0;1.00
+5;400;4;Death Cow;57;Rf;45.0;87;0;1.00
+5;400;4;Death Cow;57;Dk;45.0;71;0;1.00
+5;400;4;Death Cow;57;Mg;45.0;93;0;1.00
+5;400;4;Death Cow;57;Dl;45.0;76;0;1.00
+5;400;4;Death Cow;57;Elf;45.0;47;0;0.99
+5;400;4;Death Cow;57;Sum;45.0;107;0;1.00
+5;400;7;Great Bahamut;66;Dw;45.0;105;0;1.00
+5;400;7;Great Bahamut;66;Dk;45.0;45;0;0.99
+5;400;7;Great Bahamut;66;Mg;45.0;86;0;1.00
+5;400;7;Great Bahamut;66;Elf;45.0;47;0;0.99
+5;400;7;Great Bahamut;66;Sum;45.0;107;0;1.00
+5;400;7;Great Bahamut;66;Rf;45.0;75;0;1.00
+5;400;7;Great Bahamut;66;Dl;45.0;67;0;1.00
+5;400;8;Iron Wheel;80;Dk;45.0;24;0;0.98
+5;400;8;Iron Wheel;80;Rf;45.0;45;0;0.99
+5;400;8;Iron Wheel;80;Dw;45.0;82;0;1.00
+5;400;8;Iron Wheel;80;Sum;45.0;85;0;0.99
+5;400;8;Iron Wheel;80;Mg;45.0;54;0;0.99
+5;400;8;Iron Wheel;80;Dl;45.0;45;0;0.98
+5;400;8;Iron Wheel;80;Elf;45.0;23;0;0.98
+5;400;33;Death Tree;72;Elf;45.0;24;0;0.98
+5;400;33;Death Tree;72;Dl;45.0;56;0;0.99
+5;400;33;Death Tree;72;Rf;45.0;67;0;1.00
+5;400;33;Death Tree;72;Dk;45.0;50;0;0.99
+5;400;33;Death Tree;72;Mg;45.0;93;0;0.99
+5;400;33;Death Tree;72;Dw;45.0;81;0;1.00
+5;400;33;Death Tree;72;Sum;45.0;91;0;1.00
+5;400;33;Death Rider;78;Rf;45.0;63;0;1.00
+5;400;33;Death Rider;78;Elf;45.0;24;0;0.98
+5;400;33;Death Rider;78;Dk;45.0;58;0;0.99
+5;400;33;Death Rider;78;Dl;45.0;59;0;0.99
+5;400;33;Death Rider;78;Dw;45.0;83;0;1.00
+5;400;33;Death Rider;78;Sum;45.0;84;0;1.00
+5;400;33;Death Rider;78;Mg;45.0;61;0;0.98
+5;400;33;Bloody Orc;114;Dw;45.0;47;0;0.98
+5;400;33;Bloody Orc;114;Dl;45.0;20;0;0.96
+5;400;33;Bloody Orc;114;Dk;45.0;22;0;0.97
+5;400;33;Bloody Orc;114;Sum;45.0;49;0;0.95
+5;400;33;Bloody Orc;114;Rf;45.0;40;0;0.97
+5;400;33;Bloody Orc;114;Elf;45.0;9;0;0.94
+5;400;33;Bloody Orc;114;Mg;45.0;33;0;0.96
+5;400;33;Bloody Witch Queen;120;Rf;45.0;27;0;0.97
+5;400;33;Bloody Witch Queen;120;Mg;45.0;30;0;0.96
+5;400;33;Bloody Witch Queen;120;Elf;45.0;7;0;0.96
+5;400;33;Bloody Witch Queen;120;Dl;45.0;14;0;0.95
+5;400;33;Bloody Witch Queen;120;Dw;45.0;45;0;0.98
+5;400;33;Bloody Witch Queen;120;Dk;45.0;9;0;0.96
+5;400;33;Bloody Witch Queen;120;Sum;45.0;48;0;0.97
+5;400;37;Splinter Wolf;80;Mg;45.0;61;0;0.98
+5;400;37;Splinter Wolf;80;Rf;45.0;56;0;0.99
+5;400;37;Splinter Wolf;80;Elf;45.0;23;0;0.98
+5;400;37;Splinter Wolf;80;Sum;45.0;84;0;1.00
+5;400;37;Splinter Wolf;80;Dw;45.0;80;0;0.99
+5;400;37;Splinter Wolf;80;Dk;45.0;42;0;0.99
+5;400;37;Splinter Wolf;80;Dl;45.0;41;0;0.99
+5;400;37;Gigantis Warrior;128;Dw;45.0;40;0;0.98
+5;400;37;Gigantis Warrior;128;Mg;45.0;23;0;0.97
+5;400;37;Gigantis Warrior;128;Dk;45.0;14;0;0.96
+5;400;37;Gigantis Warrior;128;Sum;45.0;46;0;0.97
+5;400;37;Gigantis Warrior;128;Rf;45.0;28;0;0.97
+5;400;37;Gigantis Warrior;128;Dl;45.0;18;0;0.96
+5;400;37;Gigantis Warrior;128;Elf;45.0;7;0;0.96
+5;400;56;Sapi-Unus;95;Mg;1.7;0;1;0.00
+5;400;56;Sapi-Unus;95;Rf;1.7;0;1;0.00
+5;400;56;Sapi-Unus;95;Dk;3.3;0;1;0.00
+5;400;56;Sapi-Unus;95;Dl;3.3;0;1;0.00
+5;400;56;Sapi-Unus;95;Dw;3.3;0;1;0.00
+5;400;56;Sapi-Unus;95;Sum;1.7;0;1;0.00
+5;400;56;Sapi-Unus;95;Elf;1.7;0;1;0.00
+5;400;56;Ice Napin;135;Dl;3.3;0;1;0.00
+5;400;56;Ice Napin;135;Dw;3.3;0;1;0.00
+5;400;56;Ice Napin;135;Sum;3.3;0;1;0.00
+5;400;56;Ice Napin;135;Mg;3.3;0;1;0.00
+5;400;56;Ice Napin;135;Dk;3.3;0;1;0.00
+5;400;56;Ice Napin;135;Rf;3.3;0;1;0.00
+5;400;56;Ice Napin;135;Elf;3.3;0;1;0.00
+5;400;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+5;400;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+5;400;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+5;400;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+5;400;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+5;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+5;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+5;400;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+5;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+5;400;57;Dark Iron Knight;148;Sum;2.5;0;1;0.00
+5;400;57;Dark Iron Knight;148;Dk;3.3;0;1;0.00
+5;400;57;Dark Iron Knight;148;Mg;3.3;0;1;0.00
+5;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+5;400;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+5;400;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+5;400;80;Bone Scorpion;103;Rf;1.7;0;1;0.00
+5;400;80;Bone Scorpion;103;Dk;3.3;0;1;0.00
+5;400;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+5;400;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+5;400;80;Bone Scorpion;103;Dw;1.7;0;1;0.00
+5;400;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+5;400;81;Narcondra;120;Rf;2.5;0;1;0.00
+5;400;81;Narcondra;120;Dk;2.5;0;1;0.00
+5;400;81;Narcondra;120;Dl;2.5;0;1;0.00
+5;400;81;Narcondra;120;Dw;4.2;0;1;0.00
+5;400;81;Narcondra;120;Sum;2.5;0;1;0.00
+5;400;81;Narcondra;120;Mg;2.5;0;1;0.00
+5;400;81;Narcondra;120;Elf;2.5;0;1;0.00
+8;400;0;Elite Bull Fighter;12;Mg;45.0;86;0;1.00
+8;400;0;Elite Bull Fighter;12;Dw;45.0;107;0;1.00
+8;400;0;Elite Bull Fighter;12;Elf;45.0;47;0;1.00
+8;400;0;Elite Bull Fighter;12;Dk;45.0;73;0;1.00
+8;400;0;Elite Bull Fighter;12;Dl;45.0;78;0;1.00
+8;400;0;Elite Bull Fighter;12;Sum;45.0;108;0;1.00
+8;400;0;Elite Bull Fighter;12;Rf;45.0;90;0;1.00
+8;400;1;Hell Spider;40;Sum;45.0;106;0;1.00
+8;400;1;Hell Spider;40;Mg;45.0;83;0;1.00
+8;400;1;Hell Spider;40;Rf;45.0;88;0;1.00
+8;400;1;Hell Spider;40;Dw;45.0;106;0;1.00
+8;400;1;Hell Spider;40;Elf;45.0;47;0;1.00
+8;400;1;Hell Spider;40;Dl;45.0;71;0;1.00
+8;400;1;Hell Spider;40;Dk;45.0;68;0;1.00
+8;400;2;Assassin;26;Sum;45.0;106;0;1.00
+8;400;2;Assassin;26;Dw;45.0;99;0;1.00
+8;400;2;Assassin;26;Rf;45.0;92;0;1.00
+8;400;2;Assassin;26;Mg;45.0;90;0;1.00
+8;400;2;Assassin;26;Dk;45.0;64;0;1.00
+8;400;2;Assassin;26;Elf;45.0;50;0;1.00
+8;400;2;Assassin;26;Dl;45.0;74;0;1.00
+8;400;4;Death Cow;57;Elf;45.0;52;0;1.00
+8;400;4;Death Cow;57;Rf;45.0;92;0;1.00
+8;400;4;Death Cow;57;Dl;45.0;79;0;1.00
+8;400;4;Death Cow;57;Mg;45.0;87;0;1.00
+8;400;4;Death Cow;57;Dk;45.0;76;0;1.00
+8;400;4;Death Cow;57;Dw;45.0;105;0;1.00
+8;400;4;Death Cow;57;Sum;45.0;107;0;1.00
+8;400;7;Great Bahamut;66;Rf;45.0;92;0;1.00
+8;400;7;Great Bahamut;66;Dl;45.0;65;0;1.00
+8;400;7;Great Bahamut;66;Dw;45.0;106;0;1.00
+8;400;7;Great Bahamut;66;Sum;45.0;107;0;1.00
+8;400;7;Great Bahamut;66;Elf;45.0;48;0;0.99
+8;400;7;Great Bahamut;66;Dk;45.0;66;0;1.00
+8;400;7;Great Bahamut;66;Mg;45.0;84;0;1.00
+8;400;8;Iron Wheel;80;Dl;45.0;46;0;0.99
+8;400;8;Iron Wheel;80;Sum;45.0;80;0;0.99
+8;400;8;Iron Wheel;80;Rf;45.0;57;0;0.99
+8;400;8;Iron Wheel;80;Dk;45.0;44;0;0.99
+8;400;8;Iron Wheel;80;Elf;45.0;27;0;0.98
+8;400;8;Iron Wheel;80;Mg;45.0;56;0;0.99
+8;400;8;Iron Wheel;80;Dw;45.0;78;0;1.00
+8;400;33;Death Tree;72;Mg;45.0;91;0;1.00
+8;400;33;Death Tree;72;Rf;45.0;83;0;1.00
+8;400;33;Death Tree;72;Dk;45.0;63;0;0.99
+8;400;33;Death Tree;72;Dl;45.0;78;0;1.00
+8;400;33;Death Tree;72;Dw;45.0;105;0;1.00
+8;400;33;Death Tree;72;Sum;45.0;111;0;1.00
+8;400;33;Death Tree;72;Elf;45.0;53;0;0.96
+8;400;33;Death Rider;78;Dl;45.0;58;0;0.98
+8;400;33;Death Rider;78;Elf;45.0;24;0;0.97
+8;400;33;Death Rider;78;Dw;45.0;83;0;1.00
+8;400;33;Death Rider;78;Rf;45.0;69;0;1.00
+8;400;33;Death Rider;78;Dk;45.0;54;0;0.99
+8;400;33;Death Rider;78;Mg;45.0;85;0;1.00
+8;400;33;Death Rider;78;Sum;45.0;85;0;1.00
+8;400;33;Bloody Orc;114;Rf;45.0;40;0;0.98
+8;400;33;Bloody Orc;114;Dl;45.0;25;0;0.97
+8;400;33;Bloody Orc;114;Mg;45.0;41;0;0.98
+8;400;33;Bloody Orc;114;Elf;45.0;11;0;0.95
+8;400;33;Bloody Orc;114;Dk;45.0;26;0;0.98
+8;400;33;Bloody Orc;114;Dw;45.0;59;0;0.98
+8;400;33;Bloody Orc;114;Sum;45.0;59;0;0.98
+8;400;33;Bloody Witch Queen;120;Dw;45.0;53;0;0.98
+8;400;33;Bloody Witch Queen;120;Dk;45.0;24;0;0.98
+8;400;33;Bloody Witch Queen;120;Sum;45.0;56;0;0.98
+8;400;33;Bloody Witch Queen;120;Dl;45.0;18;0;0.97
+8;400;33;Bloody Witch Queen;120;Mg;45.0;33;0;0.98
+8;400;33;Bloody Witch Queen;120;Rf;45.0;29;0;0.98
+8;400;33;Bloody Witch Queen;120;Elf;45.0;12;0;0.97
+8;400;37;Splinter Wolf;80;Rf;45.0;68;0;1.00
+8;400;37;Splinter Wolf;80;Sum;45.0;83;0;0.99
+8;400;37;Splinter Wolf;80;Dw;45.0;81;0;1.00
+8;400;37;Splinter Wolf;80;Mg;45.0;63;0;0.99
+8;400;37;Splinter Wolf;80;Elf;45.0;23;0;0.98
+8;400;37;Splinter Wolf;80;Dl;45.0;49;0;0.99
+8;400;37;Splinter Wolf;80;Dk;45.0;38;0;0.99
+8;400;37;Gigantis Warrior;128;Sum;45.0;56;0;0.98
+8;400;37;Gigantis Warrior;128;Dl;45.0;20;0;0.98
+8;400;37;Gigantis Warrior;128;Elf;45.0;8;0;0.96
+8;400;37;Gigantis Warrior;128;Dk;45.0;17;0;0.98
+8;400;37;Gigantis Warrior;128;Mg;45.0;35;0;0.98
+8;400;37;Gigantis Warrior;128;Dw;45.0;48;0;0.99
+8;400;37;Gigantis Warrior;128;Rf;45.0;34;0;0.98
+8;400;56;Sapi-Unus;95;Dk;5.0;0;1;0.00
+8;400;56;Sapi-Unus;95;Dl;3.3;0;1;0.00
+8;400;56;Sapi-Unus;95;Sum;3.3;0;1;0.00
+8;400;56;Sapi-Unus;95;Dw;3.3;0;1;0.00
+8;400;56;Sapi-Unus;95;Rf;5.0;0;1;0.00
+8;400;56;Sapi-Unus;95;Elf;5.0;0;1;0.00
+8;400;56;Sapi-Unus;95;Mg;1.7;0;1;0.00
+8;400;56;Ice Napin;135;Dl;3.3;0;1;0.00
+8;400;56;Ice Napin;135;Sum;3.3;0;1;0.00
+8;400;56;Ice Napin;135;Elf;3.3;0;1;0.00
+8;400;56;Ice Napin;135;Dw;5.8;0;1;0.00
+8;400;56;Ice Napin;135;Mg;5.8;0;1;0.00
+8;400;56;Ice Napin;135;Rf;5.8;0;1;0.00
+8;400;56;Ice Napin;135;Dk;3.3;0;1;0.00
+8;400;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+8;400;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+8;400;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+8;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+8;400;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+8;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+8;400;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+8;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+8;400;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+8;400;57;Dark Iron Knight;148;Sum;3.3;0;1;0.00
+8;400;57;Dark Iron Knight;148;Dk;3.3;0;1;0.00
+8;400;57;Dark Iron Knight;148;Mg;3.3;0;1;0.00
+8;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+8;400;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+8;400;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+8;400;80;Bone Scorpion;103;Dw;1.7;0;1;0.00
+8;400;80;Bone Scorpion;103;Dk;1.7;0;1;0.00
+8;400;80;Bone Scorpion;103;Rf;1.7;0;1;0.00
+8;400;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+8;400;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+8;400;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+8;400;81;Narcondra;120;Dl;2.5;0;1;0.00
+8;400;81;Narcondra;120;Dk;2.5;0;1;0.00
+8;400;81;Narcondra;120;Sum;2.5;0;1;0.00
+8;400;81;Narcondra;120;Mg;6.7;0;1;0.00
+8;400;81;Narcondra;120;Dw;2.5;0;1;0.00
+8;400;81;Narcondra;120;Rf;4.2;0;1;0.00
+8;400;81;Narcondra;120;Elf;2.5;0;1;0.00
+10;400;0;Elite Bull Fighter;12;Mg;45.0;81;0;1.00
+10;400;0;Elite Bull Fighter;12;Dk;45.0;74;0;1.00
+10;400;0;Elite Bull Fighter;12;Elf;45.0;51;0;1.00
+10;400;0;Elite Bull Fighter;12;Sum;45.0;109;0;1.00
+10;400;0;Elite Bull Fighter;12;Dl;45.0;79;0;1.00
+10;400;0;Elite Bull Fighter;12;Dw;45.0;105;0;1.00
+10;400;0;Elite Bull Fighter;12;Rf;45.0;86;0;1.00
+10;400;1;Hell Spider;40;Dk;45.0;69;0;1.00
+10;400;1;Hell Spider;40;Dl;45.0;65;0;1.00
+10;400;1;Hell Spider;40;Mg;45.0;86;0;1.00
+10;400;1;Hell Spider;40;Dw;45.0;107;0;1.00
+10;400;1;Hell Spider;40;Rf;45.0;87;0;1.00
+10;400;1;Hell Spider;40;Sum;45.0;110;0;1.00
+10;400;1;Hell Spider;40;Elf;45.0;52;0;1.00
+10;400;2;Assassin;26;Dk;45.0;73;0;1.00
+10;400;2;Assassin;26;Elf;45.0;50;0;1.00
+10;400;2;Assassin;26;Dw;45.0;107;0;1.00
+10;400;2;Assassin;26;Dl;45.0;77;0;1.00
+10;400;2;Assassin;26;Rf;45.0;91;0;1.00
+10;400;2;Assassin;26;Mg;45.0;95;0;1.00
+10;400;2;Assassin;26;Sum;45.0;107;0;1.00
+10;400;4;Death Cow;57;Dl;45.0;82;0;1.00
+10;400;4;Death Cow;57;Elf;45.0;47;0;1.00
+10;400;4;Death Cow;57;Dw;45.0;104;0;1.00
+10;400;4;Death Cow;57;Dk;45.0;76;0;1.00
+10;400;4;Death Cow;57;Rf;45.0;87;0;1.00
+10;400;4;Death Cow;57;Sum;45.0;109;0;1.00
+10;400;4;Death Cow;57;Mg;45.0;78;0;1.00
+10;400;7;Great Bahamut;66;Dk;45.0;69;0;1.00
+10;400;7;Great Bahamut;66;Dw;45.0;103;0;1.00
+10;400;7;Great Bahamut;66;Sum;45.0;108;0;1.00
+10;400;7;Great Bahamut;66;Dl;45.0;72;0;1.00
+10;400;7;Great Bahamut;66;Mg;45.0;88;0;1.00
+10;400;7;Great Bahamut;66;Rf;45.0;89;0;1.00
+10;400;7;Great Bahamut;66;Elf;45.0;50;0;0.99
+10;400;8;Iron Wheel;80;Elf;45.0;22;0;0.99
+10;400;8;Iron Wheel;80;Sum;45.0;94;0;1.00
+10;400;8;Iron Wheel;80;Dl;45.0;52;0;0.99
+10;400;8;Iron Wheel;80;Dk;45.0;32;0;0.99
+10;400;8;Iron Wheel;80;Mg;45.0;84;0;0.99
+10;400;8;Iron Wheel;80;Rf;45.0;72;0;0.99
+10;400;8;Iron Wheel;80;Dw;45.0;75;0;1.00
+10;400;33;Death Tree;72;Mg;45.0;86;0;1.00
+10;400;33;Death Tree;72;Dk;45.0;84;0;1.00
+10;400;33;Death Tree;72;Rf;45.0;88;0;1.00
+10;400;33;Death Tree;72;Elf;45.0;52;0;0.99
+10;400;33;Death Tree;72;Dw;45.0;103;0;1.00
+10;400;33;Death Tree;72;Sum;45.0;106;0;0.99
+10;400;33;Death Tree;72;Dl;45.0;74;0;1.00
+10;400;33;Death Rider;78;Rf;45.0;79;0;1.00
+10;400;33;Death Rider;78;Elf;45.0;31;0;0.98
+10;400;33;Death Rider;78;Dl;45.0;70;0;0.99
+10;400;33;Death Rider;78;Mg;45.0;77;0;1.00
+10;400;33;Death Rider;78;Sum;45.0;109;0;0.99
+10;400;33;Death Rider;78;Dk;45.0;57;0;1.00
+10;400;33;Death Rider;78;Dw;45.0;94;0;1.00
+10;400;33;Bloody Orc;114;Sum;45.0;67;0;0.97
+10;400;33;Bloody Orc;114;Dk;45.0;26;0;0.98
+10;400;33;Bloody Orc;114;Mg;45.0;44;0;0.98
+10;400;33;Bloody Orc;114;Elf;45.0;15;0;0.96
+10;400;33;Bloody Orc;114;Rf;45.0;45;0;0.98
+10;400;33;Bloody Orc;114;Dw;45.0;68;0;0.99
+10;400;33;Bloody Orc;114;Dl;45.0;31;0;0.97
+10;400;33;Bloody Witch Queen;120;Rf;45.0;32;0;0.99
+10;400;33;Bloody Witch Queen;120;Dw;45.0;53;0;0.99
+10;400;33;Bloody Witch Queen;120;Elf;45.0;12;0;0.98
+10;400;33;Bloody Witch Queen;120;Sum;45.0;68;0;0.99
+10;400;33;Bloody Witch Queen;120;Dl;45.0;24;0;0.98
+10;400;33;Bloody Witch Queen;120;Mg;45.0;32;0;0.98
+10;400;33;Bloody Witch Queen;120;Dk;45.0;29;0;0.98
+10;400;37;Splinter Wolf;80;Sum;45.0;99;0;1.00
+10;400;37;Splinter Wolf;80;Dl;45.0;49;0;0.99
+10;400;37;Splinter Wolf;80;Elf;45.0;25;0;0.99
+10;400;37;Splinter Wolf;80;Mg;45.0;87;0;0.99
+10;400;37;Splinter Wolf;80;Dk;45.0;36;0;0.99
+10;400;37;Splinter Wolf;80;Rf;45.0;71;0;1.00
+10;400;37;Splinter Wolf;80;Dw;45.0;83;0;1.00
+10;400;37;Gigantis Warrior;128;Dk;45.0;22;0;0.98
+10;400;37;Gigantis Warrior;128;Rf;45.0;40;0;0.99
+10;400;37;Gigantis Warrior;128;Dl;45.0;22;0;0.98
+10;400;37;Gigantis Warrior;128;Sum;45.0;57;0;0.98
+10;400;37;Gigantis Warrior;128;Dw;45.0;56;0;0.99
+10;400;37;Gigantis Warrior;128;Mg;45.0;47;0;0.99
+10;400;37;Gigantis Warrior;128;Elf;45.0;11;0;0.97
+10;400;56;Sapi-Unus;95;Dw;3.3;0;1;0.00
+10;400;56;Sapi-Unus;95;Elf;1.7;0;1;0.00
+10;400;56;Sapi-Unus;95;Dl;3.3;0;1;0.00
+10;400;56;Sapi-Unus;95;Sum;3.3;0;1;0.00
+10;400;56;Sapi-Unus;95;Dk;3.3;0;1;0.00
+10;400;56;Sapi-Unus;95;Rf;1.7;0;1;0.00
+10;400;56;Sapi-Unus;95;Mg;3.3;0;1;0.00
+10;400;56;Ice Napin;135;Dk;3.3;0;1;0.00
+10;400;56;Ice Napin;135;Rf;3.3;0;1;0.00
+10;400;56;Ice Napin;135;Elf;3.3;0;1;0.00
+10;400;56;Ice Napin;135;Dl;3.3;0;1;0.00
+10;400;56;Ice Napin;135;Mg;5.8;0;1;0.00
+10;400;56;Ice Napin;135;Sum;3.3;0;1;0.00
+10;400;56;Ice Napin;135;Dw;5.8;0;1;0.00
+10;400;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+10;400;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+10;400;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+10;400;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+10;400;57;Giant Mammoth;112;Dw;1.7;0;1;0.00
+10;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+10;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+10;400;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+10;400;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+10;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+10;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+10;400;57;Dark Iron Knight;148;Sum;3.3;0;1;0.00
+10;400;57;Dark Iron Knight;148;Mg;3.3;0;1;0.00
+10;400;57;Dark Iron Knight;148;Dk;3.3;0;1;0.00
+10;400;80;Bone Scorpion;103;Rf;3.3;0;1;0.00
+10;400;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+10;400;80;Bone Scorpion;103;Dw;5.0;0;1;0.00
+10;400;80;Bone Scorpion;103;Dk;3.3;0;1;0.00
+10;400;80;Bone Scorpion;103;Sum;3.3;0;1;0.00
+10;400;80;Bone Scorpion;103;Dl;3.3;0;1;0.00
+10;400;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+10;400;81;Narcondra;120;Dw;2.5;0;1;0.00
+10;400;81;Narcondra;120;Sum;4.2;0;1;0.00
+10;400;81;Narcondra;120;Elf;2.5;0;1;0.00
+10;400;81;Narcondra;120;Mg;4.2;0;1;0.00
+10;400;81;Narcondra;120;Dk;2.5;0;1;0.00
+10;400;81;Narcondra;120;Dl;2.5;0;1;0.00
+10;400;81;Narcondra;120;Rf;2.5;0;1;0.00
+20;400;0;Elite Bull Fighter;12;Dk;45.0;76;0;1.00
+20;400;0;Elite Bull Fighter;12;Sum;45.0;108;0;1.00
+20;400;0;Elite Bull Fighter;12;Elf;45.0;52;0;1.00
+20;400;0;Elite Bull Fighter;12;Rf;45.0;85;0;1.00
+20;400;0;Elite Bull Fighter;12;Mg;45.0;87;0;1.00
+20;400;0;Elite Bull Fighter;12;Dl;45.0;81;0;1.00
+20;400;0;Elite Bull Fighter;12;Dw;45.0;101;0;1.00
+20;400;1;Hell Spider;40;Dk;45.0;63;0;1.00
+20;400;1;Hell Spider;40;Dw;45.0;104;0;1.00
+20;400;1;Hell Spider;40;Sum;45.0;108;0;1.00
+20;400;1;Hell Spider;40;Rf;45.0;96;0;1.00
+20;400;1;Hell Spider;40;Dl;45.0;71;0;1.00
+20;400;1;Hell Spider;40;Mg;45.0;87;0;1.00
+20;400;1;Hell Spider;40;Elf;45.0;48;0;1.00
+20;400;2;Assassin;26;Mg;45.0;84;0;1.00
+20;400;2;Assassin;26;Dk;45.0;64;0;1.00
+20;400;2;Assassin;26;Elf;45.0;48;0;1.00
+20;400;2;Assassin;26;Dw;45.0;103;0;1.00
+20;400;2;Assassin;26;Sum;45.0;107;0;1.00
+20;400;2;Assassin;26;Dl;45.0;74;0;1.00
+20;400;2;Assassin;26;Rf;45.0;86;0;1.00
+20;400;4;Death Cow;57;Dw;45.0;106;0;1.00
+20;400;4;Death Cow;57;Rf;45.0;94;0;1.00
+20;400;4;Death Cow;57;Mg;45.0;91;0;1.00
+20;400;4;Death Cow;57;Elf;45.0;51;0;1.00
+20;400;4;Death Cow;57;Dl;45.0;75;0;1.00
+20;400;4;Death Cow;57;Sum;45.0;112;0;1.00
+20;400;4;Death Cow;57;Dk;45.0;82;0;1.00
+20;400;7;Great Bahamut;66;Rf;45.0;88;0;1.00
+20;400;7;Great Bahamut;66;Dk;45.0;70;0;1.00
+20;400;7;Great Bahamut;66;Elf;45.0;50;0;1.00
+20;400;7;Great Bahamut;66;Mg;45.0;86;0;1.00
+20;400;7;Great Bahamut;66;Dl;45.0;77;0;1.00
+20;400;7;Great Bahamut;66;Sum;45.0;111;0;1.00
+20;400;7;Great Bahamut;66;Dw;45.0;105;0;1.00
+20;400;8;Iron Wheel;80;Sum;45.0;109;0;1.00
+20;400;8;Iron Wheel;80;Mg;45.0;81;0;1.00
+20;400;8;Iron Wheel;80;Dl;45.0;64;0;0.99
+20;400;8;Iron Wheel;80;Dw;45.0;107;0;1.00
+20;400;8;Iron Wheel;80;Elf;45.0;54;0;0.99
+20;400;8;Iron Wheel;80;Dk;45.0;60;0;1.00
+20;400;8;Iron Wheel;80;Rf;45.0;91;0;1.00
+20;400;33;Death Tree;72;Rf;45.0;92;0;1.00
+20;400;33;Death Tree;72;Dw;45.0;106;0;1.00
+20;400;33;Death Tree;72;Dk;45.0;72;0;1.00
+20;400;33;Death Tree;72;Mg;45.0;91;0;1.00
+20;400;33;Death Tree;72;Sum;45.0;107;0;0.99
+20;400;33;Death Tree;72;Dl;45.0;78;0;1.00
+20;400;33;Death Tree;72;Elf;45.0;51;0;1.00
+20;400;33;Death Rider;78;Elf;45.0;48;0;1.00
+20;400;33;Death Rider;78;Dw;45.0;108;0;1.00
+20;400;33;Death Rider;78;Dk;45.0;71;0;0.99
+20;400;33;Death Rider;78;Dl;45.0;76;0;0.99
+20;400;33;Death Rider;78;Sum;45.0;110;0;1.00
+20;400;33;Death Rider;78;Mg;45.0;90;0;1.00
+20;400;33;Death Rider;78;Rf;45.0;83;0;1.00
+20;400;33;Bloody Orc;114;Rf;45.0;62;0;0.99
+20;400;33;Bloody Orc;114;Dw;45.0;81;0;1.00
+20;400;33;Bloody Orc;114;Elf;45.0;26;0;0.99
+20;400;33;Bloody Orc;114;Dk;45.0;33;0;0.99
+20;400;33;Bloody Orc;114;Mg;45.0;60;0;0.99
+20;400;33;Bloody Orc;114;Sum;45.0;85;0;0.99
+20;400;33;Bloody Orc;114;Dl;45.0;51;0;0.99
+20;400;33;Bloody Witch Queen;120;Dw;45.0;76;0;1.00
+20;400;33;Bloody Witch Queen;120;Sum;45.0;83;0;1.00
+20;400;33;Bloody Witch Queen;120;Mg;45.0;52;0;1.00
+20;400;33;Bloody Witch Queen;120;Dl;45.0;37;0;0.99
+20;400;33;Bloody Witch Queen;120;Elf;45.0;18;0;0.99
+20;400;33;Bloody Witch Queen;120;Dk;45.0;27;0;0.98
+20;400;33;Bloody Witch Queen;120;Rf;45.0;52;0;0.99
+20;400;37;Splinter Wolf;80;Dw;45.0;108;0;1.00
+20;400;37;Splinter Wolf;80;Rf;45.0;92;0;1.00
+20;400;37;Splinter Wolf;80;Mg;45.0;83;0;1.00
+20;400;37;Splinter Wolf;80;Elf;45.0;51;0;0.99
+20;400;37;Splinter Wolf;80;Sum;45.0;107;0;1.00
+20;400;37;Splinter Wolf;80;Dk;45.0;73;0;1.00
+20;400;37;Splinter Wolf;80;Dl;45.0;83;0;1.00
+20;400;37;Gigantis Warrior;128;Dw;45.0;64;0;1.00
+20;400;37;Gigantis Warrior;128;Mg;45.0;59;0;0.99
+20;400;37;Gigantis Warrior;128;Rf;45.0;51;0;1.00
+20;400;37;Gigantis Warrior;128;Sum;45.0;71;0;0.99
+20;400;37;Gigantis Warrior;128;Dl;45.0;36;0;0.99
+20;400;37;Gigantis Warrior;128;Dk;45.0;30;0;0.99
+20;400;37;Gigantis Warrior;128;Elf;45.0;17;0;0.99
+20;400;56;Sapi-Unus;95;Dl;3.3;0;1;0.00
+20;400;56;Sapi-Unus;95;Mg;5.0;0;1;0.00
+20;400;56;Sapi-Unus;95;Dk;5.0;0;1;0.00
+20;400;56;Sapi-Unus;95;Sum;5.0;0;1;0.00
+20;400;56;Sapi-Unus;95;Elf;5.0;0;1;0.00
+20;400;56;Sapi-Unus;95;Rf;5.0;0;1;0.00
+20;400;56;Sapi-Unus;95;Dw;5.0;0;1;0.00
+20;400;56;Ice Napin;135;Sum;5.8;0;1;0.00
+20;400;56;Ice Napin;135;Mg;8.3;0;1;0.00
+20;400;56;Ice Napin;135;Dk;5.8;0;1;0.00
+20;400;56;Ice Napin;135;Dw;8.3;0;1;0.00
+20;400;56;Ice Napin;135;Dl;5.8;0;1;0.00
+20;400;56;Ice Napin;135;Rf;5.8;0;1;0.00
+20;400;56;Ice Napin;135;Elf;8.3;0;1;0.00
+20;400;57;Giant Mammoth;112;Dk;1.7;0;1;0.00
+20;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+20;400;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+20;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+20;400;57;Giant Mammoth;112;Rf;3.3;0;1;0.00
+20;400;57;Giant Mammoth;112;Dw;3.3;0;1;0.00
+20;400;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+20;400;57;Dark Iron Knight;148;Sum;3.3;0;1;0.00
+20;400;57;Dark Iron Knight;148;Dk;5.0;0;1;0.00
+20;400;57;Dark Iron Knight;148;Mg;3.3;0;1;0.00
+20;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+20;400;57;Dark Iron Knight;148;Dw;3.3;0;1;0.00
+20;400;57;Dark Iron Knight;148;Rf;3.3;0;1;0.00
+20;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+20;400;80;Bone Scorpion;103;Rf;3.3;0;1;0.00
+20;400;80;Bone Scorpion;103;Mg;1.7;0;1;0.00
+20;400;80;Bone Scorpion;103;Dw;3.3;0;1;0.00
+20;400;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+20;400;80;Bone Scorpion;103;Sum;3.3;0;1;0.00
+20;400;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+20;400;80;Bone Scorpion;103;Dk;5.0;0;1;0.00
+20;400;81;Narcondra;120;Rf;4.2;0;1;0.00
+20;400;81;Narcondra;120;Dk;6.7;0;1;0.00
+20;400;81;Narcondra;120;Dw;4.2;0;1;0.00
+20;400;81;Narcondra;120;Mg;4.2;0;1;0.00
+20;400;81;Narcondra;120;Elf;2.5;0;1;0.00
+20;400;81;Narcondra;120;Dl;4.2;0;1;0.00
+20;400;81;Narcondra;120;Sum;2.5;0;1;0.00
+30;400;0;Elite Bull Fighter;12;Rf;45.0;89;0;1.00
+30;400;0;Elite Bull Fighter;12;Mg;45.0;89;0;1.00
+30;400;0;Elite Bull Fighter;12;Dk;45.0;76;0;1.00
+30;400;0;Elite Bull Fighter;12;Sum;45.0;106;0;1.00
+30;400;0;Elite Bull Fighter;12;Dl;45.0;83;0;1.00
+30;400;0;Elite Bull Fighter;12;Dw;45.0;109;0;1.00
+30;400;0;Elite Bull Fighter;12;Elf;45.0;52;0;1.00
+30;400;1;Hell Spider;40;Dk;45.0;69;0;1.00
+30;400;1;Hell Spider;40;Dw;45.0;106;0;1.00
+30;400;1;Hell Spider;40;Sum;45.0;110;0;1.00
+30;400;1;Hell Spider;40;Rf;45.0;91;0;1.00
+30;400;1;Hell Spider;40;Dl;45.0;78;0;1.00
+30;400;1;Hell Spider;40;Mg;45.0;89;0;1.00
+30;400;1;Hell Spider;40;Elf;45.0;45;0;1.00
+30;400;2;Assassin;26;Sum;45.0;110;0;1.00
+30;400;2;Assassin;26;Dl;45.0;77;0;1.00
+30;400;2;Assassin;26;Dw;45.0;104;0;1.00
+30;400;2;Assassin;26;Elf;45.0;54;0;1.00
+30;400;2;Assassin;26;Rf;45.0;86;0;1.00
+30;400;2;Assassin;26;Mg;45.0;83;0;1.00
+30;400;2;Assassin;26;Dk;45.0;73;0;1.00
+30;400;4;Death Cow;57;Mg;45.0;89;0;1.00
+30;400;4;Death Cow;57;Sum;45.0;109;0;1.00
+30;400;4;Death Cow;57;Dw;45.0;104;0;1.00
+30;400;4;Death Cow;57;Dk;45.0;80;0;1.00
+30;400;4;Death Cow;57;Elf;45.0;50;0;1.00
+30;400;4;Death Cow;57;Rf;45.0;96;0;1.00
+30;400;4;Death Cow;57;Dl;45.0;83;0;1.00
+30;400;7;Great Bahamut;66;Dk;45.0;67;0;1.00
+30;400;7;Great Bahamut;66;Rf;45.0;95;0;1.00
+30;400;7;Great Bahamut;66;Dw;45.0;108;0;1.00
+30;400;7;Great Bahamut;66;Mg;45.0;92;0;1.00
+30;400;7;Great Bahamut;66;Elf;45.0;52;0;1.00
+30;400;7;Great Bahamut;66;Sum;45.0;110;0;1.00
+30;400;7;Great Bahamut;66;Dl;45.0;70;0;1.00
+30;400;8;Iron Wheel;80;Dk;45.0;66;0;1.00
+30;400;8;Iron Wheel;80;Mg;45.0;85;0;1.00
+30;400;8;Iron Wheel;80;Dl;45.0;76;0;1.00
+30;400;8;Iron Wheel;80;Sum;45.0;109;0;1.00
+30;400;8;Iron Wheel;80;Dw;45.0;107;0;1.00
+30;400;8;Iron Wheel;80;Rf;45.0;91;0;1.00
+30;400;8;Iron Wheel;80;Elf;45.0;52;0;1.00
+30;400;33;Death Tree;72;Dw;45.0;107;0;1.00
+30;400;33;Death Tree;72;Mg;45.0;90;0;1.00
+30;400;33;Death Tree;72;Rf;45.0;94;0;1.00
+30;400;33;Death Tree;72;Sum;45.0;109;0;1.00
+30;400;33;Death Tree;72;Dl;45.0;81;0;1.00
+30;400;33;Death Tree;72;Dk;45.0;79;0;1.00
+30;400;33;Death Tree;72;Elf;45.0;50;0;1.00
+30;400;33;Death Rider;78;Mg;45.0;96;0;1.00
+30;400;33;Death Rider;78;Dl;45.0;83;0;1.00
+30;400;33;Death Rider;78;Rf;45.0;96;0;1.00
+30;400;33;Death Rider;78;Sum;45.0;109;0;1.00
+30;400;33;Death Rider;78;Elf;45.0;52;0;1.00
+30;400;33;Death Rider;78;Dk;45.0;79;0;1.00
+30;400;33;Death Rider;78;Dw;45.0;108;0;1.00
+30;400;33;Bloody Orc;114;Rf;45.0;63;0;1.00
+30;400;33;Bloody Orc;114;Mg;45.0;73;0;1.00
+30;400;33;Bloody Orc;114;Sum;45.0;85;0;1.00
+30;400;33;Bloody Orc;114;Dw;45.0;83;0;1.00
+30;400;33;Bloody Orc;114;Dk;45.0;49;0;0.99
+30;400;33;Bloody Orc;114;Elf;45.0;25;0;0.99
+30;400;33;Bloody Orc;114;Dl;45.0;47;0;0.99
+30;400;33;Bloody Witch Queen;120;Dk;45.0;32;0;0.99
+30;400;33;Bloody Witch Queen;120;Mg;45.0;57;0;1.00
+30;400;33;Bloody Witch Queen;120;Rf;45.0;57;0;1.00
+30;400;33;Bloody Witch Queen;120;Dl;45.0;44;0;0.99
+30;400;33;Bloody Witch Queen;120;Dw;45.0;84;0;1.00
+30;400;33;Bloody Witch Queen;120;Elf;45.0;25;0;0.99
+30;400;33;Bloody Witch Queen;120;Sum;45.0;86;0;1.00
+30;400;37;Splinter Wolf;80;Rf;45.0;86;0;1.00
+30;400;37;Splinter Wolf;80;Elf;45.0;49;0;1.00
+30;400;37;Splinter Wolf;80;Dw;45.0;108;0;1.00
+30;400;37;Splinter Wolf;80;Dk;45.0;67;0;1.00
+30;400;37;Splinter Wolf;80;Dl;45.0;75;0;1.00
+30;400;37;Splinter Wolf;80;Mg;45.0;89;0;1.00
+30;400;37;Splinter Wolf;80;Sum;45.0;109;0;1.00
+30;400;37;Gigantis Warrior;128;Rf;45.0;60;0;1.00
+30;400;37;Gigantis Warrior;128;Elf;45.0;24;0;0.99
+30;400;37;Gigantis Warrior;128;Mg;45.0;59;0;1.00
+30;400;37;Gigantis Warrior;128;Dk;45.0;40;0;0.99
+30;400;37;Gigantis Warrior;128;Dw;45.0;82;0;1.00
+30;400;37;Gigantis Warrior;128;Sum;45.0;83;0;1.00
+30;400;37;Gigantis Warrior;128;Dl;45.0;42;0;0.99
+30;400;56;Sapi-Unus;95;Dl;5.0;0;1;0.00
+30;400;56;Sapi-Unus;95;Sum;3.3;0;1;0.00
+30;400;56;Sapi-Unus;95;Elf;5.0;0;1;0.00
+30;400;56;Sapi-Unus;95;Dk;5.0;0;1;0.00
+30;400;56;Sapi-Unus;95;Dw;6.7;0;1;0.00
+30;400;56;Sapi-Unus;95;Rf;3.3;0;1;0.00
+30;400;56;Sapi-Unus;95;Mg;3.3;0;1;0.00
+30;400;56;Ice Napin;135;Dw;8.3;0;1;0.00
+30;400;56;Ice Napin;135;Rf;3.3;0;1;0.00
+30;400;56;Ice Napin;135;Sum;3.3;0;1;0.00
+30;400;56;Ice Napin;135;Mg;5.8;0;1;0.00
+30;400;56;Ice Napin;135;Dk;8.3;0;1;0.00
+30;400;56;Ice Napin;135;Dl;5.8;0;1;0.00
+30;400;56;Ice Napin;135;Elf;5.8;0;1;0.00
+30;400;57;Giant Mammoth;112;Mg;1.7;0;1;0.00
+30;400;57;Giant Mammoth;112;Dk;3.3;0;1;0.00
+30;400;57;Giant Mammoth;112;Rf;1.7;0;1;0.00
+30;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+30;400;57;Giant Mammoth;112;Dw;3.3;0;1;0.00
+30;400;57;Giant Mammoth;112;Elf;1.7;0;1;0.00
+30;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+30;400;57;Dark Iron Knight;148;Mg;3.3;0;1;0.00
+30;400;57;Dark Iron Knight;148;Sum;3.3;0;1;0.00
+30;400;57;Dark Iron Knight;148;Dw;8.3;0;1;0.00
+30;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+30;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+30;400;57;Dark Iron Knight;148;Dk;5.8;0;1;0.00
+30;400;57;Dark Iron Knight;148;Rf;5.8;0;1;0.00
+30;400;80;Bone Scorpion;103;Dl;5.0;0;1;0.00
+30;400;80;Bone Scorpion;103;Sum;1.7;0;1;0.00
+30;400;80;Bone Scorpion;103;Rf;3.3;0;1;0.00
+30;400;80;Bone Scorpion;103;Mg;3.3;0;1;0.00
+30;400;80;Bone Scorpion;103;Elf;1.7;0;1;0.00
+30;400;80;Bone Scorpion;103;Dw;3.3;0;1;0.00
+30;400;80;Bone Scorpion;103;Dk;3.3;0;1;0.00
+30;400;81;Narcondra;120;Dk;8.3;0;1;0.00
+30;400;81;Narcondra;120;Dw;4.2;0;1;0.00
+30;400;81;Narcondra;120;Rf;4.2;0;1;0.00
+30;400;81;Narcondra;120;Dl;4.2;0;1;0.00
+30;400;81;Narcondra;120;Mg;4.2;0;1;0.00
+30;400;81;Narcondra;120;Sum;4.2;0;1;0.00
+30;400;81;Narcondra;120;Elf;4.2;0;1;0.00
+40;400;0;Elite Bull Fighter;12;Elf;45.0;49;0;1.00
+40;400;0;Elite Bull Fighter;12;Dl;45.0;77;0;1.00
+40;400;0;Elite Bull Fighter;12;Dw;45.0;104;0;1.00
+40;400;0;Elite Bull Fighter;12;Sum;45.0;112;0;1.00
+40;400;0;Elite Bull Fighter;12;Mg;45.0;90;0;1.00
+40;400;0;Elite Bull Fighter;12;Dk;45.0;66;0;1.00
+40;400;0;Elite Bull Fighter;12;Rf;45.0;90;0;1.00
+40;400;1;Hell Spider;40;Dw;45.0;106;0;1.00
+40;400;1;Hell Spider;40;Elf;45.0;50;0;1.00
+40;400;1;Hell Spider;40;Dk;45.0;59;0;1.00
+40;400;1;Hell Spider;40;Mg;45.0;91;0;1.00
+40;400;1;Hell Spider;40;Rf;45.0;87;0;1.00
+40;400;1;Hell Spider;40;Dl;45.0;83;0;1.00
+40;400;1;Hell Spider;40;Sum;45.0;111;0;1.00
+40;400;2;Assassin;26;Mg;45.0;84;0;1.00
+40;400;2;Assassin;26;Elf;45.0;52;0;1.00
+40;400;2;Assassin;26;Dk;45.0;70;0;1.00
+40;400;2;Assassin;26;Dl;45.0;77;0;1.00
+40;400;2;Assassin;26;Dw;45.0;101;0;1.00
+40;400;2;Assassin;26;Sum;45.0;111;0;1.00
+40;400;2;Assassin;26;Rf;45.0;89;0;1.00
+40;400;4;Death Cow;57;Dw;45.0;108;0;1.00
+40;400;4;Death Cow;57;Rf;45.0;92;0;1.00
+40;400;4;Death Cow;57;Sum;45.0;112;0;1.00
+40;400;4;Death Cow;57;Elf;45.0;51;0;1.00
+40;400;4;Death Cow;57;Dl;45.0;76;0;1.00
+40;400;4;Death Cow;57;Dk;45.0;74;0;1.00
+40;400;4;Death Cow;57;Mg;45.0;95;0;1.00
+40;400;7;Great Bahamut;66;Rf;45.0;90;0;1.00
+40;400;7;Great Bahamut;66;Dk;45.0;70;0;1.00
+40;400;7;Great Bahamut;66;Elf;45.0;53;0;1.00
+40;400;7;Great Bahamut;66;Dl;45.0;75;0;1.00
+40;400;7;Great Bahamut;66;Dw;45.0;104;0;1.00
+40;400;7;Great Bahamut;66;Mg;45.0;94;0;1.00
+40;400;7;Great Bahamut;66;Sum;45.0;110;0;1.00
+40;400;8;Iron Wheel;80;Dl;45.0;74;0;1.00
+40;400;8;Iron Wheel;80;Mg;45.0;89;0;1.00
+40;400;8;Iron Wheel;80;Elf;45.0;49;0;1.00
+40;400;8;Iron Wheel;80;Dw;45.0;106;0;1.00
+40;400;8;Iron Wheel;80;Rf;45.0;95;0;1.00
+40;400;8;Iron Wheel;80;Sum;45.0;108;0;1.00
+40;400;8;Iron Wheel;80;Dk;45.0;68;0;1.00
+40;400;33;Death Tree;72;Rf;45.0;90;0;1.00
+40;400;33;Death Tree;72;Dk;45.0;78;0;1.00
+40;400;33;Death Tree;72;Sum;45.0;111;0;1.00
+40;400;33;Death Tree;72;Dl;45.0;81;0;1.00
+40;400;33;Death Tree;72;Mg;45.0;84;0;1.00
+40;400;33;Death Tree;72;Dw;45.0;109;0;1.00
+40;400;33;Death Tree;72;Elf;45.0;51;0;1.00
+40;400;33;Death Rider;78;Dw;45.0;108;0;1.00
+40;400;33;Death Rider;78;Sum;45.0;110;0;1.00
+40;400;33;Death Rider;78;Mg;45.0;90;0;1.00
+40;400;33;Death Rider;78;Dk;45.0;87;0;1.00
+40;400;33;Death Rider;78;Dl;45.0;75;0;1.00
+40;400;33;Death Rider;78;Rf;45.0;90;0;1.00
+40;400;33;Death Rider;78;Elf;45.0;54;0;1.00
+40;400;33;Bloody Orc;114;Rf;45.0;86;0;1.00
+40;400;33;Bloody Orc;114;Sum;45.0;108;0;1.00
+40;400;33;Bloody Orc;114;Dl;45.0;61;0;0.99
+40;400;33;Bloody Orc;114;Dk;45.0;45;0;0.99
+40;400;33;Bloody Orc;114;Elf;45.0;26;0;0.99
+40;400;33;Bloody Orc;114;Dw;45.0;91;0;1.00
+40;400;33;Bloody Orc;114;Mg;45.0;85;0;1.00
+40;400;33;Bloody Witch Queen;120;Sum;45.0;89;0;1.00
+40;400;33;Bloody Witch Queen;120;Rf;45.0;61;0;1.00
+40;400;33;Bloody Witch Queen;120;Dw;45.0;81;0;1.00
+40;400;33;Bloody Witch Queen;120;Elf;45.0;23;0;0.99
+40;400;33;Bloody Witch Queen;120;Mg;45.0;94;0;1.00
+40;400;33;Bloody Witch Queen;120;Dl;45.0;50;0;0.99
+40;400;33;Bloody Witch Queen;120;Dk;45.0;48;0;0.99
+40;400;37;Splinter Wolf;80;Mg;45.0;94;0;1.00
+40;400;37;Splinter Wolf;80;Elf;45.0;51;0;1.00
+40;400;37;Splinter Wolf;80;Dl;45.0;70;0;1.00
+40;400;37;Splinter Wolf;80;Sum;45.0;110;0;1.00
+40;400;37;Splinter Wolf;80;Dw;45.0;101;0;1.00
+40;400;37;Splinter Wolf;80;Dk;45.0;64;0;1.00
+40;400;37;Splinter Wolf;80;Rf;45.0;88;0;1.00
+40;400;37;Gigantis Warrior;128;Mg;45.0;61;0;1.00
+40;400;37;Gigantis Warrior;128;Dl;45.0;48;0;1.00
+40;400;37;Gigantis Warrior;128;Elf;45.0;24;0;0.99
+40;400;37;Gigantis Warrior;128;Dw;45.0;85;0;1.00
+40;400;37;Gigantis Warrior;128;Dk;45.0;41;0;1.00
+40;400;37;Gigantis Warrior;128;Rf;45.0;65;0;1.00
+40;400;37;Gigantis Warrior;128;Sum;45.0;86;0;1.00
+40;400;56;Sapi-Unus;95;Elf;5.0;0;1;0.00
+40;400;56;Sapi-Unus;95;Rf;5.0;0;1;0.00
+40;400;56;Sapi-Unus;95;Dw;5.0;0;1;0.00
+40;400;56;Sapi-Unus;95;Mg;6.7;0;1;0.00
+40;400;56;Sapi-Unus;95;Sum;5.0;0;1;0.00
+40;400;56;Sapi-Unus;95;Dk;6.7;0;1;0.00
+40;400;56;Sapi-Unus;95;Dl;5.0;0;1;0.00
+40;400;56;Ice Napin;135;Mg;8.3;0;1;0.00
+40;400;56;Ice Napin;135;Dl;5.8;0;1;0.00
+40;400;56;Ice Napin;135;Rf;8.3;0;1;0.00
+40;400;56;Ice Napin;135;Sum;5.8;0;1;0.00
+40;400;56;Ice Napin;135;Dw;8.3;0;1;0.00
+40;400;56;Ice Napin;135;Dk;8.3;0;1;0.00
+40;400;56;Ice Napin;135;Elf;8.3;0;1;0.00
+40;400;57;Giant Mammoth;112;Dw;3.3;0;1;0.00
+40;400;57;Giant Mammoth;112;Sum;3.3;0;1;0.00
+40;400;57;Giant Mammoth;112;Dk;3.3;0;1;0.00
+40;400;57;Giant Mammoth;112;Mg;3.3;0;1;0.00
+40;400;57;Giant Mammoth;112;Elf;3.3;0;1;0.00
+40;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+40;400;57;Giant Mammoth;112;Rf;3.3;0;1;0.00
+40;400;57;Dark Iron Knight;148;Dw;5.8;0;1;0.00
+40;400;57;Dark Iron Knight;148;Mg;5.8;0;1;0.00
+40;400;57;Dark Iron Knight;148;Dk;5.8;0;1;0.00
+40;400;57;Dark Iron Knight;148;Elf;3.3;0;1;0.00
+40;400;57;Dark Iron Knight;148;Sum;5.8;0;1;0.00
+40;400;57;Dark Iron Knight;148;Rf;7.5;0;1;0.00
+40;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+40;400;80;Bone Scorpion;103;Sum;3.3;0;1;0.00
+40;400;80;Bone Scorpion;103;Dk;5.0;0;1;0.00
+40;400;80;Bone Scorpion;103;Rf;5.0;0;1;0.00
+40;400;80;Bone Scorpion;103;Dw;5.0;0;1;0.00
+40;400;80;Bone Scorpion;103;Mg;5.0;0;1;0.00
+40;400;80;Bone Scorpion;103;Dl;1.7;0;1;0.00
+40;400;80;Bone Scorpion;103;Elf;3.3;0;1;0.00
+40;400;81;Narcondra;120;Rf;6.7;0;1;0.00
+40;400;81;Narcondra;120;Dl;4.2;0;1;0.00
+40;400;81;Narcondra;120;Dw;6.7;0;1;0.00
+40;400;81;Narcondra;120;Elf;6.7;0;1;0.00
+40;400;81;Narcondra;120;Dk;6.7;0;1;0.00
+40;400;81;Narcondra;120;Mg;4.2;0;1;0.00
+40;400;81;Narcondra;120;Sum;4.2;0;1;0.00
+50;400;0;Elite Bull Fighter;12;Sum;45.0;111;0;1.00
+50;400;0;Elite Bull Fighter;12;Dl;45.0;77;0;1.00
+50;400;0;Elite Bull Fighter;12;Dk;45.0;71;0;1.00
+50;400;0;Elite Bull Fighter;12;Mg;45.0;88;0;1.00
+50;400;0;Elite Bull Fighter;12;Dw;45.0;106;0;1.00
+50;400;0;Elite Bull Fighter;12;Rf;45.0;91;0;1.00
+50;400;0;Elite Bull Fighter;12;Elf;45.0;51;0;1.00
+50;400;1;Hell Spider;40;Elf;45.0;50;0;1.00
+50;400;1;Hell Spider;40;Dw;45.0;104;0;1.00
+50;400;1;Hell Spider;40;Dk;45.0;70;0;1.00
+50;400;1;Hell Spider;40;Sum;45.0;110;0;1.00
+50;400;1;Hell Spider;40;Mg;45.0;89;0;1.00
+50;400;1;Hell Spider;40;Rf;45.0;97;0;1.00
+50;400;1;Hell Spider;40;Dl;45.0;80;0;1.00
+50;400;2;Assassin;26;Rf;45.0;84;0;1.00
+50;400;2;Assassin;26;Dl;45.0;78;0;1.00
+50;400;2;Assassin;26;Dk;45.0;75;0;1.00
+50;400;2;Assassin;26;Sum;45.0;110;0;1.00
+50;400;2;Assassin;26;Elf;45.0;53;0;1.00
+50;400;2;Assassin;26;Dw;45.0;105;0;1.00
+50;400;2;Assassin;26;Mg;45.0;89;0;1.00
+50;400;4;Death Cow;57;Elf;45.0;53;0;1.00
+50;400;4;Death Cow;57;Dw;45.0;100;0;1.00
+50;400;4;Death Cow;57;Dl;45.0;80;0;1.00
+50;400;4;Death Cow;57;Mg;45.0;93;0;1.00
+50;400;4;Death Cow;57;Dk;45.0;73;0;1.00
+50;400;4;Death Cow;57;Sum;45.0;112;0;1.00
+50;400;4;Death Cow;57;Rf;45.0;90;0;1.00
+50;400;7;Great Bahamut;66;Sum;45.0;108;0;1.00
+50;400;7;Great Bahamut;66;Mg;45.0;97;0;1.00
+50;400;7;Great Bahamut;66;Dk;45.0;76;0;1.00
+50;400;7;Great Bahamut;66;Elf;45.0;53;0;1.00
+50;400;7;Great Bahamut;66;Rf;45.0;94;0;1.00
+50;400;7;Great Bahamut;66;Dw;45.0;109;0;1.00
+50;400;7;Great Bahamut;66;Dl;45.0;70;0;1.00
+50;400;8;Iron Wheel;80;Dk;45.0;70;0;1.00
+50;400;8;Iron Wheel;80;Dw;45.0;101;0;1.00
+50;400;8;Iron Wheel;80;Sum;45.0;112;0;1.00
+50;400;8;Iron Wheel;80;Mg;45.0;80;0;1.00
+50;400;8;Iron Wheel;80;Elf;45.0;53;0;1.00
+50;400;8;Iron Wheel;80;Rf;45.0;88;0;1.00
+50;400;8;Iron Wheel;80;Dl;45.0;71;0;1.00
+50;400;33;Death Tree;72;Dk;45.0;72;0;1.00
+50;400;33;Death Tree;72;Elf;45.0;52;0;1.00
+50;400;33;Death Tree;72;Dw;45.0;105;0;1.00
+50;400;33;Death Tree;72;Mg;45.0;92;0;1.00
+50;400;33;Death Tree;72;Dl;45.0;82;0;1.00
+50;400;33;Death Tree;72;Sum;45.0;110;0;1.00
+50;400;33;Death Tree;72;Rf;45.0;98;0;1.00
+50;400;33;Death Rider;78;Rf;45.0;88;0;1.00
+50;400;33;Death Rider;78;Mg;45.0;95;0;1.00
+50;400;33;Death Rider;78;Dw;45.0;109;0;1.00
+50;400;33;Death Rider;78;Sum;45.0;111;0;1.00
+50;400;33;Death Rider;78;Dk;45.0;73;0;1.00
+50;400;33;Death Rider;78;Dl;45.0;78;0;1.00
+50;400;33;Death Rider;78;Elf;45.0;53;0;0.99
+50;400;33;Bloody Orc;114;Dk;45.0;46;0;1.00
+50;400;33;Bloody Orc;114;Mg;45.0;88;0;1.00
+50;400;33;Bloody Orc;114;Dl;45.0;77;0;1.00
+50;400;33;Bloody Orc;114;Dw;45.0;108;0;1.00
+50;400;33;Bloody Orc;114;Elf;45.0;51;0;0.99
+50;400;33;Bloody Orc;114;Rf;45.0;91;0;1.00
+50;400;33;Bloody Orc;114;Sum;45.0;110;0;1.00
+50;400;33;Bloody Witch Queen;120;Dw;45.0;106;0;1.00
+50;400;33;Bloody Witch Queen;120;Rf;45.0;83;0;1.00
+50;400;33;Bloody Witch Queen;120;Dk;45.0;35;0;0.99
+50;400;33;Bloody Witch Queen;120;Elf;45.0;33;0;1.00
+50;400;33;Bloody Witch Queen;120;Mg;45.0;85;0;1.00
+50;400;33;Bloody Witch Queen;120;Sum;45.0;111;0;1.00
+50;400;33;Bloody Witch Queen;120;Dl;45.0;63;0;1.00
+50;400;37;Splinter Wolf;80;Sum;45.0;111;0;1.00
+50;400;37;Splinter Wolf;80;Mg;45.0;92;0;1.00
+50;400;37;Splinter Wolf;80;Rf;45.0;84;0;1.00
+50;400;37;Splinter Wolf;80;Dl;45.0;77;0;1.00
+50;400;37;Splinter Wolf;80;Dw;45.0;108;0;1.00
+50;400;37;Splinter Wolf;80;Dk;45.0;61;0;1.00
+50;400;37;Splinter Wolf;80;Elf;45.0;49;0;1.00
+50;400;37;Gigantis Warrior;128;Dl;45.0;54;0;1.00
+50;400;37;Gigantis Warrior;128;Rf;45.0;77;0;1.00
+50;400;37;Gigantis Warrior;128;Sum;45.0;102;0;1.00
+50;400;37;Gigantis Warrior;128;Dk;45.0;42;0;1.00
+50;400;37;Gigantis Warrior;128;Dw;45.0;82;0;1.00
+50;400;37;Gigantis Warrior;128;Elf;45.0;26;0;0.99
+50;400;37;Gigantis Warrior;128;Mg;45.0;88;0;1.00
+50;400;56;Sapi-Unus;95;Mg;6.7;0;1;0.00
+50;400;56;Sapi-Unus;95;Dl;5.0;0;1;0.00
+50;400;56;Sapi-Unus;95;Dk;5.0;0;1;0.00
+50;400;56;Sapi-Unus;95;Dw;8.3;0;1;0.00
+50;400;56;Sapi-Unus;95;Sum;5.0;0;1;0.00
+50;400;56;Sapi-Unus;95;Rf;5.0;0;1;0.00
+50;400;56;Sapi-Unus;95;Elf;5.0;0;1;0.00
+50;400;56;Ice Napin;135;Elf;8.3;0;1;0.00
+50;400;56;Ice Napin;135;Sum;5.8;0;1;0.00
+50;400;56;Ice Napin;135;Mg;10.8;4;1;0.00
+50;400;56;Ice Napin;135;Dl;5.8;0;1;0.00
+50;400;56;Ice Napin;135;Rf;9.2;0;1;0.00
+50;400;56;Ice Napin;135;Dw;8.3;0;1;0.00
+50;400;56;Ice Napin;135;Dk;5.8;0;1;0.00
+50;400;57;Giant Mammoth;112;Sum;1.7;0;1;0.00
+50;400;57;Giant Mammoth;112;Mg;3.3;0;1;0.00
+50;400;57;Giant Mammoth;112;Rf;6.7;0;1;0.00
+50;400;57;Giant Mammoth;112;Dk;5.0;0;1;0.00
+50;400;57;Giant Mammoth;112;Elf;3.3;0;1;0.00
+50;400;57;Giant Mammoth;112;Dl;1.7;0;1;0.00
+50;400;57;Giant Mammoth;112;Dw;5.0;0;1;0.00
+50;400;57;Dark Iron Knight;148;Rf;8.3;0;1;0.00
+50;400;57;Dark Iron Knight;148;Dk;5.8;0;1;0.00
+50;400;57;Dark Iron Knight;148;Dl;3.3;0;1;0.00
+50;400;57;Dark Iron Knight;148;Sum;5.8;0;1;0.00
+50;400;57;Dark Iron Knight;148;Mg;5.8;0;1;0.00
+50;400;57;Dark Iron Knight;148;Elf;8.3;0;1;0.00
+50;400;57;Dark Iron Knight;148;Dw;8.3;0;1;0.00
+50;400;80;Bone Scorpion;103;Dl;3.3;0;1;0.00
+50;400;80;Bone Scorpion;103;Rf;6.7;0;1;0.00
+50;400;80;Bone Scorpion;103;Mg;3.3;0;1;0.00
+50;400;80;Bone Scorpion;103;Dw;5.0;0;1;0.00
+50;400;80;Bone Scorpion;103;Elf;6.7;0;1;0.00
+50;400;80;Bone Scorpion;103;Dk;6.7;0;1;0.00
+50;400;80;Bone Scorpion;103;Sum;3.3;0;1;0.00
+50;400;81;Narcondra;120;Mg;8.3;0;1;0.00
+50;400;81;Narcondra;120;Sum;4.2;0;1;0.00
+50;400;81;Narcondra;120;Dl;4.2;0;1;0.00
+50;400;81;Narcondra;120;Dw;6.7;0;1;0.00
+50;400;81;Narcondra;120;Elf;8.3;0;1;0.00
+50;400;81;Narcondra;120;Dk;6.7;0;1;0.00
+50;400;81;Narcondra;120;Rf;6.7;0;1;0.00
+70;400;0;Elite Bull Fighter;12;Elf;45.0;53;0;1.00
+70;400;0;Elite Bull Fighter;12;Dk;45.0;74;0;1.00
+70;400;0;Elite Bull Fighter;12;Rf;45.0;91;0;1.00
+70;400;0;Elite Bull Fighter;12;Dl;45.0;87;0;1.00
+70;400;0;Elite Bull Fighter;12;Dw;45.0;105;0;1.00
+70;400;0;Elite Bull Fighter;12;Mg;45.0;89;0;1.00
+70;400;0;Elite Bull Fighter;12;Sum;45.0;110;0;1.00
+70;400;1;Hell Spider;40;Dk;45.0;57;0;1.00
+70;400;1;Hell Spider;40;Rf;45.0;94;0;1.00
+70;400;1;Hell Spider;40;Mg;45.0;88;0;1.00
+70;400;1;Hell Spider;40;Dw;45.0;111;0;1.00
+70;400;1;Hell Spider;40;Sum;45.0;109;0;1.00
+70;400;1;Hell Spider;40;Elf;45.0;54;0;1.00
+70;400;1;Hell Spider;40;Dl;45.0;85;0;1.00
+70;400;2;Assassin;26;Dw;45.0;106;0;1.00
+70;400;2;Assassin;26;Rf;45.0;93;0;1.00
+70;400;2;Assassin;26;Sum;45.0;112;0;1.00
+70;400;2;Assassin;26;Mg;45.0;87;0;1.00
+70;400;2;Assassin;26;Dk;45.0;78;0;1.00
+70;400;2;Assassin;26;Dl;45.0;86;0;1.00
+70;400;2;Assassin;26;Elf;45.0;53;0;1.00
+70;400;4;Death Cow;57;Dl;45.0;83;0;1.00
+70;400;4;Death Cow;57;Sum;45.0;112;0;1.00
+70;400;4;Death Cow;57;Dk;45.0;79;0;1.00
+70;400;4;Death Cow;57;Mg;45.0;93;0;1.00
+70;400;4;Death Cow;57;Elf;45.0;52;0;1.00
+70;400;4;Death Cow;57;Dw;45.0;111;0;1.00
+70;400;4;Death Cow;57;Rf;45.0;87;0;1.00
+70;400;7;Great Bahamut;66;Dl;45.0;78;0;1.00
+70;400;7;Great Bahamut;66;Rf;45.0;92;0;1.00
+70;400;7;Great Bahamut;66;Dk;45.0;64;0;1.00
+70;400;7;Great Bahamut;66;Mg;45.0;96;0;1.00
+70;400;7;Great Bahamut;66;Sum;45.0;112;0;1.00
+70;400;7;Great Bahamut;66;Elf;45.0;53;0;1.00
+70;400;7;Great Bahamut;66;Dw;45.0;105;0;1.00
+70;400;8;Iron Wheel;80;Dl;45.0;79;0;1.00
+70;400;8;Iron Wheel;80;Dk;45.0;70;0;1.00
+70;400;8;Iron Wheel;80;Elf;45.0;54;0;1.00
+70;400;8;Iron Wheel;80;Rf;45.0;92;0;1.00
+70;400;8;Iron Wheel;80;Mg;45.0;99;0;1.00
+70;400;8;Iron Wheel;80;Dw;45.0;105;0;1.00
+70;400;8;Iron Wheel;80;Sum;45.0;112;0;1.00
+70;400;33;Death Tree;72;Dw;45.0;105;0;1.00
+70;400;33;Death Tree;72;Elf;45.0;54;0;1.00
+70;400;33;Death Tree;72;Dl;45.0;83;0;1.00
+70;400;33;Death Tree;72;Dk;45.0;80;0;1.00
+70;400;33;Death Tree;72;Rf;45.0;95;0;1.00
+70;400;33;Death Tree;72;Sum;45.0;112;0;1.00
+70;400;33;Death Tree;72;Mg;45.0;98;0;1.00
+70;400;33;Death Rider;78;Dw;45.0;111;0;1.00
+70;400;33;Death Rider;78;Dk;45.0;76;0;1.00
+70;400;33;Death Rider;78;Rf;45.0;90;0;1.00
+70;400;33;Death Rider;78;Mg;45.0;91;0;1.00
+70;400;33;Death Rider;78;Dl;45.0;88;0;1.00
+70;400;33;Death Rider;78;Elf;45.0;53;0;1.00
+70;400;33;Death Rider;78;Sum;45.0;111;0;1.00
+70;400;33;Bloody Orc;114;Dl;45.0;74;0;1.00
+70;400;33;Bloody Orc;114;Dk;45.0;73;0;1.00
+70;400;33;Bloody Orc;114;Rf;45.0;100;0;1.00
+70;400;33;Bloody Orc;114;Elf;45.0;54;0;1.00
+70;400;33;Bloody Orc;114;Mg;45.0;91;0;1.00
+70;400;33;Bloody Orc;114;Dw;45.0;106;0;1.00
+70;400;33;Bloody Orc;114;Sum;45.0;112;0;1.00
+70;400;33;Bloody Witch Queen;120;Mg;45.0;86;0;1.00
+70;400;33;Bloody Witch Queen;120;Rf;45.0;95;0;1.00
+70;400;33;Bloody Witch Queen;120;Dl;45.0;73;0;1.00
+70;400;33;Bloody Witch Queen;120;Dw;45.0;110;0;1.00
+70;400;33;Bloody Witch Queen;120;Elf;45.0;54;0;1.00
+70;400;33;Bloody Witch Queen;120;Sum;45.0;111;0;1.00
+70;400;33;Bloody Witch Queen;120;Dk;45.0;55;0;1.00
+70;400;37;Splinter Wolf;80;Elf;45.0;54;0;1.00
+70;400;37;Splinter Wolf;80;Dk;45.0;62;0;1.00
+70;400;37;Splinter Wolf;80;Dw;45.0;107;0;1.00
+70;400;37;Splinter Wolf;80;Sum;45.0;110;0;1.00
+70;400;37;Splinter Wolf;80;Dl;45.0;75;0;1.00
+70;400;37;Splinter Wolf;80;Rf;45.0;91;0;1.00
+70;400;37;Splinter Wolf;80;Mg;45.0;91;0;1.00
+70;400;37;Gigantis Warrior;128;Dw;45.0;107;0;1.00
+70;400;37;Gigantis Warrior;128;Dl;45.0;65;0;1.00
+70;400;37;Gigantis Warrior;128;Sum;45.0;112;0;1.00
+70;400;37;Gigantis Warrior;128;Rf;45.0;93;0;1.00
+70;400;37;Gigantis Warrior;128;Mg;45.0;91;0;1.00
+70;400;37;Gigantis Warrior;128;Dk;45.0;68;0;1.00
+70;400;37;Gigantis Warrior;128;Elf;45.0;54;0;1.00
+70;400;56;Sapi-Unus;95;Elf;6.7;1;1;0.00
+70;400;56;Sapi-Unus;95;Dl;6.7;0;1;0.00
+70;400;56;Sapi-Unus;95;Sum;13.3;8;1;0.00
+70;400;56;Sapi-Unus;95;Mg;17.5;11;1;0.00
+70;400;56;Sapi-Unus;95;Rf;31.7;18;1;0.00
+70;400;56;Sapi-Unus;95;Dk;12.5;3;1;0.00
+70;400;56;Sapi-Unus;95;Dw;45.0;40;0;0.84
+70;400;56;Ice Napin;135;Sum;13.3;8;1;0.00
+70;400;56;Ice Napin;135;Dl;8.3;1;1;0.00
+70;400;56;Ice Napin;135;Dw;45.0;40;0;0.88
+70;400;56;Ice Napin;135;Dk;25.8;4;1;0.00
+70;400;56;Ice Napin;135;Elf;15.8;2;1;0.00
+70;400;56;Ice Napin;135;Rf;25.8;12;1;0.00
+70;400;56;Ice Napin;135;Mg;34.2;22;1;0.00
+70;400;57;Giant Mammoth;112;Elf;8.3;1;1;0.00
+70;400;57;Giant Mammoth;112;Sum;3.3;0;1;0.00
+70;400;57;Giant Mammoth;112;Dl;5.0;0;1;0.00
+70;400;57;Giant Mammoth;112;Dk;14.2;5;1;0.00
+70;400;57;Giant Mammoth;112;Rf;8.3;2;1;0.00
+70;400;57;Giant Mammoth;112;Mg;5.0;2;1;0.00
+70;400;57;Giant Mammoth;112;Dw;20.8;16;1;0.00
+70;400;57;Dark Iron Knight;148;Dw;45.0;38;0;0.84
+70;400;57;Dark Iron Knight;148;Dk;18.3;2;1;0.00
+70;400;57;Dark Iron Knight;148;Dl;8.3;2;1;0.00
+70;400;57;Dark Iron Knight;148;Mg;13.3;7;1;0.00
+70;400;57;Dark Iron Knight;148;Elf;10.8;1;1;0.00
+70;400;57;Dark Iron Knight;148;Rf;19.2;6;1;0.00
+70;400;57;Dark Iron Knight;148;Sum;13.3;8;1;0.00
+70;400;80;Bone Scorpion;103;Dw;38.3;32;1;0.00
+70;400;80;Bone Scorpion;103;Elf;8.3;1;1;0.00
+70;400;80;Bone Scorpion;103;Dl;5.0;0;1;0.00
+70;400;80;Bone Scorpion;103;Sum;11.7;8;1;0.00
+70;400;80;Bone Scorpion;103;Dk;8.3;1;1;0.00
+70;400;80;Bone Scorpion;103;Rf;20.0;10;1;0.00
+70;400;80;Bone Scorpion;103;Mg;10.8;5;1;0.00
+70;400;81;Narcondra;120;Dw;45.0;39;0;0.86
+70;400;81;Narcondra;120;Sum;13.3;8;1;0.00
+70;400;81;Narcondra;120;Elf;8.3;1;1;0.00
+70;400;81;Narcondra;120;Dk;8.3;1;1;0.00
+70;400;81;Narcondra;120;Rf;16.7;8;1;0.00
+70;400;81;Narcondra;120;Dl;8.3;0;1;0.00
+70;400;81;Narcondra;120;Mg;8.3;4;1;0.00
+90;400;0;Elite Bull Fighter;12;Dk;45.0;65;0;1.00
+90;400;0;Elite Bull Fighter;12;Dw;45.0;108;0;1.00
+90;400;0;Elite Bull Fighter;12;Rf;45.0;90;0;1.00
+90;400;0;Elite Bull Fighter;12;Dl;45.0;90;0;1.00
+90;400;0;Elite Bull Fighter;12;Mg;45.0;95;0;1.00
+90;400;0;Elite Bull Fighter;12;Elf;45.0;54;0;1.00
+90;400;0;Elite Bull Fighter;12;Sum;45.0;112;0;1.00
+90;400;1;Hell Spider;40;Dl;45.0;77;0;1.00
+90;400;1;Hell Spider;40;Elf;45.0;54;0;1.00
+90;400;1;Hell Spider;40;Dw;45.0;104;0;1.00
+90;400;1;Hell Spider;40;Rf;45.0;93;0;1.00
+90;400;1;Hell Spider;40;Sum;45.0;111;0;1.00
+90;400;1;Hell Spider;40;Mg;45.0;91;0;1.00
+90;400;1;Hell Spider;40;Dk;45.0;71;0;1.00
+90;400;2;Assassin;26;Dk;45.0;72;0;1.00
+90;400;2;Assassin;26;Mg;45.0;90;0;1.00
+90;400;2;Assassin;26;Dw;45.0;105;0;1.00
+90;400;2;Assassin;26;Dl;45.0;81;0;1.00
+90;400;2;Assassin;26;Sum;45.0;111;0;1.00
+90;400;2;Assassin;26;Elf;45.0;54;0;1.00
+90;400;2;Assassin;26;Rf;45.0;85;0;1.00
+90;400;4;Death Cow;57;Mg;45.0;99;0;1.00
+90;400;4;Death Cow;57;Elf;45.0;55;0;1.00
+90;400;4;Death Cow;57;Dw;45.0;111;0;1.00
+90;400;4;Death Cow;57;Sum;45.0;112;0;1.00
+90;400;4;Death Cow;57;Rf;45.0;89;0;1.00
+90;400;4;Death Cow;57;Dk;45.0;77;0;1.00
+90;400;4;Death Cow;57;Dl;45.0;85;0;1.00
+90;400;7;Great Bahamut;66;Dl;45.0;82;0;1.00
+90;400;7;Great Bahamut;66;Rf;45.0;91;0;1.00
+90;400;7;Great Bahamut;66;Sum;45.0;112;0;1.00
+90;400;7;Great Bahamut;66;Elf;45.0;54;0;1.00
+90;400;7;Great Bahamut;66;Dk;45.0;72;0;1.00
+90;400;7;Great Bahamut;66;Mg;45.0;92;0;1.00
+90;400;7;Great Bahamut;66;Dw;45.0;112;0;1.00
+90;400;8;Iron Wheel;80;Dl;45.0;83;0;1.00
+90;400;8;Iron Wheel;80;Mg;45.0;87;0;1.00
+90;400;8;Iron Wheel;80;Elf;45.0;55;0;1.00
+90;400;8;Iron Wheel;80;Rf;45.0;91;0;1.00
+90;400;8;Iron Wheel;80;Sum;45.0;112;0;1.00
+90;400;8;Iron Wheel;80;Dw;45.0;106;0;1.00
+90;400;8;Iron Wheel;80;Dk;45.0;68;0;1.00
+90;400;33;Death Tree;72;Mg;45.0;88;0;1.00
+90;400;33;Death Tree;72;Dk;45.0;77;0;1.00
+90;400;33;Death Tree;72;Dl;45.0;81;0;1.00
+90;400;33;Death Tree;72;Sum;45.0;112;0;1.00
+90;400;33;Death Tree;72;Rf;45.0;92;0;1.00
+90;400;33;Death Tree;72;Elf;45.0;54;0;1.00
+90;400;33;Death Tree;72;Dw;45.0;108;0;1.00
+90;400;33;Death Rider;78;Dl;45.0;89;0;1.00
+90;400;33;Death Rider;78;Dw;45.0;109;0;1.00
+90;400;33;Death Rider;78;Rf;45.0;84;0;1.00
+90;400;33;Death Rider;78;Elf;45.0;54;0;1.00
+90;400;33;Death Rider;78;Sum;45.0;111;0;1.00
+90;400;33;Death Rider;78;Dk;45.0;74;0;1.00
+90;400;33;Death Rider;78;Mg;45.0;91;0;1.00
+90;400;33;Bloody Orc;114;Dw;45.0;106;0;1.00
+90;400;33;Bloody Orc;114;Dl;45.0;85;0;1.00
+90;400;33;Bloody Orc;114;Dk;45.0;75;0;1.00
+90;400;33;Bloody Orc;114;Elf;45.0;54;0;1.00
+90;400;33;Bloody Orc;114;Sum;45.0;111;0;1.00
+90;400;33;Bloody Orc;114;Rf;45.0;91;0;1.00
+90;400;33;Bloody Orc;114;Mg;45.0;89;0;1.00
+90;400;33;Bloody Witch Queen;120;Dl;45.0;83;0;1.00
+90;400;33;Bloody Witch Queen;120;Rf;45.0;88;0;1.00
+90;400;33;Bloody Witch Queen;120;Elf;45.0;54;0;1.00
+90;400;33;Bloody Witch Queen;120;Dk;45.0;68;0;1.00
+90;400;33;Bloody Witch Queen;120;Mg;45.0;95;0;1.00
+90;400;33;Bloody Witch Queen;120;Sum;45.0;112;0;1.00
+90;400;33;Bloody Witch Queen;120;Dw;45.0;110;0;1.00
+90;400;37;Splinter Wolf;80;Dw;45.0;110;0;1.00
+90;400;37;Splinter Wolf;80;Elf;45.0;54;0;1.00
+90;400;37;Splinter Wolf;80;Dl;45.0;80;0;1.00
+90;400;37;Splinter Wolf;80;Mg;45.0;89;0;1.00
+90;400;37;Splinter Wolf;80;Sum;45.0;112;0;1.00
+90;400;37;Splinter Wolf;80;Rf;45.0;94;0;1.00
+90;400;37;Splinter Wolf;80;Dk;45.0;73;0;1.00
+90;400;37;Gigantis Warrior;128;Dw;45.0;112;0;1.00
+90;400;37;Gigantis Warrior;128;Rf;45.0;92;0;1.00
+90;400;37;Gigantis Warrior;128;Dl;45.0;87;0;1.00
+90;400;37;Gigantis Warrior;128;Sum;45.0;112;0;1.00
+90;400;37;Gigantis Warrior;128;Mg;45.0;89;0;1.00
+90;400;37;Gigantis Warrior;128;Dk;45.0;70;0;1.00
+90;400;37;Gigantis Warrior;128;Elf;45.0;54;0;1.00
+90;400;56;Sapi-Unus;95;Sum;18.3;16;1;0.00
+90;400;56;Sapi-Unus;95;Dw;45.0;48;0;0.88
+90;400;56;Sapi-Unus;95;Mg;15.8;7;1;0.00
+90;400;56;Sapi-Unus;95;Rf;19.2;10;1;0.00
+90;400;56;Sapi-Unus;95;Dk;29.2;12;1;0.00
+90;400;56;Sapi-Unus;95;Dl;6.7;0;1;0.00
+90;400;56;Sapi-Unus;95;Elf;12.5;2;1;0.00
+90;400;56;Ice Napin;135;Rf;18.3;6;1;0.00
+90;400;56;Ice Napin;135;Sum;45.0;48;0;0.79
+90;400;56;Ice Napin;135;Dw;45.0;47;0;0.93
+90;400;56;Ice Napin;135;Dk;45.0;12;0;0.64
+90;400;56;Ice Napin;135;Mg;40.0;19;1;0.00
+90;400;56;Ice Napin;135;Elf;18.3;3;1;0.00
+90;400;56;Ice Napin;135;Dl;18.3;6;1;0.00
+90;400;57;Giant Mammoth;112;Dw;45.0;42;0;0.87
+90;400;57;Giant Mammoth;112;Dl;5.0;0;1;0.00
+90;400;57;Giant Mammoth;112;Elf;6.7;1;1;0.00
+90;400;57;Giant Mammoth;112;Sum;9.2;8;1;0.00
+90;400;57;Giant Mammoth;112;Rf;8.3;5;1;0.00
+90;400;57;Giant Mammoth;112;Dk;16.7;4;1;0.00
+90;400;57;Giant Mammoth;112;Mg;3.3;0;1;0.00
+90;400;57;Dark Iron Knight;148;Dl;10.8;3;1;0.00
+90;400;57;Dark Iron Knight;148;Dw;45.0;46;0;0.88
+90;400;57;Dark Iron Knight;148;Rf;18.3;7;1;0.00
+90;400;57;Dark Iron Knight;148;Dk;45.0;11;0;0.57
+90;400;57;Dark Iron Knight;148;Elf;15.8;2;1;0.00
+90;400;57;Dark Iron Knight;148;Mg;15.8;7;1;0.00
+90;400;57;Dark Iron Knight;148;Sum;45.0;48;0;0.83
+90;400;80;Bone Scorpion;103;Dw;45.0;41;0;0.88
+90;400;80;Bone Scorpion;103;Mg;13.3;6;1;0.00
+90;400;80;Bone Scorpion;103;Elf;5.0;0;1;0.00
+90;400;80;Bone Scorpion;103;Sum;16.7;16;1;0.00
+90;400;80;Bone Scorpion;103;Dl;5.0;0;1;0.00
+90;400;80;Bone Scorpion;103;Rf;13.3;5;1;0.00
+90;400;80;Bone Scorpion;103;Dk;24.2;9;1;0.00
+90;400;81;Narcondra;120;Rf;33.3;17;1;0.00
+90;400;81;Narcondra;120;Dk;26.7;5;1;0.00
+90;400;81;Narcondra;120;Mg;14.2;6;1;0.00
+90;400;81;Narcondra;120;Dl;10.8;2;1;0.00
+90;400;81;Narcondra;120;Dw;45.0;48;0;0.86
+90;400;81;Narcondra;120;Elf;10.8;1;1;0.00
+90;400;81;Narcondra;120;Sum;11.7;8;1;0.00
+132;400;0;Elite Bull Fighter;12;Sum;45.0;112;0;1.00
+132;400;0;Elite Bull Fighter;12;Rf;45.0;88;0;1.00
+132;400;0;Elite Bull Fighter;12;Elf;45.0;54;0;1.00
+132;400;0;Elite Bull Fighter;12;Dk;45.0;86;0;1.00
+132;400;0;Elite Bull Fighter;12;Dl;45.0;88;0;1.00
+132;400;0;Elite Bull Fighter;12;Dw;45.0;108;0;1.00
+132;400;0;Elite Bull Fighter;12;Mg;45.0;90;0;1.00
+132;400;1;Hell Spider;40;Rf;45.0;93;0;1.00
+132;400;1;Hell Spider;40;Dk;45.0;76;0;1.00
+132;400;1;Hell Spider;40;Sum;45.0;112;0;1.00
+132;400;1;Hell Spider;40;Mg;45.0;97;0;1.00
+132;400;1;Hell Spider;40;Elf;45.0;54;0;1.00
+132;400;1;Hell Spider;40;Dw;45.0;112;0;1.00
+132;400;1;Hell Spider;40;Dl;45.0;79;0;1.00
+132;400;2;Assassin;26;Sum;45.0;112;0;1.00
+132;400;2;Assassin;26;Mg;45.0;89;0;1.00
+132;400;2;Assassin;26;Rf;45.0;89;0;1.00
+132;400;2;Assassin;26;Dw;45.0;107;0;1.00
+132;400;2;Assassin;26;Dl;45.0;93;0;1.00
+132;400;2;Assassin;26;Dk;45.0;74;0;1.00
+132;400;2;Assassin;26;Elf;45.0;54;0;1.00
+132;400;4;Death Cow;57;Dl;45.0;87;0;1.00
+132;400;4;Death Cow;57;Elf;45.0;54;0;1.00
+132;400;4;Death Cow;57;Sum;45.0;112;0;1.00
+132;400;4;Death Cow;57;Dk;45.0;79;0;1.00
+132;400;4;Death Cow;57;Dw;45.0;112;0;1.00
+132;400;4;Death Cow;57;Rf;45.0;91;0;1.00
+132;400;4;Death Cow;57;Mg;45.0;93;0;1.00
+132;400;7;Great Bahamut;66;Rf;45.0;89;0;1.00
+132;400;7;Great Bahamut;66;Mg;45.0;91;0;1.00
+132;400;7;Great Bahamut;66;Elf;45.0;54;0;1.00
+132;400;7;Great Bahamut;66;Dw;45.0;110;0;1.00
+132;400;7;Great Bahamut;66;Sum;45.0;112;0;1.00
+132;400;7;Great Bahamut;66;Dk;45.0;81;0;1.00
+132;400;7;Great Bahamut;66;Dl;45.0;80;0;1.00
+132;400;8;Iron Wheel;80;Dw;45.0;110;0;1.00
+132;400;8;Iron Wheel;80;Dl;45.0;84;0;1.00
+132;400;8;Iron Wheel;80;Sum;45.0;112;0;1.00
+132;400;8;Iron Wheel;80;Rf;45.0;91;0;1.00
+132;400;8;Iron Wheel;80;Elf;45.0;54;0;1.00
+132;400;8;Iron Wheel;80;Dk;45.0;68;0;1.00
+132;400;8;Iron Wheel;80;Mg;45.0;93;0;1.00
+132;400;33;Death Tree;72;Dl;45.0;86;0;1.00
+132;400;33;Death Tree;72;Sum;45.0;112;0;1.00
+132;400;33;Death Tree;72;Rf;45.0;91;0;1.00
+132;400;33;Death Tree;72;Dw;45.0;109;0;1.00
+132;400;33;Death Tree;72;Dk;45.0;84;0;1.00
+132;400;33;Death Tree;72;Elf;45.0;54;0;1.00
+132;400;33;Death Tree;72;Mg;45.0;97;0;1.00
+132;400;33;Death Rider;78;Dw;45.0;108;0;1.00
+132;400;33;Death Rider;78;Dk;45.0;79;0;1.00
+132;400;33;Death Rider;78;Sum;45.0;112;0;1.00
+132;400;33;Death Rider;78;Elf;45.0;54;0;1.00
+132;400;33;Death Rider;78;Dl;45.0;86;0;1.00
+132;400;33;Death Rider;78;Rf;45.0;91;0;1.00
+132;400;33;Death Rider;78;Mg;45.0;99;0;1.00
+132;400;33;Bloody Orc;114;Dl;45.0;85;0;1.00
+132;400;33;Bloody Orc;114;Rf;45.0;92;0;1.00
+132;400;33;Bloody Orc;114;Elf;45.0;54;0;1.00
+132;400;33;Bloody Orc;114;Mg;45.0;94;0;1.00
+132;400;33;Bloody Orc;114;Dw;45.0;107;0;1.00
+132;400;33;Bloody Orc;114;Sum;45.0;112;0;1.00
+132;400;33;Bloody Orc;114;Dk;45.0;80;0;1.00
+132;400;33;Bloody Witch Queen;120;Elf;45.0;54;0;1.00
+132;400;33;Bloody Witch Queen;120;Dk;45.0;78;0;1.00
+132;400;33;Bloody Witch Queen;120;Rf;45.0;87;0;1.00
+132;400;33;Bloody Witch Queen;120;Dl;45.0;86;0;1.00
+132;400;33;Bloody Witch Queen;120;Dw;45.0;112;0;1.00
+132;400;33;Bloody Witch Queen;120;Sum;45.0;112;0;1.00
+132;400;33;Bloody Witch Queen;120;Mg;45.0;90;0;1.00
+132;400;37;Splinter Wolf;80;Dl;45.0;80;0;1.00
+132;400;37;Splinter Wolf;80;Elf;45.0;54;0;1.00
+132;400;37;Splinter Wolf;80;Mg;45.0;95;0;1.00
+132;400;37;Splinter Wolf;80;Sum;45.0;112;0;1.00
+132;400;37;Splinter Wolf;80;Dk;45.0;80;0;1.00
+132;400;37;Splinter Wolf;80;Rf;45.0;87;0;1.00
+132;400;37;Splinter Wolf;80;Dw;45.0;112;0;1.00
+132;400;37;Gigantis Warrior;128;Dw;45.0;110;0;1.00
+132;400;37;Gigantis Warrior;128;Dk;45.0;81;0;1.00
+132;400;37;Gigantis Warrior;128;Rf;45.0;94;0;1.00
+132;400;37;Gigantis Warrior;128;Sum;45.0;112;0;1.00
+132;400;37;Gigantis Warrior;128;Mg;45.0;92;0;1.00
+132;400;37;Gigantis Warrior;128;Elf;45.0;54;0;1.00
+132;400;37;Gigantis Warrior;128;Dl;45.0;84;0;1.00
+132;400;56;Sapi-Unus;95;Sum;45.0;48;0;0.86
+132;400;56;Sapi-Unus;95;Dw;45.0;49;0;0.94
+132;400;56;Sapi-Unus;95;Elf;10.8;2;1;0.00
+132;400;56;Sapi-Unus;95;Dk;45.0;24;0;0.86
+132;400;56;Sapi-Unus;95;Rf;28.3;16;1;0.00
+132;400;56;Sapi-Unus;95;Mg;10.8;5;1;0.00
+132;400;56;Sapi-Unus;95;Dl;9.2;2;1;0.00
+132;400;56;Ice Napin;135;Elf;25.0;5;1;0.00
+132;400;56;Ice Napin;135;Mg;45.0;26;0;0.82
+132;400;56;Ice Napin;135;Sum;45.0;50;0;0.89
+132;400;56;Ice Napin;135;Rf;45.0;25;0;0.80
+132;400;56;Ice Napin;135;Dk;45.0;14;0;0.91
+132;400;56;Ice Napin;135;Dl;26.7;8;1;0.00
+132;400;56;Ice Napin;135;Dw;45.0;49;0;0.97
+132;400;57;Giant Mammoth;112;Mg;3.3;0;1;0.00
+132;400;57;Giant Mammoth;112;Dk;26.7;8;1;0.00
+132;400;57;Giant Mammoth;112;Elf;9.2;1;1;0.00
+132;400;57;Giant Mammoth;112;Dl;6.7;1;1;0.00
+132;400;57;Giant Mammoth;112;Dw;45.0;48;0;0.90
+132;400;57;Giant Mammoth;112;Rf;10.8;4;1;0.00
+132;400;57;Giant Mammoth;112;Sum;10.0;8;1;0.00
+132;400;57;Dark Iron Knight;148;Elf;15.8;3;1;0.00
+132;400;57;Dark Iron Knight;148;Mg;18.3;9;1;0.00
+132;400;57;Dark Iron Knight;148;Dk;45.0;7;0;0.90
+132;400;57;Dark Iron Knight;148;Dl;18.3;6;1;0.00
+132;400;57;Dark Iron Knight;148;Rf;16.7;6;1;0.00
+132;400;57;Dark Iron Knight;148;Sum;45.0;48;0;0.81
+132;400;57;Dark Iron Knight;148;Dw;45.0;52;0;0.93
+132;400;80;Bone Scorpion;103;Dk;45.0;15;0;0.64
+132;400;80;Bone Scorpion;103;Elf;6.7;1;1;0.00
+132;400;80;Bone Scorpion;103;Mg;14.2;8;1;0.00
+132;400;80;Bone Scorpion;103;Dl;8.3;1;1;0.00
+132;400;80;Bone Scorpion;103;Dw;45.0;49;0;0.94
+132;400;80;Bone Scorpion;103;Sum;45.0;49;1;0.00
+132;400;80;Bone Scorpion;103;Rf;12.5;3;1;0.00
+132;400;81;Narcondra;120;Dw;45.0;49;0;0.95
+132;400;81;Narcondra;120;Mg;20.8;11;1;0.00
+132;400;81;Narcondra;120;Dl;12.5;2;1;0.00
+132;400;81;Narcondra;120;Dk;45.0;11;0;0.82
+132;400;81;Narcondra;120;Rf;12.5;4;1;0.00
+132;400;81;Narcondra;120;Elf;12.5;2;1;0.00
+132;400;81;Narcondra;120;Sum;45.0;49;0;0.87

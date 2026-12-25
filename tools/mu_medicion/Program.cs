@@ -28,7 +28,7 @@ CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
 // "vivo" tiene sus propios argumentos.
-string[] positional = args.ElementAtOrDefault(0)?.StartsWith("vivo", StringComparison.Ordinal) == true ? [] : args;
+string[] positional = args.ElementAtOrDefault(0)?.StartsWith("vivo", StringComparison.Ordinal) == true || args.ElementAtOrDefault(0) == "caza" ? [] : args;
 var clase = positional.ElementAtOrDefault(1) ?? "Dk";
 var skillNumber = int.Parse(positional.ElementAtOrDefault(2) ?? "41");
 var count = int.Parse(positional.ElementAtOrDefault(3) ?? "8");
@@ -81,7 +81,7 @@ if (args.ElementAtOrDefault(0) is "calibrar" or "verificar")
     return 0;
 }
 
-if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar" or "vivo-afinar")
+if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar" or "vivo-afinar" or "caza")
 {
     // Con los datos que el servidor del MU normal tiene aplicados.
     foreach (var update in new MUnique.OpenMU.Persistence.Initialization.Updates.UpdatePlugInBase[]
@@ -93,6 +93,14 @@ if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar" or "vivo-afinar")
     })
     {
         await update.ApplyUpdateAsync(context, configuration);
+    }
+
+    if (args[0] == "caza")
+    {
+        var at = Array.IndexOf(args, "--segundos");
+        var many = Array.IndexOf(args, "--a-la-vez");
+        await Caza.RunAsync(configuration, gameContext, realInitializer, at >= 0 ? int.Parse(args[at + 1]) : 45, many >= 0 ? int.Parse(args[many + 1]) : 200, Array.IndexOf(args, "--monstruos") is var per and >= 0 ? int.Parse(args[per + 1]) : 8, args.Contains("--fuertes"));
+        return 0;
     }
 
     // vivo <duelos por cruce> [resets:nivel ...] [--a-la-vez N]
