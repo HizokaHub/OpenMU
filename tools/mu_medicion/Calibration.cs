@@ -26,7 +26,7 @@ internal static class Calibration
     private static readonly bool NoPets = Environment.GetCommandLineArgs().Contains("sin-mascotas");
 
     // Orden de las familias del juego (numero de clase / 4).
-    private static readonly string[] Names = ["Dw", "Dk", "Elf", "Mg", "Dl", "Sum", "Rf"];
+    internal static readonly string[] Names = ["Dw", "Dk", "Elf", "Mg", "Dl", "Sum", "Rf"];
     private const int Dk = 1;
     private const int Dl = 4;
     private const int Sum = 5;
@@ -49,10 +49,10 @@ internal static class Calibration
         .. new[] { 11, 17, 22, 27, 33, 45, 55, 65, 75, 85, 95, 105, 115, 126 }.Select(resets => (resets, 400)),
     ];
 
-    private static readonly int[][] Skills =
+    internal static readonly int[][] Skills =
         [[17, 9, 14], [23, 42, 43], [24, 235, 46], [23, 55, 236], [60, 61, 65], [214, 215, 230], [260, 262, 270]];
 
-    private static readonly int[][] Buffs = [[16, 233], [48], [28, 27], [], [64], [218], [267, 268, 266]];
+    internal static readonly int[][] Buffs = [[16, 233], [48], [28, 27], [], [64], [218], [267, 268, 266]];
 
     private static readonly (int Group, int Number)[][] Wings =
     [
@@ -149,7 +149,7 @@ internal static class Calibration
         return new Fighter(bot, new SkillEntry { Skill = configuration.Skills.First(s => s.Number == skill), Level = 0 });
     }
 
-    private static void SetStats(OfflinePlayer bot, CharacterClass characterClass, int family, int progress)
+    internal static void SetStats(OfflinePlayer bot, CharacterClass characterClass, int family, int progress)
     {
         var all = new[] { Stats.BaseStrength, Stats.BaseAgility, Stats.BaseVitality, Stats.BaseEnergy, Stats.BaseLeadership }
             .Where(stat => characterClass.StatAttributes.Any(s => s.Attribute == stat))
@@ -188,7 +188,7 @@ internal static class Calibration
         }
     }
 
-    private static async Task EquipAsync(GameConfiguration configuration, OfflinePlayer bot, CharacterClass characterClass, int family, int progress)
+    internal static async Task EquipAsync(GameConfiguration configuration, OfflinePlayer bot, CharacterClass characterClass, int family, int progress)
     {
         var (dropLevel, itemLevel, wingTier) = progress switch
         {

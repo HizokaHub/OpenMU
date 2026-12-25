@@ -27,12 +27,14 @@ using BasicModel = MUnique.OpenMU.Persistence.BasicModel;
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
-var clase = args.ElementAtOrDefault(1) ?? "Dk";
-var skillNumber = int.Parse(args.ElementAtOrDefault(2) ?? "41");
-var count = int.Parse(args.ElementAtOrDefault(3) ?? "8");
-var killSeconds = double.Parse(args.ElementAtOrDefault(4) ?? "3", CultureInfo.InvariantCulture);
-var measureSeconds = int.Parse(args.ElementAtOrDefault(5) ?? "60");
-var groupSize = int.Parse(args.ElementAtOrDefault(6) ?? "1");
+// "vivo" tiene sus propios argumentos.
+string[] positional = args.ElementAtOrDefault(0) == "vivo" ? [] : args;
+var clase = positional.ElementAtOrDefault(1) ?? "Dk";
+var skillNumber = int.Parse(positional.ElementAtOrDefault(2) ?? "41");
+var count = int.Parse(positional.ElementAtOrDefault(3) ?? "8");
+var killSeconds = double.Parse(positional.ElementAtOrDefault(4) ?? "3", CultureInfo.InvariantCulture);
+var measureSeconds = int.Parse(positional.ElementAtOrDefault(5) ?? "60");
+var groupSize = int.Parse(positional.ElementAtOrDefault(6) ?? "1");
 
 // Zonas aprobadas de Aida (mu-normal-zonas-altas.md): 4 = (226,59) de 12, 2 = (180,18) de 8, 5 = (169,127) de 5.
 var (x, y) = count switch { >= 12 => ((byte)226, (byte)59), >= 8 => ((byte)180, (byte)18), _ => ((byte)169, (byte)127) };
@@ -76,6 +78,33 @@ if (args.ElementAtOrDefault(0) == "buffs")
 if (args.ElementAtOrDefault(0) is "calibrar" or "verificar")
 {
     await Calibration.RunAsync(configuration, gameContext, (await context.GetAsync<Account>()).ToList(), args[0] == "verificar");
+    return 0;
+}
+
+if (args.ElementAtOrDefault(0) == "vivo")
+{
+    // Con los datos que el servidor del MU normal tiene aplicados.
+    foreach (var update in new MUnique.OpenMU.Persistence.Initialization.Updates.UpdatePlugInBase[]
+    {
+        new MUnique.OpenMU.Persistence.Initialization.Updates.MuNormalRulesUpdatePlugIn(),
+        new MUnique.OpenMU.Persistence.Initialization.Updates.MuNormalPotionsUpdatePlugIn(),
+        new MUnique.OpenMU.Persistence.Initialization.Updates.MuNormalShopsUpdatePlugIn(),
+        new MUnique.OpenMU.Persistence.Initialization.Updates.MuNormalSocialUpdatePlugIn(),
+    })
+    {
+        await update.ApplyUpdateAsync(context, configuration);
+    }
+
+    // vivo <duelos por cruce> [resets:nivel ...] [--a-la-vez N]
+    var points = args.Skip(2).Where(p => p.Contains(':')).Select(p => p.Split(':')).Select(p => (int.Parse(p[0]), int.Parse(p[1]))).ToList();
+    if (points.Count == 0)
+    {
+        points = [(0, 50), (0, 150), (0, 200), (0, 300), (0, 400), (2, 400), (10, 400), (50, 400), (132, 400)];
+    }
+
+    var option = Array.IndexOf(args, "--a-la-vez");
+    var atOnce = option >= 0 ? int.Parse(args[option + 1]) : 84;
+    await LiveDuels.RunAsync(configuration, gameContext, int.Parse(args[1]), points, atOnce, "duelos_vivo.csv");
     return 0;
 }
 

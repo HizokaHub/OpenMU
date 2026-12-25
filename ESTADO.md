@@ -1,5 +1,7 @@
 # Estado del MOBA y del MU normal (para retomar)
 
+> **24/12 — Duelos en vivo entre bots (MU normal):** medidos 11.340 duelos; ver `docs/mu-normal-duelos-en-vivo.md`. Pendiente decidir: ajustar la tabla de daño entre jugadores con estos duelos (falta también el combo del DK y revisar Chain Lightning).
+
 **Conversación nueva: lee solo este archivo.** `GAMEDESIGN.md` pesa 1 MB: no leerlo entero, buscar (Grep) la parte que haga falta. Al terminar una tarea, actualizar este archivo (dejarlo corto: quitar lo que ya no sirva).
 
 ## Repositorios

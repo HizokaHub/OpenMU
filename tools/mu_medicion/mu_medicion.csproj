@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Medidor del MU normal: usa el codigo real del juego con datos en memoria. No toca la base ni el servidor. -->
   <PropertyGroup>
@@ -10,6 +10,7 @@
     <RunAnalyzers>false</RunAnalyzers>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>bin\</OutputPath>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
   </PropertyGroup>
 
   <ItemGroup>
