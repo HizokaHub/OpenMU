@@ -37,7 +37,10 @@ public static class PlayerItemExtensions
 
         foreach (var requirement in item.Definition.Requirements.Select(item.GetRequirement))
         {
-            if (player.Attributes![requirement.Attr] < requirement.Value)
+            // MU normal: the orbs and scrolls which teach a skill don't ask for energy.
+            var isScroll = item.Definition.Skill is not null && item.Definition.ItemSlot is null;
+            if (player.Attributes![requirement.Attr] < requirement.Value
+                && !(isScroll && MuNormal.MuNormalSkillEnergy.IsWaived(player, requirement.Attr)))
             {
                 return false;
             }

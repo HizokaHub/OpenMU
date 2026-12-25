@@ -27,72 +27,18 @@ internal static class LiveDuels
 
     private static int created;
 
-    private static readonly ConcurrentDictionary<string, int> Notes = new();
-
     // El juego no aguanta que se armen o desarmen muchos personajes a la vez; las peleas si van en paralelo.
     private static readonly SemaphoreSlim Building = new(1, 1);
 
+    private static readonly ConcurrentQueue<string> Errors = new();
+
     public static async Task RunAsync(GameConfiguration configuration, GameContext gameContext, int duels, IReadOnlyList<(int Resets, int Level)> points, int atOnce, string output)
     {
-        gameContext.PlugInManager.ActivatePlugIn(typeof(MuNormalFeaturePlugIn));
-        var feature = gameContext.FeaturePlugIns.GetPlugIn<MuNormalFeaturePlugIn>() ?? throw new InvalidOperationException("sin reglas del MU normal");
-        feature.Configuration = new MuNormalConfiguration { UseStatCurve = true, JournalDirectory = string.Empty, BossRooms = false };
-
-        var count = Calibration.Names.Length;
-        var pairs = (from a in Enumerable.Range(0, count) from b in Enumerable.Range(a + 1, count - a - 1) select (A: a, B: b)).ToList();
-
-        // Por rondas: si se corta antes, todos los niveles y cruces tienen casi la misma cantidad.
-        var jobs = new ConcurrentQueue<(int Resets, int Level, int A, int B)>(
-            from round in Enumerable.Range(0, duels) from point in points from pair in pairs select (point.Resets, point.Level, pair.A, pair.B));
-        var total = jobs.Count;
-        var fields = await FindFieldsAsync(gameContext, atOnce);
-        atOnce = Math.Min(Math.Min(atOnce, fields.Count), total);
-
-        var results = new ConcurrentBag<Result>();
-        var errors = new ConcurrentBag<string>();
-
-        // Un duelo solo antes de repartir: la primera vez el juego prepara cosas que no aguantan partir a la vez.
-        await DuelAsync(configuration, gameContext, fields[0], 0, 1, points[0].Resets, points[0].Level);
+        var rules = SetUp(gameContext);
         var clock = Stopwatch.StartNew();
         var process = Process.GetCurrentProcess();
         var usedBefore = process.TotalProcessorTime;
-        long peakMemory = 0;
-        using var finished = new CancellationTokenSource();
-        var watch = Task.Run(async () =>
-        {
-            var lastLine = 0.0;
-            while (!finished.IsCancellationRequested)
-            {
-                await Task.WhenAny(Task.Delay(1000, finished.Token));
-                process.Refresh();
-                peakMemory = Math.Max(peakMemory, process.WorkingSet64);
-                if (clock.Elapsed.TotalSeconds - lastLine >= 60)
-                {
-                    lastLine = clock.Elapsed.TotalSeconds;
-                    Console.WriteLine($"... {results.Count}/{total} duelos en {clock.Elapsed.TotalMinutes:0} min");
-                }
-            }
-        });
-
-        // Cada trabajador tiene su claro: ninguna habilidad de area alcanza a otra pareja.
-        await Task.WhenAll(Enumerable.Range(0, atOnce).Select(async worker =>
-        {
-            await Task.Delay(Random.Shared.Next(5000)); // que no partan todos en el mismo instante
-            while (jobs.TryDequeue(out var job))
-            {
-                try
-                {
-                    results.Add(await DuelAsync(configuration, gameContext, fields[worker], job.A, job.B, job.Resets, job.Level));
-                }
-                catch (Exception ex)
-                {
-                    errors.Add($"{Calibration.Names[job.A]}-{Calibration.Names[job.B]}: {ex.Message} | {ex.StackTrace?.Split('\n').Take(3).Aggregate(string.Empty, (all, line) => all + line.Trim() + " / ")}");
-                }
-            }
-        }));
-
-        await finished.CancelAsync();
-        await watch;
+        var results = await BatchAsync(configuration, gameContext, duels, points, atOnce);
         process.Refresh();
         var cpu = (process.TotalProcessorTime - usedBefore) / clock.Elapsed / Environment.ProcessorCount;
 
@@ -106,18 +52,155 @@ internal static class LiveDuels
         }
 
         var rates = results.SelectMany(r => new[] { r.RateA, r.RateB }).Where(r => r > 0).Order().ToList();
-        Console.WriteLine($"RENDIMIENTO: {results.Count} duelos, {atOnce} a la vez, {clock.Elapsed.TotalMinutes:0.0} min = {results.Count / clock.Elapsed.TotalMinutes:0} duelos/min; "
-                          + $"procesador {100 * cpu:0} %; memoria {peakMemory / (1024.0 * 1024 * 1024):0.0} GB; "
+        Console.WriteLine($"RENDIMIENTO: {results.Count} duelos, {clock.Elapsed.TotalMinutes:0.0} min = {results.Count / clock.Elapsed.TotalMinutes:0} duelos/min; "
+                          + $"procesador {100 * cpu:0} %; memoria {process.PeakWorkingSet64 / (1024.0 * 1024 * 1024):0.0} GB; "
                           + $"ataques por segundo (meta {AttacksPerSecond}): mediana {(rates.Count == 0 ? 0 : rates[rates.Count / 2]):0.00}, peor 5 % {(rates.Count == 0 ? 0 : rates[rates.Count / 20]):0.00}");
-        foreach (var note in Notes.Keys.Order())
-        {
-            Console.WriteLine("NOTA " + note);
-        }
+        PrintErrors();
+    }
 
-        foreach (var error in errors.GroupBy(e => e).OrderByDescending(g => g.Count()).Take(5))
+    /// <summary>
+    /// Ajusta la tabla de duelos repitiendo duelos en vivo: en cada vuelta corrige cada cruce para que los dos se quiten
+    /// la vida al mismo ritmo y el duelo dure lo que se busca. Deja la tabla en <paramref name="file"/> despues de cada vuelta.
+    /// </summary>
+    public static async Task CalibrateAsync(GameConfiguration configuration, GameContext gameContext, int duels, int rounds, IReadOnlyList<(int Resets, int Level)> points, int atOnce, string file)
+    {
+        const double TargetSeconds = 20.0;
+        var rules = SetUp(gameContext);
+        var count = Calibration.Names.Length;
+        var start = File.Exists(file) ? await File.ReadAllTextAsync(file) : rules.DuelTable;
+        var table = new SortedDictionary<int, double[]>(start.Split(';', StringSplitOptions.RemoveEmptyEntries)
+            .Select(row => row.Trim().Split(':'))
+            .ToDictionary(v => int.Parse(v[0]), v => v[2].Split(',').Select(f => double.Parse(f) * double.Parse(v[1])).ToArray()));
+
+        var original = table.ToDictionary(row => row.Key, row => row.Value.ToArray());
+
+        string Write() => string.Join(';', table.Select(row =>
+        {
+            var geometric = Math.Exp(row.Value.Average(Math.Log));
+            return $"{row.Key}:{geometric:0.####}:{string.Join(',', row.Value.Select(f => (f / geometric).ToString("0.####")))}";
+        }));
+
+        for (var round = 1; round <= rounds; round++)
+        {
+            rules.DuelTable = Write();
+            var results = await BatchAsync(configuration, gameContext, duels, points, atOnce);
+            var damping = round <= rounds / 2 ? 0.7 : 0.4;
+            foreach (var point in points)
+            {
+                if (!table.TryGetValue((point.Resets * 400) + point.Level, out var factors))
+                {
+                    continue;
+                }
+
+                var changes = new List<double>[count];
+                for (var i = 0; i < count; i++)
+                {
+                    changes[i] = [];
+                }
+
+                foreach (var cross in results.Where(r => r.Resets == point.Resets && r.Level == point.Level).GroupBy(r => (r.A, r.B)))
+                {
+                    var wins = cross.Average(r => r.Win);
+                    var seconds = cross.Sum(r => r.Seconds);
+
+                    // Lo que baja la vida del rival por segundo, ya descontada la pocion.
+                    void Correct(int attacker, int defender, double part, double won)
+                    {
+                        var rate = Math.Max(0.005, part / seconds);
+                        var wanted = (1 / TargetSeconds + PotionShare) / (rate + PotionShare);
+                        var change = Math.Clamp(Math.Pow(wanted, damping), 0.6, 1.6) * (1 - (0.08 * damping * (won - 0.5)));
+                        var index = (attacker * count) + defender;
+                        var first = original[(point.Resets * 400) + point.Level][index];
+                        factors[index] = Math.Clamp(factors[index] * change, first * 0.35, first * 2.5);
+                        changes[attacker].Add(change);
+                    }
+
+                    Correct(cross.Key.A, cross.Key.B, cross.Sum(r => r.PartA), wins);
+                    Correct(cross.Key.B, cross.Key.A, cross.Sum(r => r.PartB), 1 - wins);
+                }
+
+                // Los duelos entre iguales no se miden: siguen al resto de su clase.
+                for (var i = 0; i < count; i++)
+                {
+                    if (changes[i].Count > 0)
+                    {
+                        factors[(i * count) + i] *= Math.Exp(changes[i].Average(Math.Log));
+                    }
+                }
+            }
+
+            await File.WriteAllTextAsync(file, Write());
+            await File.WriteAllTextAsync($"{Path.GetFileNameWithoutExtension(file)}_medida{round}.txt", rules.DuelTable);
+
+            var rates = results.SelectMany(r => new[] { r.RateA, r.RateB }).Where(r => r > 0).Order().ToList();
+            using var process = Process.GetCurrentProcess();
+            Console.WriteLine($"   {DateTime.Now:HH:mm:ss}; ataques/s {rates[rates.Count / 2]:0.00}; memoria {process.WorkingSet64 / (1024.0 * 1024 * 1024):0.0} GB; "
+                              + $"vida quitada/s {results.Average(r => (r.PartA + r.PartB) / 2 / r.Seconds):0.0000}");
+
+            var worstClass = points.Select(point =>
+            {
+                var here = results.Where(r => r.Resets == point.Resets && r.Level == point.Level).ToList();
+                return Enumerable.Range(0, count).Max(i => here.Where(r => r.A == i || r.B == i).Select(r => r.A == i ? r.Win : 1 - r.Win).DefaultIfEmpty(0).Average());
+            }).ToList();
+            var ordered = results.Select(r => r.Seconds).Order().ToList();
+            Console.WriteLine($"vuelta {round}/{rounds}: {results.Count} duelos; duelo mediano {ordered[ordered.Count / 2]:0.0} s; "
+                              + $"mejor clase de cada nivel, en promedio {100 * worstClass.Average():0} %, la peor {100 * worstClass.Max():0} %; niveles sobre 60 %: {worstClass.Count(w => w > 0.6)} de {points.Count}");
+            PrintErrors();
+        }
+    }
+
+    private static MuNormalConfiguration SetUp(GameContext gameContext)
+    {
+        gameContext.PlugInManager.ActivatePlugIn(typeof(MuNormalFeaturePlugIn));
+        var feature = gameContext.FeaturePlugIns.GetPlugIn<MuNormalFeaturePlugIn>() ?? throw new InvalidOperationException("sin reglas del MU normal");
+        var rules = new MuNormalConfiguration { UseStatCurve = true, JournalDirectory = string.Empty, BossRooms = false };
+        feature.Configuration = rules;
+        return rules;
+    }
+
+    private static void PrintErrors()
+    {
+        foreach (var error in Errors.GroupBy(e => e).OrderByDescending(g => g.Count()).Take(5))
         {
             Console.WriteLine($"ERROR x{error.Count()} {error.Key}");
         }
+
+        Errors.Clear();
+    }
+
+    private static async Task<List<Result>> BatchAsync(GameConfiguration configuration, GameContext gameContext, int duels, IReadOnlyList<(int Resets, int Level)> points, int atOnce)
+    {
+        var count = Calibration.Names.Length;
+        var pairs = (from a in Enumerable.Range(0, count) from b in Enumerable.Range(a + 1, count - a - 1) select (A: a, B: b)).ToList();
+
+        // Por rondas: si se corta antes, todos los niveles y cruces tienen casi la misma cantidad.
+        var jobs = new ConcurrentQueue<(int Resets, int Level, int A, int B)>(
+            from round in Enumerable.Range(0, duels) from point in points from pair in pairs select (point.Resets, point.Level, pair.A, pair.B));
+        var fields = await FindFieldsAsync(gameContext, atOnce);
+        atOnce = Math.Min(Math.Min(atOnce, fields.Count), jobs.Count);
+        var results = new ConcurrentBag<Result>();
+
+        // Un duelo solo antes de repartir: la primera vez el juego prepara cosas que no aguantan partir a la vez.
+        await DuelAsync(configuration, gameContext, fields[0], 0, 1, points[0].Resets, points[0].Level);
+
+        // Cada trabajador tiene su claro: ninguna habilidad de area alcanza a otra pareja.
+        await Task.WhenAll(Enumerable.Range(0, atOnce).Select(async worker =>
+        {
+            await Task.Delay(Random.Shared.Next(5000)); // que no partan todos en el mismo instante
+            while (jobs.TryDequeue(out var job))
+            {
+                try
+                {
+                    results.Add(await DuelAsync(configuration, gameContext, fields[worker], job.A, job.B, job.Resets, job.Level));
+                }
+                catch (Exception ex)
+                {
+                    Errors.Enqueue($"{Calibration.Names[job.A]}-{Calibration.Names[job.B]}: {ex.Message}");
+                }
+            }
+        }));
+
+        return results.ToList();
     }
 
     private static void Report(IReadOnlyList<Result> results, int resets, int level)
@@ -209,9 +292,10 @@ internal static class LiveDuels
 
             var seconds = done.IsCancellationRequested ? LimitSeconds : clock.Elapsed.TotalSeconds;
             var win = one.Bot.IsAlive == two.Bot.IsAlive ? 0.5 : one.Bot.IsAlive ? 1.0 : 0.0;
+            var (takenByTwo, takenByOne) = (Taken(two.Bot), Taken(one.Bot));
             await done.CancelAsync();
             await Task.WhenAll(fights);
-            return new Result(resets, level, familyA, familyB, win, seconds, Taken(two.Bot), Taken(one.Bot), one.Casts / seconds, two.Casts / seconds);
+            return new Result(resets, level, familyA, familyB, win, seconds, takenByTwo, takenByOne, one.Casts / seconds, two.Casts / seconds);
         }
         finally
         {
@@ -252,6 +336,7 @@ internal static class LiveDuels
             }
 
             var potion = Stopwatch.StartNew();
+            var queued = new Queue<Skill>();
             var next = Stopwatch.StartNew();
             var due = TimeSpan.Zero;
             while (!token.IsCancellationRequested && bot.IsAlive && target.IsAlive)
@@ -268,7 +353,16 @@ internal static class LiveDuels
                 // Aturdido o dormido no puede atacar.
                 if (attributes[Stats.IsStunned] <= 0 && attributes[Stats.IsAsleep] <= 0)
                 {
-                    await PerformAsync(bot, target, attacker.Skill);
+                    if (queued.Count == 0)
+                    {
+                        var round = attacker.Combo.Length > 0 && Random.Shared.Next(2) == 0 ? attacker.Combo : [attacker.Skill, attacker.Skill, attacker.Skill];
+                        foreach (var skill in round)
+                        {
+                            queued.Enqueue(skill);
+                        }
+                    }
+
+                    await PerformAsync(bot, target, queued.Dequeue());
                     attacker.Casts++;
                 }
 
@@ -311,6 +405,8 @@ internal static class LiveDuels
         account.Vault = bot.PersistenceContext.CreateNew<ItemStorage>();
         bot.Account = account;
 
+        // El combo se abre con la mision de nivel 220: golpe de arma, Twisting y la habilidad fuerte.
+        var combo = family == 1 && progress >= 220 ? new[] { 22, 41, Calibration.Skills[family][progress <= 300 ? 1 : 2] } : [];
         var characterClass = configuration.CharacterClasses.Where(c => c.Number / 4 == family).OrderBy(c => c.Number).Last();
         var character = bot.PersistenceContext.CreateNew<Character>();
         character.Id = Guid.NewGuid();
@@ -322,6 +418,11 @@ internal static class LiveDuels
             character.Attributes.Add(bot.PersistenceContext.CreateNew<StatAttribute>(attribute.Attribute, value));
         }
 
+        if (combo.Length > 0)
+        {
+            character.Attributes.Add(bot.PersistenceContext.CreateNew<StatAttribute>(Stats.IsSkillComboAvailable, 1));
+        }
+
         character.CurrentMap = map;
         character.PositionX = point.X;
         character.PositionY = point.Y;
@@ -331,7 +432,8 @@ internal static class LiveDuels
         var tier = progress <= 150 ? 0 : progress <= 300 ? 1 : 2;
         var attackNumber = Calibration.Skills[family][tier];
         var curses = family == 5 && progress >= 150 ? new[] { 221, 222 } : [];
-        foreach (var number in curses.Append(attackNumber))
+        var attacks = Calibration.Skills[family].Take(tier + 1).ToArray();
+        foreach (var number in curses.Concat(combo).Concat(attacks).Distinct())
         {
             var entry = bot.PersistenceContext.CreateNew<SkillEntry>();
             entry.Skill = configuration.Skills.First(s => s.Number == number);
@@ -346,20 +448,6 @@ internal static class LiveDuels
         await bot.ClientReadyAfterMapChangeAsync();
 
         Calibration.SetStats(bot, characterClass, family, progress);
-
-        // El juego no deja usar una habilidad sin sus requisitos: como un jugador, pone los puntos que le pide su ataque.
-        foreach (var requirement in configuration.Skills.First(s => s.Number == attackNumber).Requirements)
-        {
-            var stat = requirement.Attribute == Stats.TotalEnergy ? Stats.BaseEnergy
-                : requirement.Attribute == Stats.TotalLeadership ? Stats.BaseLeadership
-                : requirement.Attribute == Stats.TotalStrength ? Stats.BaseStrength
-                : requirement.Attribute == Stats.TotalAgility ? Stats.BaseAgility
-                : null;
-            if (stat is not null && bot.Attributes![requirement.Attribute!] < requirement.MinimumValue)
-            {
-                bot.Attributes[stat] += requirement.MinimumValue - bot.Attributes[requirement.Attribute!] + 1;
-            }
-        }
 
         await Calibration.EquipAsync(configuration, bot, characterClass, family, progress);
         // La elfa sin flechas no dispara.
@@ -388,22 +476,21 @@ internal static class LiveDuels
         attributes[Stats.CurrentMana] = attributes[Stats.MaximumMana];
         attributes[Stats.CurrentAbility] = attributes[Stats.MaximumAbility];
 
-        bool CanUse(int number) => configuration.Skills.First(s => s.Number == number).Requirements.All(r => attributes[r.Attribute] >= r.MinimumValue);
-        if (!CanUse(attackNumber))
-        {
-            throw new InvalidOperationException($"{Calibration.Names[family]} nivel {progress} no puede usar su ataque {attackNumber}");
-        }
-
-        // Las maldiciones que todavia no puede usar, se las salta.
-        foreach (var number in curses.Where(n => !CanUse(n)))
-        {
-            Notes[$"{Calibration.Names[family]} nivel {progress} aun no puede usar {configuration.Skills.First(s => s.Number == number).Name}"] = 0;
-        }
-
-        curses = curses.Where(CanUse).ToArray();
+        bool CanUse(int number) => configuration.Skills.First(s => s.Number == number).Requirements
+            .All(r => attributes[r.Attribute] >= r.MinimumValue || MuNormalSkillEnergy.IsWaived(bot, r.Attribute));
+        attackNumber = attacks.Reverse().FirstOrDefault(CanUse, attacks[0]);
+        combo = combo.All(CanUse) ? combo : [];
 
         SkillEntry Find(int number) => character.LearnedSkills.First(s => s.Skill!.Number == number);
-        return new Fighter(bot, Find(attackNumber).Skill!, curses.Select(n => Find(n).Skill!).ToArray(), family == 4);
+        if (combo.Length > 0 && bot.ComboState is null)
+        {
+            throw new InvalidOperationException("el bot no tiene combo");
+        }
+
+        return new Fighter(bot, Find(attackNumber).Skill!, curses.Select(n => Find(n).Skill!).ToArray(), family == 4)
+        {
+            Combo = combo.Select(n => Find(n).Skill!).ToArray(),
+        };
     }
 
     private static double Taken(OfflinePlayer victim)
@@ -419,6 +506,8 @@ internal static class LiveDuels
     private sealed record Fighter(OfflinePlayer Bot, Skill Skill, Skill[] Curses, bool HasRaven) : IAsyncDisposable
     {
         public int Casts { get; set; }
+
+        public Skill[] Combo { get; init; } = [];
 
         public async ValueTask DisposeAsync()
         {

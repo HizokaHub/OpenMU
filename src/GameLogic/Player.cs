@@ -1230,7 +1230,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             return false;
         }
 
-        if (!this.IsMobaClone && skill.Requirements.Any(r => r.MinimumValue > this.Attributes![r.Attribute]))
+        if (!this.IsMobaClone && skill.Requirements.Any(r => r.MinimumValue > this.Attributes![r.Attribute] && !MuNormal.MuNormalSkillEnergy.IsWaived(this, r.Attribute)))
         {
             return false;
         }

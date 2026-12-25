@@ -305,11 +305,14 @@ public class AreaSkillAttackAction
             }
         }
 
-        // MU normal with the new formulas: one cast hits each target once, so that the damage of the skills can be compared.
+        // MU normal with the new formulas: a cast does the damage of one hit to each target, so that the skills can be compared.
+        // The skills which hit several times still do, and share that damage between their hits.
+        var shares = 1;
         var hitOnce = MuNormal.MuNormalBuffs.GetRules(player) is not null ? new HashSet<IAttackable>() : null;
         if (hitOnce is not null)
         {
             attackRounds = 1;
+            shares = Math.Max(1, Math.Max(areaSkillSettings.MaximumNumberOfHitsPerTarget, areaSkillSettings.ProjectileCount));
         }
 
         // Process each projectile separately
@@ -388,7 +391,8 @@ public class AreaSkillAttackAction
                         // Check if target is still alive and in valid state before attacking
                         if (!target.IsAtSafezone() && target.IsActive())
                         {
-                            await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion).ConfigureAwait(false);
+                            await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion, 1.0 / shares).ConfigureAwait(false);
+                            this.ApplyFurtherShares(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion, shares, areaSkillSettings.DelayBetweenHits);
                         }
                     }
                     else
@@ -400,7 +404,8 @@ public class AreaSkillAttackAction
                             await Task.Delay(attackDelay).ConfigureAwait(false);
                             if (!target.IsAtSafezone() && target.IsActive())
                             {
-                                await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion).ConfigureAwait(false);
+                                await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion, 1.0 / shares).ConfigureAwait(false);
+                                this.ApplyFurtherShares(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion, shares, areaSkillSettings.DelayBetweenHits);
                             }
                         });
                     }
@@ -430,7 +435,34 @@ public class AreaSkillAttackAction
         return extraTarget;
     }
 
-    private async ValueTask ApplySkillAsync(Player player, SkillEntry skillEntry, IAttackable target, Point targetAreaCenter, bool isCombo, Player? primaryChampion)
+    /// <summary>
+    /// MU normal: the second and further hits of a skill which shares its damage between them. They only do damage;
+    /// the effects of the skill come with the first one.
+    /// </summary>
+    private void ApplyFurtherShares(Player player, SkillEntry skillEntry, IAttackable target, Point targetAreaCenter, bool isCombo, Player? primaryChampion, int shares, TimeSpan delayBetweenHits)
+    {
+        if (shares <= 1)
+        {
+            return;
+        }
+
+        var interval = delayBetweenHits > TimeSpan.Zero ? delayBetweenHits : TimeSpan.FromMilliseconds(150);
+        _ = Task.Run(async () =>
+        {
+            for (var hit = 1; hit < shares; hit++)
+            {
+                await Task.Delay(interval).ConfigureAwait(false);
+                if (!target.IsAlive || target.IsAtSafezone() || !target.IsActive())
+                {
+                    return;
+                }
+
+                await this.ApplySkillAsync(player, skillEntry, target, targetAreaCenter, isCombo, primaryChampion, 1.0 / shares, false).ConfigureAwait(false);
+            }
+        });
+    }
+
+    private async ValueTask ApplySkillAsync(Player player, SkillEntry skillEntry, IAttackable target, Point targetAreaCenter, bool isCombo, Player? primaryChampion, double part = 1.0, bool withEffects = true)
     {
         skillEntry.ThrowNotInitializedProperty(skillEntry.Skill is null, nameof(skillEntry.Skill));
         var skill = skillEntry.Skill;
@@ -443,12 +475,20 @@ public class AreaSkillAttackAction
 
         var share = MobaAreaTargets.ShareOf(target, primaryChampion);
         using var areaShare = MobaAreaTargets.UseShare(share);
-        var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, share, skill.NumberOfHitsPerAttack > 1 ? false : null).ConfigureAwait(false);
-        await target.TryApplyElementalEffectsAsync(player, skillEntry, hitInfo).ConfigureAwait(false);
+        var hitInfo = await target.AttackByAsync(player, skillEntry, isCombo, share * part, skill.NumberOfHitsPerAttack > 1 ? false : null).ConfigureAwait(false);
+        if (withEffects)
+        {
+            await target.TryApplyElementalEffectsAsync(player, skillEntry, hitInfo).ConfigureAwait(false);
+        }
 
         for (int hit = 2; hit <= skill.NumberOfHitsPerAttack; hit++)
         {
-            await target.AttackByAsync(player, skillEntry, isCombo, share, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
+            await target.AttackByAsync(player, skillEntry, isCombo, share * part, hit == skill.NumberOfHitsPerAttack).ConfigureAwait(false);
+        }
+
+        if (!withEffects)
+        {
+            return;
         }
 
         if (player.GameContext.PlugInManager.GetStrategy<short, IAreaSkillPlugIn>(skillEntry.Skill.Number) is { } strategy)

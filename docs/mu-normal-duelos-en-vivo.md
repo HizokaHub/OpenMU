@@ -1,43 +1,55 @@
-# MU normal: duelos en vivo entre bots (24/12/2026)
+# MU normal: duelos en vivo entre bots (25/12/2026)
 
-Bots de cada clase, con el mismo equipo por nivel, se pelean en tiempo real con la lógica del juego: 21 cruces × 9 niveles × 60 duelos = 11.340 duelos en 1,6 minutos (4.000 a la vez, procesador 30 %, 3,2 GB, 1,21 ataques por segundo de una meta de 1,2). No toca el servidor encendido.
+Bots de cada clase, con el mismo equipo por nivel, se pelean en tiempo real con la lógica del juego. La tabla de daño entre jugadores (`MuNormalDuelTable.Default`) sale de estos duelos. No toca el servidor encendido.
 
 ```powershell
-cd C:\Users\aruiz\Proyectos\openmu-aram\tools\mu_medicion; dotnet run -c Release -- vivo 60 --a-la-vez 4000
+cd C:\Users\aruiz\Proyectos\openmu-aram\tools\mu_medicion; dotnet run -c Release -- vivo 32
 ```
 
-Se pueden pedir niveles sueltos (`vivo 60 0:300 10:400`). Deja cada duelo en `duelos_vivo.csv`.
+Se pueden pedir niveles sueltos (`vivo 32 0:300 10:400`). Deja cada duelo en `duelos_vivo.csv`.
 
-## Victorias por clase (%) con la tabla de ajuste actual
+## Resultado actual: victorias por clase (%)
 
-Meta: ninguna gana más de 60.
+Meta: ninguna gana más de 60 y el duelo dura 17 s o más. 672 duelos por nivel. Los niveles con * no se usaron para ajustar.
 
-| Resets | Nivel | Dw | Dk | Elf | Mg | Dl | Sum | Rf |
-|---|---|---|---|---|---|---|---|---|
-| 0 | 50 | 38 | 32 | 33 | 27 | 57 | 93 | 70 |
-| 0 | 150 | 38 | 34 | 39 | 43 | 75 | 42 | 79 |
-| 0 | 200 | 37 | 35 | 39 | 39 | 62 | 100 | 38 |
-| 0 | 300 | 41 | 12 | 40 | 44 | 66 | 100 | 47 |
-| 0 | 400 | 54 | 13 | 60 | 59 | 79 | 26 | 60 |
-| 2 | 400 | 58 | 19 | 53 | 57 | 76 | 34 | 54 |
-| 10 | 400 | 58 | 18 | 50 | 53 | 66 | 41 | 64 |
-| 50 | 400 | 53 | 26 | 57 | 60 | 70 | 36 | 48 |
-| 132 | 400 | 54 | 33 | 51 | 45 | 70 | 40 | 57 |
+| Resets | Nivel | Dw | Dk | Elf | Mg | Dl | Sum | Rf | Duelo |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 50 | 46 | 56 | 51 | 56 | 52 | 46 | 43 | 19 s |
+| 0 | 100 * | 52 | 59 | 51 | 49 | 51 | 45 | 43 | 19 s |
+| 0 | 150 | 50 | 51 | 41 | 47 | 56 | 48 | 56 | 19 s |
+| 0 | 200 | 47 | 53 | 50 | 41 | 55 | 53 | 51 | 19 s |
+| 0 | 250 * | 48 | 54 | 40 | 51 | 58 | 49 | 49 | 19 s |
+| 0 | 300 | 58 | 49 | 53 | 49 | 44 | 47 | 49 | 19 s |
+| 0 | 350 * | 52 | 45 | 51 | 52 | 44 | 56 | 52 | 19 s |
+| 0 | 400 | 50 | 60 | 48 | 43 | 49 | 49 | 49 | 19 s |
+| 1 | 400 * | 54 | 54 | 48 | 47 | 50 | 51 | 46 | 19 s |
+| 2 | 400 | 51 | 55 | 45 | 47 | 55 | 51 | 46 | 19 s |
+| 5 | 400 * | 49 | 52 | 47 | 51 | 53 | 45 | 52 | 18 s |
+| 10 | 400 | 53 | 50 | 47 | 47 | 50 | 52 | 51 | 19 s |
+| 25 | 400 * | 50 | 56 | 46 | 51 | 45 | 51 | 52 | 19 s |
+| 50 | 400 | 46 | 52 | 55 | 54 | 51 | 41 | 50 | 19 s |
+| 90 | 400 * | 54 | 49 | 47 | 48 | 50 | 50 | 53 | 18 s |
+| 132 | 400 | 53 | 57 | 51 | 48 | 46 | 45 | 51 | 18 s |
 
-Los duelos duran 16-17 s de mediana (meta: 17 o más) y ninguno quedó sin ganador.
+Es el total de cada clase contra las otras seis. En un cruce suelto puede haber más diferencia.
 
-## Lo que difiere de la simulación
+## Cómo ajustar de nuevo
 
-- **Summoner, niveles 200-300:** gana 100 % y mata en 8 s. Con un solo rival, los tres golpes de Chain Lightning le caen a él (100 + 70 + 50 %); la simulación contaba uno.
-- **Summoner, nivel 50:** gana 93 %.
-- **Dark Lord:** gana 57-79 %.
-- **Dark Knight:** gana 12-35 %. Los bots no hacen combo, y la simulación lo contaba (+12 % desde progreso 300).
-- Los duelos casi no tienen azar: una diferencia de 5-10 % en daño ya da vuelta un cruce.
+```powershell
+cd C:\Users\aruiz\Proyectos\openmu-aram\tools\mu_medicion; dotnet run -c Release -- vivo-ajustar 24 4
+```
 
-## Requisitos de habilidades
+Parte de `duel_table_vivo.txt` (si no existe, de la tabla del juego) y deja la tabla medida en cada vuelta en `duel_table_vivo_medida{vuelta}.txt`. La mejor se copia a `MuNormalDuelTable.Default` y se comprueba con `vivo`.
 
-La simulación no los revisaba. El Dark Lord necesita poner energía (150) para usar Electric Spike, y la Summoner no puede usar Weakness ni Innovation en varios niveles (piden 663 y 912 de energía).
+**Usar 4 a 6 vueltas por proceso.** En las dos corridas largas (10 y 12 vueltas) la medición se descontroló desde la vuelta 9: la memoria del proceso crece con cada vuelta (llegó a 20 GB) y los duelos pasan de 17 s a 8-14 s. No se investigó la causa.
 
-## Supuestos que quedan
+## Cambios que acompañan a la tabla
 
-1,2 ataques por segundo, sin moverse, sin combo, maná y AG siempre llenos, poción del 1 % por segundo, y los buffs puestos sin revisar sus requisitos.
+- MU normal no pide energía para aprender ni usar habilidades (`MuNormalSkillEnergy`, y en el cliente `World/MuNormal/SkillEnergy`).
+- Las habilidades de área que pegaban varias veces (Evil Spirit, Flame, Twister, Triple Shot) reparten el mismo daño total entre sus golpes.
+- Chain Lightning queda como estaba (tres golpes); la diferencia se corrige con la tabla.
+- El bot Dark Knight hace combo desde progreso 220, en la mitad de las rondas.
+
+## Supuestos
+
+1,2 ataques por segundo, sin moverse, maná y AG siempre llenos, poción del 1 % por segundo, y los buffs puestos sin revisar sus requisitos.

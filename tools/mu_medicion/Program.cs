@@ -28,7 +28,7 @@ CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
 // "vivo" tiene sus propios argumentos.
-string[] positional = args.ElementAtOrDefault(0) == "vivo" ? [] : args;
+string[] positional = args.ElementAtOrDefault(0)?.StartsWith("vivo", StringComparison.Ordinal) == true ? [] : args;
 var clase = positional.ElementAtOrDefault(1) ?? "Dk";
 var skillNumber = int.Parse(positional.ElementAtOrDefault(2) ?? "41");
 var count = int.Parse(positional.ElementAtOrDefault(3) ?? "8");
@@ -81,7 +81,7 @@ if (args.ElementAtOrDefault(0) is "calibrar" or "verificar")
     return 0;
 }
 
-if (args.ElementAtOrDefault(0) == "vivo")
+if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar")
 {
     // Con los datos que el servidor del MU normal tiene aplicados.
     foreach (var update in new MUnique.OpenMU.Persistence.Initialization.Updates.UpdatePlugInBase[]
@@ -96,6 +96,7 @@ if (args.ElementAtOrDefault(0) == "vivo")
     }
 
     // vivo <duelos por cruce> [resets:nivel ...] [--a-la-vez N]
+    // vivo-ajustar <duelos por cruce> <vueltas> [--a-la-vez N]: ajusta la tabla en duel_table_vivo.txt
     var points = args.Skip(2).Where(p => p.Contains(':')).Select(p => p.Split(':')).Select(p => (int.Parse(p[0]), int.Parse(p[1]))).ToList();
     if (points.Count == 0)
     {
@@ -103,7 +104,13 @@ if (args.ElementAtOrDefault(0) == "vivo")
     }
 
     var option = Array.IndexOf(args, "--a-la-vez");
-    var atOnce = option >= 0 ? int.Parse(args[option + 1]) : 84;
+    var atOnce = option >= 0 ? int.Parse(args[option + 1]) : 4000;
+    if (args[0] == "vivo-ajustar")
+    {
+        await LiveDuels.CalibrateAsync(configuration, gameContext, int.Parse(args[1]), int.Parse(args[2]), Calibration.Anchors, atOnce, "duel_table_vivo.txt");
+        return 0;
+    }
+
     await LiveDuels.RunAsync(configuration, gameContext, int.Parse(args[1]), points, atOnce, "duelos_vivo.csv");
     return 0;
 }

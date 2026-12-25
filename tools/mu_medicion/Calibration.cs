@@ -32,7 +32,7 @@ internal static class Calibration
     private const int Sum = 5;
 
     // Puntos calibrados: cada tramo de nivel, los dos lados de cada salto de equipo o habilidad, y los resets.
-    private static readonly (int Resets, int Level)[] Anchors =
+    internal static readonly (int Resets, int Level)[] Anchors =
     [
         .. new[] { 20, 50, 51, 75, 100, 125, 149, 150, 151, 175, 200, 225, 250, 275, 299, 300, 301, 350, 400 }.Select(level => (0, level)),
         (1, 100), (1, 200), (1, 300), (1, 400), (2, 1),
