@@ -258,6 +258,8 @@ return 0;
 /// <summary>Mapa sin los monstruos normales: solo los que pone el medidor.</summary>
 internal sealed class EmptyMapInitializer(MapInitializer inner) : IMapInitializer
 {
+    public Func<MonsterDefinition, bool>? SpawnFilter { get => inner.SpawnFilter; set => inner.SpawnFilter = value; }
+
     public GameMap? CreateGameMap(ushort mapNumber) => inner.CreateGameMap(mapNumber);
 
     public GameMap CreateGameMap(GameMapDefinition mapDefinition) => inner.CreateGameMap(mapDefinition);
