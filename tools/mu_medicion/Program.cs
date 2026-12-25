@@ -81,7 +81,7 @@ if (args.ElementAtOrDefault(0) is "calibrar" or "verificar")
     return 0;
 }
 
-if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar")
+if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar" or "vivo-afinar")
 {
     // Con los datos que el servidor del MU normal tiene aplicados.
     foreach (var update in new MUnique.OpenMU.Persistence.Initialization.Updates.UpdatePlugInBase[]
@@ -97,6 +97,7 @@ if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar")
 
     // vivo <duelos por cruce> [resets:nivel ...] [--a-la-vez N]
     // vivo-ajustar <duelos por cruce> <vueltas> [--a-la-vez N]: ajusta la tabla en duel_table_vivo.txt
+    // vivo-afinar <duelos por cruce> <vueltas> resets:nivel ...: corrige por victorias solo esos puntos de la tabla.
     var points = args.Skip(2).Where(p => p.Contains(':')).Select(p => p.Split(':')).Select(p => (int.Parse(p[0]), int.Parse(p[1]))).ToList();
     if (points.Count == 0)
     {
@@ -105,9 +106,10 @@ if (args.ElementAtOrDefault(0) is "vivo" or "vivo-ajustar")
 
     var option = Array.IndexOf(args, "--a-la-vez");
     var atOnce = option >= 0 ? int.Parse(args[option + 1]) : 4000;
-    if (args[0] == "vivo-ajustar")
+    if (args[0] is "vivo-ajustar" or "vivo-afinar")
     {
-        await LiveDuels.CalibrateAsync(configuration, gameContext, int.Parse(args[1]), int.Parse(args[2]), Calibration.Anchors, atOnce, "duel_table_vivo.txt");
+        var fine = args[0] == "vivo-afinar";
+        await LiveDuels.CalibrateAsync(configuration, gameContext, int.Parse(args[1]), int.Parse(args[2]), fine ? points : Calibration.Anchors, atOnce, "duel_table_vivo.txt", fine);
         return 0;
     }
 

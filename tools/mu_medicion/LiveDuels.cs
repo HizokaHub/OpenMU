@@ -62,7 +62,7 @@ internal static class LiveDuels
     /// Ajusta la tabla de duelos repitiendo duelos en vivo: en cada vuelta corrige cada cruce para que los dos se quiten
     /// la vida al mismo ritmo y el duelo dure lo que se busca. Deja la tabla en <paramref name="file"/> despues de cada vuelta.
     /// </summary>
-    public static async Task CalibrateAsync(GameConfiguration configuration, GameContext gameContext, int duels, int rounds, IReadOnlyList<(int Resets, int Level)> points, int atOnce, string file)
+    public static async Task CalibrateAsync(GameConfiguration configuration, GameContext gameContext, int duels, int rounds, IReadOnlyList<(int Resets, int Level)> points, int atOnce, string file, bool byWins = false)
     {
         const double TargetSeconds = 20.0;
         var rules = SetUp(gameContext);
@@ -108,7 +108,9 @@ internal static class LiveDuels
                     {
                         var rate = Math.Max(0.005, part / seconds);
                         var wanted = (1 / TargetSeconds + PotionShare) / (rate + PotionShare);
-                        var change = Math.Clamp(Math.Pow(wanted, damping), 0.6, 1.6) * (1 - (0.08 * damping * (won - 0.5)));
+                        var change = byWins
+                            ? Math.Exp(-0.3 * damping * (won - 0.5))
+                            : Math.Clamp(Math.Pow(wanted, damping), 0.6, 1.6) * (1 - (0.08 * damping * (won - 0.5)));
                         var index = (attacker * count) + defender;
                         var first = original[(point.Resets * 400) + point.Level][index];
                         factors[index] = Math.Clamp(factors[index] * change, first * 0.35, first * 2.5);
@@ -462,12 +464,9 @@ internal static class LiveDuels
             }
         }
 
-        if (progress >= 150)
+        foreach (var number in Calibration.Buffs[family])
         {
-            foreach (var number in Calibration.Buffs[family])
-            {
-                await bot.ApplyMagicEffectAsync(bot, new SkillEntry { Skill = configuration.Skills.First(s => s.Number == number), Level = 0 });
-            }
+            await bot.ApplyMagicEffectAsync(bot, new SkillEntry { Skill = configuration.Skills.First(s => s.Number == number), Level = 0 });
         }
 
         var attributes = bot.Attributes!;

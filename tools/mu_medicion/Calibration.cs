@@ -52,7 +52,7 @@ internal static class Calibration
     internal static readonly int[][] Skills =
         [[17, 9, 14], [23, 42, 43], [24, 235, 46], [23, 55, 236], [60, 61, 65], [214, 215, 230], [260, 262, 270]];
 
-    internal static readonly int[][] Buffs = [[16, 233], [48], [28, 27], [], [64], [218], [267, 268, 266]];
+    internal static readonly int[][] Buffs = [[16, 233], [48], [28, 27], [], [64], [218, 217], [267, 268, 266]];
 
     private static readonly (int Group, int Number)[][] Wings =
     [
