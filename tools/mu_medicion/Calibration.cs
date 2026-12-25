@@ -190,15 +190,25 @@ internal static class Calibration
 
     internal static async Task EquipAsync(GameConfiguration configuration, OfflinePlayer bot, CharacterClass characterClass, int family, int progress)
     {
-        var (dropLevel, itemLevel, wingTier) = progress switch
+        // El equipo de un jugador gratis segun mu_sim (tools/mu_sim/equipo.py, aprobado el 25/12/2026); progreso =
+        // resets x 400 + nivel. El tope es el nivel de caida: 15 kit, 48 tienda, 126, 132 y 140 (Dragon Knight y similares).
+        var (dropLevel, itemLevel, wingTier, excellent) = progress switch
         {
-            <= 50 => (25, 4, 0),
-            <= 150 => (50, 7, 0),
-            <= 300 => (70, 9, 1),
-            <= 800 => (90, 11, 2),
-            <= 4400 => (110, 13, 2),
-            _ => (140, 15, 3),
+            <= 150 => (15, 0, 0, 0),
+            <= 250 => (48, 1, 0, 0),
+            <= 1600 => (48, 2, 0, 0),
+            <= 2400 => (126, 1, 0, 1),
+            <= 3600 => (132, 1, 0, 1),
+            <= 7600 => (132, 2, 0, 2),
+            < 28000 => (132, 3, 0, 3),
+            _ => (140, 4, 2, 4),
         };
+
+        // EQUIPO15=1: el mejor caso del nivel full, todo en +15.
+        if (progress >= 28000 && Environment.GetEnvironmentVariable("EQUIPO15") == "1")
+        {
+            (itemLevel, excellent) = (15, 5);
+        }
 
         ItemDefinition? Best(int group, Func<ItemDefinition, bool>? filter = null)
         {
@@ -210,7 +220,7 @@ internal static class Calibration
             return candidates.LastOrDefault(d => d.DropLevel <= dropLevel) ?? candidates.FirstOrDefault();
         }
 
-        async Task WearAsync(ItemDefinition? definition, byte slot, int levelOfItem)
+        async Task WearAsync(ItemDefinition? definition, byte slot, int levelOfItem, int? excellentNumber = null)
         {
             if (definition is null)
             {
@@ -221,6 +231,18 @@ internal static class Calibration
             item.Definition = definition;
             item.Durability = 255;
             item.Level = (byte)Math.Min(levelOfItem, definition.MaximumItemLevel);
+            if (excellentNumber is { } number)
+            {
+                var options = definition.PossibleItemOptions.SelectMany(o => o.PossibleOptions)
+                    .Where(o => o.OptionType == ItemOptionTypes.Excellent).OrderBy(o => o.Number).ToList();
+                if (options.Count > 0)
+                {
+                    var link = bot.PersistenceContext.CreateNew<ItemOptionLink>();
+                    link.ItemOption = options[number % options.Count];
+                    item.ItemOptions.Add(link);
+                }
+            }
+
             if (!await bot.Inventory!.AddItemAsync(slot, item))
             {
                 throw new InvalidOperationException($"no entra {definition.Name} en {slot}");
@@ -229,7 +251,8 @@ internal static class Calibration
 
         for (var group = 7; group <= 11; group++)
         {
-            await WearAsync(Best(group), (byte)(group - 5), itemLevel);
+            // Cada pieza excelente lleva una opcion distinta.
+            await WearAsync(Best(group), (byte)(group - 5), itemLevel, group - 7 < excellent ? group - 7 : null);
         }
 
         var weapon = family switch
