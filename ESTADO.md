@@ -8,6 +8,8 @@
 >
 > **26/12 — Equipos (subido; servidor compilado y reiniciado el 26/12 16:20, sin probar en el cliente):** ayuda al equipo por clase 8-12 % (aura nueva del Mg), Electric Spike sin costo de vida, áreas sin fuego amigo; 178 pruebas de MU normal pasan. El Dl usa Fire Burst (no Electric Spike): 5v5 Dk 78-84 % y Elfa 68-74 % arriba, el resto 37-43 %. Cruces del Dl reajustados en 1v1 (normal y +15): gana 45-58 %. Equipos 5v5: Dk 76-82 % arriba; Dl 47-50 %, Elfa 62-72 %. El usuario no quiso tocar el Dk en equipo. Tabla en `docs/mu-normal-duelos-en-vivo.md`.
 >
+> **26/12 — Control de bots por órdenes** (`tools/bot-pruebas/bots.py`, `MuNormal/TestBotControl.cs`; ver su README): compilado y subido; **falta reiniciar el servidor** y probarlo (fuego amigo, Electric Spike, aura del Mg). Usarlo en vez de manejar el personaje del usuario.
+>
 
 **Conversación nueva: lee solo este archivo.** `GAMEDESIGN.md` pesa 1 MB: no leerlo entero, buscar (Grep) la parte que haga falta. Al terminar una tarea, actualizar este archivo (dejarlo corto: quitar lo que ya no sirva).
 

@@ -43,6 +43,7 @@ ESPERA_VENTANA_S = 60
 PAUSA_ACCION_S = 0.25
 PAUSA_ANTES_CLIC_S = 0.15
 CAMPO_CLAVE = (705, 491)  # campo "Contrasena" de la pantalla de acceso (ventana de 1366x768)
+CLAVE_ESCRITA = (645, 484, 775, 498)  # interior del campo, a la derecha del cursor vacio
 PAUSA_CLIC_S = 0.09
 PAUSA_TECLA_S = 0.09
 PASO_RUEDA = 120  # un "clic" de la rueda de Windows
@@ -174,6 +175,11 @@ def login(rapido=False):
     if not CUENTA.exists():
         sys.exit("Falta cuenta.local.json ({\"usuario\": ..., \"clave\": ...}); no esta en git.")
     datos = json.loads(CUENTA.read_text(encoding="utf-8"))
+    # Si el juego trae la clave guardada ("Remember Password"), escribir encima la daña y la rechaza: solo Enter.
+    if cuenta_pixeles(captura(ventana_viva()), CLAVE_ESCRITA, claro) > 15:
+        print("  la clave ya venia escrita: entro con esa")
+        pulsar("enter")
+        return
     pulso = 0.04 if rapido else None
     if rapido:
         hwnd = ventana_viva()

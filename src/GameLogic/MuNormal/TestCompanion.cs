@@ -25,7 +25,7 @@ using MUnique.OpenMU.PlugIns;
 /// A second player for testing what needs two people: a saved character which mirrors the one who calls it
 /// (class, level, stats and gear), stands next to him, says yes to every request and hits when asked to.
 /// </summary>
-public sealed class TestCompanion : OfflinePlayer
+public sealed partial class TestCompanion : OfflinePlayer
 {
     /// <summary>The login name of the companion's account.</summary>
     public const string AccountName = "compaprueb";
@@ -50,6 +50,9 @@ public sealed class TestCompanion : OfflinePlayer
 
     /// <inheritdoc />
     public override bool RespawnAndContinue => true;
+
+    /// <summary>Gets a value indicating whether the bot is driven by <see cref="TestBotControl"/>.</summary>
+    public bool Controlled { get; private init; }
 
     /// <summary>Gets or sets the player which is attacked, if any.</summary>
     public Player? Target { get; set; }
@@ -112,7 +115,10 @@ public sealed class TestCompanion : OfflinePlayer
             account.Characters.Add(character);
         }
 
-        await companion.MirrorAsync(owner, character).ConfigureAwait(false);
+        character.CurrentMap = owner.SelectedCharacter!.CurrentMap;
+        character.PositionX = (byte)owner.Position.X;
+        character.PositionY = (byte)owner.Position.Y;
+        await companion.MirrorAsync(model, owner.Inventory.EquippedItems.ToList(), character).ConfigureAwait(false);
         await companion.PersistenceContext.SaveChangesAsync().ConfigureAwait(false);
 
         companion.Account = account;
@@ -167,13 +173,9 @@ public sealed class TestCompanion : OfflinePlayer
         return point;
     }
 
-    private async ValueTask MirrorAsync(Player owner, Character character)
+    private async ValueTask MirrorAsync(Character model, IReadOnlyCollection<Item> equipped, Character character)
     {
-        var model = owner.SelectedCharacter!;
         character.CharacterClass = model.CharacterClass;
-        character.CurrentMap = model.CurrentMap;
-        character.PositionX = (byte)owner.Position.X;
-        character.PositionY = (byte)owner.Position.Y;
         character.Experience = model.Experience;
         character.MasterExperience = model.MasterExperience;
         character.State = HeroState.Normal;
@@ -202,12 +204,26 @@ public sealed class TestCompanion : OfflinePlayer
             await this.PersistenceContext.DeleteAsync(old).ConfigureAwait(false);
         }
 
-        foreach (var worn in owner.Inventory!.EquippedItems.ToList())
+        foreach (var worn in equipped)
         {
             var copy = this.PersistenceContext.CreateNew<Item>();
             copy.AssignValues(worn);
             copy.ItemSlot = worn.ItemSlot;
             inventory.Items.Add(copy);
+        }
+
+        foreach (var old in character.LearnedSkills.ToList())
+        {
+            character.LearnedSkills.Remove(old);
+            await this.PersistenceContext.DeleteAsync(old).ConfigureAwait(false);
+        }
+
+        foreach (var learned in model.LearnedSkills.Where(s => s.Skill is not null).ToList())
+        {
+            var entry = this.PersistenceContext.CreateNew<SkillEntry>();
+            entry.Skill = this.GameContext.Configuration.Skills.First(s => s.Number == learned.Skill!.Number);
+            entry.Level = learned.Level;
+            character.LearnedSkills.Add(entry);
         }
     }
 
@@ -231,7 +247,10 @@ public sealed class TestCompanion : OfflinePlayer
                 await Task.Delay(700, cancellationToken).ConfigureAwait(false);
                 await this.AnswerAsync().ConfigureAwait(false);
                 await this.StrikeAsync().ConfigureAwait(false);
-                this.GiveInIfHurt();
+                if (!this.Controlled)
+                {
+                    this.GiveInIfHurt();
+                }
             }
             catch (OperationCanceledException)
             {

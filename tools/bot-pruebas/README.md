@@ -3,6 +3,19 @@
 Maneja el cliente `Main.exe` como una persona (lanzar, capturar, clic, teclas, chat) y lee el log del servidor. Todo local y gratis.
 Sirve para repetir pruebas de la interfaz (tienda, HUD, menus) despues de cada cambio y para dejarle capturas a quien revisa.
 
+## Primero: bots del servidor (sin ratón, sin chat, sin cliente)
+Para probar combate, buffs, grupo y daño usar `bots.py`, no el piloto: el servidor crea bots copiando personajes de `testgm` y los maneja por órdenes (`MuNormal/TestBotControl.cs`). El usuario puede usar el PC y mirar en el MU mientras tanto.
+
+```
+python -I bots.py "crear a testgmDl 0 180 125" "crear b testgmDk junto a" "grupo a b" "usar a 65 b 3 6000" "salir a" "usar a 65 b" "fuera todos"
+```
+El piloto (ratón y teclado) queda solo para mirar la interfaz.
+
+## Entrar al juego (piloto)
+1. `python -I piloto.py entrar 880 ""` (Dk 320, Dw 515, Elf 700, Dl 880, Mg 1070).
+2. Si la clave ya viene escrita («Remember Password»), solo Enter: escribir encima la rechaza (el piloto ya lo detecta).
+3. Si la caja de chat está abierta, no usar `chat` (el Enter la cierra): `escribir` y `tecla enter`.
+
 ## Antes de usarlo
 - El servidor debe estar arriba (`tools\iniciar-todo.ps1 -Estado`).
 - **No toques el raton ni el teclado mientras corre**: el bot los controla. Mover el raton a una esquina de la pantalla lo aborta.
