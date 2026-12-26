@@ -45,12 +45,19 @@ Además de la tabla, `MuNormalDuelTable.TopGear` corrige cada cruce según cuán
 
 `mu_medicion equipos <duelos> [reset:nivel] [--sin-compartir] [--tamanos 2,3,4,5]`: todos los cruces de equipos de razas distintas, en party, pegando al enemigo con menos vida. % de victorias de los equipos que tienen la clase:
 
-| Full (132 resets), 5v5 | Dw | Dk | Elf | Mg | Dl | Sum | Rf |
-|---|---|---|---|---|---|---|---|
-| con buffs compartidos | 95 | 67 | 61 | 23 | 18 | 42 | 44 |
-| sin compartir | 49 | 71 | 50 | 53 | 40 | 42 | 45 |
+La primera medición estaba sesgada (a igual vida todos pegaban primero al Dw, o al Dk si no había); corregido: el primer objetivo va al azar. % de victorias con la clase en el equipo, 5v5:
 
-- El Soul Barrier compartido decide el duelo (el Dw pasa de 49 a 95 %). A 8 resets decide el Dk (99 %, Swell Life).
+| Buffs al compañero | Dw | Dk | Elf | Mg | Dl | Sum | Rf |
+|---|---|---|---|---|---|---|---|
+| full, completos | 98 | 63 | 58 | 31 | 18 | 39 | 44 |
+| full, a la mitad | 85 | 67 | 58 | 33 | 25 | 39 | 44 |
+| full, sin compartir | 61 | 69 | 43 | 51 | 41 | 41 | 44 |
+| 8 resets, completos | 67 | 98 | 53 | 27 | 22 | 47 | 36 |
+| 8 resets, a la mitad | 62 | 97 | 46 | 28 | 33 | 44 | 40 |
+| 8 resets, sin compartir | 57 | 79 | 42 | 43 | 46 | 34 | 49 |
+
+- Desde el 25/12 un buff puesto a otro tiene la mitad de fuerza (`AllyBuffFactor` = 0,5).
+- El Dk domina los equipos aun sin compartir nada; en 1v1 está parejo.
 - Electric Spike quita 20 % de vida a toda la party en cada uso: en estas pruebas el Dl usa Fire Burst.
 - Las habilidades de área golpean también a los compañeros: 1-5 % de las muertes las causa uno del propio equipo.
 - Cerca de 1,5 % de los duelos se perdió por «Collection was modified» (sin investigar).

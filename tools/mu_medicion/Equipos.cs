@@ -179,7 +179,9 @@ internal static class Equipos
             }
 
             bool Stands(LiveDuels.Fighter f) => f.Bot.IsAlive && !fallen.ContainsKey(f);
-            var fights = teams[0].Select(f => FightAsync(f, teams[1], Stands, done.Token)).Concat(teams[1].Select(f => FightAsync(f, teams[0], Stands, done.Token))).ToList();
+            // A igual vida, a quien se pega primero va al azar en cada duelo: con el orden fijo, el primero de la lista recibia todo.
+            var order = teams.SelectMany(t => t).ToDictionary(f => f, _ => Random.Shared.Next());
+            var fights = teams[0].Select(f => FightAsync(f, teams[1], Stands, order, done.Token)).Concat(teams[1].Select(f => FightAsync(f, teams[0], Stands, order, done.Token))).ToList();
             while (teams.All(t => t.Any(Stands)) && !done.IsCancellationRequested)
             {
                 await Task.Delay(50);
@@ -250,7 +252,7 @@ internal static class Equipos
         }
     }
 
-    private static async Task FightAsync(LiveDuels.Fighter attacker, List<LiveDuels.Fighter> enemies, Func<LiveDuels.Fighter, bool> stands, CancellationToken token)
+    private static async Task FightAsync(LiveDuels.Fighter attacker, List<LiveDuels.Fighter> enemies, Func<LiveDuels.Fighter, bool> stands, Dictionary<LiveDuels.Fighter, int> order, CancellationToken token)
     {
         var bot = attacker.Bot;
         var attributes = bot.Attributes!;
@@ -267,6 +269,7 @@ internal static class Equipos
             {
                 var target = enemies.Where(stands)
                     .OrderBy(e => (e.Bot.Attributes![Stats.CurrentHealth] + e.Bot.Attributes[Stats.CurrentShield]) / (e.Bot.Attributes[Stats.MaximumHealth] + e.Bot.Attributes[Stats.MaximumShield]))
+                    .ThenBy(e => order[e])
                     .FirstOrDefault()?.Bot;
                 if (target is null)
                 {

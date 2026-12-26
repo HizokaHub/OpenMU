@@ -166,6 +166,13 @@ public static class MuNormalBuffs
             return true;
         }
 
+        // A buff on another one gives only a share, so that every class adds something and none decides a fight alone.
+        // It never weakens what the target already has.
+        if (!ReferenceEquals(caster, target) && effectNumber is not (Weakness or WeaknessSummoner or Innovation))
+        {
+            strength = Math.Max(strength * rules.AllyBuffFactor, ValueOn(target, effectNumber));
+        }
+
         NoteEffect(target, effectNumber, strength);
         if (effectNumber is Weakness or WeaknessSummoner or Innovation && target is Player)
         {

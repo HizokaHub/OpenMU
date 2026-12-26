@@ -214,6 +214,11 @@ internal static class LiveDuels
             rules.TopGearDuelTable = string.Empty;
         }
 
+        if (Environment.GetEnvironmentVariable("BUFF_ALIADO") is { } share)
+        {
+            rules.AllyBuffFactor = double.Parse(share, System.Globalization.CultureInfo.InvariantCulture);
+        }
+
         feature.Configuration = rules;
         return rules;
     }
