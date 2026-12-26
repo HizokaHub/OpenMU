@@ -109,6 +109,12 @@ public class AreaSkillAttackAction
             extraTarget = null;
         }
 
+        // Aiming at an ally doesn't get around it: the areas of MU normal pass over allies.
+        if (extraTarget is not null && MuNormal.MuNormalPvp.IsSparedAlly(player, extraTarget))
+        {
+            extraTarget = null;
+        }
+
         player.Logger.LogDebug(
             "GetTargets: skill={Skill}, extraTargetId={ExtraTargetId}, extraTarget={ExtraTarget}", skill.Name, extraTargetId, extraTarget?.ToString() ?? "null");
 
