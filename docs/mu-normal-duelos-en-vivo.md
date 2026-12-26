@@ -60,16 +60,19 @@ La primera medición estaba sesgada (a igual vida todos pegaban primero al Dw, o
 
 Cada clase da a sus compañeros un valor fijo (el que lanza conserva el suyo completo): Soul Barrier 8 % (Dw), Swell Life 9 % (Dk), daño y defensa de la Elfa 10 %, vida 11 % y bloqueo 10 % (Rf), daño crítico 12 % (Dl), Reflection 12 % (Sum) y el aura del Mg (+11 % de daño a la party a 15 casillas, sin habilidad ni icono). `AllyBuffFactor` (1,0) multiplica todos. Valen también contra monstruos. Además, en MU normal: Electric Spike ya no quita vida a la party, y las áreas no golpean a la party ni al propio bando en guerra de guilds (en un duelo entre dos de la party sí).
 
-| 26/12 | Dw | Dk | Elf | Mg | Dl | Sum | Rf |
-|---|---|---|---|---|---|---|---|
-| full, 5v5 | 45 | 64 | 74 | 48 | 27 | 44 | 48 |
-| full, 3v3 | 47 | 73 | 65 | 46 | 32 | 47 | 41 |
-| 8 resets, 5v5 | 41 | 75 | 80 | 43 | 26 | 38 | 47 |
-| 8 resets, 3v3 | 38 | 80 | 68 | 43 | 33 | 43 | 46 |
+El Dl juega con Fire Burst (decisión del usuario: Electric Spike es lento y no lo usarían; la herramienta se lo daba también en el 1v1).
 
-- Muertes causadas por un compañero: 0 %. El Dl usa Electric Spike.
-- Quedan arriba Dk y Elfa (Elfa+Dk ganan hasta 93 % según el resto) y abajo el Dl. No se ajustó el Dk en equipo (decisión del usuario).
-- Cerca de 1,5 % de los duelos se pierde por «Collection was modified» (sin investigar).
+| 26/12, Dl con Fire Burst | Dw | Dk | Elf | Mg | Dl | Sum | Rf |
+|---|---|---|---|---|---|---|---|
+| full, 5v5 | 43 | 78 | 68 | 40 | 40 | 39 | 42 |
+| full, 3v3 | 47 | 75 | 61 | 39 | 44 | 45 | 39 |
+| 8 resets, 5v5 | 38 | 84 | 74 | 38 | 40 | 39 | 37 |
+| 8 resets, 3v3 | 35 | 84 | 64 | 39 | 47 | 41 | 39 |
+
+- Muertes causadas por un compañero: 0 %.
+- **1v1 pendiente:** la tabla de duelos se calculó con el Dl usando Electric Spike. Con Fire Burst gana solo 14-24 % desde 0:350 (hasta 0:300 está parejo, 44-54 %), también con equipo +15. Falta reajustar sus cruces.
+- No se ajustó el Dk en equipo (decisión del usuario).
+- Algunos duelos se pierden por «Collection was modified» (0-0,2 % en esta corrida; sin investigar).
 
 ## Cómo ajustar de nuevo
 
