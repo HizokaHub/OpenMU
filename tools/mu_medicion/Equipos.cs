@@ -136,8 +136,7 @@ internal static class Equipos
                         var point = new Point((byte)(field.Point.X + (side * 2)), (byte)(field.Point.Y + i));
                         var fighter = await LiveDuels.CreateAsync(configuration, gameContext, families[i], resets, level, field.Map, point);
 
-                        // Electric Spike le quita 20 % de vida a toda la party en cada uso: en equipo, el Dark Lord usa Fire Burst.
-                        teams[side].Add(fighter.Skill.Number == 65 ? fighter with { Skill = configuration.Skills.First(k => k.Number == 61) } : fighter);
+                        teams[side].Add(fighter);
                     }
 
                     var party = gameContext.PartyManager.CreateParty();

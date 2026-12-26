@@ -20,7 +20,8 @@ public class AreaSkillHitAction
         if (skill.Skill?.SkillType != SkillType.AreaSkillExplicitHits
             || !target.IsAlive
             || target.IsAtSafezone()
-            || (target is Player && !player.GameContext.Configuration.AreaSkillHitsPlayer))
+            || (target is Player && !player.GameContext.Configuration.AreaSkillHitsPlayer)
+            || MuNormal.MuNormalPvp.IsSparedAlly(player, target))
         {
             return;
         }

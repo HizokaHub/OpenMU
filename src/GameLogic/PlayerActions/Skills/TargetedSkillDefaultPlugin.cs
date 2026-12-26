@@ -246,6 +246,7 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
                         .GetAttackablesInRange(player.Position, skill.Range)
                         .Where(a => a != player)
                         .Where(a => player.IsMobaClone || player.GameContext.Configuration.AreaSkillHitsPlayer || a is NonPlayerCharacter)
+                        .Where(a => skill.SkillType is SkillType.Buff or SkillType.Regeneration || !MuNormal.MuNormalPvp.IsSparedAlly(player, a))
                         .Where(a => !a.IsAtSafezone())
                         .Where(a => filterPlugin.IsTargetWithinBounds(player, a, player.Position, rotationToTarget))
                         .ToList();
@@ -267,7 +268,9 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
                     return targetsOfTarget.OfType<Monster>();
                 }
 
-                return targetsOfTarget;
+                return skill.SkillType is SkillType.Buff or SkillType.Regeneration
+                    ? targetsOfTarget
+                    : targetsOfTarget.Where(a => a == targetedTarget || !MuNormal.MuNormalPvp.IsSparedAlly(player, a));
             }
             else
             {
@@ -281,7 +284,9 @@ public class TargetedSkillDefaultPlugin : TargetedSkillPluginBase
 
         if (skill.Target == SkillTarget.ImplicitAllInRange)
         {
-            return targets;
+            return skill.SkillType is SkillType.Buff or SkillType.Regeneration
+                ? targets
+                : targets.Where(a => !MuNormal.MuNormalPvp.IsSparedAlly(player, a));
         }
 
         if (skill.Target == SkillTarget.ImplicitPlayersInRange)

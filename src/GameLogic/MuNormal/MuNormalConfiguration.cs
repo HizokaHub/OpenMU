@@ -621,10 +621,10 @@ public class MuNormalConfiguration
     public string DuelTable { get; set; } = MuNormalDuelTable.Default;
 
     /// <summary>
-    /// Gets or sets the share of its strength which a buff keeps when it is put on another one.
+    /// Gets or sets the factor of the values which buffs have on party members (see MuNormalBuffs.GetAllyStrength).
     /// </summary>
-    [Display(Name = "Buff strength on allies", Description = "0.5: a buff on a party member has half the strength it has on the caster.")]
-    public double AllyBuffFactor { get; set; } = 0.5;
+    [Display(Name = "Buff strength on allies", Description = "Multiplies the 8 to 12 % which each class gives to party members. 0: none.")]
+    public double AllyBuffFactor { get; set; } = 1.0;
 
     /// <summary>
     /// Gets or sets the correction of the duels between players with everything at +15, in the format of

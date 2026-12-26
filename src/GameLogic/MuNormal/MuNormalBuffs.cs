@@ -63,6 +63,12 @@ public static class MuNormalBuffs
     /// <summary>Weakness of the summoner (an internal number).</summary>
     public const short WeaknessSummoner = -4;
 
+    /// <summary>The damage bonus which a Magic Gladiator gives to the party.</summary>
+    public const double GladiatorAuraStrength = 0.11;
+
+    /// <summary>The distance up to which the aura of a Magic Gladiator reaches.</summary>
+    public const double GladiatorAuraRange = 15;
+
     /// <summary>The skill number of Heal.</summary>
     public const short HealSkill = 26;
 
@@ -94,6 +100,50 @@ public static class MuNormalBuffs
             IgnoreDefense => 0.05 + (0.05 * energy),
             _ => null,
         };
+    }
+
+    /// <summary>
+    /// Gets the strength of a buff which is put on another one. The caster keeps the full strength on themselves.
+    /// </summary>
+    /// <param name="effectNumber">The number of the magic effect.</param>
+    /// <returns>The share, or <c>null</c> for curses and effects which are not shared.</returns>
+    public static double? GetAllyStrength(short effectNumber) => effectNumber switch
+    {
+        SoulBarrier => 0.08,
+        SwellLife => 0.09,
+        GreaterDamage or GreaterDefense or IncreaseBlock => 0.10,
+        IncreaseHealth => 0.11,
+        CriticalDamage or Reflection => 0.12,
+        _ => null,
+    };
+
+    /// <summary>
+    /// Gets the damage bonus of the aura of the Magic Gladiator: party members near one hit harder.
+    /// It needs no skill, and more than one Magic Gladiator adds nothing.
+    /// </summary>
+    /// <param name="attacker">The attacker.</param>
+    /// <returns>The share, or 0.</returns>
+    public static double GetGladiatorAura(Player attacker)
+    {
+        if (attacker.Party is not { } party || GetRules(attacker) is not { } rules)
+        {
+            return 0;
+        }
+
+        foreach (var member in party.PartyList.ToArray())
+        {
+            if (member is Player player
+                && !ReferenceEquals(player, attacker)
+                && player.SelectedCharacter?.CharacterClass?.Number / 4 == 3
+                && player.IsAlive
+                && ReferenceEquals(player.CurrentMap, attacker.CurrentMap)
+                && player.GetDistanceTo(attacker) <= GladiatorAuraRange)
+            {
+                return GladiatorAuraStrength * rules.AllyBuffFactor;
+            }
+        }
+
+        return 0;
     }
 
     /// <summary>
@@ -166,11 +216,11 @@ public static class MuNormalBuffs
             return true;
         }
 
-        // A buff on another one gives only a share, so that every class adds something and none decides a fight alone.
+        // A buff on another one has its own small value, so that every class adds something and none decides a fight alone.
         // It never weakens what the target already has.
-        if (!ReferenceEquals(caster, target) && effectNumber is not (Weakness or WeaknessSummoner or Innovation))
+        if (!ReferenceEquals(caster, target) && GetAllyStrength(effectNumber) is { } allyStrength)
         {
-            strength = Math.Max(strength * rules.AllyBuffFactor, ValueOn(target, effectNumber));
+            strength = Math.Max(allyStrength * rules.AllyBuffFactor, ValueOn(target, effectNumber));
         }
 
         NoteEffect(target, effectNumber, strength);

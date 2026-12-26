@@ -1005,6 +1005,7 @@ public static class AttackableExtensions
             var classNumber = attackerPlayer.SelectedCharacter!.CharacterClass!.Number;
             damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.GreaterDamage);
             damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.Berserker);
+            damage *= 1 + MuNormal.MuNormalBuffs.GetGladiatorAura(attackerPlayer);
             if (classNumber / 4 == 0)
             {
                 damage *= 1 + MuNormal.MuNormalBuffs.ValueOn(attackerPlayer, MuNormal.MuNormalBuffs.Expansion);

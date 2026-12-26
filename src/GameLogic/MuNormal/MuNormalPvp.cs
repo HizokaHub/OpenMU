@@ -27,6 +27,34 @@ public static class MuNormalPvp
     public static int GetProgress(int resets, int level) => (resets * 400) + level;
 
     /// <summary>
+    /// Determines whether the area skills of a player pass over the target without hurting it: members of the own party,
+    /// and in a guild war everyone of the own side. In a duel against each other nothing is spared.
+    /// </summary>
+    /// <param name="attacker">The attacker.</param>
+    /// <param name="target">The target.</param>
+    /// <returns><c>true</c>, if the target is an ally which is not hit.</returns>
+    public static bool IsSparedAlly(Player attacker, IAttackable target)
+    {
+        if (target is not Player other
+            || ReferenceEquals(other, attacker)
+            || MuNormalBuffs.GetRules(attacker) is null
+            || (attacker.DuelRoom is { } duel && ReferenceEquals(duel, other.DuelRoom)))
+        {
+            return false;
+        }
+
+        if (attacker.Party is { } party && ReferenceEquals(party, other.Party))
+        {
+            return true;
+        }
+
+        return attacker.GuildWarContext is { } war
+            && other.GuildWarContext is { } otherWar
+            && ReferenceEquals(war.Score, otherWar.Score)
+            && war.Team == otherWar.Team;
+    }
+
+    /// <summary>
     /// Determines whether an attack on a player is allowed.
     /// </summary>
     /// <param name="defender">The attacked player.</param>

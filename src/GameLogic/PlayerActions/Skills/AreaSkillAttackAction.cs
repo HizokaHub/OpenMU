@@ -183,6 +183,8 @@ public class AreaSkillAttackAction
                 targetsInRange = targetsInRange.Where(a => a is not Player);
             }
 
+            targetsInRange = targetsInRange.Where(a => !MuNormal.MuNormalPvp.IsSparedAlly(player, a));
+
             // Exclude summoned monsters from implicit area attacks
             targetsInRange = targetsInRange.Where(target => target is not Monster { SummonedBy: not null });
         }
@@ -420,7 +422,8 @@ public class AreaSkillAttackAction
             }
         }
 
-        if (skillEntry.Skill?.Number == ElectricSpikeSkillId && attackCount > 0 && player.Attributes![Stats.NearbyPartyMemberCount] > 0)
+        if (skillEntry.Skill?.Number == ElectricSpikeSkillId && attackCount > 0 && player.Attributes![Stats.NearbyPartyMemberCount] > 0
+            && MuNormal.MuNormalBuffs.GetRules(player) is null)
         {
             foreach (var partyMember in player.Party?.PartyList.OfType<Player>().Where(m => m.Observers.Contains(player)) ?? [])
             {
