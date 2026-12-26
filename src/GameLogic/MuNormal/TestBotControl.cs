@@ -9,6 +9,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using Microsoft.Extensions.Logging;
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Pet;
@@ -179,7 +180,7 @@ public sealed class TestBotControl
     private async ValueTask SequenceAsync(string[] w, StringBuilder answer)
     {
         var bot = this.Bot(w[1]);
-        var target = await this.PlayerAsync(w[2]).ConfigureAwait(false);
+        var target = await this.TargetAsync(bot, w[2]).ConfigureAwait(false);
         var every = Number(w, 3, 500, 100, 10000);
         var skills = w.Skip(4).Select(n => this.Skill(bot, n)).ToList();
         var next = 0;
@@ -189,7 +190,7 @@ public sealed class TestBotControl
     private async ValueTask RavenAsync(string[] w, StringBuilder answer)
     {
         var bot = this.Bot(w[1]);
-        var target = await this.PlayerAsync(w[2]).ConfigureAwait(false);
+        var target = await this.TargetAsync(bot, w[2]).ConfigureAwait(false);
         if (bot.PetCommandManager is not { } raven)
         {
             answer.AppendLine($"{bot.Name} no tiene cuervo equipado");
@@ -232,6 +233,22 @@ public sealed class TestBotControl
 
         await Task.Delay(4000).ConfigureAwait(false);
         answer.AppendLine(Describe(bot));
+    }
+
+    // "monstruo" aims at the strongest monster around the bot (a boss, in its room); anything else is a player's name.
+    private async ValueTask<IAttackable> TargetAsync(TestCompanion bot, string name)
+    {
+        if (!name.Equals("monstruo", StringComparison.OrdinalIgnoreCase))
+        {
+            return await this.PlayerAsync(name).ConfigureAwait(false);
+        }
+
+        return bot.CurrentMap?.GetAttackablesInRange(bot.Position, 20)
+                .OfType<NPC.Monster>()
+                .Where(m => m.IsAlive && m.SummonedBy is null && m.Definition.ObjectKind == NpcObjectKind.Monster)
+                .OrderByDescending(m => m.Attributes[Stats.MaximumHealth])
+                .FirstOrDefault()
+            ?? throw new ArgumentException("no hay ningún monstruo cerca");
     }
 
     private TestCompanion Bot(string name) => this._bots.GetValueOrDefault(name) ?? throw new ArgumentException($"no existe el bot {name}");
@@ -352,7 +369,7 @@ public sealed class TestBotControl
             case "golpe":
                 // golpe <bot> <objetivo> [veces] [cada ms]: el golpe básico.
                 var striker = this.Bot(w[1]);
-                var struck = await this.PlayerAsync(w[2]).ConfigureAwait(false);
+                var struck = await this.TargetAsync(striker, w[2]).ConfigureAwait(false);
                 await MeasureAsync(striker, struck, Number(w, 3, 1, 1, 100), Number(w, 4, 800, 100, 10000), answer, () => new HitAction().HitAsync(striker, struck, 0x78, striker.GetDirectionTo(struck))).ConfigureAwait(false);
                 break;
             case "secuencia":
@@ -372,6 +389,14 @@ public sealed class TestBotControl
                 answer.AppendLine(summoner.Summon is { } summon
                     ? $"{summon.Item1.Definition.Designation} ({summon.Item1.Position.X},{summon.Item1.Position.Y}) {Describe(summon.Item1)}"
                     : "sin invocación");
+                break;
+            case "jefe":
+                // jefe <bot>: entra a la sala abierta, como al apretar el banner.
+                var fighter = this.Bot(w[1]);
+                await MuNormalBossPlugIn.JoinAsync(fighter).ConfigureAwait(false);
+                await Task.Delay(300).ConfigureAwait(false);
+                await fighter.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
+                answer.AppendLine(Describe(fighter));
                 break;
             case "pelea":
                 // pelea <botA> <habilidad> <botB> <habilidad> [segundos]
@@ -394,7 +419,7 @@ public sealed class TestBotControl
     {
         var bot = this.Bot(w[1]);
         var skill = this.Skill(bot, w[2]);
-        var target = await this.PlayerAsync(w[3]).ConfigureAwait(false);
+        var target = await this.TargetAsync(bot, w[3]).ConfigureAwait(false);
         await MeasureAsync(bot, target, Number(w, 4, 1, 1, 100), Number(w, 5, 800, 100, 10000), answer, () => CastAsync(bot, target, skill)).ConfigureAwait(false);
     }
 

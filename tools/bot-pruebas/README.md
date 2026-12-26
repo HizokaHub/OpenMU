@@ -21,6 +21,7 @@ python -I bots.py "crear a testgmDl 0 180 125" "crear b testgmDk junto a" "grupo
 | `golpe <bot> <objetivo> [veces] [ms]` | golpe básico |
 | `secuencia <bot> <objetivo> <ms> <hab> <hab> …` | varias seguidas (combo) |
 | `cuervo <bot> <objetivo> [segundos]` | manda el Dark Raven a atacar |
+| `jefe <bot>` | entra a la sala de jefe abierta; con objetivo `monstruo` en `usar`/`golpe` se le pega |
 | `invocacion <bot>` | dónde está y cuánta vida tiene la invocación |
 | `pelea <botA> <hab> <botB> <hab> [s]` | duelo entre dos bots |
 
