@@ -8,7 +8,7 @@
 >
 > **26/12 — Equipos (subido; servidor compilado y reiniciado el 26/12 16:20, sin probar en el cliente):** ayuda al equipo por clase 8-12 % (aura nueva del Mg), Electric Spike sin costo de vida, áreas sin fuego amigo; 178 pruebas de MU normal pasan. El Dl usa Fire Burst (no Electric Spike): 5v5 Dk 78-84 % y Elfa 68-74 % arriba, el resto 37-43 %. Cruces del Dl reajustados en 1v1 (normal y +15): gana 45-58 %. Equipos 5v5: Dk 76-82 % arriba; Dl 47-50 %, Elfa 62-72 %. El usuario no quiso tocar el Dk en equipo. Tabla en `docs/mu-normal-duelos-en-vivo.md`.
 >
-> **26/12 — Control de bots por órdenes** (`tools/bot-pruebas/bots.py`, ver su README). Servidor reiniciado y comprobado: fuego amigo de áreas resuelto también al apuntar al compañero, Electric Spike sin costo de vida, Swell Life +9 %, aura del Mg +11 %. Corregido además para todo ataque (un objetivo, básicos, mascota, summons y maldiciones) en `IsMuNormalAttackAllowed`: subido, **falta reiniciar** y probar con bots.
+> **26/12 — Control de bots por órdenes** (`tools/bot-pruebas/bots.py`, ver su README). Servidor reiniciado y comprobado: fuego amigo de áreas resuelto también al apuntar al compañero, Electric Spike sin costo de vida, Swell Life +9 %, aura del Mg +11 %. Corregido además para todo ataque (un objetivo, básicos, mascota, summons y maldiciones) en `IsMuNormalAttackAllowed`: servidor reiniciado y comprobado con bots (Fire Burst, Electric Spike, Chaotic y maldiciones no afectan a la party; a un enemigo sí).
 >
 > **26/12 — Buffs de Rf y Summoner:** Increase Health +11 %, Reflejo +11,6 % devuelto, Increase Block +10 % sobre la esquiva del compañero (3,70 → 4,07 %; 3,70 → 4,11 % el propio), Berserker solo para sí mismo.
 >
