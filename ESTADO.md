@@ -10,6 +10,8 @@
 >
 > **26/12 — Control de bots por órdenes** (`tools/bot-pruebas/bots.py`, ver su README): en marcha y usado. Comprobado en el servidor: Swell Life a un compañero +9 %, aura del Mg +11 % por golpe, Electric Spike sin costo de vida y las áreas no dañan al de la party parado junto al enemigo. Fallaba al **apuntar** al compañero; corregido y subido, **falta reiniciar** y repetir esa prueba.
 >
+> **26/12 — Rage Fighter sin espera** en Dragon Slasher y Phoenix Shot (solo MU normal; `SkillEnergy::GetSkillDelay` en el cliente). Compilado y subido, **sin publicar** y sin probar en juego (testgm no tiene Rage Fighter).
+>
 
 **Conversación nueva: lee solo este archivo.** `GAMEDESIGN.md` pesa 1 MB: no leerlo entero, buscar (Grep) la parte que haga falta. Al terminar una tarea, actualizar este archivo (dejarlo corto: quitar lo que ya no sirva).
 
