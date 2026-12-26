@@ -476,6 +476,16 @@ public static class AttackableExtensions
     /// <param name="hitInfo">The hit information.</param>
     public static async ValueTask ApplyMagicEffectAsync(this IAttackable target, IAttacker attacker, SkillEntry skillEntry, HitInfo? hitInfo = null)
     {
+        // Curses don't stick to an ally either; buffs do.
+        // (The curses of the summoner are defined as buffs, so they're told apart by their effect.)
+        var isHarmful = skillEntry.Skill?.SkillType is not (SkillType.Buff or SkillType.Regeneration)
+            || skillEntry.Skill.MagicEffectDef?.Number is MuNormal.MuNormalBuffs.Sleep or MuNormal.MuNormalBuffs.Weakness
+                or MuNormal.MuNormalBuffs.WeaknessSummoner or MuNormal.MuNormalBuffs.Innovation;
+        if (isHarmful && attacker is Player caster && MuNormal.MuNormalPvp.IsSparedAlly(caster, target))
+        {
+            return;
+        }
+
         if (skillEntry.PowerUps is null && attacker is Player player)
         {
             player.CreateMagicEffectPowerUp(skillEntry);
@@ -566,7 +576,7 @@ public static class AttackableExtensions
     /// <returns>The success of the appliance.</returns>
     public static async ValueTask<bool> TryApplyElementalEffectsAsync(this IAttackable target, IAttacker attacker, SkillEntry skillEntry, HitInfo? hitInfo = null)
     {
-        if (!target.IsAlive)
+        if (!target.IsAlive || (attacker is Player caster && MuNormal.MuNormalPvp.IsSparedAlly(caster, target)))
         {
             return false;
         }

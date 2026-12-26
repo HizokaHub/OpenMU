@@ -27,7 +27,7 @@ public static class MuNormalPvp
     public static int GetProgress(int resets, int level) => (resets * 400) + level;
 
     /// <summary>
-    /// Determines whether the area skills of a player pass over the target without hurting it: members of the own party,
+    /// Determines whether the attacks of a player pass over the target without hurting it: members of the own party,
     /// and in a guild war everyone of the own side. In a duel against each other nothing is spared.
     /// </summary>
     /// <param name="attacker">The attacker.</param>
@@ -62,7 +62,14 @@ public static class MuNormalPvp
     /// <returns><c>false</c>, if the defender is too weak to be attacked first.</returns>
     public static bool IsMuNormalAttackAllowed(this Player defender, IAttacker attacker)
     {
-        var attackerPlayer = attacker as Player ?? (attacker as Monster)?.SummonedBy;
+        var attackerPlayer = attacker as Player ?? (attacker as Monster)?.SummonedBy ?? (attacker as Pet.AttackerSurrogate)?.Owner;
+
+        // No attack hurts an ally: single target skills, normal hits, pets and summons included.
+        if (attackerPlayer is not null && IsSparedAlly(attackerPlayer, defender))
+        {
+            return false;
+        }
+
         if (attackerPlayer is null
             || attackerPlayer == defender
             || attackerPlayer.IsMobaClone
