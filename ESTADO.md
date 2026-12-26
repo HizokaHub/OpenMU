@@ -10,6 +10,8 @@
 >
 > **26/12 — Control de bots por órdenes** (`tools/bot-pruebas/bots.py`, ver su README): en marcha y usado. Comprobado en el servidor: Swell Life a un compañero +9 %, aura del Mg +11 % por golpe, Electric Spike sin costo de vida y las áreas no dañan al de la party parado junto al enemigo. Fallaba al **apuntar** al compañero; corregido y subido, **falta reiniciar** y repetir esa prueba.
 >
+> **26/12 — Buffs de Rf y Summoner medidos con bots** (personajes de `testgm2` prestados a `testgm` y devueltos): Increase Health +11 %, Reflejo +11,6 % devuelto, Increase Block se aplica (valor sin medir), Berserker es solo para sí mismo.
+>
 > **26/12 — Rage Fighter sin espera** en Dragon Slasher y Phoenix Shot (solo MU normal; `SkillEnergy::GetSkillDelay` en el cliente). Compilado y subido, **sin publicar** y sin probar en juego (testgm no tiene Rage Fighter).
 >
 
