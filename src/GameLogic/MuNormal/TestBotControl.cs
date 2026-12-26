@@ -97,6 +97,13 @@ public sealed class TestBotControl
             var effects = string.Join(',', player.MagicEffectList.ActiveEffects.Keys.ToArray());
             var party = player.Party is { } p ? string.Join(',', p.PartyList.ToArray().Select(m => m.Name)) : "-";
             text += string.Create(CultureInfo.InvariantCulture, $" mana {a[Stats.CurrentMana]:0} ag {a[Stats.CurrentAbility]:0} mapa {player.CurrentMap?.Definition.Number} ({player.Position.X},{player.Position.Y}) efectos [{effects}] grupo [{party}]{(player.IsAlive ? string.Empty : " MUERTO")}");
+
+            if (player.GameContext.GetMuNormalRules() is { } rules)
+            {
+                // What the MU normal combat takes from the chance to be hit, Increase Block included.
+                var dodge = MuNormalCombat.GetDodgeChance(rules, a[Stats.TotalAgility]) * (1 + MuNormalBuffs.ValueOn(player, MuNormalBuffs.IncreaseBlock));
+                text += string.Create(CultureInfo.InvariantCulture, $" esquiva {dodge * 100:0.00}%");
+            }
         }
 
         return text;

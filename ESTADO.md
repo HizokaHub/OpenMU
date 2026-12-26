@@ -8,11 +8,11 @@
 >
 > **26/12 — Equipos (subido; servidor compilado y reiniciado el 26/12 16:20, sin probar en el cliente):** ayuda al equipo por clase 8-12 % (aura nueva del Mg), Electric Spike sin costo de vida, áreas sin fuego amigo; 178 pruebas de MU normal pasan. El Dl usa Fire Burst (no Electric Spike): 5v5 Dk 78-84 % y Elfa 68-74 % arriba, el resto 37-43 %. Cruces del Dl reajustados en 1v1 (normal y +15): gana 45-58 %. Equipos 5v5: Dk 76-82 % arriba; Dl 47-50 %, Elfa 62-72 %. El usuario no quiso tocar el Dk en equipo. Tabla en `docs/mu-normal-duelos-en-vivo.md`.
 >
-> **26/12 — Control de bots por órdenes** (`tools/bot-pruebas/bots.py`, ver su README): en marcha y usado. Comprobado en el servidor: Swell Life a un compañero +9 %, aura del Mg +11 % por golpe, Electric Spike sin costo de vida y las áreas no dañan al de la party parado junto al enemigo. Fallaba al **apuntar** al compañero; corregido y subido, **falta reiniciar** y repetir esa prueba.
+> **26/12 — Control de bots por órdenes** (`tools/bot-pruebas/bots.py`, ver su README). Servidor reiniciado y comprobado: fuego amigo de áreas resuelto también al apuntar al compañero, Electric Spike sin costo de vida, Swell Life +9 %, aura del Mg +11 %. Abierto: las habilidades de un solo objetivo (Fire Burst) sí dañan al compañero si se le apunta.
 >
-> **26/12 — Buffs de Rf y Summoner medidos con bots** (personajes de `testgm2` prestados a `testgm` y devueltos): Increase Health +11 %, Reflejo +11,6 % devuelto, Increase Block se aplica (valor sin medir), Berserker es solo para sí mismo.
+> **26/12 — Buffs de Rf y Summoner:** Increase Health +11 %, Reflejo +11,6 % devuelto, Increase Block +10 % sobre la esquiva del compañero (3,70 → 4,07 %; 3,70 → 4,11 % el propio), Berserker solo para sí mismo.
 >
-> **26/12 — Rage Fighter sin espera** en Dragon Slasher y Phoenix Shot (solo MU normal; `SkillEnergy::GetSkillDelay` en el cliente). Compilado y subido, **sin publicar** y sin probar en juego (testgm no tiene Rage Fighter).
+> **26/12 — Rage Fighter sin espera** en Dragon Slasher y Phoenix Shot (solo MU normal). **Publicado** (cliente 2612261835); falta que alguien lo pruebe con un Rage Fighter.
 >
 
 **Conversación nueva: lee solo este archivo.** `GAMEDESIGN.md` pesa 1 MB: no leerlo entero, buscar (Grep) la parte que haga falta. Al terminar una tarea, actualizar este archivo (dejarlo corto: quitar lo que ya no sirva).
