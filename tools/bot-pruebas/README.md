@@ -9,6 +9,23 @@ Para probar combate, buffs, grupo y daño usar `bots.py`, no el piloto: el servi
 ```
 python -I bots.py "crear a testgmDl 0 180 125" "crear b testgmDk junto a" "grupo a b" "usar a 65 b 3 6000" "salir a" "usar a 65 b" "fuera todos"
 ```
+Órdenes (un bot se llama con 1 a 6 letras; el objetivo es otro bot o un GM conectado):
+
+| Orden | Qué hace |
+|---|---|
+| `crear <bot> <personaje de testgm> <mapa x y \| junto nombre>` | entra el bot |
+| `mover <bot> …`, `caminar <bot> x y` | teletransporte o caminata corta |
+| `grupo <bot> <otro>`, `salir <bot>`, `fuera <bot\|todos>` | party y salida |
+| `skills <bot>`, `estado [nombres]`, `curar <nombre>`, `esperar ms` | consulta y preparación |
+| `usar <bot> <habilidad> <objetivo> [veces] [ms]` | lanza como el cliente (incluye Dark Side y áreas) |
+| `golpe <bot> <objetivo> [veces] [ms]` | golpe básico |
+| `secuencia <bot> <objetivo> <ms> <hab> <hab> …` | varias seguidas (combo) |
+| `cuervo <bot> <objetivo> [segundos]` | manda el Dark Raven a atacar |
+| `invocacion <bot>` | dónde está y cuánta vida tiene la invocación |
+| `pelea <botA> <hab> <botB> <hab> [s]` | duelo entre dos bots |
+
+Para Rage Fighter y Summoner hay que prestar `testgm2Rf`/`testgm2Sum` a la cuenta `testgm` en la base y devolverlos al terminar. El mapa 0 (185-188,125) es un lugar libre; en una casilla bloqueada el bot aparece lejos (revisar su posición con `estado`).
+
 El piloto (ratón y teclado) queda solo para mirar la interfaz.
 
 ## Entrar al juego (piloto)

@@ -11,6 +11,9 @@ using System.Text;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Pet;
+using MUnique.OpenMU.GameLogic.PlayerActions;
+using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.PlayerActions.Party;
 using MUnique.OpenMU.GameLogic.PlayerActions.Skills;
 using MUnique.OpenMU.GameLogic.PlugIns;
@@ -25,6 +28,8 @@ using MUnique.OpenMU.Pathfinding;
 public sealed class TestBotControl
 {
     private const string TemplateAccount = "testgm";
+
+    private const short DarkSideSkillNumber = 263;
 
     private readonly IGameContext _context;
 
@@ -122,15 +127,111 @@ public sealed class TestBotControl
     {
         Refill(bot);
         bot.Rotation = bot.GetDirectionTo(target);
+        if (skill.Number == DarkSideSkillNumber)
+        {
+            await new RageSkillAttackAction().AttackAsync(bot, target.Id, (ushort)skill.Number).ConfigureAwait(false);
+            return;
+        }
+
         if (skill.SkillType is SkillType.AreaSkillAutomaticHits or SkillType.AreaSkillExplicitTarget or SkillType.AreaSkillExplicitHits)
         {
             var angle = (byte)(bot.Position.GetAngleDegreeTo(target.Position) / 360.0 * 255.0);
             await new AreaSkillAttackAction().AttackAsync(bot, target.Id, (ushort)skill.Number, target.Position, angle, true).ConfigureAwait(false);
+
+            // Here it's the client which says whom the area hit.
+            if (skill.SkillType == SkillType.AreaSkillExplicitHits && bot.SkillList?.GetSkill((ushort)skill.Number) is { } entry)
+            {
+                await new AreaSkillHitAction().AttackTargetAsync(bot, target, entry).ConfigureAwait(false);
+            }
+
             return;
         }
 
         var strategy = bot.GameContext.PlugInManager.GetStrategy<short, ITargetedSkillPlugin>(skill.Number) ?? new TargetedSkillDefaultPlugin();
         await strategy.PerformSkillAsync(bot, target, (ushort)skill.Number).ConfigureAwait(false);
+    }
+
+    private static int Number(string[] words, int index, int missing, int minimum, int maximum)
+        => words.Length > index ? Math.Clamp(int.Parse(words[index], CultureInfo.InvariantCulture), minimum, maximum) : missing;
+
+    private static double Total(IAttackable target) => target.Attributes![Stats.CurrentHealth] + target.Attributes[Stats.CurrentShield];
+
+    private static async ValueTask MeasureAsync(TestCompanion bot, IAttackable target, int times, int every, StringBuilder answer, Func<ValueTask> action)
+    {
+        answer.AppendLine($"antes  {bot.Name}: {Describe(bot)}");
+        answer.AppendLine($"antes  objetivo: {Describe(target)}");
+        for (var i = 0; i < times; i++)
+        {
+            var before = Total(target);
+            await action().ConfigureAwait(false);
+            await Task.Delay(every).ConfigureAwait(false);
+            answer.AppendLine(string.Create(CultureInfo.InvariantCulture, $"golpe {i + 1}: pierde {before - Total(target):0}{(target.IsAlive ? string.Empty : " y muere")}"));
+            if (!target.IsAlive)
+            {
+                break;
+            }
+        }
+
+        answer.AppendLine($"después {bot.Name}: {Describe(bot)}");
+        answer.AppendLine($"después objetivo: {Describe(target)}");
+    }
+
+    private async ValueTask SequenceAsync(string[] w, StringBuilder answer)
+    {
+        var bot = this.Bot(w[1]);
+        var target = await this.PlayerAsync(w[2]).ConfigureAwait(false);
+        var every = Number(w, 3, 500, 100, 10000);
+        var skills = w.Skip(4).Select(n => this.Skill(bot, n)).ToList();
+        var next = 0;
+        await MeasureAsync(bot, target, skills.Count, every, answer, () => CastAsync(bot, target, skills[next++])).ConfigureAwait(false);
+    }
+
+    private async ValueTask RavenAsync(string[] w, StringBuilder answer)
+    {
+        var bot = this.Bot(w[1]);
+        var target = await this.PlayerAsync(w[2]).ConfigureAwait(false);
+        if (bot.PetCommandManager is not { } raven)
+        {
+            answer.AppendLine($"{bot.Name} no tiene cuervo equipado");
+            return;
+        }
+
+        await raven.SetBehaviourAsync(PetBehaviour.AttackTarget, target).ConfigureAwait(false);
+        await MeasureAsync(bot, target, Number(w, 3, 5, 1, 60), 1000, answer, () => ValueTask.CompletedTask).ConfigureAwait(false);
+        await raven.SetBehaviourAsync(PetBehaviour.Idle, null).ConfigureAwait(false);
+    }
+
+    private async ValueTask WalkAsync(string[] w, StringBuilder answer)
+    {
+        var bot = this.Bot(w[1]);
+        var goal = new Point(byte.Parse(w[2], CultureInfo.InvariantCulture), byte.Parse(w[3], CultureInfo.InvariantCulture));
+        var pathFinder = await this._context.PathFinderPool.GetAsync().ConfigureAwait(false);
+        try
+        {
+            pathFinder.ResetPathFinder();
+            var path = pathFinder.FindPath(bot.Position, goal, bot.CurrentMap!.Terrain.AIgrid, false);
+            if (path is null || path.Count == 0)
+            {
+                answer.AppendLine("no hay camino (como mucho se camina unas pocas casillas por vez)");
+                return;
+            }
+
+            var steps = new WalkingStep[Math.Min(path.Count, 16)];
+            for (var i = 0; i < steps.Length; i++)
+            {
+                var from = i == 0 ? bot.Position : steps[i - 1].To;
+                steps[i] = new WalkingStep(from, path[i].Point, from.GetDirectionTo(path[i].Point));
+            }
+
+            await bot.WalkToAsync(steps[^1].To, steps).ConfigureAwait(false);
+        }
+        finally
+        {
+            this._context.PathFinderPool.Return(pathFinder);
+        }
+
+        await Task.Delay(4000).ConfigureAwait(false);
+        answer.AppendLine(Describe(bot));
     }
 
     private TestCompanion Bot(string name) => this._bots.GetValueOrDefault(name) ?? throw new ArgumentException($"no existe el bot {name}");
@@ -248,6 +349,30 @@ public sealed class TestBotControl
                 // usar <bot> <habilidad> <objetivo> [veces] [cada ms]
                 await this.UseAsync(w, answer).ConfigureAwait(false);
                 break;
+            case "golpe":
+                // golpe <bot> <objetivo> [veces] [cada ms]: el golpe básico.
+                var striker = this.Bot(w[1]);
+                var struck = await this.PlayerAsync(w[2]).ConfigureAwait(false);
+                await MeasureAsync(striker, struck, Number(w, 3, 1, 1, 100), Number(w, 4, 800, 100, 10000), answer, () => new HitAction().HitAsync(striker, struck, 0x78, striker.GetDirectionTo(struck))).ConfigureAwait(false);
+                break;
+            case "secuencia":
+                // secuencia <bot> <objetivo> <cada ms> <habilidad> <habilidad> ...: por ejemplo un combo.
+                await this.SequenceAsync(w, answer).ConfigureAwait(false);
+                break;
+            case "cuervo":
+                // cuervo <bot> <objetivo> [segundos]
+                await this.RavenAsync(w, answer).ConfigureAwait(false);
+                break;
+            case "caminar":
+                // caminar <bot> <x> <y>
+                await this.WalkAsync(w, answer).ConfigureAwait(false);
+                break;
+            case "invocacion":
+                var summoner = this.Bot(w[1]);
+                answer.AppendLine(summoner.Summon is { } summon
+                    ? $"{summon.Item1.Definition.Designation} ({summon.Item1.Position.X},{summon.Item1.Position.Y}) {Describe(summon.Item1)}"
+                    : "sin invocación");
+                break;
             case "pelea":
                 // pelea <botA> <habilidad> <botB> <habilidad> [segundos]
                 await this.FightAsync(w, answer).ConfigureAwait(false);
@@ -256,7 +381,7 @@ public sealed class TestBotControl
                 await Task.Delay(Math.Min(int.Parse(w[1], CultureInfo.InvariantCulture), 60000)).ConfigureAwait(false);
                 break;
             default:
-                answer.AppendLine("órdenes: crear, mover, fuera, grupo, salir, curar, estado, skills, usar, pelea, esperar");
+                answer.AppendLine("órdenes: crear, mover, caminar, fuera, grupo, salir, curar, estado, skills, usar, secuencia, golpe, cuervo, invocacion, pelea, esperar");
                 break;
         }
     }
@@ -270,25 +395,7 @@ public sealed class TestBotControl
         var bot = this.Bot(w[1]);
         var skill = this.Skill(bot, w[2]);
         var target = await this.PlayerAsync(w[3]).ConfigureAwait(false);
-        var times = w.Length > 4 ? Math.Min(int.Parse(w[4], CultureInfo.InvariantCulture), 100) : 1;
-        var every = w.Length > 5 ? Math.Max(int.Parse(w[5], CultureInfo.InvariantCulture), 100) : 800;
-        answer.AppendLine($"antes  {bot.Name}: {Describe(bot)}");
-        answer.AppendLine($"antes  {target.Name}: {Describe(target)}");
-        for (var i = 0; i < times; i++)
-        {
-            var before = target.Attributes![Stats.CurrentHealth] + target.Attributes[Stats.CurrentShield];
-            await CastAsync(bot, target, skill).ConfigureAwait(false);
-            await Task.Delay(every).ConfigureAwait(false);
-            var lost = before - target.Attributes[Stats.CurrentHealth] - target.Attributes[Stats.CurrentShield];
-            answer.AppendLine(string.Create(CultureInfo.InvariantCulture, $"golpe {i + 1}: {target.Name} pierde {lost:0}{(target.IsAlive ? string.Empty : " y muere")}"));
-            if (!target.IsAlive)
-            {
-                break;
-            }
-        }
-
-        answer.AppendLine($"después {bot.Name}: {Describe(bot)}");
-        answer.AppendLine($"después {target.Name}: {Describe(target)}");
+        await MeasureAsync(bot, target, Number(w, 4, 1, 1, 100), Number(w, 5, 800, 100, 10000), answer, () => CastAsync(bot, target, skill)).ConfigureAwait(false);
     }
 
     private async ValueTask FightAsync(string[] w, StringBuilder answer)
