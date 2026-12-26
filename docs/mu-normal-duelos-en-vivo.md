@@ -70,7 +70,8 @@ El Dl juega con Fire Burst (decisión del usuario: Electric Spike es lento y no 
 | 8 resets, 3v3 | 35 | 84 | 64 | 39 | 47 | 41 | 39 |
 
 - Muertes causadas por un compañero: 0 %.
-- **1v1 pendiente:** la tabla de duelos se calculó con el Dl usando Electric Spike. Con Fire Burst gana solo 14-24 % desde 0:350 (hasta 0:300 está parejo, 44-54 %), también con equipo +15. Falta reajustar sus cruces.
+- **1v1 reajustado (26/12):** solo los factores del Dl como atacante, filas desde 301 y las cuatro filas +15, con `mu_medicion vivo-ajustar-clase Dl <duelos> <vueltas> reset:nivel ...` (con `EQUIPO15=1` ajusta `TopGear`). Ahora el Dl gana 45-58 % en 18 niveles (todas las clases 39-61 %, duelos de 17-19 s). Con +15: 70-90 resets 47-56 %, 132:400 39-51 % y 60:400 38-42 % (esa fila queda bajo la primera de `TopGear`).
+- Equipos 5v5 tras el reajuste: full Dw 46, Dk 76, Elf 62, Mg 37, Dl 47, Sum 43, Rf 39; 8 resets Dw 26, Dk 82, Elf 72, Mg 36, Dl 50, Sum 42, Rf 41.
 - No se ajustó el Dk en equipo (decisión del usuario).
 - Algunos duelos se pierden por «Collection was modified» (0-0,2 % en esta corrida; sin investigar).
 

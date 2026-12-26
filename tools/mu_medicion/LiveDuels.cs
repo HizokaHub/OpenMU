@@ -151,6 +151,71 @@ internal static class LiveDuels
         }
     }
 
+    /// <summary>
+    /// Ajusta solo el dano que hace una clase (sus 6 factores como atacante) en las filas pedidas de la tabla del juego, o en las
+    /// de la correccion +15 (con EQUIPO15=1). Lo demas no cambia. Deja la tabla completa en "file".
+    /// </summary>
+    public static async Task CalibrateClassAsync(GameConfiguration configuration, GameContext gameContext, int family, int duels, int rounds, IReadOnlyList<(int Resets, int Level)> points, int atOnce, string file)
+    {
+        var rules = SetUp(gameContext);
+        var gear = Environment.GetEnvironmentVariable("EQUIPO15") == "1";
+        var count = Calibration.Names.Length;
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        var start = File.Exists(file) ? await File.ReadAllTextAsync(file) : gear ? rules.TopGearDuelTable : rules.DuelTable;
+        var table = start.Split(';', StringSplitOptions.RemoveEmptyEntries).Select(row => row.Trim().Split(':'))
+            .ToDictionary(v => int.Parse(v[0]), v => (Length: v[1], Factors: v[2].Split(',').Select(f => double.Parse(f, culture)).ToArray()));
+        string Write() => string.Join(';', table.OrderBy(row => row.Key)
+            .Select(row => $"{row.Key}:{row.Value.Length}:{string.Join(',', row.Value.Factors.Select(f => f.ToString("0.####", culture)))}"));
+        var original = table.ToDictionary(row => row.Key, row => row.Value.Factors.ToArray());
+
+        for (var round = 1; round <= rounds; round++)
+        {
+            if (gear)
+            {
+                rules.TopGearDuelTable = Write();
+            }
+            else
+            {
+                rules.DuelTable = Write();
+            }
+
+            var results = await BatchAsync(configuration, gameContext, duels, points, atOnce, family);
+            var damping = round <= rounds / 2 ? 0.8 : 0.4;
+            foreach (var point in points)
+            {
+                if (!table.TryGetValue((point.Resets * 400) + point.Level, out var row))
+                {
+                    continue;
+                }
+
+                foreach (var cross in results.Where(r => r.Resets == point.Resets && r.Level == point.Level).GroupBy(r => (r.A, r.B)))
+                {
+                    var first = cross.Key.A == family;
+                    var other = first ? cross.Key.B : cross.Key.A;
+                    var won = cross.Average(r => first ? r.Win : 1 - r.Win);
+                    var own = cross.Sum(r => first ? r.PartA : r.PartB);
+                    var theirs = cross.Sum(r => first ? r.PartB : r.PartA);
+                    var seconds = cross.Sum(r => r.Seconds);
+
+                    // La clase debe bajar la vida del rival tan rapido como el rival la suya.
+                    var ratio = ((theirs / seconds) + PotionShare) / ((own / seconds) + PotionShare);
+                    var change = Math.Clamp(Math.Pow(ratio, damping * 0.6), 0.75, 1.35) * (1 - (0.25 * damping * (won - 0.5)));
+                    var index = (family * count) + other;
+                    var before = original[(point.Resets * 400) + point.Level][index];
+                    row.Factors[index] = Math.Clamp(row.Factors[index] * change, before * 0.5, before * 3);
+                }
+            }
+
+            await File.WriteAllTextAsync(file, Write());
+            var perPoint = results.GroupBy(r => (r.Resets, r.Level))
+                .Select(g => 100 * g.Average(r => r.A == family ? r.Win : 1 - r.Win)).ToList();
+            var ordered = results.Select(r => r.Seconds).Order().ToList();
+            Console.WriteLine($"vuelta {round}/{rounds}: {results.Count} duelos; mediano {ordered[ordered.Count / 2]:0.0} s; "
+                              + $"{Calibration.Names[family]} gana {perPoint.Average():0} % (de {perPoint.Min():0} a {perPoint.Max():0} segun el nivel)");
+            PrintErrors();
+        }
+    }
+
     /// <summary>Ajusta la correccion del equipo +15 (49 factores, clase contra clase) con duelos en vivo; necesita EQUIPO15=1.</summary>
     public static async Task CalibrateGearAsync(GameConfiguration configuration, GameContext gameContext, int duels, int rounds, IReadOnlyList<(int Resets, int Level)> points, int atOnce, string file)
     {
@@ -233,10 +298,10 @@ internal static class LiveDuels
         Errors.Clear();
     }
 
-    private static async Task<List<Result>> BatchAsync(GameConfiguration configuration, GameContext gameContext, int duels, IReadOnlyList<(int Resets, int Level)> points, int atOnce)
+    private static async Task<List<Result>> BatchAsync(GameConfiguration configuration, GameContext gameContext, int duels, IReadOnlyList<(int Resets, int Level)> points, int atOnce, int? onlyClass = null)
     {
         var count = Calibration.Names.Length;
-        var pairs = (from a in Enumerable.Range(0, count) from b in Enumerable.Range(a + 1, count - a - 1) select (A: a, B: b)).ToList();
+        var pairs = (from a in Enumerable.Range(0, count) from b in Enumerable.Range(a + 1, count - a - 1) select (A: a, B: b)).Where(p => onlyClass is null || p.A == onlyClass || p.B == onlyClass).ToList();
 
         // Por rondas: si se corta antes, todos los niveles y cruces tienen casi la misma cantidad.
         var jobs = new ConcurrentQueue<(int Resets, int Level, int A, int B)>(
