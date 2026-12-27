@@ -74,7 +74,7 @@ internal sealed class BotWorld : IAsyncDisposable
         }
 
         var plugInManager = new PlugInManager(
-            configuration.PlugInConfigurations.Where(p => p.TypeId == typeof(MuNormalFeaturePlugIn).GUID).ToList(),
+            configuration.PlugInConfigurations.Where(p => p.TypeId == typeof(MuNormalFeaturePlugIn).GUID || p.TypeId == typeof(MUnique.OpenMU.GameLogic.Resets.ResetFeaturePlugIn).GUID).ToList(),
             new NullLoggerFactory(),
             null,
             null);

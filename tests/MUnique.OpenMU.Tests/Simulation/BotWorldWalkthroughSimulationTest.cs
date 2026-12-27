@@ -177,4 +177,24 @@ public class BotWorldWalkthroughSimulationTest
         TestContext.Out.WriteLine(report.ToString());
         Assert.That(failed, Is.Empty, string.Join('\n', failed));
     }
+
+    /// <summary>A character resets at level 400, pays for it and can do it again; without zen it can't.</summary>
+    [Test]
+    public async Task ResetWorksAsync()
+    {
+        await using var world = await BotWorld.CreateAsync().ConfigureAwait(false);
+        var bot = await world.AddBotAsync("Resetter", level: 400).ConfigureAwait(false);
+        var player = bot.Player;
+        var action = new MUnique.OpenMU.GameLogic.Resets.ResetCharacterAction(player);
+
+        await action.ResetCharacterAsync().ConfigureAwait(false);
+        Assert.That((int)player.Attributes![Stats.Level], Is.EqualTo(400), "without zen there is no reset; " + string.Join(" / ", bot.Messages));
+
+        player.TryAddMoney(5_000_000);
+        await action.ResetCharacterAsync().ConfigureAwait(false);
+        TestContext.Out.WriteLine($"nivel {player.Attributes[Stats.Level]} resets {player.Attributes[Stats.Resets]} zen {player.Money} fuerza {player.Attributes[Stats.BaseStrength]} puntos {player.SelectedCharacter!.LevelUpPoints}; {string.Join(" / ", bot.Messages)}");
+        Assert.That((int)player.Attributes[Stats.Level], Is.EqualTo(10));
+        Assert.That((int)player.Attributes[Stats.Resets], Is.EqualTo(1));
+        Assert.That(player.Money, Is.EqualTo(4_000_000));
+    }
 }
