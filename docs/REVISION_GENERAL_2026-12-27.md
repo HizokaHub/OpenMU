@@ -6,7 +6,27 @@
 - **Tiendas:** 441 objetos se compran y se venden; no se gana zen revendiendo.
 
 ## Fallos encontrados
-1. **Harmony no se podía fabricar:** Elphis solo está en el mapa del evento Kanturu, sin portal ni viaje. Arreglo: actualización «MU normal: harmony NPC» (Aida 82,13). *Falta aplicarla en la base.*
+1. **Harmony no se podía fabricar:** Elphis solo está en el mapa del evento Kanturu, sin portal ni viaje. Arreglo: actualización «MU normal: harmony NPC» (Aida 82,13). **Aplicada el 2026-12-27** y vista en el juego.
+
+2. **Tienda del MOBA: el botón «comprar set completo» no se veía** (quedaba debajo del panel de detalle, con el precio encimado). Arreglado en `mu-main` `moba-camera`, compilado y comprado un set en el juego. *Sin publicar.*
+3. `prueba_tienda.py` hacía clic donde ya no está el herrero y decía «sin problemas» sin abrir la tienda. Corregido el clic; sus clics de compra siguen viejos (no compra): no fiarse de su «sin problemas».
+
+## También probado
+- **Todas las habilidades de las 7 clases** (bots en el juego): funcionan. La Elfa necesita flechas puestas (correcto).
+- **Dark Side** se ve con el bot (ya reiniciado).
+- **Viajes:** todos los warps (Icarus pide alas) y 116 puertas. **Eventos:** Devil Square 2, Blood Castle 2 y Chaos Castle 2 abren, dejan entrar con entrada, empiezan, terminan y sacan.
+- **Reset** (400 → 10, cobra 1.000.000; sin zen no deja).
+- **En vivo:** entrar y salir del MOBA, tienda (pestañas, comprar, deshacer, vender, set), `/baul`, `/horas`, `/rankpk`, `/bloquear`, `/sugerencia`.
+- **Pruebas del proyecto:** 1561 de 1561.
+
+## No probado
+- Los 10 jefes en vivo uno por uno en esta pasada (sí en memoria; en vivo solo lo filmado el 2026-12-26).
+- Los demás niveles de eventos, White Wizard e invasiones, misiones de cambio de clase, guild, comercio, duelo entre personas.
+- MOBA en vivo: partida completa, reconectar, colores PK, pings, sonidos y anunciador.
+- Sonido, sensación de juego y varias personas reales por internet: no se pueden probar con bots.
+
+## Ojo al probar
+- Una cuenta con 7 personajes no logra volver a entrar («Connection lost»): al prestar Rf o Summoner a `testgm`, devolverlos antes de usar `/moba`.
 
 ## Observaciones (no cambiadas)
 - Thompson (231) y los mercaderes errantes Martin (248) y Harold (250) no están en ningún mapa; Moss (492) y Bolo (578) tienen la tienda vacía.
