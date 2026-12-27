@@ -66,6 +66,7 @@ internal sealed class BotWorld : IAsyncDisposable
             new MuNormalSocialUpdatePlugIn(),
             new MuNormalEventsUpdatePlugIn(),
             new MuNormalTalismanUpdatePlugIn(),
+            new MuNormalHarmonyNpcUpdatePlugIn(),
         ];
         foreach (var update in updates)
         {

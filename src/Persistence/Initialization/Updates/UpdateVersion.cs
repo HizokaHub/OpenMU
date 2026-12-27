@@ -600,4 +600,9 @@ public enum UpdateVersion
     /// The version of the <see cref="MuNormalTalismanUpdatePlugIn"/>.
     /// </summary>
     MuNormalTalisman = 208,
+
+    /// <summary>
+    /// The version of the <see cref="MuNormalHarmonyNpcUpdatePlugIn"/>.
+    /// </summary>
+    MuNormalHarmonyNpc = 209,
 }
