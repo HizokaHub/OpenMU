@@ -17,7 +17,7 @@ CLIC_VALHALLA_1 = (680, 301)
 CLIC_OK_ACCESO = (693, 563)
 CLIC_PERSONAJE = (515, 520)
 CLIC_CONECTAR = (1262, 697)
-CLIC_HERRERO = (625, 262)
+CLIC_HERRERO = (690, 385)
 PESTANAS = {"para_ti": (84, 78), "consumibles": (214, 78), "armas": (349, 78), "sets_t1": (482, 78),
             "sets_t2": (615, 78), "sets_t3": (745, 78), "mascotas": (878, 78)}
 CELDA_ITEM_CARO = (330, 435)      # arma de tier 3, primera de su seccion
