@@ -17,6 +17,7 @@ using MUnique.OpenMU.GameLogic.PlayerActions;
 using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.PlayerActions.Party;
 using MUnique.OpenMU.GameLogic.PlayerActions.Skills;
+using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.Pathfinding;
 
@@ -131,6 +132,8 @@ public sealed class TestBotControl
         if (skill.Number == DarkSideSkillNumber)
         {
             await new RageSkillAttackAction().AttackAsync(bot, target.Id, (ushort)skill.Number).ConfigureAwait(false);
+            // A real client also sends this second request; it is what makes the others see the animation.
+            await bot.ForEachWorldObserverAsync<IShowRageAttackPlugIn>(p => p.ShowAttackAsync(bot, target, (ushort)skill.Number), true).ConfigureAwait(false);
             return;
         }
 
