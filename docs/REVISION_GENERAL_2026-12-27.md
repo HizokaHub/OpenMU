@@ -30,3 +30,17 @@
 
 ## Observaciones (no cambiadas)
 - Thompson (231) y los mercaderes errantes Martin (248) y Harold (250) no están en ningún mapa; Moss (492) y Bolo (578) tienen la tienda vacía.
+
+## Segunda pasada (2026-12-27, noche)
+
+**Simulado (26 de 26):** 499 misiones; Devil Square 1-7, Blood Castle 1-8 y Chaos Castle 1-7 (entrar y salir); invasiones White Wizard, Golden y Dragón Rojo.
+
+**Jefes en vivo con 8 bots:**
+- Cayeron: Reina de Hielo, Hydra, Zaikan, Hell Maine, Fénix Oscuro y Kundun (renació una vez).
+- Sin terminar (el script se rindió o se le acabó el tiempo; repetir): Balrog (quedó en 1,27 millones de 5,31), Dragón Rojo (4,25 de 5,31; se vio volar y aterrizar), Selupan (los bots solo pegaron a los huevos), Erohim (1,47 de 4,72).
+- Sin ver en pantalla: Erohim y Kundun (el personaje quedó en la sala de Selupan).
+- Registro del servidor sin errores.
+
+**Cambios de dibujo (cliente):** anillo de la Reina de Hielo (publicado) y fuego del Balrog (`mu-main` `64009474`, **sin publicar**). Siguen a cuadros: embestida de Hell Maine, zonas del Fénix Oscuro y, probablemente, los demás.
+
+**Falta:** repetir los cuatro jefes, guild y partida completa del MOBA en vivo.
