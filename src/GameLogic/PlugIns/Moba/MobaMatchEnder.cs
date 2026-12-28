@@ -82,7 +82,7 @@ public static class MobaMatchEnder
             {
                 await MobaAnnouncer.AnnounceToAsync(player, playerTeam == winner ? MobaAnnouncement.Victory : MobaAnnouncement.Defeat, (byte)winner).ConfigureAwait(false);
             }
-            await player.ShowBlueMessageAsync($"[MOBA] Nexo {(losingTeam == MobaTeam.Blue ? "azul" : "rojo")} destruido - gana el equipo {winnerEs}. Volverás a Lorencia al pulsar el botón de la tabla de resultados o en {ReturnSeconds} s.").ConfigureAwait(false);
+            await player.ShowBlueMessageAsync($"[MOBA] Nexo {(losingTeam == MobaTeam.Blue ? "azul" : "rojo")} destruido - gana el equipo {winnerEs}. Volverás adonde estabas al pulsar el botón de la tabla de resultados o en {ReturnSeconds} s.").ConfigureAwait(false);
         }
 
         // Send the participants away if they do not press the button themselves.
