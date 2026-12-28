@@ -23,7 +23,11 @@ def enviar(lineas, limite_s=180):
     fin = time.time() + limite_s
     while time.time() < fin:
         if resp.exists():
-            texto = resp.read_text(encoding="utf-8")
+            try:
+                texto = resp.read_text(encoding="utf-8")
+            except PermissionError:
+                time.sleep(0.2)  # the server is still writing it
+                continue
             resp.unlink()
             return texto
         time.sleep(0.05)

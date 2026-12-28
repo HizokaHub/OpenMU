@@ -1,4 +1,4 @@
-// <copyright file="BotEventSimulationTest.cs" company="MUnique">
+﻿// <copyright file="BotEventSimulationTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -21,17 +21,25 @@ using MUnique.OpenMU.GameLogic.PlugIns;
 public class BotEventSimulationTest
 {
     /// <summary>
+    /// Gets every level of the three events.
+    /// </summary>
+    private static IEnumerable<TestCaseData> AllLevels =>
+        from type in new[] { MiniGameType.DevilSquare, MiniGameType.BloodCastle, MiniGameType.ChaosCastle }
+        from gameLevel in Enumerable.Range(1, type == MiniGameType.BloodCastle ? 8 : 7)
+        select new TestCaseData(type, gameLevel);
+
+    /// <summary>
     /// The whole round of an event: it opens, lets in with the ticket, starts, ends and sends back.
     /// </summary>
-    [TestCase(MiniGameType.DevilSquare, 2, 150)]
-    [TestCase(MiniGameType.BloodCastle, 2, 100)]
-    [TestCase(MiniGameType.ChaosCastle, 2, 60)]
-    public async Task EnterAndLeaveAsync(MiniGameType type, int gameLevel, int level)
+    [TestCaseSource(nameof(AllLevels))]
+    public async Task EnterAndLeaveAsync(MiniGameType type, int gameLevel)
     {
         await using var world = await BotWorld.CreateAsync().ConfigureAwait(false);
-        var bot = await world.AddBotAsync("Eventer", level: level).ConfigureAwait(false);
-        var second = await world.AddBotAsync("Eventee", level: level).ConfigureAwait(false);
-        var definition = world.Configuration.MiniGameDefinitions.First(d => d.Type == type && d.GameLevel == gameLevel);
+        var definition = world.Configuration.MiniGameDefinitions.FirstOrDefault(d => d.Type == type && d.GameLevel == gameLevel && !d.RequiresMasterClass);
+        definition ??= world.Configuration.MiniGameDefinitions.First(d => d.Type == type && d.GameLevel == gameLevel);
+        var level = Math.Min(400, definition.MaximumCharacterLevel > 0 ? definition.MaximumCharacterLevel : 400);
+        var bot = await world.AddBotAsync("Eventer", level: level, classNumber: (byte)(definition.RequiresMasterClass ? 7 : 4)).ConfigureAwait(false);
+        var second = await world.AddBotAsync("Eventee", level: level, classNumber: (byte)(definition.RequiresMasterClass ? 7 : 4)).ConfigureAwait(false);
         definition.EnterDuration = TimeSpan.FromSeconds(2);
         definition.GameDuration = TimeSpan.FromSeconds(45);
         definition.ExitDuration = TimeSpan.FromSeconds(2);
@@ -73,7 +81,7 @@ public class BotEventSimulationTest
 
         var game = bot.Player.CurrentMiniGame!;
         await Wait.UntilAsync(() => game.State == MiniGameState.Playing, "it never started; state " + game.State, 120).ConfigureAwait(false);
-        await Task.Delay(30_000).ConfigureAwait(false);
+        await Task.Delay(8_000).ConfigureAwait(false);
         TestContext.Out.WriteLine($"empezó, monstruos cerca: {bot.Player.CurrentMap!.GetAttackablesInRange(bot.Player.Position, 60).OfType<MUnique.OpenMU.GameLogic.NPC.Monster>().Count()}");
 
         await Wait.UntilAsync(() => bot.Player.CurrentMap?.Definition != definition.Entrance.Map, "it never sent the player back", 150).ConfigureAwait(false);
