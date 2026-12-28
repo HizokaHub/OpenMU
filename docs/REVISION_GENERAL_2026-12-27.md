@@ -41,6 +41,6 @@
 - Sin ver en pantalla: Erohim y Kundun (el personaje quedó en la sala de Selupan).
 - Registro del servidor sin errores.
 
-**Cambios de dibujo (cliente):** anillo de la Reina de Hielo (publicado) y fuego del Balrog (`mu-main` `64009474`, **sin publicar**). Siguen a cuadros: embestida de Hell Maine, zonas del Fénix Oscuro y, probablemente, los demás.
+**Cambios de dibujo (cliente):** anillo de la Reina de Hielo (publicado) y fuego del Balrog (`mu-main` `64009474`, publicado en 2612272336 junto con el resto de las marcas (`64322f7d`). Ya no hay marcas a cuadros; Hydra, Selupan (charcos), Dragón Rojo y los demás sin mirar con el dibujo nuevo.
 
 **Falta:** repetir los cuatro jefes, guild y partida completa del MOBA en vivo.
