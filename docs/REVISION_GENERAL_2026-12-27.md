@@ -8,7 +8,7 @@
 ## Fallos encontrados
 1. **Harmony no se podía fabricar:** Elphis solo está en el mapa del evento Kanturu, sin portal ni viaje. Arreglo: actualización «MU normal: harmony NPC» (Aida 82,13). **Aplicada el 2026-12-27** y vista en el juego.
 
-2. **Tienda del MOBA: el botón «comprar set completo» no se veía** (quedaba debajo del panel de detalle, con el precio encimado). Arreglado en `mu-main` `moba-camera`, compilado y comprado un set en el juego. *Sin publicar.*
+2. **Tienda del MOBA: el botón «comprar set completo» no se veía** (quedaba debajo del panel de detalle, con el precio encimado). Arreglado en `mu-main` `moba-camera`, compilado y comprado un set en el juego. *Publicado (2612272130).*
 3. `prueba_tienda.py` hacía clic donde ya no está el herrero y decía «sin problemas» sin abrir la tienda. Corregido el clic; sus clics de compra siguen viejos (no compra): no fiarse de su «sin problemas».
 
 ## También probado
