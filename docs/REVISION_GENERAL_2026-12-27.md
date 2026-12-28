@@ -84,4 +84,4 @@ Visto, sin arreglar:
 - El campeón terminó con 0 de daño a campeones: mi guion casi no lanzó (20 lanzamientos) y caminó solo. No prueba un fallo, pero el daño del jugador humano queda sin comprobar.
 - Sin ver: colores PK de campeones (salió un aviso rojo «Forajido» de un bot, que es el PK propio del MOBA) y el final ganando.
 
-Puntos 1 y 2 corregidos en el código (compilado, sin ver en pantalla; falta publicar el cliente y reiniciar el servidor).
+Puntos 1 y 2 corregidos en el código (compilado, sin ver en pantalla; cliente publicado 2612282042 y servidor reiniciado el 2026-12-28).
