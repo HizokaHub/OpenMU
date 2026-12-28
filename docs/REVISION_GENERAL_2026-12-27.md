@@ -44,3 +44,22 @@
 **Cambios de dibujo (cliente):** anillo de la Reina de Hielo (publicado) y fuego del Balrog (`mu-main` `64009474`, publicado en 2612272336 junto con el resto de las marcas (`64322f7d`). Ya no hay marcas a cuadros; Hydra, Selupan (charcos), Dragón Rojo y los demás sin mirar con el dibujo nuevo.
 
 **Falta:** repetir los cuatro jefes, guild y partida completa del MOBA en vivo.
+
+## Tercera pasada (2026-12-28, madrugada)
+
+**Jefes en vivo con 8 bots: los cuatro cayeron.** Balrog (unos 2 min), Selupan (huevos, arañas, charcos y aparición vistos), Dragón Rojo (vuela, aterriza, avisos y premios) y Erohim (protectores y título «Cazadragones» a la vista). El botón «Entrar» vuelve a meter en la sala al que muere.
+- Para probar con bots: la habilidad solo daña de cerca; el guion debe acercar (`mover <bot> junto <otro>`) a los que pegan de lejos. Los huevos del nido de Selupan están en `MuNormalSelupanRoom.Nest`.
+- Sin ver: icono de la bendición de Erohim (los bots no tienen guild).
+
+**Guild en vivo:** crear (NPC en Devias 215,45), nombre sobre el personaje, chat `@`, ventana (Gremio y Miembros) y disolver (desde la pestaña «Gremio») funcionan. Invitar y expulsar sin probar (hacen falta dos personas).
+
+**Fallos encontrados (sin corregir):**
+1. **Nadie puede salir ni disolver un guild** si su cuenta no tiene código de seguridad (46 de 48 cuentas): sale «Wrong Security Code» siempre. `GuildKickPlayerAction.cs` compara contra un texto vacío; `DeleteCharacterAction` sí lo trata (usa la contraseña).
+2. Al crear un guild sin zen o sin nivel, además del aviso correcto sale en rojo «El nombre del gremio ya existe» (`GuildCreateAction.cs`).
+3. Textos: el aviso de salir del guild pide la «contraseña de WEBZEN.COM»; en la pestaña «Gremio» se cortan «Fecha de creación» y «Anuncio del gremio»; en la ventana «Disolver» de la pestaña Miembros no hace nada.
+
+**MOBA en vivo (5 contra 5 con bots): quedó sin terminar** (se miró hasta el minuto 2). Funcionan la cola, el aviso «Partida encontrada», aceptar con Intro, elegir habilidades, la cuenta atrás, el minimapa y el aviso de inactivo. Estando solo, la partida con bots tarda 6 min en empezar. **Falta:** verla hasta que caiga un Nexo, la tabla de resultados, la vuelta a Lorencia y los colores PK.
+4. Dentro de la arena del MOBA sale el aviso de jefes del MU normal («La Hydra aparece en 5 minutos. Anótate en el aviso de la derecha»).
+
+Datos de prueba: el zen de `testgmDw` y el código de seguridad de la cuenta `testgm` se cambiaron para probar el guild y quedaron como estaban; el guild «Prueba» se disolvió. `testgmDw` recibió 2 advertencias de la cola del MOBA (mi guion no aceptó a tiempo).
+
