@@ -42,14 +42,12 @@ public class GuildCreateAction
             if (resets < 1 && creator.Level < muNormalRules.GuildCreationLevel)
             {
                 await creator.ShowBlueMessageAsync($"Para crear un gremio necesitas nivel {muNormalRules.GuildCreationLevel} o al menos 1 reset.").ConfigureAwait(false);
-                await creator.InvokeViewPlugInAsync<IShowGuildCreateResultPlugIn>(p => p.ShowGuildCreateResultAsync(GuildCreateErrorDetail.GuildAlreadyExist)).ConfigureAwait(false);
                 return;
             }
 
             if (creator.Money < muNormalRules.GuildCreationZen)
             {
                 await creator.ShowBlueMessageAsync($"Crear un gremio cuesta {muNormalRules.GuildCreationZen:N0} de zen.").ConfigureAwait(false);
-                await creator.InvokeViewPlugInAsync<IShowGuildCreateResultPlugIn>(p => p.ShowGuildCreateResultAsync(GuildCreateErrorDetail.GuildAlreadyExist)).ConfigureAwait(false);
                 return;
             }
         }

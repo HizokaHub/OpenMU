@@ -14,6 +14,7 @@ using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Pet;
 using MUnique.OpenMU.GameLogic.PlayerActions;
+using MUnique.OpenMU.GameLogic.PlayerActions.Guild;
 using MUnique.OpenMU.GameLogic.PlayerActions.Items;
 using MUnique.OpenMU.GameLogic.PlayerActions.Party;
 using MUnique.OpenMU.GameLogic.PlayerActions.Skills;
@@ -333,6 +334,23 @@ public sealed class TestBotControl
 
                 await Task.Delay(300).ConfigureAwait(false);
                 answer.AppendLine(Describe(inviter));
+                break;
+            case "gremio":
+                // gremio <bot> <maestro (bot o GM)>: el bot pide entrar; un GM contesta en su ventana, un bot acepta solo.
+                var applicant = this.Bot(w[1]);
+                var master = await this.PlayerAsync(w[2]).ConfigureAwait(false);
+                await new GuildRequestAction().RequestGuildAsync(applicant, master.Id).ConfigureAwait(false);
+                await Task.Delay(500).ConfigureAwait(false);
+                answer.AppendLine(Describe(applicant));
+                break;
+            case "salirgremio":
+                // salirgremio <bot>: el bot deja su gremio.
+                var guildless = this.Bot(w[1]);
+                const string code = "1111";
+                guildless.Account!.SecurityCode = code;
+                await new GuildKickPlayerAction().KickPlayerAsync(guildless, guildless.SelectedCharacter!.Name, code).ConfigureAwait(false);
+                guildless.Account!.SecurityCode = string.Empty;
+                answer.AppendLine(guildless.GuildStatus is null ? $"{w[1]} sin gremio" : $"{w[1]} sigue en el gremio");
                 break;
             case "salir":
                 var quitter = this.Bot(w[1]);

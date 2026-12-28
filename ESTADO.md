@@ -69,3 +69,5 @@
 **Probar Erohim** (`/jefeahora 9`): sitio y protectores en las esquinas, que no caminen, daño al jefe con y sin ellos, que revivan a los 40 s, icono de la bendición y `/rankpk`.
 
 Ya decidido: el MU Helper no ataca campeones enemigos. Detalle de los jefes: plan §6.18 (rama `mu-normal`).
+
+**2026-12-28 tarde:** guild completo probado y partida entera del MOBA grabada; arreglos publicados (2612281931). Pendiente y detalle: «Cuarta pasada» en `docs/REVISION_GENERAL_2026-12-27.md`.

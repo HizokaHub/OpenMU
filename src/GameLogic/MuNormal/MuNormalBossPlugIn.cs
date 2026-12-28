@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.PlugIns;
@@ -154,7 +155,15 @@ public class MuNormalBossPlugIn : IPeriodicTaskPlugIn
         state.Boss = boss;
         state.OpensAt = opens;
         state.Round = opens;
-        await gameContext.SendGlobalMessageAsync($"{MuNormalBossSchedule.GetTitle(boss)} aparece {when}. An\u00f3tate en el aviso de la derecha.", MessageType.GoldenCenter).ConfigureAwait(false);
+        var message = $"{MuNormalBossSchedule.GetTitle(boss)} aparece {when}. An\u00f3tate en el aviso de la derecha.";
+        foreach (var player in await gameContext.GetPlayersAsync().ConfigureAwait(false))
+        {
+            // Who plays a MOBA match has no banner and doesn't need the notice.
+            if (!player.IsMobaClone)
+            {
+                await player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(message, MessageType.GoldenCenter)).ConfigureAwait(false);
+            }
+        }
     }
 
     /// <summary>

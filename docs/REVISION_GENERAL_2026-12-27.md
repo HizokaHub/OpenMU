@@ -63,3 +63,23 @@
 
 Datos de prueba: el zen de `testgmDw` y el código de seguridad de la cuenta `testgm` se cambiaron para probar el guild y quedaron como estaban; el guild «Prueba» se disolvió. `testgmDw` recibió 2 advertencias de la cola del MOBA (mi guion no aceptó a tiempo).
 
+## Cuarta pasada (2026-12-28, tarde)
+
+**Arreglado, probado, servidor reiniciado y cliente publicado (2612281931; `mu-main` `6d83e0db`):**
+- Salir, expulsar y disolver un guild sin código de seguridad: se pide la contraseña de la cuenta (el cliente ya deja escribir letras).
+- Los jefes del MU normal ya no se anuncian a los campeones dentro del MOBA.
+- Crear un guild sin zen o nivel ya no agrega «El nombre del gremio ya existe» (sin ver en pantalla).
+- Textos: «Quitar rango», «Expulsar», «Asistente», «Personaje», contraseña sin WEBZEN, rótulos cortados (estos últimos sin ver en pantalla); el miembro raso muestra solo «[Guild]».
+- Órdenes nuevas de bots: `gremio <bot> <maestro>` y `salirgremio <bot>`.
+
+**Guild en vivo (personaje GM + un bot): completo.** Crear, invitar, dar rango, quitar rango, expulsar con contraseña, que el bot salga solo y disolver. «Quitar rango» no respondió al primer clic; repitiendo la selección sí.
+
+**MOBA en vivo, partida entera (5 contra 5, 28:25, ganó el rojo).** Video: `Proyectos/videos/MOBA_partida_2026-12-28.mp4` (31 min). Funcionan cola, aceptar, habilidades, torres, niveles 1 a 30, tienda, vuelta a la base, tabla de resultados y vuelta automática. 0 errores en el registro. No vi avisos de jefes dentro de la arena en los cuadros revisados (uno cada 20 s).
+Visto, sin arreglar:
+1. En el final, el aviso dorado «DERROTA» se dibuja encima del botón de la tabla.
+2. La tabla y el aviso dicen «Volver a Lorencia», pero vuelve donde estabas (Devias).
+3. En la jungla los árboles y arbustos tapan al campeón: solo se ve la barra de vida.
+4. Los mensajes largos de puntos de stats llenan la izquierda de la pantalla en cada nivel.
+5. 483 avisos `MOBA-CREEP-BLOCK` y 484 `CREEP-JITTER` en la partida (minions trabados o temblando).
+- El campeón terminó con 0 de daño a campeones: mi guion casi no lanzó (20 lanzamientos) y caminó solo. No prueba un fallo, pero el daño del jugador humano queda sin comprobar.
+- Sin ver: colores PK de campeones (salió un aviso rojo «Forajido» de un bot, que es el PK propio del MOBA) y el final ganando.

@@ -41,10 +41,11 @@ public class GuildKickPlayerAction
             return;
         }
 
-        if (player.Account!.SecurityCode != null && player.Account.SecurityCode != securityCode)
+        // Accounts made on the web have no security code: the account password is asked instead, like to delete a character.
+        if (!IsCodeCorrect(player.Account!, securityCode))
         {
             await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.WrongSecurityCode)).ConfigureAwait(false);
-            player.Logger.LogDebug("Wrong Security Code: [{0}] <> [{1}], Player: {2}", securityCode, player.Account.SecurityCode, player.SelectedCharacter?.Name);
+            player.Logger.LogDebug("Wrong Security Code, Player: {0}", player.SelectedCharacter?.Name);
 
             await player.InvokeViewPlugInAsync<IGuildKickResultPlugIn>(p => p.GuildKickResultAsync(GuildKickSuccess.Failed)).ConfigureAwait(false);
             return;
@@ -77,4 +78,9 @@ public class GuildKickPlayerAction
 
         await guildServer.KickMemberAsync(player.GuildStatus!.GuildId, nickname).ConfigureAwait(false);
     }
+
+    private static bool IsCodeCorrect(DataModel.Entities.Account account, string securityCode)
+        => string.IsNullOrEmpty(account.SecurityCode)
+            ? BCrypt.Net.BCrypt.Verify(securityCode, account.PasswordHash)
+            : account.SecurityCode == securityCode;
 }
