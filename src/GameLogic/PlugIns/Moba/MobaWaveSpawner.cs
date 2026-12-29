@@ -144,8 +144,8 @@ public static class MobaWaveSpawner
     /// <param name="team">The team.</param>
     /// <param name="lane">The lane index (0 top, 1 mid, 2 bot).</param>
     /// <returns>The waypoints, start first.</returns>
-    public static IReadOnlyList<Point> LaneWaypointsFor(MobaTeam team, int lane = MobaLayout.MidLane)
-        => MobaLayout.WaypointsFor(team, lane);
+    public static IReadOnlyList<Point> LaneWaypointsFor(int mapNumber, MobaTeam team, int lane = MobaLayout.MidLane)
+        => MobaLayout.Of(mapNumber).WaypointsFor(team, lane);
 
     /// <summary>
     /// Spawns one lane wave for <paramref name="team"/> on <paramref name="map"/>.
@@ -228,7 +228,7 @@ public static class MobaWaveSpawner
             .Where(mo => mo.IsAlive && !MobaStructures.IsStructure(mo) && !MobaStress.IsStress(mo) && MobaTeams.GetTeam(mo) == team)
             .ToList();
         return liveOwn.Count >= MaxLiveCreepsPerTeam
-            || liveOwn.Count(mo => MobaLayout.NearestLane(mo.Position.X, mo.Position.Y) == laneIndex) >= MaxLiveCreepsPerLane;
+            || liveOwn.Count(mo => MobaLayout.Of(map).NearestLane(mo.Position.X, mo.Position.Y) == laneIndex) >= MaxLiveCreepsPerLane;
     }
 
     /// <summary>
@@ -247,7 +247,7 @@ public static class MobaWaveSpawner
                 continue;
             }
 
-            counts[MobaLayout.NearestLane(creep.Position.X, creep.Position.Y)]++;
+            counts[MobaLayout.Of(map).NearestLane(creep.Position.X, creep.Position.Y)]++;
         }
 
         return counts;
@@ -280,7 +280,7 @@ public static class MobaWaveSpawner
         var leaderLevel = MobaArena.Of(map).LeaderLevel;
         var creepHealthMul = CreepHealthMultiplierAt(leaderLevel);
         var creepDamageMul = CreepDamageMultiplierAt(leaderLevel);
-        var lane = MobaLayout.WaypointsFor(team, laneIndex);
+        var lane = MobaLayout.Of(map).WaypointsFor(team, laneIndex);
         var terrain = map.Terrain;
         var spawn = lane[0];
         var (dirX, dirY) = SegmentDirection(lane, 0);
@@ -295,6 +295,7 @@ public static class MobaWaveSpawner
                 .Select(mo => ((int)mo.Position.X, (int)mo.Position.Y))
                 .ToHashSet();
             spots = MobaCommanderQueue.PlanWaitingSpots(
+                map.MapId,
                 team,
                 laneIndex,
                 slot,

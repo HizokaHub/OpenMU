@@ -18,10 +18,10 @@ public class MobaLayoutTests
     [Test]
     public void LanesRunFromBlueBaseToRedBase()
     {
-        Assert.That(MobaLayout.Lanes, Has.Count.EqualTo(3));
-        var blue = MobaLayout.NexusOf(MobaTeam.Blue);
-        var red = MobaLayout.NexusOf(MobaTeam.Red);
-        foreach (var lane in MobaLayout.Lanes)
+        Assert.That(MobaLayout.Of(200).Lanes, Has.Count.EqualTo(3));
+        var blue = MobaLayout.Of(200).NexusOf(MobaTeam.Blue);
+        var red = MobaLayout.Of(200).NexusOf(MobaTeam.Red);
+        foreach (var lane in MobaLayout.Of(200).Lanes)
         {
             Assert.That(lane.Waypoints.Count, Is.GreaterThanOrEqualTo(2), lane.Name);
             var first = lane.Waypoints[0];
@@ -39,10 +39,10 @@ public class MobaLayoutTests
     {
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            var nexus = MobaLayout.NexusOf(team);
+            var nexus = MobaLayout.Of(200).NexusOf(team);
             for (var lane = 0; lane < MobaLayout.LaneCount; lane++)
             {
-                var towers = MobaLayout.Towers.Where(t => t.Team == team && t.Lane == lane).ToArray();
+                var towers = MobaLayout.Of(200).Towers.Where(t => t.Team == team && t.Lane == lane).ToArray();
                 Assert.That(towers, Has.Length.EqualTo(3), $"{team} lane {lane}");
                 var outer = towers.Single(t => t.Tier == 0);
                 var middle = towers.Single(t => t.Tier == 1);
@@ -52,7 +52,7 @@ public class MobaLayoutTests
             }
         }
 
-        Assert.That(MobaLayout.Towers, Has.Count.EqualTo(18));
+        Assert.That(MobaLayout.Of(200).Towers, Has.Count.EqualTo(18));
     }
 
     /// <summary>
@@ -61,13 +61,13 @@ public class MobaLayoutTests
     [Test]
     public void TurretsStandOnTheirLaneAndDoNotOverlap()
     {
-        foreach (var tower in MobaLayout.Towers)
+        foreach (var tower in MobaLayout.Of(200).Towers)
         {
-            var distance = MobaLayout.DistanceToPolyline(MobaLayout.Lanes[tower.Lane].Waypoints, tower.Position.X, tower.Position.Y);
+            var distance = MobaLayout.DistanceToPolyline(MobaLayout.Of(200).Lanes[tower.Lane].Waypoints, tower.Position.X, tower.Position.Y);
             Assert.That(distance, Is.LessThan(8), $"{tower}");
         }
 
-        var towers = MobaLayout.Towers;
+        var towers = MobaLayout.Of(200).Towers;
         for (var i = 0; i < towers.Count; i++)
         {
             for (var j = i + 1; j < towers.Count; j++)
@@ -84,7 +84,7 @@ public class MobaLayoutTests
     public void LaneSegmentsNeverCrossWalls()
     {
         var terrain = new MUnique.OpenMU.GameLogic.GameMapTerrain(new MUnique.OpenMU.DataModel.Configuration.GameMapDefinition { Number = 200 });
-        foreach (var lane in MobaLayout.Lanes)
+        foreach (var lane in MobaLayout.Of(200).Lanes)
         {
             for (var i = 0; i + 1 < lane.Waypoints.Count; i++)
             {
@@ -107,7 +107,7 @@ public class MobaLayoutTests
     [Test]
     public void LaneWaypointsAreDense()
     {
-        foreach (var lane in MobaLayout.Lanes)
+        foreach (var lane in MobaLayout.Of(200).Lanes)
         {
             for (var i = 0; i + 1 < lane.Waypoints.Count; i++)
             {

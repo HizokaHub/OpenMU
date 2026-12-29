@@ -1,4 +1,4 @@
-// <copyright file="MobaAfk.cs" company="MUnique">
+﻿// <copyright file="MobaAfk.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -98,7 +98,7 @@ public static class MobaAfk
         => player.IsMobaClone
            && player is not MobaBotPlayer
            && player.CurrentMap is not null
-           && player.CurrentMap.MapId == MobaCloneFactory.ArenaMapNumber
+           && MobaMapVariant.IsArena(player.CurrentMap.MapId)
            && player.MobaState.Arena is not null
            && MobaTeams.GetTeam(player) != MobaTeam.None
            && !MobaCommanderBody.IsParked(player)
@@ -151,7 +151,7 @@ public static class MobaAfk
             return true;
         }
 
-        var shop = MobaLayout.ShopOf(team);
+        var shop = MobaLayout.Of(champion.CurrentMap).ShopOf(team);
         var dx = champion.Position.X - shop.X;
         var dy = champion.Position.Y - shop.Y;
         return (dx * dx) + (dy * dy) <= AtBaseTiles * AtBaseTiles;

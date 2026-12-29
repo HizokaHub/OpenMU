@@ -1,4 +1,4 @@
-// <copyright file="GameMapTerrain.cs" company="MUnique">
+﻿// <copyright file="GameMapTerrain.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -17,8 +17,6 @@ public class GameMapTerrain
     /// The size of the map in each dimension (byte range: 0–255).
     /// </summary>
     private const int MapSize = 256;
-
-    private const int MobaArenaMapNumber = 200;
 
     private const string MobaWalkMaskResource = "MobaWalkMask.att";
 
@@ -69,9 +67,9 @@ public class GameMapTerrain
     /// <returns>The terrain data.</returns>
     public static byte[]? GetTerrainData(GameMapDefinition? definition)
     {
-        if (definition?.Number == MobaArenaMapNumber)
+        if (definition is not null && PlugIns.Moba.MobaMapVariant.IsArena(definition.Number))
         {
-            using var stream = typeof(GameMapTerrain).Assembly.GetManifestResourceStream(PlugIns.Moba.MobaMapVariant.IsEclipse ? "MobaWalkMaskEclipse.att" : MobaWalkMaskResource);
+            using var stream = typeof(GameMapTerrain).Assembly.GetManifestResourceStream(definition.Number == PlugIns.Moba.MobaMapVariant.EclipseNumber ? "MobaWalkMaskEclipse.att" : MobaWalkMaskResource);
             if (stream is not null)
             {
                 using var buffer = new MemoryStream();

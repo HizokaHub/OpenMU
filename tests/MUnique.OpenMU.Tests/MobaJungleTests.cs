@@ -22,23 +22,23 @@ public class MobaJungleTests
     [Test]
     public void SpotsAreOnWalkableGround()
     {
-        Assert.That(MobaJungle.BlueSpots, Has.Count.EqualTo(15));
-        Assert.That(MobaJungle.Spots, Has.Count.EqualTo(29));
-        foreach (var spot in MobaJungle.BlueSpots)
+        Assert.That(MobaJungle.BlueSpotsOf(200), Has.Count.EqualTo(15));
+        Assert.That(MobaJungle.SpotsOf(200), Has.Count.EqualTo(29));
+        foreach (var spot in MobaJungle.BlueSpotsOf(200))
         {
-            Assert.That(MobaLayout.IsWalkable(spot.X, spot.Y), Is.True, $"spot {spot.Name} ({spot.X},{spot.Y})");
+            Assert.That(MobaLayout.Of(200).IsWalkable(spot.X, spot.Y), Is.True, $"spot {spot.Name} ({spot.X},{spot.Y})");
         }
 
         // The mask is not a perfect 180 degree turn any more (walls were closed by hand on one side): the red spot may sit on a wall cell, but next to open ground.
-        foreach (var spot in MobaJungle.Spots)
+        foreach (var spot in MobaJungle.SpotsOf(200))
         {
-            var near = MobaLayout.NearestWalkable(spot.X, spot.Y);
+            var near = MobaLayout.Of(200).NearestWalkable(spot.X, spot.Y);
             Assert.That(Math.Max(Math.Abs(near.X - spot.X), Math.Abs(near.Y - spot.Y)), Is.LessThanOrEqualTo(2), $"spot {spot.Name} ({spot.X},{spot.Y})");
         }
 
-        foreach (var blue in MobaJungle.BlueSpots.Where(s => !s.Name.Contains("Kundun")))
+        foreach (var blue in MobaJungle.BlueSpotsOf(200).Where(s => !s.Name.Contains("Kundun")))
         {
-            var red = MobaJungle.Spots.Single(s => s.Name == "R" + blue.Name[1..]);
+            var red = MobaJungle.SpotsOf(200).Single(s => s.Name == "R" + blue.Name[1..]);
             Assert.That((red.X, red.Y), Is.EqualTo((236 - blue.X, 255 - blue.Y)), blue.Name);
         }
     }
@@ -49,14 +49,14 @@ public class MobaJungleTests
     [Test]
     public void FormationsAreWalkableDistinctAndSmallFirst()
     {
-        foreach (var spot in MobaJungle.Spots)
+        foreach (var spot in MobaJungle.SpotsOf(200))
         {
-            var members = MobaJungle.MembersOf(spot);
+            var members = MobaJungle.MembersOf(200, spot);
             Assert.That(members, Is.Not.Empty, spot.Name);
             Assert.That(members.Select(m => (m.Slot.X, m.Slot.Y)).Distinct().Count(), Is.EqualTo(members.Count), $"{spot.Name}: two monsters on one cell");
             foreach (var (kind, _, slot) in members)
             {
-                Assert.That(MobaLayout.IsWalkable(slot.X, slot.Y), Is.True, $"{spot.Name} {kind} at ({slot.X},{slot.Y})");
+                Assert.That(MobaLayout.Of(200).IsWalkable(slot.X, slot.Y), Is.True, $"{spot.Name} {kind} at ({slot.X},{slot.Y})");
                 Assert.That(Math.Max(Math.Abs(slot.X - spot.X), Math.Abs(slot.Y - spot.Y)), Is.LessThanOrEqualTo(10), $"{spot.Name} {kind}");
             }
 

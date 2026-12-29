@@ -1,4 +1,4 @@
-// <copyright file="MobaCommanderQueueTests.cs" company="MUnique">
+﻿// <copyright file="MobaCommanderQueueTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -79,26 +79,26 @@ public class MobaCommanderQueueTests
     [Test]
     public void WaitingZoneFitsEveryPackInTheBase()
     {
-        var footprints = MobaLayout.Towers.Select(t => t.Position)
-            .Concat(MobaLayout.Inhibitors.Select(i => i.Position))
-            .Concat([MobaLayout.NexusOf(MobaTeam.Blue), MobaLayout.NexusOf(MobaTeam.Red)])
+        var footprints = MobaLayout.Of(200).Towers.Select(t => t.Position)
+            .Concat(MobaLayout.Of(200).Inhibitors.Select(i => i.Position))
+            .Concat([MobaLayout.Of(200).NexusOf(MobaTeam.Blue), MobaLayout.Of(200).NexusOf(MobaTeam.Red)])
             .ToList();
 
-        bool Clear(int x, int y) => MobaLayout.IsWalkable(x, y) && footprints.All(f => Math.Abs(f.X - x) > 1 || Math.Abs(f.Y - y) > 1);
+        bool Clear(int x, int y) => MobaLayout.Of(200).IsWalkable(x, y) && footprints.All(f => Math.Abs(f.X - x) > 1 || Math.Abs(f.Y - y) > 1);
 
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            var nexus = MobaLayout.NexusOf(team);
+            var nexus = MobaLayout.Of(200).NexusOf(team);
             for (var lane = 0; lane < MobaLayout.LaneCount; lane++)
             {
                 var occupied = new HashSet<(int, int)>();
-                var path = MobaLayout.WaypointsFor(team, lane);
+                var path = MobaLayout.Of(200).WaypointsFor(team, lane);
                 for (var slot = 0; slot < MobaCommanderQueue.MaxPacksPerLane; slot++)
                 {
                     foreach (var unit in MobaCommanderUnits.All)
                     {
                         var composition = unit.Build(team);
-                        var spots = MobaCommanderQueue.WaitingSpots(team, lane, slot, composition, (x, y) => Clear(x, y) && !occupied.Contains((x, y)));
+                        var spots = MobaCommanderQueue.WaitingSpots(200, team, lane, slot, composition, (x, y) => Clear(x, y) && !occupied.Contains((x, y)));
                         var where = $"{team} lane {lane} slot {slot} {unit.Id}";
                         Assert.That(spots.Count, Is.EqualTo(composition.Sum(c => c.Count)), where);
                         Assert.That(spots.Select(p => (p.X, p.Y)).Distinct().Count(), Is.EqualTo(spots.Count), $"{where}: no shared tiles");
@@ -111,7 +111,7 @@ public class MobaCommanderQueueTests
                     }
 
                     // The packs fill the zone one after the other: the soldiers (the widest pack) of each slot must not overlap an earlier pack.
-                    var soldiers = MobaCommanderQueue.WaitingSpots(team, lane, slot, MobaCommanderUnits.Soldier.Build(team), (x, y) => Clear(x, y) && !occupied.Contains((x, y)));
+                    var soldiers = MobaCommanderQueue.WaitingSpots(200, team, lane, slot, MobaCommanderUnits.Soldier.Build(team), (x, y) => Clear(x, y) && !occupied.Contains((x, y)));
                     foreach (var spot in soldiers)
                     {
                         Assert.That(occupied.Add((spot.X, spot.Y)), Is.True, $"{team} lane {lane}: slot {slot} does not overlap an earlier pack");
@@ -333,7 +333,7 @@ public class MobaCommanderQueueTests
         await MobaCommanderBody.SyncAsync(player);
         Assert.That(MobaCommanderBody.IsParked(player), Is.True);
         Assert.That(player.IsActive(), Is.False, "creeps, turrets and summons look for targets among the active ones");
-        var shop = MobaLayout.ShopOf(MobaTeam.Blue);
+        var shop = MobaLayout.Of(200).ShopOf(MobaTeam.Blue);
         Assert.That(Math.Abs(player.Position.X - shop.X), Is.LessThanOrEqualTo(4), "moved to its base");
         Assert.That(Math.Abs(player.Position.Y - shop.Y), Is.LessThanOrEqualTo(4), "moved to its base");
 
@@ -441,10 +441,10 @@ public class MobaCommanderQueueTests
     public void WaitingSpotsNeverUseABlockedTile()
     {
         var composition = MobaCommanderUnits.Soldier.Build(MobaTeam.Blue);
-        var plan = MobaCommanderQueue.PlanWaitingSpots(MobaTeam.Blue, MobaLayout.MidLane, 0, composition, (_, _) => false);
+        var plan = MobaCommanderQueue.PlanWaitingSpots(200, MobaTeam.Blue, MobaLayout.MidLane, 0, composition, (_, _) => false);
         Assert.That(plan.Count, Is.EqualTo(composition.Sum(c => c.Count)));
         Assert.That(plan.All(p => p is null), Is.True);
-        Assert.That(MobaCommanderQueue.WaitingSpots(MobaTeam.Blue, MobaLayout.MidLane, 0, composition, (_, _) => false), Is.Empty);
+        Assert.That(MobaCommanderQueue.WaitingSpots(200, MobaTeam.Blue, MobaLayout.MidLane, 0, composition, (_, _) => false), Is.Empty);
     }
 
     /// <summary>
@@ -472,7 +472,7 @@ public class MobaCommanderQueueTests
 
         Assert.That(player.MobaState.Parked, Is.True);
         Assert.That(player.MobaState.ParkedSession, Is.SameAs(player));
-        var shop = MobaLayout.ShopOf(MobaTeam.Blue);
+        var shop = MobaLayout.Of(200).ShopOf(MobaTeam.Blue);
         Assert.That(Math.Abs(player.Position.X - shop.X), Is.LessThanOrEqualTo(4), "moved to its base again");
 
         await MobaCommanderBody.RestoreAsync(player);

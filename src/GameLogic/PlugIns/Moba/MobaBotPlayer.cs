@@ -85,9 +85,15 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     private const int FountainExclusionTiles = 18;
 
     /// <summary>Fixed structure anchors on the arena (must match <see cref="MobaStructureSpawner"/>).</summary>
-    private static Point BlueNexusAnchor => MobaLayout.NexusOf(MobaTeam.Blue);
+    /// <summary>Gets the arena the bot plays on.</summary>
+    private MobaMapVariant Variant => MobaMapVariant.Of(this.CurrentMap?.MapId ?? (ushort?)this.SelectedCharacter?.CurrentMap?.Number ?? MobaMapVariant.ClassicNumber);
 
-    private static Point RedNexusAnchor => MobaLayout.NexusOf(MobaTeam.Red);
+    /// <summary>Gets the geometry of the arena the bot plays on.</summary>
+    private MobaLayout Layout => MobaLayout.Of(this.Variant.Number);
+
+    private Point BlueNexusAnchor => this.Layout.NexusOf(MobaTeam.Blue);
+
+    private Point RedNexusAnchor => this.Layout.NexusOf(MobaTeam.Red);
 
     /// <summary>After an enemy champion hits it, the bot stays "in combat" (hunts champions, ignores creeps) for this long.</summary>
     private static readonly TimeSpan CombatMemory = TimeSpan.FromSeconds(5);
@@ -265,7 +271,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             this._homeSpawn = spawn;
             this._laneNo = Math.Clamp(lane, 0, MobaLayout.LaneCount - 1);
             this._role = role;
-            this._lane = MobaWaveSpawner.LaneWaypointsFor(this._team, this._laneNo);
+            this._lane = MobaWaveSpawner.LaneWaypointsFor(this.Variant.Number, this._team, this._laneNo);
             this._laneIndex = 0;
             this._laneOffset = Math.Clamp(laneOffset, -3, 3);
 
@@ -1217,7 +1223,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
     /// <summary>The enemy champion closest to our nexus when it is within <see cref="NexusThreatTiles"/> and we are close enough to answer.</summary>
     private Player? NexusAttacker(BotContext c)
     {
-        var nexus = MobaLayout.NexusOf(MobaTeams.GetTeam(this));
+        var nexus = this.Layout.NexusOf(MobaTeams.GetTeam(this));
         if (c.Pos.EuclideanDistanceTo(nexus) > NexusDefendReachTiles)
         {
             return null;
@@ -1770,7 +1776,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         var index = this._navPath?.IndexOf(this.Position) ?? -1;
         if (this._navPath is null || index < 0 || this._navTarget.EuclideanDistanceTo(target) > 3)
         {
-            this._navPath = MobaNavigation.FindPath(grid, this.Position, target);
+            this._navPath = MobaNavigation.FindPath(this.Variant.Number, grid, this.Position, target);
             this._navTarget = target;
             index = this._navPath is null ? -1 : 0;
             this._navFailures = this._navPath is null ? this._navFailures + 1 : 0;
@@ -1926,7 +1932,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         }
 
         var enemyTeam = team == MobaTeam.Blue ? MobaTeam.Red : MobaTeam.Blue;
-        var enemyNexus = MobaLayout.NexusOf(enemyTeam);
+        var enemyNexus = this.Layout.NexusOf(enemyTeam);
         var length = MobaLayout.LengthOf(this.BlueToRed);
 
         var enemyStructures = this.MapStructures(map)
@@ -1952,7 +1958,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         {
             // My lane's turrets are down. Advance to just short of the enemy fountain, but only with
             // a wave past the old turret line.
-            var ruin = MobaLayout.Towers.Where(tw => tw.Team == enemyTeam && tw.Lane == this._laneNo)
+            var ruin = this.Layout.Towers.Where(tw => tw.Team == enemyTeam && tw.Lane == this._laneNo)
                 .Select(tw => this.Progress(tw.Position.X, tw.Position.Y))
                 .DefaultIfEmpty(length / 2)
                 .Max();
@@ -1991,7 +1997,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
             var lateralX = nearLane ? target.X - projected.X : 0;
             var lateralY = nearLane ? target.Y - projected.Y : 0;
             var anchor = this.AtProgress(Math.Min(limit, nearLane ? targetProgress : limit), 0);
-            var clamped = MobaLayout.NearestWalkable(anchor.X + lateralX, anchor.Y + lateralY);
+            var clamped = this.Layout.NearestWalkable(anchor.X + lateralX, anchor.Y + lateralY);
             var reason = frontTurret is not null ? "front-turret" : "fountain/ruin";
             var key = $"{reason}:{(int)limit}";
             if (this._lastClampReason != key)
@@ -2015,7 +2021,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         return target;
     }
 
-    private IReadOnlyList<Point> BlueToRed => MobaLayout.Lanes[this._laneNo].Waypoints;
+    private IReadOnlyList<Point> BlueToRed => this.Layout.Lanes[this._laneNo].Waypoints;
 
     private int Forward => MobaTeams.GetTeam(this) == MobaTeam.Red ? -1 : 1;
 
@@ -2032,7 +2038,7 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
         var length = MobaLayout.LengthOf(this.BlueToRed);
         var arc = this.Forward > 0 ? progress : length - progress;
         var p = MobaLayout.PointAtArc(this.BlueToRed, arc);
-        return MobaLayout.NearestWalkable(p.X - (p.Dy * offset), p.Y + (p.Dx * offset));
+        return this.Layout.NearestWalkable(p.X - (p.Dy * offset), p.Y + (p.Dx * offset));
     }
 
     private Point OffsetFromLane(Point waypoint, int offset)
@@ -2044,14 +2050,14 @@ public sealed partial class MobaBotPlayer : OfflinePlayer
 
         var arc = MobaLayout.ArcOf(this.BlueToRed, waypoint.X, waypoint.Y);
         var p = MobaLayout.PointAtArc(this.BlueToRed, arc);
-        return MobaLayout.NearestWalkable(waypoint.X - (p.Dy * offset), waypoint.Y + (p.Dx * offset));
+        return this.Layout.NearestWalkable(waypoint.X - (p.Dy * offset), waypoint.Y + (p.Dx * offset));
     }
 
     /// <summary>Progress of my own outer turrets in my lane (where a bot that must stay behind holds).</summary>
     private double OwnOuterTurretProgress()
     {
         var team = MobaTeams.GetTeam(this);
-        var towers = MobaLayout.Towers.Where(tw => tw.Team == team && tw.Lane == this._laneNo && tw.Tier == 0).ToArray();
+        var towers = this.Layout.Towers.Where(tw => tw.Team == team && tw.Lane == this._laneNo && tw.Tier == 0).ToArray();
         return towers.Length == 0 ? 20 : towers.Average(tw => this.Progress(tw.Position.X, tw.Position.Y));
     }
 

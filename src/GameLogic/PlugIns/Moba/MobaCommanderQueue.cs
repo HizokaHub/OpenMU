@@ -1,4 +1,4 @@
-// <copyright file="MobaCommanderQueue.cs" company="MUnique">
+﻿// <copyright file="MobaCommanderQueue.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -333,8 +333,8 @@ public sealed class MobaCommanderQueue
     /// <param name="composition">The ranks of the pack, front first.</param>
     /// <param name="isFree">Whether a tile can take a creep (walkable, not a structure, nobody there).</param>
     /// <returns>One tile for each creep of the pack, rank by rank; never the same tile twice.</returns>
-    public static IReadOnlyList<Point> WaitingSpots(MobaTeam team, int laneIndex, int slot, IReadOnlyList<MobaWaveUnit> composition, Func<int, int, bool> isFree)
-        => PlanWaitingSpots(team, laneIndex, slot, composition, isFree).OfType<Point>().ToList();
+    public static IReadOnlyList<Point> WaitingSpots(int mapNumber, MobaTeam team, int laneIndex, int slot, IReadOnlyList<MobaWaveUnit> composition, Func<int, int, bool> isFree)
+        => PlanWaitingSpots(mapNumber, team, laneIndex, slot, composition, isFree).OfType<Point>().ToList();
 
     /// <summary>
     /// Like <see cref="WaitingSpots"/>, but keeps one entry for each creep of the pack, in order: <see langword="null"/> for a creep
@@ -347,9 +347,9 @@ public sealed class MobaCommanderQueue
     /// <param name="composition">The ranks of the pack, front first.</param>
     /// <param name="isFree">Whether a tile can take a creep (walkable, not a structure, nobody there).</param>
     /// <returns>One entry for each creep of the pack, rank by rank.</returns>
-    public static IReadOnlyList<Point?> PlanWaitingSpots(MobaTeam team, int laneIndex, int slot, IReadOnlyList<MobaWaveUnit> composition, Func<int, int, bool> isFree)
+    public static IReadOnlyList<Point?> PlanWaitingSpots(int mapNumber, MobaTeam team, int laneIndex, int slot, IReadOnlyList<MobaWaveUnit> composition, Func<int, int, bool> isFree)
     {
-        var lane = MobaLayout.WaypointsFor(team, laneIndex);
+        var lane = MobaLayout.Of(mapNumber).WaypointsFor(team, laneIndex);
         var safeSlot = Math.Clamp(slot, 0, WaitingColumns * 4);
         var row = safeSlot / WaitingColumns;
         var column = safeSlot % WaitingColumns;

@@ -1,4 +1,4 @@
-// <copyright file="MobaBotPlayer.Jungle.cs" company="MUnique">
+﻿// <copyright file="MobaBotPlayer.Jungle.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -189,7 +189,7 @@ public sealed partial class MobaBotPlayer
             }
 
             // Nothing alive: wait in the middle of the own jungle (a camp comes back every minute or two).
-            var wait = MobaLayout.NearestWalkable(MobaMapVariant.CentreX, team == MobaTeam.Blue ? 104 : 151);
+            var wait = this.Layout.NearestWalkable(this.Variant.CentreX, team == MobaTeam.Blue ? 104 : 151);
             if (c.Pos.EuclideanDistanceTo(wait) > 6)
             {
                 await this.WalkTowardAsync(wait).ConfigureAwait(false);
@@ -289,7 +289,7 @@ public sealed partial class MobaBotPlayer
                 continue;
             }
 
-            var (px, py) = MobaFountains.PositionOf(i);
+            var (px, py) = MobaFountains.PositionOf(this.Variant.Number, i);
             var distance = c.Pos.EuclideanDistanceTo(new Point(px, py));
             if (distance < bestDistance || (i == this._captureIndex && distance <= detour))
             {
@@ -305,8 +305,8 @@ public sealed partial class MobaBotPlayer
             return false;
         }
 
-        var (x, y) = MobaFountains.PositionOf(best);
-        var spot = MobaLayout.NearestWalkable(x, y);
+        var (x, y) = MobaFountains.PositionOf(this.Variant.Number, best);
+        var spot = this.Layout.NearestWalkable(x, y);
         if (c.Pos.EuclideanDistanceTo(spot) > MobaFountains.CaptureRadius - 2)
         {
             if (this._captureIndex != best)

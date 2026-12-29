@@ -122,6 +122,7 @@
     <EmbeddedResource Include="Resources\Terrain34.att" />
     <EmbeddedResource Include="Resources\Terrain34_Close.att" />
     <EmbeddedResource Include="Resources\Terrain201.att" />
+    <EmbeddedResource Include="..\..\..\docs\mapa100\eclipse\MobaWalkMask.att" Link="Resources\Terrain202.att" LogicalName="MUnique.OpenMU.Persistence.Initialization.Resources.Terrain202.att" />
     <EmbeddedResource Include="Resources\Terrain35.att" />
     <EmbeddedResource Include="Resources\Terrain35_OCCUPIED.att" />
     <EmbeddedResource Include="Resources\Terrain35_PEACE.att" />

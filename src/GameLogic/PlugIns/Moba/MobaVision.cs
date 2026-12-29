@@ -1,4 +1,4 @@
-// <copyright file="MobaVision.cs" company="MUnique">
+﻿// <copyright file="MobaVision.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -122,7 +122,7 @@ public static class MobaVision
         for (var i = 0; i < MobaFountains.PointCount; i++)
         {
             if (MobaFountains.StateOf(arena, i).Owner == team
-                && position.EuclideanDistanceTo(new Point(MobaFountains.PositionOf(i).X, MobaFountains.PositionOf(i).Y)) <= MobaFountains.SightRadiusOf(i))
+                && position.EuclideanDistanceTo(new Point(MobaFountains.PositionOf(arena.MapNumber, i).X, MobaFountains.PositionOf(arena.MapNumber, i).Y)) <= MobaFountains.SightRadiusOf(i))
             {
                 return true;
             }
@@ -188,7 +188,7 @@ public static class MobaVision
     /// <param name="champion">The champion.</param>
     /// <returns><c>true</c> if it does.</returns>
     public static bool IsInBase(Player champion)
-        => MobaBaseAura.Contains(MobaTeams.GetTeam(champion), champion.Position.X, champion.Position.Y);
+        => MobaBaseAura.Contains(champion.CurrentMap?.MapId ?? MobaMapVariant.ClassicNumber, MobaTeams.GetTeam(champion), champion.Position.X, champion.Position.Y);
 
     /// <summary>Whether a standing ward of the champion's team is within <paramref name="radius"/> tiles of it.</summary>
     /// <param name="champion">The champion.</param>

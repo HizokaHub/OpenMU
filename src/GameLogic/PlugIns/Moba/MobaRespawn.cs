@@ -1,4 +1,4 @@
-// <copyright file="MobaRespawn.cs" company="MUnique">
+﻿// <copyright file="MobaRespawn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -98,7 +98,7 @@ public class MobaRespawn : IPlayerSpawnGateSelectionPlugIn
         if (args.Gate is not null
             || !player.IsMobaClone
             || player.CurrentMap?.Definition is not { } map
-            || map.Number != MobaCloneFactory.ArenaMapNumber
+            || !MobaMapVariant.IsArena(map.Number)
             || MobaRecall.BaseOf(player) is not { } point)
         {
             return ValueTask.CompletedTask;

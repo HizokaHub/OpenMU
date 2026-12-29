@@ -1,4 +1,4 @@
-// <copyright file="MuNormalCombat.cs" company="MUnique">
+﻿// <copyright file="MuNormalCombat.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -489,7 +489,7 @@ public static class MuNormalCombat
             && monster.SpawnArea.SpawnTrigger == SpawnTrigger.Automatic
             && monster.Definition.RespawnDelay < TimeSpan.FromMinutes(1)
             && !MuNormalBosses.IsBoss(monster.Definition)
-            && monster.CurrentMap.MapId != MobaCloneFactory.ArenaMapNumber;
+            && !MobaMapVariant.IsArena(monster.CurrentMap.MapId);
     }
 
     private static ClassFamily GetFamily(byte classNumber) => (classNumber / 4) switch

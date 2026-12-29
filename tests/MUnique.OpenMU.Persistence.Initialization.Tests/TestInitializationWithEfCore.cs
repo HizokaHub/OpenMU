@@ -1,4 +1,4 @@
-// <copyright file="TestInitializationWithEfCore.cs" company="MUnique">
+﻿// <copyright file="TestInitializationWithEfCore.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -91,6 +91,37 @@ internal class TestInitializationWithEfCore
         Assert.That(groups[0].PossibleItems, Has.Count.EqualTo(1));
         Assert.That(groups[0].PossibleItems.Single().Group, Is.EqualTo((byte)13));
         Assert.That(groups[0].PossibleItems.Single().Number, Is.EqualTo((short)14));
+    }
+
+    /// <summary>
+    /// Tests that the update of the new MOBA arena adds map 201 once, to the game servers which host map 200.
+    /// </summary>
+    [Test]
+    public async Task TestMobaEclipseArenaUpdatePlugInAsync()
+    {
+        var contextProvider = new InMemoryPersistenceContextProvider();
+        var dataInitialization = new VersionSeasonSix.DataInitialization(contextProvider, new NullLoggerFactory());
+        await dataInitialization.CreateInitialDataAsync(1, true).ConfigureAwait(false);
+
+        using var context = contextProvider.CreateNewContext();
+        var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
+        var servers = (await context.GetAsync<GameServerConfiguration>().ConfigureAwait(false)).ToList();
+        var installed = gameConfiguration.Maps.First(m => m.Number == 201);
+        gameConfiguration.Maps.Remove(installed);
+        servers.ForEach(server => server.Maps.Remove(installed));
+
+        var update = new MobaEclipseArenaUpdatePlugIn();
+        await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+        await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
+
+        var eclipse = gameConfiguration.Maps.Single(m => m.Number == 201);
+        Assert.That(eclipse.TerrainData, Is.Not.Null.And.Not.Empty);
+        Assert.That(eclipse.SafezoneMap, Is.EqualTo(gameConfiguration.Maps.First(m => m.Number == 200).SafezoneMap));
+        Assert.That(servers, Is.Not.Empty);
+        foreach (var server in servers)
+        {
+            Assert.That(server.Maps.Count(m => m.Number == 201), Is.EqualTo(1));
+        }
     }
 
     /// <summary>

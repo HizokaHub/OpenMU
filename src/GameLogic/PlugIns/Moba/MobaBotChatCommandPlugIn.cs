@@ -102,7 +102,7 @@ public class MobaBotChatCommandPlugIn : ChatCommandPlugInBase<MobaBotChatCommand
         }
 
         var spawned = await SpawnAsync(player, team, classNumbers).ConfigureAwait(false);
-        var origin = MobaWaveSpawner.LaneWaypointsFor(team)[0];
+        var origin = MobaWaveSpawner.LaneWaypointsFor(player.CurrentMap?.MapId ?? MobaMapVariant.ClassicNumber, team)[0];
         await player.ShowBlueMessageAsync($"[mobabot] {spawned} bot(s) {team} en el spawn de creeps ~({origin.X},{origin.Y}); marchan por el carril. Mirá con: /move {player.SelectedCharacter?.Name} 200 116 128").ConfigureAwait(false);
     }
 
@@ -132,7 +132,7 @@ public class MobaBotChatCommandPlugIn : ChatCommandPlugInBase<MobaBotChatCommand
             var requested = lanes is not null && i < lanes.Count ? lanes[i] : LaneOrder[i % LaneOrder.Length];
             var role = requested == JungleLane ? MobaBotRole.Jungle : MobaBotRole.Lane;
             var lane = role == MobaBotRole.Jungle ? MobaLayout.MidLane : requested;
-            var origin = role == MobaBotRole.Jungle ? MobaLayout.ShopOf(team) : MobaWaveSpawner.LaneWaypointsFor(team, lane)[0];
+            var origin = role == MobaBotRole.Jungle ? MobaLayout.Of(arena ?? caller.CurrentMap).ShopOf(team) : MobaWaveSpawner.LaneWaypointsFor((arena ?? caller.CurrentMap)?.MapId ?? MobaMapVariant.ClassicNumber, team, lane)[0];
             var characterClass = config.CharacterClasses.FirstOrDefault(c => c.Number == classNumbers[i]);
             if (characterClass is null)
             {
@@ -148,7 +148,7 @@ public class MobaBotChatCommandPlugIn : ChatCommandPlugInBase<MobaBotChatCommand
                 name = name[..10];
             }
 
-            var clone = await MobaCloneFactory.BuildForClassAsync(caller, characterClass, name, MobaLoadouts.BotPicksFor(characterClass.Number)).ConfigureAwait(false);
+            var clone = await MobaCloneFactory.BuildForClassAsync(caller, characterClass, name, MobaLoadouts.BotPicksFor(characterClass.Number), MobaMapVariant.Of(arena ?? caller.CurrentMap).Number).ConfigureAwait(false);
             var account = caller.PersistenceContext.CreateNew<Account>();
             account.LoginName = $"#bot_{name}";
 

@@ -1,4 +1,4 @@
-// <copyright file="MobaBlink.cs" company="MUnique">
+﻿// <copyright file="MobaBlink.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -104,7 +104,7 @@ public static class MobaBlink
 
         var team = MobaTeams.GetTeam(player);
         var enemy = team == MobaTeam.Blue ? MobaTeam.Red : team == MobaTeam.Red ? MobaTeam.Blue : MobaTeam.None;
-        return !MobaBaseAura.Contains(enemy, target.X, target.Y);
+        return !MobaBaseAura.Contains(player.CurrentMap?.MapId ?? MobaMapVariant.ClassicNumber, enemy, target.X, target.Y);
     }
 
     /// <summary>

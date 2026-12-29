@@ -1,4 +1,4 @@
-// <copyright file="MobaBotObjectives.cs" company="MUnique">
+﻿// <copyright file="MobaBotObjectives.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -262,7 +262,7 @@ public static class MobaBotObjectives
             board.NextTickUtc = now + TimeSpan.FromSeconds(TickSeconds);
             try
             {
-                var objectives = BuildObjectives(MobaJungle.LiveMonsters(map));
+                var objectives = BuildObjectives(map, MobaJungle.LiveMonsters(map));
                 board.Objectives = objectives;
                 var bots = MobaBotPlayer.All.Where(b => !b.IsDummy && b.IsMobaClone && b.IsAlive && b.CurrentMap == map).ToList();
                 foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
@@ -281,7 +281,7 @@ public static class MobaBotObjectives
         }
     }
 
-    private static List<MobaObjective> BuildObjectives(IReadOnlyList<(Monster Monster, MobaJungleIntelligence Ai)> live)
+    private static List<MobaObjective> BuildObjectives(GameMap map, IReadOnlyList<(Monster Monster, MobaJungleIntelligence Ai)> live)
     {
         var result = new List<MobaObjective>();
         foreach (var (monster, ai) in live)
@@ -331,7 +331,7 @@ public static class MobaBotObjectives
             {
                 Kind = MobaObjectiveKind.Selupan,
                 Key = selupan.Count > 0 ? "Selupan" : "SelupanEggs",
-                Position = MobaLayout.NearestWalkable(x, y),
+                Position = MobaLayout.Of(map).NearestWalkable(x, y),
                 Main = main,
                 Extra = spiders,
                 Required = required,
@@ -413,7 +413,7 @@ public static class MobaBotObjectives
 
         var enemy = Enemy(team);
         var averageLevel = mine.Average(b => b.MobaLevel);
-        var ownNexus = MobaLayout.NexusOf(team);
+        var ownNexus = MobaLayout.Of(map).NexusOf(team);
         MobaObjective? best = null;
         var bestScore = double.MinValue;
         var bestContest = false;
@@ -436,7 +436,7 @@ public static class MobaBotObjectives
                 continue;
             }
 
-            if (map.Terrain?.AIgrid is { } grid && MobaNavigation.RegionOf(grid, objective.Position.X, objective.Position.Y) != MobaNavigation.RegionOf(grid, MobaMapVariant.CentreX, 128) && MobaLayout.IsWalkable(MobaMapVariant.CentreX, 128))
+            if (map.Terrain?.AIgrid is { } grid && MobaNavigation.RegionOf(grid, objective.Position.X, objective.Position.Y) != MobaNavigation.RegionOf(grid, MobaMapVariant.Of(map).CentreX, 128) && MobaLayout.Of(map).IsWalkable(MobaMapVariant.Of(map).CentreX, 128))
             {
                 continue;
             }
@@ -505,10 +505,10 @@ public static class MobaBotObjectives
         var grid = map.Terrain?.AIgrid;
         if (grid is null)
         {
-            return MobaLayout.NearestWalkable(ideal.X, ideal.Y);
+            return MobaLayout.Of(map).NearestWalkable(ideal.X, ideal.Y);
         }
 
-        var mid = MobaLayout.NearestWalkable(MobaMapVariant.CentreX, 128);
+        var mid = MobaLayout.Of(map).NearestWalkable(MobaMapVariant.Of(map).CentreX, 128);
         var main = MobaNavigation.RegionOf(grid, mid.X, mid.Y);
         Point? best = null;
         var bestDistance = double.MaxValue;
@@ -517,7 +517,7 @@ public static class MobaBotObjectives
             for (var dx = -16; dx <= 16; dx++)
             {
                 int x = ideal.X + dx, y = ideal.Y + dy;
-                if (x < 0 || y < 0 || x > 255 || y > 255 || !MobaLayout.IsWalkable(x, y) || MobaNavigation.RegionOf(grid, x, y) != main)
+                if (x < 0 || y < 0 || x > 255 || y > 255 || !MobaLayout.Of(map).IsWalkable(x, y) || MobaNavigation.RegionOf(grid, x, y) != main)
                 {
                     continue;
                 }
@@ -531,7 +531,7 @@ public static class MobaBotObjectives
             }
         }
 
-        return best ?? MobaLayout.NearestWalkable(ideal.X, ideal.Y);
+        return best ?? MobaLayout.Of(map).NearestWalkable(ideal.X, ideal.Y);
     }
 
     private static void Log(IReadOnlyList<MobaBotPlayer> bots, string message, params object?[] args)

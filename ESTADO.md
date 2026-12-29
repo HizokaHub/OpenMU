@@ -17,7 +17,7 @@
 
 **Conversación nueva: lee solo este archivo.** `GAMEDESIGN.md` pesa 1 MB: no leerlo entero, buscar (Grep) la parte que haga falta. Al terminar una tarea, actualizar este archivo (dejarlo corto: quitar lo que ya no sirva).
 
-> **Mapa nuevo del MOBA (2026-12-28):** Eclipse programado con interruptor (sin ver en el juego); el usuario quiere 200 (actual) y 201 (nuevo, solo GM) a la vez. Pasos al final de `docs/mapa100/PLAN.md`. Servidor en marcha en modo normal.
+> **Mapa nuevo del MOBA (2026-12-28):** 201 (Eclipse, solo GM, `/mobaeclipse`) programado junto al 200; subido, **sin instalar ni ver en el juego**. Falta, preguntando antes: actualización «MOBA: Eclipse arena», reiniciar y publicar cliente. Detalle al final de `docs/mapa100/PLAN.md`. Ojo: ninja no siempre recompila al cambiar un `.h` del cliente (tocar los `.cpp` que lo incluyen).
 
 ## Repositorios
 - Servidor MOBA: `openmu-aram`, rama `moba/f10-balance`.

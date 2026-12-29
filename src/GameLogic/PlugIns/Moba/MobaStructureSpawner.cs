@@ -204,7 +204,7 @@ public static class MobaStructureSpawner
         var count = 0;
 
         var middleOnly = MobaFormats.MiddleLaneOnly(MobaArena.Of(map).Format);
-        foreach (var spec in MobaLayout.Towers.Where(t => !middleOnly || t.Lane == MobaLayout.MidLane))
+        foreach (var spec in MobaLayout.Of(map).Towers.Where(t => !middleOnly || t.Lane == MobaLayout.MidLane))
         {
             var turret = await SpawnTurretAsync(map, gameContext, spec.Team, (spec.Position.X, spec.Position.Y), spec.Lane, spec.Tier).ConfigureAwait(false);
             if (turret is not null)
@@ -338,7 +338,7 @@ public static class MobaStructureSpawner
 
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            var nexusPosition = MobaLayout.NexusOf(team);
+            var nexusPosition = MobaLayout.Of(map).NexusOf(team);
             var nexus = await SpawnNexusAsync(map, gameContext, team, (nexusPosition.X, nexusPosition.Y)).ConfigureAwait(false);
             if (nexus is not null)
             {
@@ -444,7 +444,7 @@ public static class MobaStructureSpawner
     {
         var middleOnly = MobaFormats.MiddleLaneOnly(MobaArena.Of(map).Format);
         var count = 0;
-        foreach (var spec in MobaLayout.Inhibitors.Where(i => !middleOnly || i.Lane == MobaLayout.MidLane))
+        foreach (var spec in MobaLayout.Of(map).Inhibitors.Where(i => !middleOnly || i.Lane == MobaLayout.MidLane))
         {
             var entry = MobaInhibitors.Register(map, spec.Team, spec.Lane, spec.Position);
             if (entry.Monster is { IsAlive: true })

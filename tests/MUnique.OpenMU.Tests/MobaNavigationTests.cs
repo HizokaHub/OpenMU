@@ -32,7 +32,7 @@ public class MobaNavigationTests
 
         foreach (var (from, to) in cases)
         {
-            var path = MobaNavigation.FindPath(grid, from, to);
+            var path = MobaNavigation.FindPath(200, grid, from, to);
             Assert.That(path, Is.Not.Null, $"{from} -> {to}");
             for (var i = 0; i < path!.Count; i++)
             {

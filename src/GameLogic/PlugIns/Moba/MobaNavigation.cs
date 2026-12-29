@@ -1,4 +1,4 @@
-// <copyright file="MobaNavigation.cs" company="MUnique">
+﻿// <copyright file="MobaNavigation.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -25,11 +25,11 @@ public static class MobaNavigation
     /// <param name="from">The start cell.</param>
     /// <param name="to">The target cell (moved to the nearest walkable cell if it is a wall).</param>
     /// <returns>The cells from <paramref name="from"/> (included) to the target, or null if unreachable.</returns>
-    public static List<Point>? FindPath(byte[,] grid, Point from, Point to)
+    public static List<Point>? FindPath(int mapNumber, byte[,] grid, Point from, Point to)
     {
         if (grid[to.X, to.Y] == 0)
         {
-            to = MobaLayout.NearestWalkable(to.X, to.Y);
+            to = MobaLayout.Of(mapNumber).NearestWalkable(to.X, to.Y);
             if (grid[to.X, to.Y] == 0)
             {
                 return null;

@@ -1,4 +1,4 @@
-// <copyright file="MobaInhibitorTests.cs" company="MUnique">
+﻿// <copyright file="MobaInhibitorTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -83,7 +83,7 @@ public class MobaInhibitorTests
     [Test]
     public void InhibitorsStandBehindTheBaseTurrets()
     {
-        var inhibitors = MobaLayout.Inhibitors;
+        var inhibitors = MobaLayout.Of(200).Inhibitors;
         Assert.That(inhibitors.Count, Is.EqualTo(6));
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
@@ -92,11 +92,11 @@ public class MobaInhibitorTests
 
         foreach (var inhibitor in inhibitors)
         {
-            Assert.That(MobaLayout.IsWalkable(inhibitor.Position.X, inhibitor.Position.Y), Is.True, $"{inhibitor.Team} lane {inhibitor.Lane}");
-            var baseTurret = MobaLayout.Towers.Single(t => t.Team == inhibitor.Team && t.Lane == inhibitor.Lane && t.Tier == 2);
+            Assert.That(MobaLayout.Of(200).IsWalkable(inhibitor.Position.X, inhibitor.Position.Y), Is.True, $"{inhibitor.Team} lane {inhibitor.Lane}");
+            var baseTurret = MobaLayout.Of(200).Towers.Single(t => t.Team == inhibitor.Team && t.Lane == inhibitor.Lane && t.Tier == 2);
             var distanceToTurret = Math.Sqrt(Math.Pow(baseTurret.Position.X - inhibitor.Position.X, 2) + Math.Pow(baseTurret.Position.Y - inhibitor.Position.Y, 2));
             Assert.That(distanceToTurret, Is.InRange(4.0, 14.0), $"{inhibitor.Team} lane {inhibitor.Lane} is {distanceToTurret:0.0} tiles from its base turret");
-            var nexus = MobaLayout.NexusOf(inhibitor.Team);
+            var nexus = MobaLayout.Of(200).NexusOf(inhibitor.Team);
             var distanceToNexus = Math.Sqrt(Math.Pow(nexus.X - inhibitor.Position.X, 2) + Math.Pow(nexus.Y - inhibitor.Position.Y, 2));
             var turretToNexus = Math.Sqrt(Math.Pow(nexus.X - baseTurret.Position.X, 2) + Math.Pow(nexus.Y - baseTurret.Position.Y, 2));
             Assert.That(distanceToNexus, Is.LessThan(turretToNexus), $"{inhibitor.Team} lane {inhibitor.Lane}: the inhibitor must be closer to its nexus than the base turret");

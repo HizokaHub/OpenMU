@@ -1,4 +1,4 @@
-// <copyright file="MobaDummyChatCommandPlugIn.cs" company="MUnique">
+﻿// <copyright file="MobaDummyChatCommandPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -65,7 +65,7 @@ public class MobaDummyChatCommandPlugIn : ChatCommandPlugInBase<MobaDummyChatCom
         for (var i = 0; i < count; i++)
         {
             var name = $"dummy{i}";
-            var clone = await MobaCloneFactory.BuildForClassAsync(player, characterClass, name).ConfigureAwait(false);
+            var clone = await MobaCloneFactory.BuildForClassAsync(player, characterClass, name, mapNumber: MobaMapVariant.Of(player.CurrentMap).Number).ConfigureAwait(false);
             var account = player.PersistenceContext.CreateNew<Account>();
             account.LoginName = $"#dummy_{name}_{(DateTime.UtcNow.Ticks / 10000) % 100000}";
 

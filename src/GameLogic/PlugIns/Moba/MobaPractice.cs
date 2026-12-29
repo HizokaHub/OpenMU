@@ -1,4 +1,4 @@
-// <copyright file="MobaPractice.cs" company="MUnique">
+﻿// <copyright file="MobaPractice.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -210,7 +210,7 @@ public static class MobaPractice
             }
 
             var rivalTeam = MobaTeams.GetTeam(player) == MobaTeam.Red ? MobaTeam.Blue : MobaTeam.Red;
-            var at = MobaLayout.NearestWalkable(Math.Min(250, player.Position.X + (still ? 2 : 6)), player.Position.Y);
+            var at = MobaLayout.Of(player.CurrentMap).NearestWalkable(Math.Min(250, player.Position.X + (still ? 2 : 6)), player.Position.Y);
             _carrier ??= new MobaBotPlayer(player.GameContext, MobaTeam.Blue, isDummy: true);
             rival = await MobaSkillProbe.SpawnAsync(_carrier, classNumber, $"pr{DateTime.UtcNow.Ticks / 10000 % 100000}", rivalTeam, at, 1, dummy: false, duel: true).ConfigureAwait(false);
             if (rival is null)

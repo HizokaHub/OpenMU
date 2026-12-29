@@ -1,4 +1,4 @@
-// <copyright file="MobaShop.cs" company="MUnique">
+﻿// <copyright file="MobaShop.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -76,9 +76,7 @@ public static class MobaShop
         [3] = 1_500, [6] = 1_500, [37] = 1_500, [40] = 1_500,
     };
 
-    private static (byte X, byte Y) BlueVendorPos => (MobaLayout.ShopOf(MobaTeam.Blue).X, MobaLayout.ShopOf(MobaTeam.Blue).Y);
-    private static (byte X, byte Y) RedVendorPos => (MobaLayout.ShopOf(MobaTeam.Red).X, MobaLayout.ShopOf(MobaTeam.Red).Y);
-
+    
     private static readonly ConcurrentDictionary<GameMap, List<NonPlayerCharacter>> VendorsByMap = new();
     private static readonly ConditionalWeakTable<Player, ShopView> Views = new();
     private static readonly object TierPriceLock = new();
@@ -102,7 +100,7 @@ public static class MobaShop
             return;
         }
 
-        foreach (var position in new[] { BlueVendorPos, RedVendorPos })
+        foreach (var position in new[] { MobaLayout.Of(map).ShopOf(MobaTeam.Blue), MobaLayout.Of(map).ShopOf(MobaTeam.Red) })
         {
             var area = new MonsterSpawnArea
             {
@@ -393,11 +391,10 @@ public static class MobaShop
     /// <summary>Gets the point next to the team's vendor, where its champions recall to.</summary>
     /// <param name="team">The team.</param>
     /// <returns>The vendor position, or <see langword="null"/> without a team.</returns>
-    internal static MUnique.OpenMU.Pathfinding.Point? VendorPositionOf(MobaTeam team)
+    internal static MUnique.OpenMU.Pathfinding.Point? VendorPositionOf(GameMap? map, MobaTeam team)
         => team switch
         {
-            MobaTeam.Blue => new MUnique.OpenMU.Pathfinding.Point(BlueVendorPos.X, BlueVendorPos.Y),
-            MobaTeam.Red => new MUnique.OpenMU.Pathfinding.Point(RedVendorPos.X, RedVendorPos.Y),
+            MobaTeam.Blue or MobaTeam.Red => MobaLayout.Of(map).ShopOf(team),
             _ => null,
         };
 

@@ -1,4 +1,4 @@
-// <copyright file="MobaGhostPlayer.cs" company="MUnique">
+﻿// <copyright file="MobaGhostPlayer.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -57,7 +57,7 @@ public sealed class MobaGhostPlayer : OfflinePlayer
             || player is OfflinePlayer
             || player.Account is not { } account
             || player.SelectedCharacter is not { } clone
-            || player.CurrentMap?.MapId != MobaCloneFactory.ArenaMapNumber
+            || !MobaMapVariant.IsArena(player.CurrentMap?.MapId ?? 0)
             || !MobaMatchRegistry.TryGetState(account.GetId(), out var state)
             || state is null
             || !ReferenceEquals(state, player.MobaState))
@@ -107,8 +107,8 @@ public sealed class MobaGhostPlayer : OfflinePlayer
                 await Task.Delay(MobaRespawn.FullDelayOf(handover.State, MobaArena.Of(arenaMap))).ConfigureAwait(false);
 
                 // It respawns at its base, not where it died.
-                var shop = MobaLayout.ShopOf(handover.State.Team);
-                var baseSpot = MobaLayout.NearestWalkable(shop.X, shop.Y);
+                var shop = MobaLayout.Of(handover.Arena).ShopOf(handover.State.Team);
+                var baseSpot = MobaLayout.Of(handover.Arena).NearestWalkable(shop.X, shop.Y);
                 handover.CloneCharacter.PositionX = (byte)baseSpot.X;
                 handover.CloneCharacter.PositionY = (byte)baseSpot.Y;
             }

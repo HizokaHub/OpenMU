@@ -1,4 +1,4 @@
-// <copyright file="MobaJungleFormation.cs" company="MUnique">
+﻿// <copyright file="MobaJungleFormation.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -46,9 +46,9 @@ public static class MobaJungleFormation
     /// <param name="x">The x coordinate of the spot.</param>
     /// <param name="y">The y coordinate of the spot.</param>
     /// <returns>The unit vector.</returns>
-    public static (double X, double Y) FacingAt(double x, double y)
+    public static (double X, double Y) FacingAt(int mapNumber, double x, double y)
     {
-        if (MobaMapVariant.IsEclipse)
+        if (mapNumber == MobaMapVariant.EclipseNumber)
         {
             var (cx, cy) = (128.0 - x, 128.0 - y);
             var size = Math.Sqrt((cx * cx) + (cy * cy));
@@ -86,13 +86,14 @@ public static class MobaJungleFormation
     }
 
     /// <summary>Calculates the slots of the monsters of a spot.</summary>
+    /// <param name="mapNumber">The map number of the arena.</param>
     /// <param name="centerX">The x coordinate of the spot.</param>
     /// <param name="centerY">The y coordinate of the spot.</param>
     /// <param name="sizes">The size class of every monster (1 smallest). The result has the same order.</param>
     /// <returns>One slot per monster.</returns>
-    public static IReadOnlyList<Slot> Layout(int centerX, int centerY, IReadOnlyList<int> sizes)
+    public static IReadOnlyList<Slot> Layout(int mapNumber, int centerX, int centerY, IReadOnlyList<int> sizes)
     {
-        var (fx, fy) = FacingAt(centerX, centerY);
+        var (fx, fy) = FacingAt(mapNumber, centerX, centerY);
         var (px, py) = (-fy, fx);
         var direction = DirectionOf(fx, fy);
 
@@ -106,7 +107,7 @@ public static class MobaJungleFormation
             }
         }
 
-        var reachable = ReachableCells(centerX, centerY);
+        var reachable = ReachableCells(mapNumber, centerX, centerY);
         var used = new HashSet<(int, int)>();
         var result = new Slot[sizes.Count];
         for (var r = 0; r < rows.Count; r++)
@@ -150,9 +151,10 @@ public static class MobaJungleFormation
     }
 
     /// <summary>The walkable cells connected to the spot within <see cref="SearchRadius"/> (a wall between two areas is never crossed).</summary>
-    private static List<(int X, int Y)> ReachableCells(int centerX, int centerY)
+    private static List<(int X, int Y)> ReachableCells(int mapNumber, int centerX, int centerY)
     {
-        var start = MobaLayout.NearestWalkable(centerX, centerY);
+        var layout = MobaLayout.Of(mapNumber);
+        var start = layout.NearestWalkable(centerX, centerY);
         var seen = new HashSet<(int, int)> { (start.X, start.Y) };
         var queue = new Queue<(int X, int Y)>();
         queue.Enqueue((start.X, start.Y));
@@ -168,13 +170,13 @@ public static class MobaJungleFormation
                     int nx = cx + dx, ny = cy + dy;
                     if ((dx == 0 && dy == 0)
                         || Math.Max(Math.Abs(nx - centerX), Math.Abs(ny - centerY)) > SearchRadius
-                        || !MobaLayout.IsWalkable(nx, ny))
+                        || !layout.IsWalkable(nx, ny))
                     {
                         continue;
                     }
 
                     // No squeezing through a diagonal between two walls.
-                    if (dx != 0 && dy != 0 && !MobaLayout.IsWalkable(cx + dx, cy) && !MobaLayout.IsWalkable(cx, cy + dy))
+                    if (dx != 0 && dy != 0 && !layout.IsWalkable(cx + dx, cy) && !layout.IsWalkable(cx, cy + dy))
                     {
                         continue;
                     }

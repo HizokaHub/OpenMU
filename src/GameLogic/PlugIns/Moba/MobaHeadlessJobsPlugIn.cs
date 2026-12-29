@@ -1,4 +1,4 @@
-// <copyright file="MobaHeadlessJobsPlugIn.cs" company="MUnique">
+﻿// <copyright file="MobaHeadlessJobsPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -141,7 +141,7 @@ public class MobaHeadlessJobsPlugIn : IPeriodicTaskPlugIn
 
         // the same way the duels make their duelists: a bot which never starts lends its persistence context to build the one which enters the world
         var carrier = new MobaBotPlayer(gameContext, MobaTeam.Blue, isDummy: true);
-        var spot = MobaLayout.NearestWalkable(MobaLayout.ShopOf(MobaTeam.Blue).X, MobaLayout.ShopOf(MobaTeam.Blue).Y);
+        var spot = MobaLayout.Of(arena).NearestWalkable(MobaLayout.Of(arena).ShopOf(MobaTeam.Blue).X, MobaLayout.Of(arena).ShopOf(MobaTeam.Blue).Y);
         var host = await MobaSkillProbe.SpawnAsync(carrier, MobaDuel.MainClasses[0], "dHost", MobaTeam.Blue, new Point((byte)spot.X, (byte)spot.Y), 1).ConfigureAwait(false)
             ?? throw new InvalidOperationException("no se pudo crear el anfitrión de los duelos");
         await host.BecomeHostAsync().ConfigureAwait(false);

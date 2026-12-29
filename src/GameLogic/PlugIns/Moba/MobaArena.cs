@@ -1,4 +1,4 @@
-// <copyright file="MobaArena.cs" company="MUnique">
+﻿// <copyright file="MobaArena.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -58,6 +58,9 @@ public sealed class MobaArena
 
     /// <summary>Gets the map the match is played on (<see langword="null"/> for the detached stand-in).</summary>
     public GameMap? Map { get; }
+
+    /// <summary>Gets the map number of the arena (the current arena without a map).</summary>
+    public ushort MapNumber => MobaMapVariant.Of(this.Map).Number;
 
     /// <summary>Gets or sets the UTC instant the countdown before the match ends (<see cref="DateTime.MinValue"/> when there is none).</summary>
     public DateTime PreMatchUntilUtc { get; set; } = DateTime.MinValue;

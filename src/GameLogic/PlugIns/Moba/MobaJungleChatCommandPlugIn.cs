@@ -1,4 +1,4 @@
-// <copyright file="MobaJungleChatCommandPlugIn.cs" company="MUnique">
+﻿// <copyright file="MobaJungleChatCommandPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -45,22 +45,22 @@ public class MobaJungleChatCommandPlugIn : ChatCommandPlugInBase<MobaJungleChatC
 
         if (what == "selupan")
         {
-            var nest = MobaLayout.NearestWalkable(MobaSelupanEvent.SelupanSpot.X + 4, MobaSelupanEvent.SelupanSpot.Y + 4);
+            var nest = MobaLayout.Of(map).NearestWalkable(MobaSelupanEvent.SelupanSpot.X + 4, MobaSelupanEvent.SelupanSpot.Y + 4);
             await player.MoveAsync(nest).ConfigureAwait(false);
             return;
         }
 
-        if (int.TryParse(what, out var number) && number >= 1 && number <= MobaJungle.Spots.Count)
+        if (int.TryParse(what, out var number) && number >= 1 && number <= MobaJungle.SpotsOf(map.MapId).Count)
         {
-            var spot = MobaJungle.Spots[number - 1];
-            var (fx, fy) = MobaJungleFormation.FacingAt(spot.X, spot.Y);
-            var front = MobaLayout.NearestWalkable(spot.X + (fx * 6), spot.Y + (fy * 6));
+            var spot = MobaJungle.SpotsOf(map.MapId)[number - 1];
+            var (fx, fy) = MobaJungleFormation.FacingAt(map.MapId, spot.X, spot.Y);
+            var front = MobaLayout.Of(map).NearestWalkable(spot.X + (fx * 6), spot.Y + (fy * 6));
             await player.MoveAsync(front).ConfigureAwait(false);
             await player.ShowBlueMessageAsync($"[jungla] {number}: {spot.Name} en ({spot.X},{spot.Y}).").ConfigureAwait(false);
             return;
         }
 
-        var lines = MobaJungle.Spots.Select((s, i) => $"{i + 1}={s.Name}").ToList();
+        var lines = MobaJungle.SpotsOf(map.MapId).Select((s, i) => $"{i + 1}={s.Name}").ToList();
         for (var i = 0; i < lines.Count; i += 4)
         {
             await player.ShowBlueMessageAsync("[jungla] " + string.Join("  ", lines.Skip(i).Take(4))).ConfigureAwait(false);

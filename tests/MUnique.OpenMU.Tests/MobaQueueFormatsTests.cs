@@ -1,4 +1,4 @@
-// <copyright file="MobaQueueFormatsTests.cs" company="MUnique">
+﻿// <copyright file="MobaQueueFormatsTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -169,12 +169,12 @@ public class MobaQueueFormatsTests
     [Test]
     public void OnlyMiddleLaneFormatsHaveWalls()
     {
-        Assert.That(MobaLaneWalls.RectsFor(MobaFormat.Classic), Is.Empty);
-        Assert.That(MobaLaneWalls.RectsFor(MobaFormat.Trio), Is.Empty);
+        Assert.That(MobaLaneWalls.RectsFor(200, MobaFormat.Classic), Is.Empty);
+        Assert.That(MobaLaneWalls.RectsFor(200, MobaFormat.Trio), Is.Empty);
 
-        var rects = MobaLaneWalls.RectsFor(MobaFormat.Duel);
+        var rects = MobaLaneWalls.RectsFor(200, MobaFormat.Duel);
         Assert.That(rects, Has.Count.EqualTo(4));
-        Assert.That(MobaLaneWalls.RectsFor(MobaFormat.Aram), Is.EqualTo(rects));
+        Assert.That(MobaLaneWalls.RectsFor(200, MobaFormat.Aram), Is.EqualTo(rects));
         Assert.That(rects[0], Is.EqualTo(new MobaWallRect(104, 3, 2, 250)));
         Assert.That(rects[1], Is.EqualTo(new MobaWallRect(131, 3, 2, 250)));
     }
@@ -185,25 +185,25 @@ public class MobaQueueFormatsTests
     [Test]
     public void WallsEncloseTheCorridor()
     {
-        Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, 104, 100), Is.True);
-        Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, 132, 100), Is.True);
-        Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, 118, 3), Is.True);
-        Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, 118, 252), Is.True);
-        Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, 118, 100), Is.False);
-        Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, 103, 100), Is.False);
-        Assert.That(MobaLaneWalls.IsWall(MobaFormat.Classic, 104, 100), Is.False);
+        Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, 104, 100), Is.True);
+        Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, 132, 100), Is.True);
+        Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, 118, 3), Is.True);
+        Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, 118, 252), Is.True);
+        Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, 118, 100), Is.False);
+        Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, 103, 100), Is.False);
+        Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Classic, 104, 100), Is.False);
 
         // No gap: every column of the corridor's width is covered at both ends, every row at both sides.
         for (var x = 104; x <= 132; x++)
         {
-            Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, x, 4), Is.True, $"top, x={x}");
-            Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, x, 251), Is.True, $"bottom, x={x}");
+            Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, x, 4), Is.True, $"top, x={x}");
+            Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, x, 251), Is.True, $"bottom, x={x}");
         }
 
         for (var y = 3; y <= 252; y++)
         {
-            Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, 105, y), Is.True, $"left, y={y}");
-            Assert.That(MobaLaneWalls.IsWall(MobaFormat.Duel, 131, y), Is.True, $"right, y={y}");
+            Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, 105, y), Is.True, $"left, y={y}");
+            Assert.That(MobaLaneWalls.IsWall(200, MobaFormat.Duel, 131, y), Is.True, $"right, y={y}");
         }
     }
 

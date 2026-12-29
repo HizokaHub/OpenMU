@@ -1,4 +1,4 @@
-// <copyright file="MobaStressChatCommandPlugIn.cs" company="MUnique">
+﻿// <copyright file="MobaStressChatCommandPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -62,7 +62,7 @@ public class MobaStressChatCommandPlugIn : IChatCommandPlugIn
                 return;
         }
 
-        if (player.CurrentMap is not { } map || map.MapId != MobaCloneFactory.ArenaMapNumber)
+        if (player.CurrentMap is not { } map || !MobaMapVariant.IsArena(map.MapId))
         {
             await Tell(player, "Solo en el mapa MOBA (200). Entra con /moba.").ConfigureAwait(false);
             return;

@@ -1,4 +1,4 @@
-// <copyright file="MobaMatchTickPlugIn.cs" company="MUnique">
+﻿// <copyright file="MobaMatchTickPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -56,7 +56,7 @@ public class MobaMatchTickPlugIn : IPeriodicTaskPlugIn
         // The arena terrain is a copy of Crywolf, which carries a big safezone; on
         // safezone tiles PvP is blocked (champions can't damage each other). A MOBA
         // arena has no safe tiles - strip the flag from every arena map (copies included) once it is live.
-        var arenaMaps = (await gameContext.GetMapsAsync().ConfigureAwait(false)).Where(m => m.MapId == MobaCloneFactory.ArenaMapNumber).ToList();
+        var arenaMaps = (await gameContext.GetMapsAsync().ConfigureAwait(false)).Where(m => MobaMapVariant.IsArena(m.MapId)).ToList();
         foreach (var arenaMap in arenaMaps)
         {
             MobaArenaBoot.ClearSafezone(arenaMap);

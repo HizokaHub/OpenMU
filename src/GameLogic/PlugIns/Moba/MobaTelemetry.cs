@@ -674,8 +674,8 @@ public static class MobaTelemetry
             var now = DateTime.UtcNow;
             foreach (var lane in Enumerable.Range(0, MobaLayout.LaneCount))
             {
-                var inLane = creeps.Where(m => MobaLayout.NearestLane(m.Position.X, m.Position.Y) == lane).ToList();
-                var waypoints = MobaLayout.Lanes[lane].Waypoints;
+                var inLane = creeps.Where(m => MobaLayout.Of(map).NearestLane(m.Position.X, m.Position.Y) == lane).ToList();
+                var waypoints = MobaLayout.Of(map).Lanes[lane].Waypoints;
                 var length = MobaLayout.LengthOf(waypoints);
                 var histogram = new int[10];
                 var still = 0;
@@ -698,7 +698,7 @@ public static class MobaTelemetry
                     "[MOBA-WAVE] t={T}s {Team} lane={Lane} creeps={Count} sameTile={Still} arcTenths=[{Histogram}]",
                     elapsed,
                     team,
-                    MobaLayout.Lanes[lane].Name,
+                    MobaLayout.Of(map).Lanes[lane].Name,
                     inLane.Count,
                     still,
                     string.Join(' ', histogram));

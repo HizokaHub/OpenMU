@@ -983,7 +983,7 @@ public static class MobaDuel
                     continue;
                 }
 
-                var laneDistance = MobaLayout.Lanes.Min(l => MobaLayout.DistanceToPolyline(l.Waypoints, x, y));
+                var laneDistance = MobaLayout.Of(map).Lanes.Min(l => MobaLayout.DistanceToPolyline(l.Waypoints, x, y));
                 candidates.Add((new Point((byte)x, (byte)y), laneDistance));
             }
         }

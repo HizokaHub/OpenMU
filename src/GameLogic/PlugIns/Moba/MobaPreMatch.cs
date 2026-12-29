@@ -1,4 +1,4 @@
-// <copyright file="MobaPreMatch.cs" company="MUnique">
+﻿// <copyright file="MobaPreMatch.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -61,7 +61,7 @@ public static class MobaPreMatch
     /// </summary>
     /// <param name="team">The team.</param>
     /// <returns>The centre.</returns>
-    public static Point BaseCenterOf(MobaTeam team) => MobaLayout.NearestWalkable(MobaLayout.ShopOf(team).X, MobaLayout.ShopOf(team).Y);
+    public static Point BaseCenterOf(int mapNumber, MobaTeam team) => MobaLayout.Of(mapNumber).NearestWalkable(MobaLayout.Of(mapNumber).ShopOf(team).X, MobaLayout.Of(mapNumber).ShopOf(team).Y);
 
     /// <summary>Radius, in tiles, of the five-pointed star on which the champions of a team wait (inside the 4.75 tiles of the green zone).</summary>
     public const double StarRadius = 3.4;
@@ -76,9 +76,9 @@ public static class MobaPreMatch
     /// <param name="team">The team.</param>
     /// <param name="index">The champion's number inside its team (0 based).</param>
     /// <returns>A walkable tile.</returns>
-    public static Point StarSlot(MobaTeam team, int index)
+    public static Point StarSlot(int mapNumber, MobaTeam team, int index)
     {
-        var shop = MobaLayout.ShopOf(team);
+        var shop = MobaLayout.Of(mapNumber).ShopOf(team);
         var facing = team == MobaTeam.Red ? -1.0 : 1.0;   // blue is in the north and faces +Y, red the other way
         double angle;
         double radius;
@@ -96,7 +96,7 @@ public static class MobaPreMatch
         // Angle 0 points to the enemy (dy = facing).
         var dx = Math.Sin(angle) * radius;
         var dy = Math.Cos(angle) * radius * facing;
-        return MobaLayout.NearestWalkable(shop.X + dx, shop.Y + dy);
+        return MobaLayout.Of(mapNumber).NearestWalkable(shop.X + dx, shop.Y + dy);
     }
 
     /// <summary>
@@ -110,7 +110,7 @@ public static class MobaPreMatch
         arena.PreMatchUntilUtc = DateTime.UtcNow.AddSeconds(CountdownSeconds);
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            foreach (var tile in BarrierTiles(BaseCenterOf(team), (x, y) => map.Terrain.WalkMap[x, y]))
+            foreach (var tile in BarrierTiles(BaseCenterOf(map.MapId, team), (x, y) => map.Terrain.WalkMap[x, y]))
             {
                 map.Terrain.WalkMap[tile.X, tile.Y] = false;
                 map.Terrain.UpdateAiGridValue(tile.X, tile.Y);
@@ -130,7 +130,7 @@ public static class MobaPreMatch
         var arena = MobaArena.Of(map);
         foreach (var tile in arena.BarrierTiles)
         {
-            if (MobaLaneWalls.IsWall(arena.Format, tile.X, tile.Y))
+            if (MobaLaneWalls.IsWall(arena.MapNumber, arena.Format, tile.X, tile.Y))
             {
                 continue; // The countdown ring crosses a lane wall: that tile stays a wall.
             }
@@ -188,8 +188,8 @@ public static class MobaPreMatch
     /// <summary>Tells the champions of the arena the state of the barrier (repeated every second while it is up: the client drops it when the news stop).</summary>
     private static async ValueTask SendBarrierAsync(GameMap map, IGameContext gameContext, bool active)
     {
-        var blue = BaseCenterOf(MobaTeam.Blue);
-        var red = BaseCenterOf(MobaTeam.Red);
+        var blue = BaseCenterOf(map.MapId, MobaTeam.Blue);
+        var red = BaseCenterOf(map.MapId, MobaTeam.Red);
         foreach (var player in (await gameContext.GetPlayersAsync().ConfigureAwait(false)).Where(p => p.IsMobaClone && ReferenceEquals(p.CurrentMap, map)))
         {
             await player.InvokeViewPlugInAsync<Views.Moba.IMobaBarrierPlugIn>(p => p.ShowBarrierAsync(active, (byte)BarrierRadius, blue, red)).ConfigureAwait(false);

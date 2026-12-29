@@ -1,4 +1,4 @@
-// <copyright file="MobaCreepPathReport.cs" company="MUnique">
+﻿// <copyright file="MobaCreepPathReport.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -23,8 +23,8 @@ public class MobaCreepPathReport
         var data = new
         {
             paths = new[] { MobaTeam.Blue, MobaTeam.Red }.SelectMany(team => Enumerable.Range(0, MobaLayout.LaneCount)
-                .Select(lane => new { team = team.ToString(), lane, points = MobaLayout.WaypointsFor(team, lane).Select(p => new[] { (int)p.X, (int)p.Y }).ToArray() })).ToArray(),
-            towers = MobaLayout.Towers.Select(t => new { team = t.Team.ToString(), t.Lane, t.Tier, x = (int)t.Position.X, y = (int)t.Position.Y }).ToArray(),
+                .Select(lane => new { team = team.ToString(), lane, points = MobaLayout.Of(200).WaypointsFor(team, lane).Select(p => new[] { (int)p.X, (int)p.Y }).ToArray() })).ToArray(),
+            towers = MobaLayout.Of(200).Towers.Select(t => new { team = t.Team.ToString(), t.Lane, t.Tier, x = (int)t.Position.X, y = (int)t.Position.Y }).ToArray(),
         };
         File.WriteAllText(Path.Combine(Path.GetTempPath(), "moba-creep-path.json"), JsonSerializer.Serialize(data));
     }

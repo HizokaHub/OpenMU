@@ -1,4 +1,4 @@
-// <copyright file="MobaSelupanEvent.cs" company="MUnique">
+﻿// <copyright file="MobaSelupanEvent.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -95,8 +95,8 @@ public static class MobaSelupanEvent
     private static async ValueTask<bool> SpawnEggAsync(GameMap map, IGameContext gameContext, EventState state, int index)
     {
         var (x, y) = EggSpots[index];
-        var (fx, fy) = MobaJungleFormation.FacingAt(x, y);
-        var cell = MobaLayout.NearestWalkable(x, y);
+        var (fx, fy) = MobaJungleFormation.FacingAt(map.MapId, x, y);
+        var cell = MobaLayout.Of(map).NearestWalkable(x, y);
         var slot = new MobaJungleFormation.Slot(cell.X, cell.Y, 0, MobaJungleFormation.DirectionOf(fx, fy));
         var egg = await MobaJungle.SpawnMonsterAsync(
             map,
@@ -169,7 +169,7 @@ public static class MobaSelupanEvent
         var group = new MobaJungleGroup();
         for (var i = 0; i < count; i++)
         {
-            var cell = MobaLayout.NearestWalkable(x + Random.Shared.Next(-1, 2), y + Random.Shared.Next(-1, 2));
+            var cell = MobaLayout.Of(map).NearestWalkable(x + Random.Shared.Next(-1, 2), y + Random.Shared.Next(-1, 2));
             var slot = new MobaJungleFormation.Slot(cell.X, cell.Y, 0, MobaJungleFormation.DirectionOf(0, 1));
             var spider = await MobaJungle.SpawnMonsterAsync(map, gameContext, MobaJungle.Kind.Spider, slot, group, cell, null).ConfigureAwait(false);
             if (spider is not null)
@@ -189,8 +189,8 @@ public static class MobaSelupanEvent
 
     private static async ValueTask SpawnSelupanAsync(GameMap map, IGameContext gameContext, EventState state, IAttackable? killer)
     {
-        var cell = MobaLayout.NearestWalkable(SelupanSpot.X, SelupanSpot.Y);
-        var (fx, fy) = MobaJungleFormation.FacingAt(SelupanSpot.X, SelupanSpot.Y);
+        var cell = MobaLayout.Of(map).NearestWalkable(SelupanSpot.X, SelupanSpot.Y);
+        var (fx, fy) = MobaJungleFormation.FacingAt(map.MapId, SelupanSpot.X, SelupanSpot.Y);
         var slot = new MobaJungleFormation.Slot(cell.X, cell.Y, 0, MobaJungleFormation.DirectionOf(fx, fy));
         var group = new MobaJungleGroup();
         var selupan = await MobaJungle.SpawnMonsterAsync(

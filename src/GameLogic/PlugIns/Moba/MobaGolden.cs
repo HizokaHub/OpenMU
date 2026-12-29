@@ -1,4 +1,4 @@
-// <copyright file="MobaGolden.cs" company="MUnique">
+﻿// <copyright file="MobaGolden.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -100,10 +100,14 @@ public static class MobaGolden
     public static readonly Spec Goblin = new("Golden Goblin", 78, Tier.Small, "Golden Goblin");
 
     /// <summary>Where the dragon of the blue half stands (where Kundun stood).</summary>
-    public static readonly Point BlueDragonSpot = MobaMapVariant.IsEclipse ? new(78, 106) : new(59, 114);
+    /// <param name="mapNumber">The map number of the arena.</param>
+    /// <returns>The spot.</returns>
+    public static Point BlueDragonSpot(int mapNumber) => mapNumber == MobaMapVariant.EclipseNumber ? new(78, 106) : new(59, 114);
 
     /// <summary>Where the dragon of the red half stands (where Selupan stood).</summary>
-    public static readonly Point RedDragonSpot = MobaMapVariant.IsEclipse ? new(178, 149) : new(175, 140);
+    /// <param name="mapNumber">The map number of the arena.</param>
+    /// <returns>The spot.</returns>
+    public static Point RedDragonSpot(int mapNumber) => mapNumber == MobaMapVariant.EclipseNumber ? new(178, 149) : new(175, 140);
 
     private static readonly Spec[] SmallSpecs =
     {
@@ -266,8 +270,8 @@ public static class MobaGolden
         var result = new List<(MobaTeam, Point, byte, bool)>();
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            var center = MobaLayout.NexusOf(team);
-            var radius = CityRadiusOf(team);
+            var center = MobaLayout.Of(map).NexusOf(team);
+            var radius = CityRadiusOf(map.MapId, team);
             result.Add((team, center, (byte)Math.Min(radius, 255), live.Any(m => m.Position.EuclideanDistanceTo(center) <= radius)));
         }
 
@@ -277,11 +281,11 @@ public static class MobaGolden
     /// <summary>The radius of the city of a team: the distance from its nexus to the farthest of the base turrets of its three lanes.</summary>
     /// <param name="team">The team.</param>
     /// <returns>The radius in tiles.</returns>
-    public static int CityRadiusOf(MobaTeam team)
+    public static int CityRadiusOf(int mapNumber, MobaTeam team)
     {
-        var nexus = MobaLayout.NexusOf(team);
+        var nexus = MobaLayout.Of(mapNumber).NexusOf(team);
         var radius = 0.0;
-        foreach (var lane in MobaLayout.Towers.Where(t => t.Team == team && t.Tier == 2).GroupBy(t => t.Lane))
+        foreach (var lane in MobaLayout.Of(mapNumber).Towers.Where(t => t.Team == team && t.Tier == 2).GroupBy(t => t.Lane))
         {
             radius = Math.Max(radius, lane.Min(t => t.Position.EuclideanDistanceTo(nexus)));
         }
@@ -672,7 +676,7 @@ public static class MobaGolden
         var budget = GoblinBudgetFor((await ChampionsOfAsync(map, gameContext).ConfigureAwait(false)).Count);
 
         // 1. Clusters of goblins where the jungle camps were.
-        var spots = MobaJungle.Spots.ToList();
+        var spots = MobaJungle.SpotsOf(map.MapId).ToList();
         var perSpot = Math.Max(1, (int)Math.Round(budget * SpotShare / Math.Max(1, spots.Count)));
         var spotIndex = 0;
         foreach (var spot in spots)
@@ -682,12 +686,12 @@ public static class MobaGolden
             {
                 var angle = (Math.PI * 2 * i / perSpot) + (spotIndex * 0.7);
                 var radius = ClusterRadius - 1 + (i % 2);
-                await Add(Goblin, MobaLayout.NearestWalkable(spot.X + (Math.Cos(angle) * radius), spot.Y + (Math.Sin(angle) * radius)), Direction.South, true, null).ConfigureAwait(false);
+                await Add(Goblin, MobaLayout.Of(map).NearestWalkable(spot.X + (Math.Cos(angle) * radius), spot.Y + (Math.Sin(angle) * radius)), Direction.South, true, null).ConfigureAwait(false);
             }
         }
 
         // 2. One Great Golden Dragon in each half.
-        foreach (var spot in new[] { BlueDragonSpot, RedDragonSpot })
+        foreach (var spot in new[] { BlueDragonSpot(map.MapId), RedDragonSpot(map.MapId) })
         {
             await Add(GreatDragon, spot, Direction.South, true, null).ConfigureAwait(false);
         }
@@ -697,9 +701,9 @@ public static class MobaGolden
         var placed = new List<Point>();
         for (var attempt = 0; attempt < 400 && placed.Count < YoungDragonCount; attempt++)
         {
-            var candidate = MobaLayout.NearestWalkable(rng.Next(24, 232), rng.Next(40, 216));
-            if (candidate.EuclideanDistanceTo(MobaLayout.NexusOf(MobaTeam.Blue)) < 50
-                || candidate.EuclideanDistanceTo(MobaLayout.NexusOf(MobaTeam.Red)) < 50
+            var candidate = MobaLayout.Of(map).NearestWalkable(rng.Next(24, 232), rng.Next(40, 216));
+            if (candidate.EuclideanDistanceTo(MobaLayout.Of(map).NexusOf(MobaTeam.Blue)) < 50
+                || candidate.EuclideanDistanceTo(MobaLayout.Of(map).NexusOf(MobaTeam.Red)) < 50
                 || placed.Any(p => p.EuclideanDistanceTo(candidate) < 25))
             {
                 continue;
@@ -716,8 +720,8 @@ public static class MobaGolden
         var perGroup = Math.Max(2, (int)Math.Round(budget * LaneShare / Math.Max(1, lanes.Count * GroupsPerLane)));
         foreach (var lane in lanes)
         {
-            var towardsRed = MobaLayout.WaypointsFor(MobaTeam.Blue, lane);
-            var towardsBlue = MobaLayout.WaypointsFor(MobaTeam.Red, lane);
+            var towardsRed = MobaLayout.Of(map).WaypointsFor(MobaTeam.Blue, lane);
+            var towardsBlue = MobaLayout.Of(map).WaypointsFor(MobaTeam.Red, lane);
             var length = MobaLayout.LengthOf(towardsRed);
             for (var group = 0; group < GroupsPerLane; group++)
             {
@@ -735,7 +739,7 @@ public static class MobaGolden
                 for (var i = 0; i < perGroup; i++)
                 {
                     var angle = (Math.PI * 2 * i / perGroup) + group;
-                    var start = MobaLayout.NearestWalkable(cx + (Math.Cos(angle) * 2.5), cy + (Math.Sin(angle) * 2.5));
+                    var start = MobaLayout.Of(map).NearestWalkable(cx + (Math.Cos(angle) * 2.5), cy + (Math.Sin(angle) * 2.5));
                     await Add(Goblin, start, Direction.South, false, ahead).ConfigureAwait(false);
                 }
             }
@@ -745,13 +749,13 @@ public static class MobaGolden
         var perCity = Math.Max(3, (int)Math.Round(budget * CityShare / 2));
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            var nexus = MobaLayout.NexusOf(team);
-            var cityRadius = CityRadiusOf(team);
+            var nexus = MobaLayout.Of(map).NexusOf(team);
+            var cityRadius = CityRadiusOf(map.MapId, team);
             for (var i = 0; i < perCity; i++)
             {
                 var angle = rng.NextDouble() * Math.PI * 2;
                 var distance = 8 + (rng.NextDouble() * Math.Max(1, cityRadius - 10));
-                var start = MobaLayout.NearestWalkable(nexus.X + (Math.Cos(angle) * distance), nexus.Y + (Math.Sin(angle) * distance));
+                var start = MobaLayout.Of(map).NearestWalkable(nexus.X + (Math.Cos(angle) * distance), nexus.Y + (Math.Sin(angle) * distance));
                 await Add(Goblin, start, Direction.South, true, null).ConfigureAwait(false);
             }
         }

@@ -1,4 +1,4 @@
-// <copyright file="MobaJungleSkills.cs" company="MUnique">
+﻿// <copyright file="MobaJungleSkills.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -109,7 +109,7 @@ public static class MobaJungleSkills
         try
         {
             var monster = owner.Monster;
-            var spot = FreeCellNear(target.Position, 2, monster.Position);
+            var spot = FreeCellNear(monster.CurrentMap, target.Position, 2, monster.Position);
             if (spot is null || spot.Value.EuclideanDistanceTo(owner.Home) > MobaJungleIntelligence.LeashTiles)
             {
                 return false;
@@ -350,7 +350,7 @@ public static class MobaJungleSkills
             return true;
         }
 
-        if (health < 0.85 && Ready(owner, "falling", 20) && target.GetDistanceTo(monster.Position) >= 2 && FreeCellNear(target.Position, 1, monster.Position) is { } landing
+        if (health < 0.85 && Ready(owner, "falling", 20) && target.GetDistanceTo(monster.Position) >= 2 && FreeCellNear(monster.CurrentMap, target.Position, 1, monster.Position) is { } landing
             && landing.EuclideanDistanceTo(owner.Home) <= MobaJungleIntelligence.LeashTiles)
         {
             await ShowMonsterSkillAsync(monster, target, SelupanFalling).ConfigureAwait(false);
@@ -494,7 +494,7 @@ public static class MobaJungleSkills
         var group = new MobaJungleGroup();
         for (var i = 0; i < count; i++)
         {
-            var spot = FreeCellNear(owner.Monster.Position, 3, null);
+            var spot = FreeCellNear(owner.Monster.CurrentMap, owner.Monster.Position, 3, null);
             if (spot is null)
             {
                 continue;
@@ -515,7 +515,7 @@ public static class MobaJungleSkills
     }
 
     /// <summary>A walkable cell within <paramref name="radius"/> tiles of a position, preferably the one nearest to <paramref name="toward"/>.</summary>
-    private static Point? FreeCellNear(Point center, int radius, Point? toward)
+    private static Point? FreeCellNear(GameMap? map, Point center, int radius, Point? toward)
     {
         Point? best = null;
         var bestScore = double.MaxValue;
@@ -525,7 +525,7 @@ public static class MobaJungleSkills
             {
                 var x = center.X + dx;
                 var y = center.Y + dy;
-                if ((dx == 0 && dy == 0) || !MobaLayout.IsWalkable(x, y))
+                if ((dx == 0 && dy == 0) || !MobaLayout.Of(map).IsWalkable(x, y))
                 {
                     continue;
                 }

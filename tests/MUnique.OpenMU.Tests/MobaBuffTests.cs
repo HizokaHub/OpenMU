@@ -1,4 +1,4 @@
-// <copyright file="MobaBuffTests.cs" company="MUnique">
+﻿// <copyright file="MobaBuffTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -72,11 +72,11 @@ public class MobaBuffTests
     [Test]
     public void BaseAuraCoversTheRadiusAroundTheVendor()
     {
-        var shop = MobaLayout.ShopOf(MobaTeam.Blue);
-        Assert.That(MobaBaseAura.Contains(MobaTeam.Blue, shop.X, shop.Y), Is.True);
-        Assert.That(MobaBaseAura.Contains(MobaTeam.Blue, shop.X + (int)MobaBaseAura.RadiusTiles, shop.Y), Is.True);
-        Assert.That(MobaBaseAura.Contains(MobaTeam.Blue, shop.X + (int)MobaBaseAura.RadiusTiles + 2, shop.Y), Is.False);
-        Assert.That(MobaBaseAura.Contains(MobaTeam.None, shop.X, shop.Y), Is.False);
-        Assert.That(MobaBaseAura.Contains(MobaTeam.Red, shop.X, shop.Y), Is.False);
+        var shop = MobaLayout.Of(200).ShopOf(MobaTeam.Blue);
+        Assert.That(MobaBaseAura.Contains(200, MobaTeam.Blue, shop.X, shop.Y), Is.True);
+        Assert.That(MobaBaseAura.Contains(200, MobaTeam.Blue, shop.X + (int)MobaBaseAura.RadiusTiles, shop.Y), Is.True);
+        Assert.That(MobaBaseAura.Contains(200, MobaTeam.Blue, shop.X + (int)MobaBaseAura.RadiusTiles + 2, shop.Y), Is.False);
+        Assert.That(MobaBaseAura.Contains(200, MobaTeam.None, shop.X, shop.Y), Is.False);
+        Assert.That(MobaBaseAura.Contains(200, MobaTeam.Red, shop.X, shop.Y), Is.False);
     }
 }

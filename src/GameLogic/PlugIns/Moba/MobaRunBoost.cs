@@ -1,4 +1,4 @@
-// <copyright file="MobaRunBoost.cs" company="MUnique">
+﻿// <copyright file="MobaRunBoost.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -86,7 +86,7 @@ public static class MobaRunBoost
             || !champion.IsAlive
             || champion is MobaBotPlayer { IsDummy: true }
             || champion.CurrentMap is not { } map
-            || map.MapId != MobaCloneFactory.ArenaMapNumber)
+            || !MobaMapVariant.IsArena(map.MapId))
         {
             return false;
         }
@@ -99,8 +99,8 @@ public static class MobaRunBoost
 
         var x = champion.Position.X;
         var y = champion.Position.Y;
-        var lane = MobaLayout.NearestLane(x, y);
-        var waypoints = MobaLayout.WaypointsFor(team, lane);
+        var lane = MobaLayout.Of(champion.CurrentMap).NearestLane(x, y);
+        var waypoints = MobaLayout.Of(champion.CurrentMap).WaypointsFor(team, lane);
         var turretArcs = MobaStructureSpawner.LivingTurretPositions(map, team, lane)
             .Select(p => MobaLayout.ArcOf(waypoints, p.X, p.Y))
             .ToArray();

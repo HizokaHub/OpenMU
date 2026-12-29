@@ -1,4 +1,4 @@
-// <copyright file="MobaBaseAura.cs" company="MUnique">
+﻿// <copyright file="MobaBaseAura.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -29,14 +29,14 @@ public static class MobaBaseAura
     /// <param name="x">The X coordinate.</param>
     /// <param name="y">The Y coordinate.</param>
     /// <returns><see langword="true"/> within the radius of the vendor of the team.</returns>
-    public static bool Contains(MobaTeam team, int x, int y)
+    public static bool Contains(int mapNumber, MobaTeam team, int x, int y)
     {
         if (team == MobaTeam.None)
         {
             return false;
         }
 
-        var shop = MobaLayout.ShopOf(team);
+        var shop = MobaLayout.Of(mapNumber).ShopOf(team);
         var dx = x - shop.X;
         var dy = y - shop.Y;
         return (dx * dx) + (dy * dy) <= RadiusTiles * RadiusTiles;
@@ -58,10 +58,10 @@ public static class MobaBaseAura
             if (!champion.IsMobaClone
                 || !champion.IsAlive
                 || champion.CurrentMap is not { } map
-                || map.MapId != MobaCloneFactory.ArenaMapNumber
+                || !MobaMapVariant.IsArena(map.MapId)
                 || champion.Attributes is not { } attributes
                 || champion is MobaBotPlayer { IsDummy: true }
-                || !Contains(MobaTeams.GetTeam(champion), champion.Position.X, champion.Position.Y))
+                || !Contains(map.MapId, MobaTeams.GetTeam(champion), champion.Position.X, champion.Position.Y))
             {
                 continue;
             }

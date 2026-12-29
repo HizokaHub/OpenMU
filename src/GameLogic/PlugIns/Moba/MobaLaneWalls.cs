@@ -1,4 +1,4 @@
-// <copyright file="MobaLaneWalls.cs" company="MUnique">
+﻿// <copyright file="MobaLaneWalls.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -24,8 +24,10 @@ public readonly record struct MobaWallRect(byte X, byte Y, byte Width, byte Heig
 /// </summary>
 public static class MobaLaneWalls
 {
-    /// <summary>The tile column the corridor is centred on (the middle lane runs down the middle of the arena).</summary>
-    public static readonly int CenterX = MobaMapVariant.CentreX;
+    /// <summary>Gets the tile column the corridor is centred on (the middle lane runs down the middle of the arena).</summary>
+    /// <param name="map">The arena map.</param>
+    /// <returns>The column.</returns>
+    public static int CenterXOf(GameMap? map) => MobaMapVariant.Of(map).CentreX;
 
     /// <summary>Tiles from the centre to the outer edge of each wall; the corridor is twice that, plus one, wide.</summary>
     public const int HalfWidth = 14;
@@ -44,15 +46,16 @@ public static class MobaLaneWalls
     /// </summary>
     /// <param name="format">The format.</param>
     /// <returns>The rectangles; none for the formats which play every lane.</returns>
-    public static IReadOnlyList<MobaWallRect> RectsFor(MobaFormat format)
+    public static IReadOnlyList<MobaWallRect> RectsFor(int mapNumber, MobaFormat format)
     {
         if (!MobaFormats.MiddleLaneOnly(format))
         {
             return [];
         }
 
-        var left = CenterX - HalfWidth;
-        var right = CenterX + HalfWidth - Thickness + 1;
+        var centre = MobaMapVariant.Of(mapNumber).CentreX;
+        var left = centre - HalfWidth;
+        var right = centre + HalfWidth - Thickness + 1;
         var width = (2 * HalfWidth) + 1;
         var height = BottomY - TopY + 1;
         return
@@ -71,8 +74,8 @@ public static class MobaLaneWalls
     /// <param name="x">The tile column.</param>
     /// <param name="y">The tile row.</param>
     /// <returns><see langword="true"/> if the tile is inside a wall rectangle.</returns>
-    public static bool IsWall(MobaFormat format, int x, int y)
-        => RectsFor(format).Any(r => x >= r.X && x < r.X + r.Width && y >= r.Y && y < r.Y + r.Height);
+    public static bool IsWall(int mapNumber, MobaFormat format, int x, int y)
+        => RectsFor(mapNumber, format).Any(r => x >= r.X && x < r.X + r.Width && y >= r.Y && y < r.Y + r.Height);
 
     /// <summary>
     /// Puts the walls of the arena's format up on the terrain of the map (does nothing for the formats without walls, or if they are up).
@@ -86,7 +89,7 @@ public static class MobaLaneWalls
             return;
         }
 
-        foreach (var rect in RectsFor(arena.Format))
+        foreach (var rect in RectsFor(arena.MapNumber, arena.Format))
         {
             for (var x = rect.X; x < rect.X + rect.Width; x++)
             {
@@ -135,12 +138,12 @@ public static class MobaLaneWalls
             .ToList();
         foreach (var group in players.GroupBy(x => x.Map!))
         {
-            if (group.Key.MapId != MobaCloneFactory.ArenaMapNumber || MobaArena.Of(group.Key).LaneWallTiles.Count == 0)
+            if (!MobaMapVariant.IsArena(group.Key.MapId) || MobaArena.Of(group.Key).LaneWallTiles.Count == 0)
             {
                 continue;
             }
 
-            var rects = RectsFor(MobaArena.Of(group.Key).Format);
+            var rects = RectsFor(group.Key.MapId, MobaArena.Of(group.Key).Format);
             foreach (var (player, _) in group)
             {
                 await player.InvokeViewPlugInAsync<IMobaWallsPlugIn>(p => p.ShowWallsAsync(rects)).ConfigureAwait(false);

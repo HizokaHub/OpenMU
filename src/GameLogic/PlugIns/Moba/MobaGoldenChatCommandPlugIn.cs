@@ -1,4 +1,4 @@
-// <copyright file="MobaGoldenChatCommandPlugIn.cs" company="MUnique">
+﻿// <copyright file="MobaGoldenChatCommandPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -55,8 +55,8 @@ public class MobaGoldenChatCommandPlugIn : ChatCommandPlugInBase<MobaGoldenChatC
                 await player.ShowBlueMessageAsync("[dorados] Invasión detenida, invasores retirados.").ConfigureAwait(false);
                 break;
             case "dragon":
-                var spot = MobaTeams.GetTeam(player) == MobaTeam.Red ? MobaGolden.RedDragonSpot : MobaGolden.BlueDragonSpot;
-                await player.MoveAsync(MobaLayout.NearestWalkable(spot.X + 5, spot.Y + 5)).ConfigureAwait(false);
+                var spot = MobaTeams.GetTeam(player) == MobaTeam.Red ? MobaGolden.RedDragonSpot(player.CurrentMap?.MapId ?? MobaMapVariant.ClassicNumber) : MobaGolden.BlueDragonSpot(player.CurrentMap?.MapId ?? MobaMapVariant.ClassicNumber);
+                await player.MoveAsync(MobaLayout.Of(player.CurrentMap).NearestWalkable(spot.X + 5, spot.Y + 5)).ConfigureAwait(false);
                 break;
             default:
                 var live = MobaGolden.LiveMonsters(map);

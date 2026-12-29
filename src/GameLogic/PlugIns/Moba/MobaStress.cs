@@ -1,4 +1,4 @@
-// <copyright file="MobaStress.cs" company="MUnique">
+﻿// <copyright file="MobaStress.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -179,30 +179,30 @@ public static class MobaStress
 
     private static IEnumerable<(int X, int Y)> StructureCenters(GameMap map)
     {
-        foreach (var tower in MobaLayout.Towers)
+        foreach (var tower in MobaLayout.Of(map).Towers)
         {
             yield return (tower.Position.X, tower.Position.Y);
         }
 
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            var nexus = MobaLayout.NexusOf(team);
+            var nexus = MobaLayout.Of(map).NexusOf(team);
             yield return (nexus.X, nexus.Y);
-            var shop = MobaLayout.ShopOf(team);
+            var shop = MobaLayout.Of(map).ShopOf(team);
             yield return (shop.X, shop.Y);
         }
 
-        foreach (var inhibitor in MobaLayout.Inhibitors)
+        foreach (var inhibitor in MobaLayout.Of(map).Inhibitors)
         {
             yield return (inhibitor.Position.X, inhibitor.Position.Y);
         }
 
-        foreach (var (x, y) in MobaFountains.Positions)
+        foreach (var (x, y) in MobaFountains.PositionsOf(map.MapId))
         {
             yield return (x, y);
         }
 
-        foreach (var (x, y) in MobaFountains.TotemPositions)
+        foreach (var (x, y) in MobaFountains.TotemPositionsOf(map.MapId))
         {
             yield return (x, y);
         }

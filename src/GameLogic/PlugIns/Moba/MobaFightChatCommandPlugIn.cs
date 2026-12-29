@@ -128,14 +128,14 @@ public class MobaFightChatCommandPlugIn : IChatCommandPlugIn
         if (sixVsSix)
         {
             // 6: the caller watches from the middle of the map, or starts at the blue shop as the blue jungler.
-            var spot = callerJungles ? MobaLayout.NearestWalkable(MobaLayout.ShopOf(MobaTeam.Blue).X + 3, MobaLayout.ShopOf(MobaTeam.Blue).Y + 3) : MobaLayout.NearestWalkable(MobaLayout.ShopOf(MobaTeam.Blue).X + 3, MobaLayout.ShopOf(MobaTeam.Blue).Y + 3);
+            var spot = callerJungles ? MobaLayout.Of(arena).NearestWalkable(MobaLayout.Of(arena).ShopOf(MobaTeam.Blue).X + 3, MobaLayout.Of(arena).ShopOf(MobaTeam.Blue).Y + 3) : MobaLayout.Of(arena).NearestWalkable(MobaLayout.Of(arena).ShopOf(MobaTeam.Blue).X + 3, MobaLayout.Of(arena).ShopOf(MobaTeam.Blue).Y + 3);
             await player.MoveAsync(spot).ConfigureAwait(false);
         }
         else if (threeLanes)
         {
             // The caller walks the mid lane: start at its blue end.
-            var midStart = MobaWaveSpawner.LaneWaypointsFor(MobaTeam.Blue, MobaLayout.MidLane)[0];
-            var spot = MobaLayout.NearestWalkable(midStart.X + 2, midStart.Y + 2);
+            var midStart = MobaWaveSpawner.LaneWaypointsFor(arena.MapId, MobaTeam.Blue, MobaLayout.MidLane)[0];
+            var spot = MobaLayout.Of(arena).NearestWalkable(midStart.X + 2, midStart.Y + 2);
             await player.MoveAsync(spot).ConfigureAwait(false);
         }
 

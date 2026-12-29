@@ -20,12 +20,12 @@ public class MobaWalkMaskTests
         var points = new List<(int, int)>();
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            points.Add((MobaLayout.NexusOf(team).X, MobaLayout.NexusOf(team).Y));
-            points.Add((MobaLayout.ShopOf(team).X, MobaLayout.ShopOf(team).Y));
+            points.Add((MobaLayout.Of(200).NexusOf(team).X, MobaLayout.Of(200).NexusOf(team).Y));
+            points.Add((MobaLayout.Of(200).ShopOf(team).X, MobaLayout.Of(200).ShopOf(team).Y));
         }
 
-        points.AddRange(MobaLayout.Lanes.SelectMany(l => l.Waypoints).Select(p => ((int)p.X, (int)p.Y)));
-        points.AddRange(MobaLayout.Towers.Select(tw => ((int)tw.Position.X, (int)tw.Position.Y)));
+        points.AddRange(MobaLayout.Of(200).Lanes.SelectMany(l => l.Waypoints).Select(p => ((int)p.X, (int)p.Y)));
+        points.AddRange(MobaLayout.Of(200).Towers.Select(tw => ((int)tw.Position.X, (int)tw.Position.Y)));
         return points.ToArray();
     }
 

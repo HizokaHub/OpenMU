@@ -1,4 +1,4 @@
-// <copyright file="MobaRush.cs" company="MUnique">
+﻿// <copyright file="MobaRush.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -170,7 +170,7 @@ public static class MobaRush
 
             var team = MobaTeams.GetTeam(champion);
             var enemy = team == MobaTeam.Blue ? MobaTeam.Red : team == MobaTeam.Red ? MobaTeam.Blue : MobaTeam.None;
-            if (MobaBaseAura.Contains(enemy, landing.X, landing.Y))
+            if (MobaBaseAura.Contains(champion.CurrentMap?.MapId ?? MobaMapVariant.ClassicNumber, enemy, landing.X, landing.Y))
             {
                 return false;
             }

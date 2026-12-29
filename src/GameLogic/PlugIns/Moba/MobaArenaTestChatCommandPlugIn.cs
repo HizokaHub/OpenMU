@@ -1,4 +1,4 @@
-// <copyright file="MobaArenaTestChatCommandPlugIn.cs" company="MUnique">
+﻿// <copyright file="MobaArenaTestChatCommandPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -83,7 +83,7 @@ public class MobaArenaTestChatCommandPlugIn : ChatCommandPlugInBase<MobaArenaTes
         player.BoundMap = map;
         await MobaArenaBoot.EnsureAsync(map, player.GameContext).ConfigureAwait(false);
         await player.ShowBlueMessageAsync($"[MOBA] Te muevo a la copia {map.Id.ToString()[..8]} de la arena...").ConfigureAwait(false);
-        await player.TeleportToMapAsync(map, current.MapId == map.MapId ? player.Position : MobaLayout.NearestWalkable(116, 20)).ConfigureAwait(false);
+        await player.TeleportToMapAsync(map, current.MapId == map.MapId ? player.Position : MobaLayout.Of(map).NearestWalkable(116, 20)).ConfigureAwait(false);
     }
 
     private static async ValueTask MoveBackAsync(Player player)
@@ -100,7 +100,7 @@ public class MobaArenaTestChatCommandPlugIn : ChatCommandPlugInBase<MobaArenaTes
 
     private static async ValueTask SpawnStructuresAsync(Player player)
     {
-        if (player.CurrentMap is not { } map || map.MapId != MobaCloneFactory.ArenaMapNumber)
+        if (player.CurrentMap is not { } map || !MobaMapVariant.IsArena(map.MapId))
         {
             await player.ShowBlueMessageAsync("[MOBA] Tienes que estar en la arena.").ConfigureAwait(false);
             return;
@@ -124,7 +124,7 @@ public class MobaArenaTestChatCommandPlugIn : ChatCommandPlugInBase<MobaArenaTes
     {
         var players = await player.GameContext.GetPlayersAsync().ConfigureAwait(false);
         var removed = 0;
-        foreach (var map in (await player.GameContext.GetMapsAsync().ConfigureAwait(false)).Where(m => m.IsInstance && m.MapId == MobaCloneFactory.ArenaMapNumber).ToList())
+        foreach (var map in (await player.GameContext.GetMapsAsync().ConfigureAwait(false)).Where(m => m.IsInstance && MobaMapVariant.IsArena(m.MapId)).ToList())
         {
             if (players.Any(p => ReferenceEquals(p.CurrentMap, map) || ReferenceEquals(p.BoundMap, map)))
             {
@@ -141,7 +141,7 @@ public class MobaArenaTestChatCommandPlugIn : ChatCommandPlugInBase<MobaArenaTes
     private static async ValueTask ListAsync(Player player)
     {
         var players = await player.GameContext.GetPlayersAsync().ConfigureAwait(false);
-        var maps = (await player.GameContext.GetMapsAsync().ConfigureAwait(false)).Where(m => m.MapId == MobaCloneFactory.ArenaMapNumber).ToList();
+        var maps = (await player.GameContext.GetMapsAsync().ConfigureAwait(false)).Where(m => MobaMapVariant.IsArena(m.MapId)).ToList();
         await player.ShowBlueMessageAsync($"[MOBA] {maps.Count} arena(s). Tu mapa: {(player.CurrentMap is { } mine ? mine.Id.ToString()[..8] : "ninguno")}").ConfigureAwait(false);
         foreach (var map in maps)
         {

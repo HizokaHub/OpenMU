@@ -1,4 +1,4 @@
-// <copyright file="MobaCloneFactory.cs" company="MUnique">
+﻿// <copyright file="MobaCloneFactory.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -81,12 +81,13 @@ public static class MobaCloneFactory
     /// <param name="player">The player who will play the clone (its persistence context is used to create the entities).</param>
     /// <param name="realCharacter">The real character to clone. Only read, never mutated.</param>
     /// <param name="loadout">The skills the player picked for the match; <see langword="null"/> gives the whole class kit.</param>
+    /// <param name="mapNumber">The arena the clone will play on.</param>
     /// <returns>The clone character, ready to be used as the selected character for a match.</returns>
-    public static ValueTask<Character> BuildCloneAsync(Player player, Character realCharacter, IReadOnlyList<short>? loadout = null)
+    public static ValueTask<Character> BuildCloneAsync(Player player, Character realCharacter, IReadOnlyList<short>? loadout = null, ushort mapNumber = ArenaMapNumber)
     {
         var real = realCharacter ?? throw new ArgumentNullException(nameof(realCharacter));
         var characterClass = real.CharacterClass ?? throw new InvalidOperationException("The character has no class assigned.");
-        return WithHelperSetupAsync(BuildCloneCoreAsync(player, characterClass, real.Name, real.CharacterSlot, real.CharacterStatus, loadout), real);
+        return WithHelperSetupAsync(BuildCloneCoreAsync(player, characterClass, real.Name, real.CharacterSlot, real.CharacterStatus, loadout, mapNumber), real);
     }
 
     // The champion keeps the MU Helper setup of the character; changes made within the match end with it.
@@ -104,11 +105,12 @@ public static class MobaCloneFactory
     /// <param name="characterClass">The class of the clone.</param>
     /// <param name="name">The clone's name.</param>
     /// <param name="loadout">The attacks the clone gets (it gets the class buffs besides); <see langword="null"/> gives the whole class kit.</param>
+    /// <param name="mapNumber">The arena the clone will play on.</param>
     /// <returns>The clone character.</returns>
-    public static ValueTask<Character> BuildForClassAsync(Player player, CharacterClass characterClass, string name, IReadOnlyList<short>? loadout = null)
-        => BuildCloneCoreAsync(player, characterClass, name, 0, CharacterStatus.Normal, loadout);
+    public static ValueTask<Character> BuildForClassAsync(Player player, CharacterClass characterClass, string name, IReadOnlyList<short>? loadout = null, ushort mapNumber = ArenaMapNumber)
+        => BuildCloneCoreAsync(player, characterClass, name, 0, CharacterStatus.Normal, loadout, mapNumber);
 
-    private static async ValueTask<Character> BuildCloneCoreAsync(Player player, CharacterClass characterClass, string name, byte slot, CharacterStatus status, IReadOnlyList<short>? loadout)
+    private static async ValueTask<Character> BuildCloneCoreAsync(Player player, CharacterClass characterClass, string name, byte slot, CharacterStatus status, IReadOnlyList<short>? loadout, ushort mapNumber)
     {
         MobaPets.EnsureConfigured(player.GameContext.Configuration);
         MobaBuffs.EnsureConfigured(player.GameContext.Configuration);
@@ -180,10 +182,10 @@ public static class MobaCloneFactory
             string.Join(", ", clone.LearnedSkills.Where(s => s.Skill is not null).Select(s => $"{s.Skill!.Name}#{s.Skill.Number}")),
             clone.LevelUpPoints);
 
-        var arenaMap = await player.GameContext.GetMapAsync(ArenaMapNumber).ConfigureAwait(false);
+        var arenaMap = await player.GameContext.GetMapAsync(mapNumber).ConfigureAwait(false);
         clone.CurrentMap = arenaMap?.Definition
-            ?? player.GameContext.Configuration.Maps.FirstOrDefault(m => m.Number == ArenaMapNumber)
-            ?? throw new InvalidOperationException($"MOBA Arena map {ArenaMapNumber} is not configured.");
+            ?? player.GameContext.Configuration.Maps.FirstOrDefault(m => m.Number == mapNumber)
+            ?? throw new InvalidOperationException($"MOBA Arena map {mapNumber} is not configured.");
         clone.PositionX = ArenaSpawn.X;
         clone.PositionY = ArenaSpawn.Y;
 

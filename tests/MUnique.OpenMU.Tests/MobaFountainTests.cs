@@ -1,4 +1,4 @@
-// <copyright file="MobaFountainTests.cs" company="MUnique">
+﻿// <copyright file="MobaFountainTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -86,13 +86,13 @@ public class MobaFountainTests
     [Test]
     public void FountainsAreSymmetricAndOnOpenGround()
     {
-        var a = MobaFountains.Positions[0];
-        var b = MobaFountains.Positions[1];
+        var a = MobaFountains.PositionsOf(200)[0];
+        var b = MobaFountains.PositionsOf(200)[1];
         Assert.That(a.X + b.X, Is.EqualTo(236));
         Assert.That(a.Y + b.Y, Is.EqualTo(255));
 
         var terrain = new GameMapTerrain(new GameMapDefinition { Number = 200 });
-        foreach (var (x, y) in MobaFountains.Positions)
+        foreach (var (x, y) in MobaFountains.PositionsOf(200))
         {
             Assert.That(terrain.WalkMap[x, y], Is.False, $"the fountain at ({x},{y}) is solid");
 
@@ -111,7 +111,7 @@ public class MobaFountainTests
     public void OwnedFountainGivesVisionToItsTeam()
     {
         var arena = MobaArena.Standalone();
-        var centre = new MUnique.OpenMU.Pathfinding.Point(MobaFountains.Positions[0].X, MobaFountains.Positions[0].Y);
+        var centre = new MUnique.OpenMU.Pathfinding.Point(MobaFountains.PositionsOf(200)[0].X, MobaFountains.PositionsOf(200)[0].Y);
         var nearby = new MUnique.OpenMU.Pathfinding.Point((byte)(centre.X + 8), centre.Y);
         var far = new MUnique.OpenMU.Pathfinding.Point((byte)(centre.X + 20), centre.Y);
         Assert.That(MobaVision.IsInFountainSight(arena, MobaTeam.Blue, nearby), Is.False, "neutral fountain");

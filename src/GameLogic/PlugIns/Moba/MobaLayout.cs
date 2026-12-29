@@ -38,7 +38,7 @@ public sealed record MobaInhibitorSpec(MobaTeam Team, int Lane, Point Position);
 /// <c>MobaLayout.json</c> exported by <c>tools/moba-map-editor.html</c>. Turrets are generated along
 /// every lane (two pairs per lane and team) so the layout only needs the lanes, nexuses and shops.
 /// </summary>
-public static class MobaLayout
+public sealed class MobaLayout
 {
     /// <summary>The number of lanes.</summary>
     public const int LaneCount = 3;
@@ -63,31 +63,55 @@ public static class MobaLayout
 
     private static readonly string[] LaneNames = { "top", "mid", "bot" };
 
-    private static readonly Lazy<Data> Loaded = new(Load);
+    private static readonly Lazy<MobaLayout> ClassicLayout = new(() => new MobaLayout(MobaMapVariant.Classic));
 
-    private static readonly Lazy<IReadOnlyList<MobaInhibitorSpec>> InhibitorList = new(BuildInhibitors);
+    private static readonly Lazy<MobaLayout> EclipseLayout = new(() => new MobaLayout(MobaMapVariant.Eclipse));
+
+    private readonly Data _data;
+
+    private readonly Lazy<IReadOnlyList<MobaInhibitorSpec>> _inhibitors;
+
+    private MobaLayout(MobaMapVariant variant)
+    {
+        this.MapNumber = variant.Number;
+        this._data = Load(variant);
+        this._inhibitors = new(this.BuildInhibitors);
+    }
+
+    /// <summary>Gets the map number of the arena this geometry belongs to.</summary>
+    public ushort MapNumber { get; }
+
+    /// <summary>Gets the geometry of the arena with a map number (any other number gives the current arena).</summary>
+    /// <param name="mapNumber">The map number.</param>
+    /// <returns>The geometry.</returns>
+    public static MobaLayout Of(int mapNumber) => mapNumber == MobaMapVariant.EclipseNumber ? EclipseLayout.Value : ClassicLayout.Value;
+
+    /// <summary>Gets the geometry of the arena of a map; without a map (or on another map) the current arena.</summary>
+    /// <param name="map">The map.</param>
+    /// <returns>The geometry.</returns>
+    public static MobaLayout Of(GameMap? map) => Of(map?.MapId ?? MobaMapVariant.ClassicNumber);
 
     /// <summary>Gets the inhibitors of both teams: on the road of each lane, <see cref="InhibitorSetback"/> tiles behind its base turret toward its nexus.</summary>
-    public static IReadOnlyList<MobaInhibitorSpec> Inhibitors => InhibitorList.Value;
+    public IReadOnlyList<MobaInhibitorSpec> Inhibitors => this._inhibitors.Value;
 
     /// <summary>Gets the lanes (top, mid, bot), each from the blue base to the red base.</summary>
-    public static IReadOnlyList<MobaLane> Lanes => Loaded.Value.Lanes;
+    public IReadOnlyList<MobaLane> Lanes => this._data.Lanes;
 
     /// <summary>Gets the generated turrets of both teams.</summary>
-    public static IReadOnlyList<MobaTowerSpec> Towers => Loaded.Value.Towers;
+    public IReadOnlyList<MobaTowerSpec> Towers => this._data.Towers;
 
     /// <summary>Gets the nexus position of a team.</summary>
     /// <param name="team">The team.</param>
     /// <returns>The position.</returns>
-    public static Point NexusOf(MobaTeam team) => team == MobaTeam.Red ? Loaded.Value.RedNexus : Loaded.Value.BlueNexus;
+    public Point NexusOf(MobaTeam team) => team == MobaTeam.Red ? this._data.RedNexus : this._data.BlueNexus;
 
     /// <summary>Gets the walkable cell of the arena nearest to a position (within a few tiles).</summary>
     /// <param name="x">The x coordinate.</param>
     /// <param name="y">The y coordinate.</param>
     /// <returns>The nearest walkable cell, or the rounded position if none is near.</returns>
-    public static Point NearestWalkable(double x, double y)
+    public Point NearestWalkable(double x, double y)
     {
-        var terrain = Loaded.Value.Terrain;
+        var terrain = this._data.Terrain;
         int cx = (int)Math.Clamp(Math.Round(x), 0, 255), cy = (int)Math.Clamp(Math.Round(y), 0, 255);
         for (var radius = 0; radius <= 6; radius++)
         {
@@ -111,20 +135,20 @@ public static class MobaLayout
     /// <param name="x">The x coordinate.</param>
     /// <param name="y">The y coordinate.</param>
     /// <returns><see langword="true"/> if the cell is walkable.</returns>
-    public static bool IsWalkable(int x, int y) => x is >= 0 and <= 255 && y is >= 0 and <= 255 && Loaded.Value.Terrain.WalkMap[x, y];
+    public bool IsWalkable(int x, int y) => x is >= 0 and <= 255 && y is >= 0 and <= 255 && this._data.Terrain.WalkMap[x, y];
 
     /// <summary>Gets the shop (vendor and recall) position of a team.</summary>
     /// <param name="team">The team.</param>
     /// <returns>The position.</returns>
-    public static Point ShopOf(MobaTeam team) => team == MobaTeam.Red ? Loaded.Value.RedShop : Loaded.Value.BlueShop;
+    public Point ShopOf(MobaTeam team) => team == MobaTeam.Red ? this._data.RedShop : this._data.BlueShop;
 
     /// <summary>Gets the waypoints of a lane in the marching order of a team (from its own base to the enemy base).</summary>
     /// <param name="team">The team.</param>
     /// <param name="lane">The lane index.</param>
     /// <returns>The waypoints.</returns>
-    public static IReadOnlyList<Point> WaypointsFor(MobaTeam team, int lane)
+    public IReadOnlyList<Point> WaypointsFor(MobaTeam team, int lane)
     {
-        var points = Lanes[Math.Clamp(lane, 0, LaneCount - 1)].Waypoints;
+        var points = this.Lanes[Math.Clamp(lane, 0, LaneCount - 1)].Waypoints;
         return team == MobaTeam.Red ? points.Reverse().ToArray() : points;
     }
 
@@ -132,13 +156,13 @@ public static class MobaLayout
     /// <param name="x">The x coordinate.</param>
     /// <param name="y">The y coordinate.</param>
     /// <returns>The lane index.</returns>
-    public static int NearestLane(double x, double y)
+    public int NearestLane(double x, double y)
     {
         var best = MidLane;
         var bestDistance = double.MaxValue;
         for (var lane = 0; lane < LaneCount; lane++)
         {
-            var distance = DistanceToPolyline(Lanes[lane].Waypoints, x, y);
+            var distance = DistanceToPolyline(this.Lanes[lane].Waypoints, x, y);
             if (distance < bestDistance)
             {
                 bestDistance = distance;
@@ -221,9 +245,9 @@ public static class MobaLayout
         return total;
     }
 
-    private static IReadOnlyList<MobaInhibitorSpec> BuildInhibitors()
+    private IReadOnlyList<MobaInhibitorSpec> BuildInhibitors()
     {
-        var data = Loaded.Value;
+        var data = this._data;
         var avoid = new HashSet<(int, int)>(data.Towers.Select(t => ((int)t.Position.X, (int)t.Position.Y)))
         {
             (data.BlueNexus.X, data.BlueNexus.Y),
@@ -245,9 +269,9 @@ public static class MobaLayout
         return result;
     }
 
-    private static Data Load()
+    private static Data Load(MobaMapVariant variant)
     {
-        using var stream = typeof(MobaLayout).Assembly.GetManifestResourceStream(MobaMapVariant.IsEclipse ? "MobaLayoutEclipse.json" : "MobaLayout.json")
+        using var stream = typeof(MobaLayout).Assembly.GetManifestResourceStream(variant.IsEclipse ? "MobaLayoutEclipse.json" : "MobaLayout.json")
             ?? throw new InvalidOperationException("MobaLayout.json is not embedded.");
         using var document = JsonDocument.Parse(stream);
         var root = document.RootElement;
@@ -270,7 +294,7 @@ public static class MobaLayout
         var blueShop = FindObject("shop", "blue", new Point(112, 57));
         var redShop = FindObject("shop", "red", new Point(112, 208));
 
-        var terrain = new GameMapTerrain(new GameMapDefinition { Number = 200 });
+        var terrain = new GameMapTerrain(new GameMapDefinition { Number = (short)variant.Number });
         var wallDistance = BuildWallDistance(terrain);
         var lanes = new List<MobaLane>();
         for (var i = 0; i < LaneCount; i++)
@@ -301,7 +325,7 @@ public static class MobaLayout
             lanes.Add(new MobaLane(LaneNames[i], Densify(terrain, wallDistance, points)));
         }
 
-        if (MobaMapVariant.IsEclipse)
+        if (variant.IsEclipse)
         {
             // The new arena lists its turrets in the layout file.
             var listed = root.GetProperty("objects").EnumerateArray()

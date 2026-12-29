@@ -169,7 +169,7 @@ public static class MobaJungle
     /// Gets the spots of the blue half, as drawn by the user (the "mobs 1/2/3" are the ranks <see cref="Rank1"/>, <see cref="Rank2"/>, <see cref="Rank3"/>).
     /// Kundun is only in the blue half: the red half has the Selupan event instead (<see cref="MobaSelupanEvent"/>).
     /// </summary>
-    public static IReadOnlyList<Spot> BlueSpots { get; } = MobaMapVariant.IsEclipse ? EclipseSpots() : new Spot[]
+    private static readonly IReadOnlyList<Spot> ClassicBlueSpots = new Spot[]
     {
         new("B-98,95", 98, 95, Rank2),
         new("B-142,109", 142, 109, Rank3),
@@ -188,11 +188,26 @@ public static class MobaJungle
         new("B-203,116", 203, 116, Orcs2),
     };
 
-    /// <summary>Gets the spots of the whole jungle: the blue ones and their 180 degree turn for the red half (Kundun is not copied).</summary>
-    public static IReadOnlyList<Spot> Spots { get; } = BlueSpots
-        .Concat(BlueSpots
+    private static readonly Lazy<IReadOnlyList<Spot>> ClassicSpots = new(() => Mirrored(ClassicBlueSpots, MobaMapVariant.Classic));
+
+    private static readonly Lazy<IReadOnlyList<Spot>> EclipseBlueSpots = new(EclipseSpots);
+
+    private static readonly Lazy<IReadOnlyList<Spot>> EclipseAllSpots = new(() => Mirrored(EclipseBlueSpots.Value, MobaMapVariant.Eclipse));
+
+    /// <summary>Gets the spots of the blue half of an arena.</summary>
+    /// <param name="mapNumber">The map number of the arena.</param>
+    /// <returns>The spots.</returns>
+    public static IReadOnlyList<Spot> BlueSpotsOf(int mapNumber) => mapNumber == MobaMapVariant.EclipseNumber ? EclipseBlueSpots.Value : ClassicBlueSpots;
+
+    /// <summary>Gets the spots of the whole jungle of an arena: the blue ones and their mirror image for the red half (Kundun is not copied).</summary>
+    /// <param name="mapNumber">The map number of the arena.</param>
+    /// <returns>The spots.</returns>
+    public static IReadOnlyList<Spot> SpotsOf(int mapNumber) => mapNumber == MobaMapVariant.EclipseNumber ? EclipseAllSpots.Value : ClassicSpots.Value;
+
+    private static Spot[] Mirrored(IReadOnlyList<Spot> blue, MobaMapVariant variant) => blue
+        .Concat(blue
             .Where(s => !s.Groups.Any(g => g.Members.Any(m => m.Kind == Kind.Kundun)))
-            .Select(s => (Spot: s, At: MobaMapVariant.Mirror(s.X, s.Y)))
+            .Select(s => (Spot: s, At: variant.Mirror(s.X, s.Y)))
             .Select(m => new Spot("R" + m.Spot.Name[1..], m.At.X, m.At.Y, m.Spot.Groups)))
         .ToArray();
 
@@ -213,12 +228,12 @@ public static class MobaJungle
 
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Monster, MobaJungleIntelligence> AiByMonster = new();
 
-    private static readonly Dictionary<Spot, IReadOnlyList<MobaJungleFormation.Slot>> Layouts = new();
+    private static readonly Dictionary<(int MapNumber, Spot Spot), IReadOnlyList<MobaJungleFormation.Slot>> Layouts = new();
 
     /// <summary>Gets the position of every monster of a spot, in the order of its groups and members.</summary>
     /// <param name="spot">The spot.</param>
     /// <returns>The kinds and slots.</returns>
-    public static IReadOnlyList<(Kind Kind, int Group, MobaJungleFormation.Slot Slot)> MembersOf(Spot spot)
+    public static IReadOnlyList<(Kind Kind, int Group, MobaJungleFormation.Slot Slot)> MembersOf(int mapNumber, Spot spot)
     {
         var kinds = spot.Groups
             .SelectMany((g, gi) => g.Members.SelectMany(m => Enumerable.Repeat((m.Kind, Group: gi), m.Count)))
@@ -226,10 +241,10 @@ public static class MobaJungle
         IReadOnlyList<MobaJungleFormation.Slot> slots;
         lock (Layouts)
         {
-            if (!Layouts.TryGetValue(spot, out slots!))
+            if (!Layouts.TryGetValue((mapNumber, spot), out slots!))
             {
-                slots = MobaJungleFormation.Layout(spot.X, spot.Y, kinds.Select(k => Info[k.Kind].Size).ToList());
-                Layouts[spot] = slots;
+                slots = MobaJungleFormation.Layout(mapNumber, spot.X, spot.Y, kinds.Select(k => Info[k.Kind].Size).ToList());
+                Layouts[(mapNumber, spot)] = slots;
             }
         }
 
@@ -247,7 +262,7 @@ public static class MobaJungle
         var state = new JungleState();
         States[map] = state;
         var total = 0;
-        foreach (var spot in Spots)
+        foreach (var spot in SpotsOf(map.MapId))
         {
             for (var g = 0; g < spot.Groups.Length; g++)
             {
@@ -263,7 +278,7 @@ public static class MobaJungle
             }
         }
 
-        total += MobaMapVariant.IsEclipse ? 0 : await MobaSelupanEvent.StartAsync(map, gameContext, delayed).ConfigureAwait(false);
+        total += map.MapId == MobaMapVariant.EclipseNumber ? 0 : await MobaSelupanEvent.StartAsync(map, gameContext, delayed).ConfigureAwait(false);
         return total;
     }
 
@@ -487,7 +502,7 @@ public static class MobaJungle
     {
         var group = new MobaJungleGroup();
         var alive = 0;
-        foreach (var member in MembersOf(spot).Where(m => m.Group == groupIndex))
+        foreach (var member in MembersOf(map.MapId, spot).Where(m => m.Group == groupIndex))
         {
             var slot = member.Slot;
             var monster = await SpawnMonsterAsync(

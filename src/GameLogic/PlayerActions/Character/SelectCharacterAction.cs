@@ -65,10 +65,10 @@ public class SelectCharacterAction
             {
                 // First entry: start at the team's base (the clone is built at the old arena centre, which now
                 // sits next to an enemy turret).
-                var baseSpot = MobaLayout.NearestWalkable(MobaLayout.ShopOf(MobaTeam.Blue).X, MobaLayout.ShopOf(MobaTeam.Blue).Y);
+                var baseSpot = MobaLayout.Of(championState.Arena).NearestWalkable(MobaLayout.Of(championState.Arena).ShopOf(MobaTeam.Blue).X, MobaLayout.Of(championState.Arena).ShopOf(MobaTeam.Blue).Y);
                 if (championState.Team == MobaTeam.Red)
                 {
-                    baseSpot = MobaLayout.NearestWalkable(MobaLayout.ShopOf(MobaTeam.Red).X, MobaLayout.ShopOf(MobaTeam.Red).Y);
+                    baseSpot = MobaLayout.Of(championState.Arena).NearestWalkable(MobaLayout.Of(championState.Arena).ShopOf(MobaTeam.Red).X, MobaLayout.Of(championState.Arena).ShopOf(MobaTeam.Red).Y);
                 }
 
                 clone.PositionX = (byte)baseSpot.X;

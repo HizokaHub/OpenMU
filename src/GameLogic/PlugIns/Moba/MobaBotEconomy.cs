@@ -76,7 +76,7 @@ internal static class MobaBotEconomy
     /// <param name="bot">The bot.</param>
     /// <returns><see langword="true"/> if at the shop.</returns>
     public static bool IsAtShop(Player bot)
-        => MobaShop.VendorPositionOf(MobaTeams.GetTeam(bot)) is { } vendor && bot.Position.EuclideanDistanceTo(vendor) <= ShopRadius;
+        => MobaShop.VendorPositionOf(bot.CurrentMap, MobaTeams.GetTeam(bot)) is { } vendor && bot.Position.EuclideanDistanceTo(vendor) <= ShopRadius;
 
     /// <summary>Shops while the bot stands at its vendor: potions first when it has none, then gear upgrades.</summary>
     /// <param name="bot">The bot.</param>
@@ -309,10 +309,10 @@ internal static class MobaBotEconomy
         var front = map.GetAttackablesInRange(new Point(128, 128), 400)
             .OfType<NPC.Monster>()
             .Where(m => m.IsAlive && !MobaStructures.IsStructure(m) && MobaTeams.AreAllies(bot, m))
-            .Where(m => lane < 0 || MobaLayout.DistanceToPolyline(MobaLayout.Lanes[lane].Waypoints, m.Position.X, m.Position.Y) <= TeleportLaneTolerance)
+            .Where(m => lane < 0 || MobaLayout.DistanceToPolyline(MobaLayout.Of(bot.CurrentMap).Lanes[lane].Waypoints, m.Position.X, m.Position.Y) <= TeleportLaneTolerance)
             .OrderBy(m => lane < 0
                 ? (team == MobaTeam.Blue ? -m.Position.Y : m.Position.Y)
-                : (team == MobaTeam.Blue ? -1 : 1) * MobaLayout.ArcOf(MobaLayout.Lanes[lane].Waypoints, m.Position.X, m.Position.Y))
+                : (team == MobaTeam.Blue ? -1 : 1) * MobaLayout.ArcOf(MobaLayout.Of(bot.CurrentMap).Lanes[lane].Waypoints, m.Position.X, m.Position.Y))
             .FirstOrDefault();
         if (front is null || front.GetDistanceTo(bot) < TeleportMinDistance)
         {

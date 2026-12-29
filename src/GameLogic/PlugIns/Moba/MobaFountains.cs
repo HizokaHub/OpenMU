@@ -1,4 +1,4 @@
-// <copyright file="MobaFountains.cs" company="MUnique">
+﻿// <copyright file="MobaFountains.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -127,34 +127,45 @@ public static class MobaFountains
     public const double SignalSeconds = 2.5;
 
     /// <summary>The fountain centres (tile x, tile y): 20 % and 80 % of the horizontal road, a 180 degree turn of each other.</summary>
-    public static readonly (byte X, byte Y)[] Positions =
-        MobaMapVariant.IsEclipse ? new (byte X, byte Y)[] { (46, 127), (210, 127) } : new (byte X, byte Y)[] { (52, 128), (184, 127) };
+    private static readonly (byte X, byte Y)[] ClassicPositions = { (52, 128), (184, 127) };
+
+    private static readonly (byte X, byte Y)[] EclipsePositions = { (46, 127), (210, 127) };
 
     /// <summary>The jungle totem centres (tile x, tile y): blue, green, red, yellow. The client mirrors them (<c>g_MobaTotems</c> in <c>MapManager.cpp</c>).</summary>
-    public static readonly (byte X, byte Y)[] TotemPositions =
-        MobaMapVariant.IsEclipse
-            ? new (byte X, byte Y)[] { (107, 106), (149, 106), (149, 149), (107, 149) }
-            : new (byte X, byte Y)[] { (86, 93), (158, 105), (150, 162), (78, 150) };
+    private static readonly (byte X, byte Y)[] ClassicTotemPositions = { (86, 93), (158, 105), (150, 162), (78, 150) };
+
+    private static readonly (byte X, byte Y)[] EclipseTotemPositions = { (107, 106), (149, 106), (149, 149), (107, 149) };
 
     private static readonly string[] Names = { "la fuente oeste", "la fuente este", "el tótem azul", "el tótem verde", "el tótem rojo", "el tótem amarillo" };
 
     private static readonly ConditionalWeakTable<Player, Signal> Signals = new();
 
     /// <summary>Gets the number of fountains.</summary>
-    public static int Count => Positions.Length;
+    public static int Count => ClassicPositions.Length;
 
     /// <summary>Gets the number of capture points: the fountains first, then the jungle totems.</summary>
-    public static int PointCount => Positions.Length + TotemPositions.Length;
+    public static int PointCount => ClassicPositions.Length + ClassicTotemPositions.Length;
+
+    /// <summary>Gets the fountain centres of an arena (tile x, tile y).</summary>
+    /// <param name="mapNumber">The map number of the arena.</param>
+    /// <returns>The tiles.</returns>
+    public static IReadOnlyList<(byte X, byte Y)> PositionsOf(int mapNumber) => mapNumber == MobaMapVariant.EclipseNumber ? EclipsePositions : ClassicPositions;
+
+    /// <summary>Gets the jungle totem centres of an arena.</summary>
+    /// <param name="mapNumber">The map number of the arena.</param>
+    /// <returns>The tiles.</returns>
+    public static IReadOnlyList<(byte X, byte Y)> TotemPositionsOf(int mapNumber) => mapNumber == MobaMapVariant.EclipseNumber ? EclipseTotemPositions : ClassicTotemPositions;
 
     /// <summary>Gets the centre of a capture point (fountains first, then totems).</summary>
+    /// <param name="mapNumber">The map number of the arena.</param>
     /// <param name="index">The point index.</param>
     /// <returns>The tile.</returns>
-    public static (byte X, byte Y) PositionOf(int index) => index < Positions.Length ? Positions[index] : TotemPositions[index - Positions.Length];
+    public static (byte X, byte Y) PositionOf(int mapNumber, int index) => index < Count ? PositionsOf(mapNumber)[index] : TotemPositionsOf(mapNumber)[index - Count];
 
     /// <summary>Gets the sight radius an owned capture point gives its team.</summary>
     /// <param name="index">The point index.</param>
     /// <returns>The radius in tiles.</returns>
-    public static int SightRadiusOf(int index) => index < Positions.Length ? MobaVision.FountainRadius : TotemRadius;
+    public static int SightRadiusOf(int index) => index < Count ? MobaVision.FountainRadius : TotemRadius;
 
     /// <summary>Gets the state of a capture point in an arena.</summary>
     /// <param name="arena">The arena.</param>
@@ -182,7 +193,7 @@ public static class MobaFountains
     {
         for (var i = 0; i < PointCount; i++)
         {
-            if (Distance(player.Position.X, player.Position.Y, PositionOf(i)) <= CaptureRadius)
+            if (Distance(player.Position.X, player.Position.Y, PositionOf(player.CurrentMap?.MapId ?? MobaMapVariant.ClassicNumber, i)) <= CaptureRadius)
             {
                 return i;
             }
@@ -237,7 +248,7 @@ public static class MobaFountains
     public static async ValueTask TickAsync(GameContext gameContext)
     {
         var players = await gameContext.GetPlayersAsync().ConfigureAwait(false);
-        foreach (var arenaMap in (await gameContext.GetMapsAsync().ConfigureAwait(false)).Where(m => m.MapId == MobaCloneFactory.ArenaMapNumber).ToList())
+        foreach (var arenaMap in (await gameContext.GetMapsAsync().ConfigureAwait(false)).Where(m => MobaMapVariant.IsArena(m.MapId)).ToList())
         {
             var champions = players.Where(p => p.IsMobaClone && MobaTeams.GetTeam(p) != MobaTeam.None && ReferenceEquals(p.CurrentMap, arenaMap)).ToList();
             await TickArenaAsync(gameContext, MobaArena.Of(arenaMap), champions).ConfigureAwait(false);
@@ -324,13 +335,13 @@ public static class MobaFountains
                 }
             }
 
-            if (state.Owner != MobaTeam.None && i < Positions.Length)
+            if (state.Owner != MobaTeam.None && i < Count)
             {
                 arena.FountainHealClock[i] += seconds;
                 while (arena.FountainHealClock[i] >= 1.0)
                 {
                     arena.FountainHealClock[i] -= 1.0;
-                    Heal(champions, i, state.Owner);
+                    Heal(champions, arena.MapNumber, i, state.Owner);
                 }
             }
             else
@@ -340,14 +351,14 @@ public static class MobaFountains
         }
     }
 
-    private static void Heal(IEnumerable<Player> champions, int index, MobaTeam owner)
+    private static void Heal(IEnumerable<Player> champions, int mapNumber, int index, MobaTeam owner)
     {
         foreach (var champion in champions)
         {
             if (MobaTeams.GetTeam(champion) != owner
                 || !champion.IsAlive
                 || champion.Attributes is not { } attributes
-                || Distance(champion.Position.X, champion.Position.Y, PositionOf(index)) > HealRadius)
+                || Distance(champion.Position.X, champion.Position.Y, PositionOf(mapNumber, index)) > HealRadius)
             {
                 continue;
             }

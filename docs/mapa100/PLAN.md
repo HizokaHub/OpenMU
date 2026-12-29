@@ -73,30 +73,19 @@ es la claridad y un evento de mapa que cambia la partida. La nota «100» la pon
 Copia en `docs/mapa100/eclipse/` (`plano.png`, `MobaWalkMask.att`, `MobaLayout.json`, `medidas.txt`), generada con
 `python tools/mapa100/eclipse.py`. El juego no lee estos archivos todavía.
 
-**Jugable en gris (programado, sin probar en el juego).** Interruptor: la variable `MOBA_MAPA=eclipse` al arrancar el
-servidor **y** el cliente (`MobaMapVariant.cs` / `.h`); sin ella todo sigue como antes. Datos del cliente en
-`Data\World200\Eclipse` (`python tools/mapa100/eclipse.py docs/mapa100/eclipse ../mu-main/src/bin/Data`).
-Pruebas: `MobaEclipseMapTest` con la variable puesta (2 correctas); las 529 del MOBA actual siguen correctas.
-Ojo: con el servidor en `eclipse`, los clientes publicados verían el mapa viejo con muros nuevos: probar solo sin gente.
+**Jugable en gris** como mapa 201 (ver abajo). Datos del cliente en `Data\World200\Eclipse`
+(`python tools/mapa100/eclipse.py docs/mapa100/eclipse ../mu-main/src/bin/Data`).
 En gris quedan sin poner: objetos, árboles, jefes de jungla, Selupan, arbustos y puertas.
 
-## Siguiente: MOBA 2.0 como mapa 201, a la vez que el 200 (decidido por el usuario el 2026-12-28)
+## Hecho (2026-12-28): MOBA 2.0 como mapa 201, a la vez que el 200
 
-El 200 (actual) no debe cambiar; el 201 (Eclipse) convive con él y por ahora solo entran los GM. Reemplaza al
-interruptor `MOBA_MAPA` (quitarlo al terminar).
+El 200 no cambia (lo guarda `MobaMap200GeometryTest`); el 201 (Eclipse) convive y solo entran los GM. Ya no existe
+`MOBA_MAPA`. Geometría por mapa: `MobaLayout.Of(map)`, `MobaJungle.SpotsOf`, `MobaFountains.PositionsOf`,
+`MobaMapVariant`. El 201 es una fila propia en la base (actualización «MOBA: Eclipse arena», versión 210). El cliente
+dibuja el 201 como su mundo 200 (`World::Moba::EnterServerMap`).
 
-**Guardado antes de empezar:** marca git `moba-mapa200-antes-del-201` en `openmu-aram` y `mu-main`; base en
-`openmu_20261228_2249.dump` (también en `E:\Respaldos MU MOBA`). Para volver: compilar desde la marca.
+**Falta (preguntar antes):** aplicar la actualización en el panel, reiniciar y publicar el cliente. Cliente y
+servidor van juntos solo para el 201; el 200 funciona con el cliente publicado.
 
-Pasos:
-1. Antes de tocar código, prueba que guarde la geometría del 200 (torretas, inhibidores, carriles, Nexos, tiendas,
-   campamentos, fuentes, tótems) para compararla al final: debe quedar idéntica.
-2. Geometría por mapa: `MobaLayout` pasa a instancia (`MobaLayout.Of(map)`); así el compilador marca cada uso (unos 126).
-   Igual para `MobaJungle.Spots`, `MobaFountains` y `MobaMapVariant` (16 usos).
-3. Reconocer 200 y 201 como arena (unos 35 sitios con `ArenaMapNumber`) y `GameMapTerrain` según el número.
-4. Crear el 201. Sin decidir: definición en memoria (copia de la del 200, sin tocar la base) o fila nueva en la base.
-   Revisar antes `MobaCloneFactory.cs` ~l.183 y que nunca se guarde un personaje con un mapa que no esté en la base.
-5. Comando de GM para entrar y armar partida en el 201.
-6. Cliente: al recibir el mapa 201, usar `WorldActive` 200 con la bandera Eclipse (un solo sitio); las tablas de
-   fuentes, tótems y aura pasan a leerse al cargar el mapa, no al arrancar.
-7. Comparar con la prueba del paso 1, correr las 529 del MOBA, subir y preguntar antes de reiniciar.
+**Probar:** con un GM, `/mobaeclipse`, y dentro `/mobafight 3`; luego salir y jugar una partida en el 200.
+Vuelta atrás: marca `moba-mapa200-antes-del-201` (servidor y cliente) y base `openmu_20261228_2249.dump`.

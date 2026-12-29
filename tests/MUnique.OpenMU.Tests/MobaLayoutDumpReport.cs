@@ -1,4 +1,4 @@
-// <copyright file="MobaLayoutDumpReport.cs" company="MUnique">
+﻿// <copyright file="MobaLayoutDumpReport.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -21,8 +21,8 @@ public class MobaLayoutDumpReport
     {
         var data = new
         {
-            lanes = MobaLayout.Lanes.Select(l => new { l.Name, points = l.Waypoints.Select(p => new[] { (int)p.X, (int)p.Y }).ToArray() }).ToArray(),
-            towers = MobaLayout.Towers.Select(t => new { team = t.Team.ToString(), t.Lane, t.Tier, x = (int)t.Position.X, y = (int)t.Position.Y }).ToArray(),
+            lanes = MobaLayout.Of(200).Lanes.Select(l => new { l.Name, points = l.Waypoints.Select(p => new[] { (int)p.X, (int)p.Y }).ToArray() }).ToArray(),
+            towers = MobaLayout.Of(200).Towers.Select(t => new { team = t.Team.ToString(), t.Lane, t.Tier, x = (int)t.Position.X, y = (int)t.Position.Y }).ToArray(),
         };
         File.WriteAllText(Path.Combine(Path.GetTempPath(), "moba-layout-dump.json"), JsonSerializer.Serialize(data));
     }

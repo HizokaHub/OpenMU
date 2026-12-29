@@ -1,4 +1,4 @@
-// <copyright file="MobaArenaBoot.cs" company="MUnique">
+﻿// <copyright file="MobaArenaBoot.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -17,7 +17,7 @@ public static class MobaArenaBoot
     /// <param name="player">The player.</param>
     /// <returns>The map, or <see langword="null"/> if the server has no arena.</returns>
     public static async ValueTask<GameMap?> ArenaOfAsync(Player player)
-        => player.CurrentMap is { } current && current.MapId == MobaCloneFactory.ArenaMapNumber
+        => player.CurrentMap is { } current && MobaMapVariant.IsArena(current.MapId)
             ? current
             : await player.GameContext.GetMapAsync(MobaCloneFactory.ArenaMapNumber).ConfigureAwait(false);
 

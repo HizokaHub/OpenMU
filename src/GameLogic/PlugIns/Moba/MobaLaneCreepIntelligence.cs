@@ -854,7 +854,7 @@ public sealed class MobaLaneCreepIntelligence : BasicMonsterIntelligence
                 side = (this.Monster.Id % 2) == 0 ? 1 : -1;
             }
 
-            var detour = MobaLayout.NearestWalkable(
+            var detour = MobaLayout.Of(this.Monster.CurrentMap).NearestWalkable(
                 tile.X + (perpX * side * 3) + (dirX * 4),
                 tile.Y + (perpY * side * 3) + (dirY * 4));
             this._detour = detour;

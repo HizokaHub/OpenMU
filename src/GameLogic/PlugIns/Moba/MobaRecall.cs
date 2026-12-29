@@ -1,4 +1,4 @@
-// <copyright file="MobaRecall.cs" company="MUnique">
+﻿// <copyright file="MobaRecall.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -31,9 +31,7 @@ public static class MobaRecall
     private const int PollMs = 100;
     private const short TeleportSkillNumber = 6;
 
-    private static (byte X, byte Y) BlueBase => (MobaLayout.ShopOf(MobaTeam.Blue).X, MobaLayout.ShopOf(MobaTeam.Blue).Y);
-    private static (byte X, byte Y) RedBase => (MobaLayout.ShopOf(MobaTeam.Red).X, MobaLayout.ShopOf(MobaTeam.Red).Y);
-
+    
     private static readonly ConditionalWeakTable<Player, Channel> Channels = new();
 
     /// <summary>Gets whether the champion is currently channelling.</summary>
@@ -88,8 +86,7 @@ public static class MobaRecall
             return null;
         }
 
-        var (x, y) = team == MobaTeam.Blue ? BlueBase : RedBase;
-        return map.Terrain.GetRandomCoordinate(new Point(x, y), 2);
+        return map.Terrain.GetRandomCoordinate(MobaLayout.Of(map).ShopOf(team), 2);
     }
 
     private static async Task RunAsync(Player player, Channel channel, byte kind, Func<Point?> destination, Func<ValueTask>? onTeleported)

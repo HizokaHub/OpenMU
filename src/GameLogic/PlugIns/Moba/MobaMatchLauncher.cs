@@ -1,4 +1,4 @@
-// <copyright file="MobaMatchLauncher.cs" company="MUnique">
+﻿// <copyright file="MobaMatchLauncher.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -106,7 +106,7 @@ public static class MobaMatchLauncher
         // The clone is created through this session's persistence context: detach it and suppress this session's save.
         MobaCloneFactory.DetachClone(player, clone);
         player.SuppressPersistence = true;
-        var spot = MobaPreMatch.StarSlot(team, slot);   // a point of the star around the blacksmith, not on him or on another champion
+        var spot = MobaPreMatch.StarSlot(arena.MapId, team, slot);   // a point of the star around the blacksmith, not on him or on another champion
         clone.PositionX = (byte)spot.X;
         clone.PositionY = (byte)spot.Y;
 

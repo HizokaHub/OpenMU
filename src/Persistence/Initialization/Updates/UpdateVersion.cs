@@ -1,4 +1,4 @@
-// <copyright file="UpdateVersion.cs" company="MUnique">
+﻿// <copyright file="UpdateVersion.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -605,4 +605,9 @@ public enum UpdateVersion
     /// The version of the <see cref="MuNormalHarmonyNpcUpdatePlugIn"/>.
     /// </summary>
     MuNormalHarmonyNpc = 209,
+
+    /// <summary>
+    /// The version of the <see cref="MobaEclipseArenaUpdatePlugIn"/>.
+    /// </summary>
+    MobaEclipseArena = 210,
 }

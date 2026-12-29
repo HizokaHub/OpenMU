@@ -1,4 +1,4 @@
-// <copyright file="MobaPuppet.cs" company="MUnique">
+﻿// <copyright file="MobaPuppet.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -67,7 +67,7 @@ public static class MobaPuppet
         => player.IsMobaClone
            && player is not OfflinePlayer
            && player.CurrentMap is { } map
-           && map.MapId == MobaCloneFactory.ArenaMapNumber
+           && MobaMapVariant.IsArena(map.MapId)
            && MobaTeams.GetTeam(player) != MobaTeam.None;
 
     /// <summary>
@@ -516,7 +516,7 @@ public static class MobaPuppet
             var index = this._path?.IndexOf(from) ?? -1;
             if (this._path is null || index < 0 || this._pathTarget.EuclideanDistanceTo(target) > 3)
             {
-                this._path = MobaNavigation.FindPath(grid, from, target);
+                this._path = MobaNavigation.FindPath(this.Ghost.CurrentMap.MapId, grid, from, target);
                 this._pathTarget = target;
                 index = this._path is null ? -1 : 0;
             }

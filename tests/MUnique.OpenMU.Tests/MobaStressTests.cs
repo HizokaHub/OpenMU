@@ -1,4 +1,4 @@
-// <copyright file="MobaStressTests.cs" company="MUnique">
+﻿// <copyright file="MobaStressTests.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -253,9 +253,9 @@ public class MobaStressTests
         var plain = MobaStressArena.Pick(grid);
         Assert.That(plain.WalkableFraction, Is.GreaterThanOrEqualTo(0.90));
 
-        var centers = MobaLayout.Towers.Select(t => ((int)t.Position.X, (int)t.Position.Y))
-            .Concat(new[] { MobaTeam.Blue, MobaTeam.Red }.Select(t => ((int)MobaLayout.NexusOf(t).X, (int)MobaLayout.NexusOf(t).Y)))
-            .Concat(MobaLayout.Inhibitors.Select(i => ((int)i.Position.X, (int)i.Position.Y)));
+        var centers = MobaLayout.Of(200).Towers.Select(t => ((int)t.Position.X, (int)t.Position.Y))
+            .Concat(new[] { MobaTeam.Blue, MobaTeam.Red }.Select(t => ((int)MobaLayout.Of(200).NexusOf(t).X, (int)MobaLayout.Of(200).NexusOf(t).Y)))
+            .Concat(MobaLayout.Of(200).Inhibitors.Select(i => ((int)i.Position.X, (int)i.Position.Y)));
         var withStructures = MobaStressArena.Pick(grid, MobaStressArena.FootprintMask(centers, 2));
 
         Assert.That(withStructures.Blocked, Is.EqualTo(0));

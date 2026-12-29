@@ -1,4 +1,4 @@
-// <copyright file="MobaMap200GeometryTest.cs" company="MUnique">
+﻿// <copyright file="MobaMap200GeometryTest.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -41,47 +41,47 @@ public class MobaMap200GeometryTest
 
         foreach (var team in new[] { MobaTeam.Blue, MobaTeam.Red })
         {
-            var nexus = MobaLayout.NexusOf(team);
-            var shop = MobaLayout.ShopOf(team);
+            var nexus = MobaLayout.Of(200).NexusOf(team);
+            var shop = MobaLayout.Of(200).ShopOf(team);
             Line($"{team} nexus {nexus.X},{nexus.Y} shop {shop.X},{shop.Y}");
         }
 
-        foreach (var tower in MobaLayout.Towers)
+        foreach (var tower in MobaLayout.Of(200).Towers)
         {
             Line($"tower {tower.Team} lane {tower.Lane} tier {tower.Tier} {tower.Position.X},{tower.Position.Y}");
         }
 
-        foreach (var inhibitor in MobaLayout.Inhibitors)
+        foreach (var inhibitor in MobaLayout.Of(200).Inhibitors)
         {
             Line($"inhibitor {inhibitor.Team} lane {inhibitor.Lane} {inhibitor.Position.X},{inhibitor.Position.Y}");
         }
 
-        foreach (var lane in MobaLayout.Lanes)
+        foreach (var lane in MobaLayout.Of(200).Lanes)
         {
             Line($"lane {lane.Name} {string.Join(' ', lane.Waypoints.Select(p => $"{p.X},{p.Y}"))}");
         }
 
-        foreach (var spot in MobaJungle.Spots)
+        foreach (var spot in MobaJungle.SpotsOf(200))
         {
-            var members = MobaJungle.MembersOf(spot).Select(m => $"{m.Kind}/{m.Group}@{m.Slot}");
+            var members = MobaJungle.MembersOf(200, spot).Select(m => $"{m.Kind}/{m.Group}@{m.Slot}");
             Line($"camp {spot.Name} {spot.X},{spot.Y} {string.Join(' ', members)}");
         }
 
         for (var i = 0; i < MobaFountains.PointCount; i++)
         {
-            var (x, y) = MobaFountains.PositionOf(i);
+            var (x, y) = MobaFountains.PositionOf(200, i);
             Line($"point {i} {x},{y} sight {MobaFountains.SightRadiusOf(i)}");
         }
 
-        Line($"golden dragons {MobaGolden.BlueDragonSpot.X},{MobaGolden.BlueDragonSpot.Y} {MobaGolden.RedDragonSpot.X},{MobaGolden.RedDragonSpot.Y}");
-        Line($"centre {MobaLaneWalls.CenterX}");
+        Line($"golden dragons {MobaGolden.BlueDragonSpot(200).X},{MobaGolden.BlueDragonSpot(200).Y} {MobaGolden.RedDragonSpot(200).X},{MobaGolden.RedDragonSpot(200).Y}");
+        Line($"centre {MobaMapVariant.Of(200).CentreX}");
 
         for (var y = 0; y < 256; y++)
         {
             text.Append("walk ");
             for (var x = 0; x < 256; x++)
             {
-                text.Append(MobaLayout.IsWalkable(x, y) ? '.' : '#');
+                text.Append(MobaLayout.Of(200).IsWalkable(x, y) ? '.' : '#');
             }
 
             text.Append('\n');
