@@ -67,3 +67,13 @@ Costo en dinero: ninguno. Nada se publica ni se reinicia sin tu permiso.
 ## Lo que no prometo
 Superar el arte de League of Legends con un motor de 2003 no es realista. Lo que sí puedo apuntar a hacer mejor para este juego
 es la claridad y un evento de mapa que cambia la partida. La nota «100» la pones tú al verlo jugando.
+
+## Avance (2026-12-28): elegido el 01
+
+Copia en `docs/mapa100/eclipse/` (`plano.png`, `MobaWalkMask.att`, `MobaLayout.json`, `medidas.txt`), generada con
+`python tools/mapa100/eclipse.py`. El juego no lee estos archivos todavía.
+
+Falta para jugarlo «en gris» (resto de la fase 1): el código tiene fijos las torretas (`MobaLayout.cs`), los campamentos
+(`MobaJungle.cs`), fuentes y tótems (`MobaFountains.cs` y `g_MobaTotems` en `MapManager.cpp`), el centro x=118
+(`MobaLaneWalls.cs`, `MobaBotObjectives.cs`) y el espejo en giro de 180°. El mapa nuevo usa centro x=128 y espejo y → 255−y.
+Antes de tocarlo, ver cómo dejar el mapa actual disponible (interruptor o número de mapa aparte).
