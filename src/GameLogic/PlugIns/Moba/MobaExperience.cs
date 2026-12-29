@@ -24,7 +24,9 @@ public static class MobaExperience
     {
         if (champion.SelectedCharacter is { } character && MobaStatEconomy.PointsPerLevel(champion) > 0)
         {
-            await champion.ShowBlueMessageAsync($"[MOBA] +{MobaStatEconomy.PointsPerLevel(champion):N0} puntos de stats ({character.LevelUpPoints:N0} sin gastar) y +{MobaMasterTree.PointsPerLevel} del árbol Master ({character.MasterLevelUpPoints} sin gastar): /mobaadd <str|agi|ene|vit|cmd> <cantidad>, /mobastats para ver el reparto.").ConfigureAwait(false);
+            // The command help only on the first level-up: repeated on every level it filled the left of the screen.
+            var help = champion.MobaLevel <= 2 ? " Reparte con /mobaadd <str|agi|ene|vit|cmd> <cantidad>; /mobastats lo muestra." : string.Empty;
+            await champion.ShowBlueMessageAsync($"[MOBA] Sin gastar: {character.LevelUpPoints:N0} stats y {character.MasterLevelUpPoints} Master.{help}").ConfigureAwait(false);
         }
     }
 

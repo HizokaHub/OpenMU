@@ -85,3 +85,6 @@ Visto, sin arreglar:
 - Sin ver: colores PK de campeones (salió un aviso rojo «Forajido» de un bot, que es el PK propio del MOBA) y el final ganando.
 
 Puntos 1 y 2 corregidos en el código (compilado, sin ver en pantalla; cliente publicado 2612282042 y servidor reiniciado el 2026-12-28).
+
+Punto 4 corregido (mensaje de puntos corto, ayuda solo al primer nivel; falta reiniciar). Punto 5, mirado sin cambiar nada: 91 minions distintos trabados, casi siempre 8-12 s (3 casos de 31-37 s, cerca de la mitad del carril central); de 484 avisos de temblor, 185 avanzaban bien y 131 casi no avanzaban. Hace falta verlo en pantalla antes de tocar el movimiento.
+Punto 3 (árboles que tapan al campeón): el usuario decidió no cambiarlo.
