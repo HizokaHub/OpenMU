@@ -436,7 +436,7 @@ public static class MobaBotObjectives
                 continue;
             }
 
-            if (map.Terrain?.AIgrid is { } grid && MobaNavigation.RegionOf(grid, objective.Position.X, objective.Position.Y) != MobaNavigation.RegionOf(grid, 118, 128) && MobaLayout.IsWalkable(118, 128))
+            if (map.Terrain?.AIgrid is { } grid && MobaNavigation.RegionOf(grid, objective.Position.X, objective.Position.Y) != MobaNavigation.RegionOf(grid, MobaMapVariant.CentreX, 128) && MobaLayout.IsWalkable(MobaMapVariant.CentreX, 128))
             {
                 continue;
             }
@@ -508,7 +508,7 @@ public static class MobaBotObjectives
             return MobaLayout.NearestWalkable(ideal.X, ideal.Y);
         }
 
-        var mid = MobaLayout.NearestWalkable(118, 128);
+        var mid = MobaLayout.NearestWalkable(MobaMapVariant.CentreX, 128);
         var main = MobaNavigation.RegionOf(grid, mid.X, mid.Y);
         Point? best = null;
         var bestDistance = double.MaxValue;

@@ -127,10 +127,14 @@ public static class MobaFountains
     public const double SignalSeconds = 2.5;
 
     /// <summary>The fountain centres (tile x, tile y): 20 % and 80 % of the horizontal road, a 180 degree turn of each other.</summary>
-    public static readonly (byte X, byte Y)[] Positions = { (52, 128), (184, 127) };
+    public static readonly (byte X, byte Y)[] Positions =
+        MobaMapVariant.IsEclipse ? new (byte X, byte Y)[] { (46, 127), (210, 127) } : new (byte X, byte Y)[] { (52, 128), (184, 127) };
 
     /// <summary>The jungle totem centres (tile x, tile y): blue, green, red, yellow. The client mirrors them (<c>g_MobaTotems</c> in <c>MapManager.cpp</c>).</summary>
-    public static readonly (byte X, byte Y)[] TotemPositions = { (86, 93), (158, 105), (150, 162), (78, 150) };
+    public static readonly (byte X, byte Y)[] TotemPositions =
+        MobaMapVariant.IsEclipse
+            ? new (byte X, byte Y)[] { (107, 106), (149, 106), (149, 149), (107, 149) }
+            : new (byte X, byte Y)[] { (86, 93), (158, 105), (150, 162), (78, 150) };
 
     private static readonly string[] Names = { "la fuente oeste", "la fuente este", "el tótem azul", "el tótem verde", "el tótem rojo", "el tótem amarillo" };
 

@@ -247,7 +247,7 @@ public static class MobaLayout
 
     private static Data Load()
     {
-        using var stream = typeof(MobaLayout).Assembly.GetManifestResourceStream("MobaLayout.json")
+        using var stream = typeof(MobaLayout).Assembly.GetManifestResourceStream(MobaMapVariant.IsEclipse ? "MobaLayoutEclipse.json" : "MobaLayout.json")
             ?? throw new InvalidOperationException("MobaLayout.json is not embedded.");
         using var document = JsonDocument.Parse(stream);
         var root = document.RootElement;
@@ -299,6 +299,20 @@ public static class MobaLayout
             }
 
             lanes.Add(new MobaLane(LaneNames[i], Densify(terrain, wallDistance, points)));
+        }
+
+        if (MobaMapVariant.IsEclipse)
+        {
+            // The new arena lists its turrets in the layout file.
+            var listed = root.GetProperty("objects").EnumerateArray()
+                .Where(o => o.GetProperty("type").GetString() == "tower")
+                .Select(o => new MobaTowerSpec(
+                    o.GetProperty("team").GetString() == "red" ? MobaTeam.Red : MobaTeam.Blue,
+                    Array.IndexOf(LaneNames, o.GetProperty("lane").GetString()),
+                    o.GetProperty("tier").GetInt32(),
+                    FindClear(terrain, o.GetProperty("x").GetByte(), o.GetProperty("y").GetByte(), new HashSet<(int, int)>())))
+                .ToList();
+            return new Data(lanes, listed, blueNexus, redNexus, blueShop, redShop, terrain);
         }
 
         // Three turrets per lane and team at fixed spots chosen by the user (2026-10-17). Tier 0 = outer (first met from the

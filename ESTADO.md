@@ -17,7 +17,7 @@
 
 **Conversación nueva: lee solo este archivo.** `GAMEDESIGN.md` pesa 1 MB: no leerlo entero, buscar (Grep) la parte que haga falta. Al terminar una tarea, actualizar este archivo (dejarlo corto: quitar lo que ya no sirva).
 
-> **Mapa nuevo del MOBA (2026-12-28):** elegido el 01 (Eclipse). Copia generada y medida; siguiente: hacerla jugable. Ver el final de `docs/mapa100/PLAN.md`.
+> **Mapa nuevo del MOBA (2026-12-28):** elegido el 01 (Eclipse). Jugable en gris con `MOBA_MAPA=eclipse` (servidor y cliente), sin probar en el juego (hay que reiniciar: preguntar). Ver el final de `docs/mapa100/PLAN.md`.
 
 ## Repositorios
 - Servidor MOBA: `openmu-aram`, rama `moba/f10-balance`.

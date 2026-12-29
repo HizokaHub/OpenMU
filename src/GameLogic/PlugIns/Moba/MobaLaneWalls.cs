@@ -25,7 +25,7 @@ public readonly record struct MobaWallRect(byte X, byte Y, byte Width, byte Heig
 public static class MobaLaneWalls
 {
     /// <summary>The tile column the corridor is centred on (the middle lane runs down the middle of the arena).</summary>
-    public const int CenterX = 118;
+    public static readonly int CenterX = MobaMapVariant.CentreX;
 
     /// <summary>Tiles from the centre to the outer edge of each wall; the corridor is twice that, plus one, wide.</summary>
     public const int HalfWidth = 14;

@@ -1,6 +1,6 @@
 """Phase 1 of the new MOBA map (design 01, Arena del Eclipse): walk mask, layout and measurements.
 
-usage: eclipse.py [out folder]   (default docs/mapa100/eclipse)
+usage: eclipse.py [out folder] [client Data folder]   (default docs/mapa100/eclipse)
 
 Writes a copy only: nothing here is read by the running server or client.
 Only the blue half is described; the red half is its mirror (y -> 255 - y).
@@ -187,6 +187,12 @@ def main():
     layout = {"version": 2, "lanes": {k: [list(p) for p in v] for k, v in lanes.items()}, "objects": objects}
     (OUT / "MobaLayout.json").write_text(json.dumps(layout), encoding="utf-8")
     render(grid, objects, OUT / "plano.png")
+    if len(sys.argv) > 2:  # the client's own folder for the new arena (used with MOBA_MAPA=eclipse)
+        client = Path(sys.argv[2]) / "World200" / "Eclipse"
+        client.mkdir(parents=True, exist_ok=True)
+        (client / "MobaWalkMask.att").write_bytes((OUT / "MobaWalkMask.att").read_bytes())
+        roads = np.select([(grid == LANE) | (grid == STONE), grid == JUNGLE], [255, 110], 0)
+        (client / "MobaRoads.bin").write_bytes(roads.astype(np.uint8).tobytes())
 
     # measurements
     report = []

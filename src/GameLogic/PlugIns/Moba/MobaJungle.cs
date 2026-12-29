@@ -169,7 +169,7 @@ public static class MobaJungle
     /// Gets the spots of the blue half, as drawn by the user (the "mobs 1/2/3" are the ranks <see cref="Rank1"/>, <see cref="Rank2"/>, <see cref="Rank3"/>).
     /// Kundun is only in the blue half: the red half has the Selupan event instead (<see cref="MobaSelupanEvent"/>).
     /// </summary>
-    public static IReadOnlyList<Spot> BlueSpots { get; } = new Spot[]
+    public static IReadOnlyList<Spot> BlueSpots { get; } = MobaMapVariant.IsEclipse ? EclipseSpots() : new Spot[]
     {
         new("B-98,95", 98, 95, Rank2),
         new("B-142,109", 142, 109, Rank3),
@@ -192,8 +192,18 @@ public static class MobaJungle
     public static IReadOnlyList<Spot> Spots { get; } = BlueSpots
         .Concat(BlueSpots
             .Where(s => !s.Groups.Any(g => g.Members.Any(m => m.Kind == Kind.Kundun)))
-            .Select(s => new Spot("R" + s.Name[1..], 236 - s.X, 255 - s.Y, s.Groups)))
+            .Select(s => (Spot: s, At: MobaMapVariant.Mirror(s.X, s.Y)))
+            .Select(m => new Spot("R" + m.Spot.Name[1..], m.At.X, m.At.Y, m.Spot.Groups)))
         .ToArray();
+
+    /// <summary>The camps of the blue half of the new arena (only plain camps for now; its bosses come with the jungle phase).</summary>
+    private static Spot[] EclipseSpots()
+    {
+        var left = new (int X, int Y, Group Group)[] { (72, 62, Rank1), (92, 80, Rank1), (54, 92, Rank2), (78, 106, Rank3) };
+        return left.Concat(left.Select(s => (X: 256 - s.X, s.Y, s.Group)))
+            .Select(s => new Spot($"B-{s.X},{s.Y}", s.X, s.Y, s.Group))
+            .ToArray();
+    }
 
     private static readonly IDropGenerator NoDrops = new NoDropGenerator();
 
@@ -253,7 +263,7 @@ public static class MobaJungle
             }
         }
 
-        total += await MobaSelupanEvent.StartAsync(map, gameContext, delayed).ConfigureAwait(false);
+        total += MobaMapVariant.IsEclipse ? 0 : await MobaSelupanEvent.StartAsync(map, gameContext, delayed).ConfigureAwait(false);
         return total;
     }
 

@@ -189,7 +189,7 @@ public sealed partial class MobaBotPlayer
             }
 
             // Nothing alive: wait in the middle of the own jungle (a camp comes back every minute or two).
-            var wait = MobaLayout.NearestWalkable(118, team == MobaTeam.Blue ? 104 : 151);
+            var wait = MobaLayout.NearestWalkable(MobaMapVariant.CentreX, team == MobaTeam.Blue ? 104 : 151);
             if (c.Pos.EuclideanDistanceTo(wait) > 6)
             {
                 await this.WalkTowardAsync(wait).ConfigureAwait(false);

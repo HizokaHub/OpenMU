@@ -100,10 +100,10 @@ public static class MobaGolden
     public static readonly Spec Goblin = new("Golden Goblin", 78, Tier.Small, "Golden Goblin");
 
     /// <summary>Where the dragon of the blue half stands (where Kundun stood).</summary>
-    public static readonly Point BlueDragonSpot = new(59, 114);
+    public static readonly Point BlueDragonSpot = MobaMapVariant.IsEclipse ? new(78, 106) : new(59, 114);
 
     /// <summary>Where the dragon of the red half stands (where Selupan stood).</summary>
-    public static readonly Point RedDragonSpot = new(175, 140);
+    public static readonly Point RedDragonSpot = MobaMapVariant.IsEclipse ? new(178, 149) : new(175, 140);
 
     private static readonly Spec[] SmallSpecs =
     {

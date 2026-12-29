@@ -71,7 +71,7 @@ public class GameMapTerrain
     {
         if (definition?.Number == MobaArenaMapNumber)
         {
-            using var stream = typeof(GameMapTerrain).Assembly.GetManifestResourceStream(MobaWalkMaskResource);
+            using var stream = typeof(GameMapTerrain).Assembly.GetManifestResourceStream(PlugIns.Moba.MobaMapVariant.IsEclipse ? "MobaWalkMaskEclipse.att" : MobaWalkMaskResource);
             if (stream is not null)
             {
                 using var buffer = new MemoryStream();

@@ -73,7 +73,9 @@ es la claridad y un evento de mapa que cambia la partida. La nota «100» la pon
 Copia en `docs/mapa100/eclipse/` (`plano.png`, `MobaWalkMask.att`, `MobaLayout.json`, `medidas.txt`), generada con
 `python tools/mapa100/eclipse.py`. El juego no lee estos archivos todavía.
 
-Falta para jugarlo «en gris» (resto de la fase 1): el código tiene fijos las torretas (`MobaLayout.cs`), los campamentos
-(`MobaJungle.cs`), fuentes y tótems (`MobaFountains.cs` y `g_MobaTotems` en `MapManager.cpp`), el centro x=118
-(`MobaLaneWalls.cs`, `MobaBotObjectives.cs`) y el espejo en giro de 180°. El mapa nuevo usa centro x=128 y espejo y → 255−y.
-Antes de tocarlo, ver cómo dejar el mapa actual disponible (interruptor o número de mapa aparte).
+**Jugable en gris (programado, sin probar en el juego).** Interruptor: la variable `MOBA_MAPA=eclipse` al arrancar el
+servidor **y** el cliente (`MobaMapVariant.cs` / `.h`); sin ella todo sigue como antes. Datos del cliente en
+`Data\World200\Eclipse` (`python tools/mapa100/eclipse.py docs/mapa100/eclipse ../mu-main/src/bin/Data`).
+Pruebas: `MobaEclipseMapTest` con la variable puesta (2 correctas); las 529 del MOBA actual siguen correctas.
+Ojo: con el servidor en `eclipse`, los clientes publicados verían el mapa viejo con muros nuevos: probar solo sin gente.
+En gris quedan sin poner: objetos, árboles, jefes de jungla, Selupan, arbustos y puertas.

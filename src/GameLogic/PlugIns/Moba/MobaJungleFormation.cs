@@ -48,6 +48,13 @@ public static class MobaJungleFormation
     /// <returns>The unit vector.</returns>
     public static (double X, double Y) FacingAt(double x, double y)
     {
+        if (MobaMapVariant.IsEclipse)
+        {
+            var (cx, cy) = (128.0 - x, 128.0 - y);
+            var size = Math.Sqrt((cx * cx) + (cy * cy));
+            return size < 0.01 ? (0, 1) : (cx / size, cy / size);
+        }
+
         var best = Doors.OrderBy(d => ((d.X - x) * (d.X - x)) + ((d.Y - y) * (d.Y - y))).First();
         var distance = Math.Sqrt(((best.X - x) * (best.X - x)) + ((best.Y - y) * (best.Y - y)));
         var (tx, ty) = distance <= DoorLookRange ? (best.X, best.Y) : (118.0, 128.0);
