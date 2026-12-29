@@ -79,3 +79,24 @@ servidor **y** el cliente (`MobaMapVariant.cs` / `.h`); sin ella todo sigue como
 Pruebas: `MobaEclipseMapTest` con la variable puesta (2 correctas); las 529 del MOBA actual siguen correctas.
 Ojo: con el servidor en `eclipse`, los clientes publicados verían el mapa viejo con muros nuevos: probar solo sin gente.
 En gris quedan sin poner: objetos, árboles, jefes de jungla, Selupan, arbustos y puertas.
+
+## Siguiente: MOBA 2.0 como mapa 201, a la vez que el 200 (decidido por el usuario el 2026-12-28)
+
+El 200 (actual) no debe cambiar; el 201 (Eclipse) convive con él y por ahora solo entran los GM. Reemplaza al
+interruptor `MOBA_MAPA` (quitarlo al terminar).
+
+**Guardado antes de empezar:** marca git `moba-mapa200-antes-del-201` en `openmu-aram` y `mu-main`; base en
+`openmu_20261228_2249.dump` (también en `E:\Respaldos MU MOBA`). Para volver: compilar desde la marca.
+
+Pasos:
+1. Antes de tocar código, prueba que guarde la geometría del 200 (torretas, inhibidores, carriles, Nexos, tiendas,
+   campamentos, fuentes, tótems) para compararla al final: debe quedar idéntica.
+2. Geometría por mapa: `MobaLayout` pasa a instancia (`MobaLayout.Of(map)`); así el compilador marca cada uso (unos 126).
+   Igual para `MobaJungle.Spots`, `MobaFountains` y `MobaMapVariant` (16 usos).
+3. Reconocer 200 y 201 como arena (unos 35 sitios con `ArenaMapNumber`) y `GameMapTerrain` según el número.
+4. Crear el 201. Sin decidir: definición en memoria (copia de la del 200, sin tocar la base) o fila nueva en la base.
+   Revisar antes `MobaCloneFactory.cs` ~l.183 y que nunca se guarde un personaje con un mapa que no esté en la base.
+5. Comando de GM para entrar y armar partida en el 201.
+6. Cliente: al recibir el mapa 201, usar `WorldActive` 200 con la bandera Eclipse (un solo sitio); las tablas de
+   fuentes, tótems y aura pasan a leerse al cargar el mapa, no al arrancar.
+7. Comparar con la prueba del paso 1, correr las 529 del MOBA, subir y preguntar antes de reiniciar.
